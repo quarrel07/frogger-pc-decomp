@@ -1,0 +1,11 @@
+kind	object	place	what	stands_for	evidence	arbitrary
+name	u41b020.obj	first	__imp__WideCharToMultiByte@32	an earlier use of WideCharToMultiByte than any in the exe (import order)	open	177 of 3,403 places fit: the file and the place in it
+name	u41b020.obj	first	__imp__RegSetValueExA@24	an earlier use of RegSetValueExA (import order)	open	19 objects fit: the file, the place in it, and that the four registry names stand together
+name	u41b020.obj	first	__imp__RegCreateKeyExA@36	an earlier use of RegCreateKeyExA (import order)	open	as for RegSetValueExA; only the order Set, Create, then Close is known
+name	u41b020.obj	first	__imp__RegDeleteKeyA@8	an import from ADVAPI32 that LINK removed again (it takes part in the sort of the import slots)	ARBITRARY	THE NAME: a removed import leaves none. Any ADVAPI32 name that the exe does not import will do. The place too (153 of 3,403 fit)
+name	u41b020.obj	first	__imp__RegCloseKey@4	an earlier use of RegCloseKey (import order)	open	as for RegSetValueExA
+name	u41b020.obj	before:__imp__FreeConsole@0	__chkstk	a use of __chkstk (the order of LIBC): a function with over 4 KB of locals, or _alloca	likely	which of the 3 places that fit (of 3,403)
+name	u447e90.obj	after:__imp__CloseHandle@4	__imp__WaitForSingleObject@8	an import from KERNEL32 that LINK removed again	ARBITRARY	THE NAME: a removed import leaves none. The place is the only one that fits all three builds (1 of 3,403)
+text	u41b020.obj	before:' (Host)'	'-'	the '-' in front of ' (Host)' at 0x474de4: no code of this object that is in the exe uses it	open	That dropped code in this object used it fits, but is not shown. Its 2 bytes in B's exe are this row's copy
+text	u41b020.obj	before:' (Host)'	''	the '' behind it at 0x474de8 (v1.0 shows a dropped user in front of 0x41b160; 3.0e alone does not)	likely	What used it is open. Its 1 byte in B's exe is this row's copy
+fields	linker_standins.obj	last	531	the address fields of the dropped code that isn't in src/game: LINK reserves 2 bytes in .reloc for each one that it loads	ARBITRARY	EVERYTHING BUT THE TOTAL: in which and how many objects and sections, and what they point at. The number only makes the size of .reloc fit: A lacks 533 fields, and 2 of them come with what the seven names make LINK load. The functions of config/dropped.tsv have 10 of their own, which are not in these rows

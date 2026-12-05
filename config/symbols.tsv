@@ -1,0 +1,1627 @@
+address	kind	name	note
+0x00401000	func	InitList_401000	sets the list head to point at the root node and empties it
+0x004991a4	data	g_list_head_4991a4	pointer to the current list head
+0x004991b0	data	g_list_root_4991b0	list root node
+0x00403250	func	Func_403250	stores 0x20011 at +4 and (value & 0xffff) << 8 at +8
+0x004056d0	func	Func_4056d0	__fastcall; if field_1c0 != 0x80, clears field_c0, calls Func_409d90, sets field_1c0 = 0x80
+0x00409d90	func	Func_409d90	starts a frog hop: finds the target cell on the map or a riding object, sets jump velocity
+0x00401220	func	RemoveEntry_401220	unlinks an entry from the g_list_root_4991b0 list; for kind 3 releases entry->data->field_14; releases the entry
+0x00401260	func	RemoveAllEntries_401260	removes entries until the list is empty
+0x00446e00	func	Release_446e00	releases a block (called on removed entries)
+0x004036d0	func	Func_4036d0	clears flags bits 1-2, sets data state 9, stores the linked item, sets item flag 0x400
+0x00403710	func	Func_403710	sets flags bits 1-2 and zeroes three data fields
+0x00401020	func	CreateEffect_401020	allocates an effect entry (SHADOW 0x37c, SIGHTS 0x7c, TRAIL 0xd0, TONGUE 0x1af4 bytes by kind 0/1/3/4), links it at the list head, returns it
+0x00446c60	func	Alloc_446c60	allocates size bytes, takes a label string
+0x00403a70	func	UpdateParticleGroup_403a70	counts down, moves a group by its velocity, accelerates it, and moves each 32-byte particle with gravity 0x5b000
+0x0040d340	func	UpdateTimedItems_40d340	counts down 10 timed items; when one reaches zero, releases its object and clears it
+0x00498540	data	g_timed_items_498540	10 timed items {flags, object, frames_left}
+0x004056c0	func	Func_4056c0	calls Func_405720 on g_current_object_4991a0
+0x004991a0	data	g_current_object_4991a0	pointer to a GAME_OBJECT
+0x004058d0	func	UpdateFramePosition_4058d0	copies field_30/34/38 >> 16 into frame x/y/z; field_20/24 = (frame x/z - origin) >> 8
+0x0048aca4	data	g_origin_x_48aca4	subtracted from frame x in 0x4058d0
+0x0048aca0	data	g_origin_z_48aca0	subtracted from frame z in 0x4058d0
+0x00405930	func	SavePosition_405930	copies field_20..2c to field_40..4c and field_30..38 to field_50..58
+0x00405960	func	SetState_405960	calls g_state_handlers_475138[state - 0x100] if set, then stores the state
+0x00474d38	data	g_474d38	interface pointer of u41b020.c (0x41b0b6, 0x41b0cc)
+0x00475138	data	g_state_handlers_475138	14 state handlers, for states 0x100 to 0x10d: 0x405962 reads [state * 4 + 0x474d38]
+0x00408440	func	Func_408440	sets field_164/168/170, flag 0x200, clears field_16c
+0x004086b0	func	TriggerEventOnce_4086b0	if event bit (1 << g_event_index_495118) is not set: calls Func_44c290(0x16,...) and Func_411ba0(object,10,0), sets the bit in two masks, copies g_498658 to g_496d44, calls Func_411850 and Func_43d0e0
+0x00409290	func	SetPartColors_409290	sets flag bits 0x3 and color (blue<<16|green<<8|red) on every part of the object's part lists
+0x00405720	func	Func_405720	clears flag 8 and resets the object's record; dispatches a state handler; calls Func_408740
+0x00404860	func	AttachModel_404860	creates a model instance for the object (one-player or multiplayer model from g_model_entries_4760d8[kind]), sets its owner, ORs the entry flags into field_160
+0x004760d8	data	g_model_entries_4760d8	{flags, one-player model, multiplayer model} per kind
+0x00495180	data	g_player_count_495180	compared with 1 to pick the one-player model
+0x00404e30	func	ApplyLight_404e30	sets or clears part lighting flags and color from g_light_496fd8
+0x004057d0	func	UpdateObject_4057d0	saves position, runs the state's update handler, acts on its result bits, maintains a link via field_0ec
+0x00414b70	func	Func_414b70	script command: if field_72 < arg (or register) go to next, else return to saved pc and clear pair
+0x00415740	func	Func_415740	script command: calls Func_40e770(owner, id, a, b) if owner has no sound; args may be registers
+0x00415900	func	Func_415900	script command: for each frog flagged in owner mask bits 2-5 calls Func_408c50 and optional Func_44c290
+0x00415af0	func	Func_415af0	script command: sets a sound value from Func_446ee0(field_72<<scale)>>shift, clamped
+0x00415f40	func	Func_415f40	clears a script and starts it at entry index of g_script_table_47c598
+0x00415f70	func	Func_415f70	clears a 0x98-byte script
+0x00415f90	func	Func_415f90	script command: jump to table script, optionally saving return position
+0x004160d0	func	Func_4160d0	resets per-level score table g_level_scores_495590 to 'AAA', 0
+0x00416c70	func	Func_416c70	returns 1 if a score beats any entry of the top-10 table
+0x00416ca0	func	Func_416ca0	returns 1 if a score enters a level's top-3 (level 0x13 uses 0x12)
+0x00416ce0	func	Func_416ce0	returns 1 if a score enters a level's top-3
+0x00416d20	func	Func_416d20	inserts a score with entered initials into the top-10 table
+0x00417090	func	Func_417090	returns 1 if any 'Z'-marked level score in a slot enters that level's top-3
+0x004170d0	func	Func_4170d0	same for every sixth level from 5 (score read from row i, as in the original)
+0x00417130	func	Func_417130	inserts each 'Z'-marked level score of a slot via Func_416dc0
+0x00417170	func	Func_417170	inserts each 'Z'-marked score of every sixth level via Func_416f40
+0x004171b0	func	Func_4171b0	sets up the 0x497120 block via Func_41a190 and fixed vectors
+0x0047c598	data	g_script_table_47c598	script start pointers by index
+0x00477400	data	g_hiscores_477400	top-10 score table, 0x14-byte entries
+0x004774c8	data	g_level_hiscores_4774c8	per-level top-3 score tables
+0x00495590	data	g_level_scores_495590	[0x3c][4] per-level score rows
+0x00497bf0	data	g_name_input_497bf0	initials being entered, 3 ints per player
+0x0041cc70	func	Func_41cc70	resets the path-runner list
+0x0041cc90	func	Func_41cc90	creates a path runner on a path segment
+0x0041cf10	func	Func_41cf10	unlinks and frees one path runner
+0x0041cf30	func	Func_41cf30	frees all path runners
+0x0041cb70	func	Func_41cb70	starts the multimedia network timer
+0x0041cc10	func	Func_41cc10	stops the multimedia network timer
+0x00497038	data	g_path_runner_list_497038	pointer to the path-runner list head
+0x00497040	data	g_path_runner_head_497040	path-runner list head node
+0x004970a0	data	g_timer_caps_4970a0	timer capabilities (min/max period)
+0x004970b4	data	g_timer_period_4970b4	timer period in use (u16)
+0x004970c0	data	g_session_desc_4970c0	DirectPlay session description (0x50 bytes)
+0x00409890	func	Func_409890	finds or builds the map grid record for the object's grid cell
+0x00409910	func	Func_409910	sets a sound slot's id, stopping the old handle first
+0x00409940	func	Func_409940	stops a sound slot's handle and clears it
+0x0040c260	func	Func_40c260	returns 1 if a value is in an s32 list
+0x004095d0	func	Func_4095d0	starts a jump of the given height
+0x00409840	func	Func_409840	sets flag 0x40 on each player's model part
+0x00409970	func	Func_409970	detaches the object from what it stands on and resets its motion
+0x00409c90	func	Func_409c90	resets the object's links, model flags and effect state
+0x0040c7b0	func	Func_40c7b0	rebuilds the object matrix from a surface up-vector
+0x0040c6b0	func	Func_40c6b0	snaps facing to one of four directions, returns 0-3
+0x0040c110	func	Func_40c110	tests whether another object lands on this one
+0x0040bf80	func	Func_40bf80	checks collisions with the other players
+0x0040b0f0	func	Func_40b0f0	runs a collision query against an actor
+0x0040b210	func	Func_40b210	reacts to a collision by surface kind
+0x004096b0	func	Func_4096b0	initializes the spray effect particles
+0x0040b430	func	Func_40b430	handles reaction flags (states, sounds, effects); one 672-byte function (functions.tsv splits it at 0x40b43b)
+0x00409a00	func	Func_409a00	unlinks the object from stacks and spawns its effect
+0x0040c850	func	Func_40c850	stacks the object on top of another one
+0x0040c290	func	Func_40c290	casts a ray through the map grid and collects hits
+0x00497120	data	g_object_records_497120	one 0x128-byte record per object index (player views use the same records)
+0x00498650	data	g_players_498650	player objects, 0x2d4 bytes each
+0x00417f00	func	Func_417f00	in event 8 releases g_497a20 and g_497a70[0], calls Func_459480(0x2a0); then Func_41f470
+0x00417f40	func	Func_417f40	returns the first free 0xd0-byte slot of a player's 128 slots, or NULL
+0x004188b0	func	Func_4188b0	feeds a player's s16 list to Func_417f70 under a 2500 budget
+0x00418df0	func	Func_418df0	clears all slots and releases the slot arrays
+0x00419880	func	Func_419880	creates frames/handles for type-1 items (Func_4584a0, Func_458830, Func_430fb0)
+0x004199b0	func	Func_4199b0	calls Func_458560 on each item's frame
+0x004199f0	func	Func_4199f0	transforms a vertex grid into a player's polygons
+0x00419d00	func	Func_419d00	drifts the g_497a50 position in event 8, clamped to +-0x10000000
+0x00419ee0	func	Func_419ee0	empty
+0x00419ef0	func	AnimateTextures_419ef0	scrolls polygon UVs and steps texture frames (one 328-byte function; functions.tsv splits it at 0x419eff)
+0x0041a040	func	Func_41a040	calls Func_45adf0 for each entry of g_474bb0
+0x0041a090	func	Func_41a090	sets up the per-player 0x128 blocks and three identity matrices
+0x0041a190	func	Func_41a190	block->field_00 = object[0x68] + 0xc
+0x0041a1b0	func	Func_41a1b0	calls Func_41a210 for the active player or for all players
+0x0041a210	func	Func_41a210	resets a 0x128 per-player block
+0x0041a310	func	Func_41a310	calls Func_41a370 for the active player or for all players
+0x0041ae30	func	Func_41ae30	gives an object a random direction, speed and timers
+0x004951a0	data	g_view_4951a0	viewport rect x,y,w,h (s16), passed to 0x44d710
+0x00497e50	data	g_sprite_list_497e50	head of the SCSPRITE list
+0x00498480	data	g_pulse_rgb_498480	pulsing highlight color (3 bytes)
+0x00498484	data	g_pulse_step_498484	step added to the pulse color each frame
+0x00497e20	data	g_hud_polys_497e20	HUD score background poly pointers (0x24 bytes each)
+0x00497e00	data	g_hud_polys_497e00	HUD score background poly pointers (0xc bytes each)
+0x004750c8	data	g_music_track_4750c8	current music track, -1 when none
+0x00475918	data	g_timer_ticks_475918	tick counter bumped by multimedia timer callback (volatile)
+0x0047591c	data	g_timer_half_ticks_47591c	bumped on every second timer tick
+0x00496f80	data	g_cd_drive_496f80	CD drive letter, 0 when disc not found
+0x00475a10	data	g_str_volume_475a10	CD volume label string
+0x004759f4	data	g_str_drive_fmt_4759f4	drive path format string
+0x004759fc	data	g_str_intro_path_4759fc	intro video path on disc
+0x004759b8	data	g_str_explorer_key_4759b8	Explorer policies registry key path
+0x004759a4	data	g_str_nodrivetypeautorun_4759a4	NoDriveTypeAutoRun value name
+0x00496d70	data	g_slots_496d70	five 0x5c-byte slot records
+0x00488980	data	g_app_488980	pointer to app instance/window handles
+0x004238c0	func	Func_4238c0	multimedia timer callback, counts ticks
+0x00423920	func	Func_423920	start music track
+0x00423950	func	Func_423950	stop current music track
+0x00423b70	func	Func_423b70	find game CD and check intro video exists
+0x00423a10	func	Func_423a10	CD check, shows dialog 0x78 if missing
+0x00423a50	func	Func_423a50	save and set NoDriveTypeAutoRun
+0x00423b00	func	Func_423b00	restore NoDriveTypeAutoRun to 0x95
+0x00497004	data	g_map_base_497004	base address of the loaded map file; stored offsets are relative to it
+0x00476ab0	data	g_476ab0	table of 12-byte entries (low-detail ptr, high-detail ptr, u16 flags) indexed by id
+0x00496f40	data	g_496f40	32-entry s8 wobble table built by Func_427c40 from a sine-like function
+0x0040cbf0	func	Func_40cbf0	named in u40cbc0.c
+0x0040cd70	func	Func_40cd70	named in u40cbc0.c
+0x0040cda0	func	Func_40cda0	named in u40cbc0.c
+0x0040d010	func	Func_40d010	named in u40cbc0.c
+0x0040d030	func	Func_40d030	named in u40cbc0.c
+0x0040d150	func	Func_40d150	named in u40d150.c
+0x0040d2f0	func	Func_40d2f0	named in u40d150.c
+0x0040d320	func	Func_40d320	named in u40d150.c
+0x0040d380	func	Func_40d380	named in u40d150.c
+0x0040d3c0	func	Func_40d3c0	named in u40d150.c
+0x0040d3d0	func	Func_40d3d0	named in u40d150.c
+0x0040d400	func	Func_40d400	named in u40d150.c
+0x0040d490	func	Func_40d490	named in u40d150.c
+0x0040d4c0	func	Func_40d4c0	named in u40d150.c
+0x0040d640	func	Func_40d640	named in u40d150.c
+0x0040d6a0	func	Func_40d6a0	named in u40d150.c
+0x0040d6d0	func	Func_40d6d0	named in u40d150.c
+0x0040df20	func	Func_40df20	named in u40d150.c
+0x0040e180	func	Func_40e180	named in u40d150.c
+0x0040e2e0	func	Func_40e2e0	named in u40d150.c
+0x0040e350	func	Func_40e350	named in u40d150.c
+0x0040e3b0	func	Func_40e3b0	named in u40d150.c
+0x0040e3f0	func	Func_40e3f0	named in u40d150.c
+0x0040e410	func	Func_40e410	named in u40d150.c
+0x0040e490	func	Func_40e490	named in u40d150.c
+0x0040e590	func	Func_40e590	named in u40e590.c
+0x0040e620	func	Func_40e620	named in u40e590.c
+0x0040e770	func	Func_40e770	named in u404930.c
+0x0040e7e0	func	Func_40e7e0	named in u40e590.c
+0x0040e800	func	Func_40e800	named in u404930.c
+0x0040e830	func	Func_40e830	named in u404930.c
+0x0040e850	func	Func_40e850	named in u40e590.c
+0x0040e860	func	Func_40e860	named in u40e590.c
+0x0040e870	func	Func_40e870	named in u40e870.c
+0x0040eaa0	func	Func_40eaa0	named in u40e870.c
+0x0040f260	func	Func_40f260	named in u40e870.c
+0x0040fa10	func	Func_40fa10	named in u40e870.c
+0x0040fb60	func	Func_40fb60	named in u40e870.c
+0x004107d0	func	Func_4107d0	named in u40e870.c
+0x00410850	func	Func_410850	named in u40e870.c
+0x004108f0	func	Func_4108f0	named in u40e870.c
+0x004111c0	func	Func_4111c0	named in u40e870.c
+0x004111e0	func	Func_4111e0	named in u40e870.c
+0x00411840	func	Func_411840	named in u40e870.c
+0x00411850	func	Func_411850	named in u404930.c
+0x004118c0	func	Func_4118c0	named in u40e870.c
+0x00411950	func	Func_411950	named in u411950.c
+0x00411970	func	Func_411970	named in u411950.c
+0x00411a20	func	Func_411a20	named in u411950.c
+0x00411b50	func	Func_411b50	named in u411950.c
+0x00411fb0	func	Func_411fb0	named in u411950.c
+0x00412040	func	Func_412040	named in u412040.c
+0x004122f0	func	Func_4122f0	named in u412040.c
+0x00412420	func	Func_412420	named in u412040.c
+0x00413240	func	Func_413240	named in u412040.c
+0x004142f0	func	Func_4142f0	named in u412040.c
+0x004144e0	func	Func_4144e0	named in u404930.c
+0x00414570	func	Func_414570	named in u412040.c
+0x004145b0	func	Func_4145b0	named in u412040.c
+0x00414800	func	Func_414800	named in u412040.c
+0x0041b000	func	Func_41b000	named in u41a090.c
+0x0041b190	func	Func_41b190	named in u41b020.c
+0x0041b1b0	func	Func_41b1b0	named in u41b020.c
+0x0041b1c0	func	Func_41b1c0	named in u41b020.c
+0x0041b2d0	func	Func_41b2d0	named in u40d150.c
+0x0041b2e0	func	Func_41b2e0	named in u41b020.c
+0x0041b2f0	func	Func_41b2f0	named in u41b020.c
+0x0041b300	func	Func_41b300	named in u40e870.c
+0x0041b310	func	Func_41b310	named in u41b020.c
+0x0041b320	func	Func_41b320	named in u41b020.c
+0x0041b460	func	Func_41b460	named in u41b020.c
+0x0041b480	func	Func_41b480	named in u41b020.c
+0x0041b490	func	Func_41b490	named in u41b020.c
+0x0041b4a0	func	Func_41b4a0	named in u41b020.c
+0x0041b4b0	func	Func_41b4b0	named in u41b020.c
+0x0041b4e0	func	Func_41b4e0	named in u41b020.c
+0x0041b520	func	Func_41b520	named in u41b020.c
+0x0041b540	func	Func_41b540	named in u41b020.c
+0x0041b570	func	Func_41b570	named in u41b020.c
+0x0041b5c0	func	Func_41b5c0	named in u41b020.c
+0x0041b740	func	Func_41b740	named in u41b020.c
+0x0041b790	func	Func_41b790	named in u41b020.c
+0x0041b820	func	Func_41b820	named in u41b020.c
+0x0041b840	func	Func_41b840	named in u41b020.c
+0x0041b860	func	Func_41b860	named in u41b020.c
+0x0041b8c0	func	Func_41b8c0	named in u41b020.c
+0x0041ba50	func	Func_41ba50	named in u41b020.c
+0x0041ba80	func	Func_41ba80	named in u41b020.c
+0x0041bab0	func	Func_41bab0	named in u41b020.c
+0x0041bae0	func	Func_41bae0	named in u41b020.c
+0x0041bb00	func	Func_41bb00	named in u41b020.c
+0x0041bb20	func	Func_41bb20	named in u41b020.c
+0x0041bb50	func	Func_41bb50	named in u41b020.c
+0x0041bb60	func	Func_41bb60	named in u41b020.c
+0x0041bbc0	func	Func_41bbc0	named in u41b020.c
+0x0041bc10	func	Func_41bc10	named in u41b020.c
+0x0041c200	func	Func_41c200	named in u41b020.c
+0x0041c220	func	Func_41c220	named in u41b020.c
+0x0041c290	func	Func_41c290	named in u41b020.c
+0x0041c300	func	Func_41c300	named in u40e870.c
+0x0041c320	func	Func_41c320	named in u41b020.c
+0x0041c350	func	Func_41c350	named in u41b020.c
+0x0041c380	func	Func_41c380	named in u41b020.c
+0x0041c400	func	Func_41c400	named in u41b020.c
+0x0041c480	func	Func_41c480	named in u41b020.c
+0x0041c4c0	func	Func_41c4c0	named in u41b020.c
+0x0041cc50	func	Func_41cc50	named in u41b020.c
+0x0041cd30	func	Func_41cd30	named in u41cc70.c
+0x0041d2b0	func	Func_41d2b0	named in u41cc70.c
+0x0041d2e0	func	Func_41d2e0	named in u41cc70.c
+0x0041d3f0	func	Func_41d3f0	named in u41cc70.c
+0x0041ebc0	func	Func_0041ebc0	named in u41db20.c
+0x0041ec20	func	Func_0041ec20	named in u41db20.c
+0x0041ec90	func	Func_0041ec90	named in u41db20.c
+0x0041ed90	func	Func_0041ed90	named in u41db20.c
+0x0041eed0	func	Func_0041eed0	named in u41db20.c
+0x0041f470	func	Func_0041f470	named in u417a80.c
+0x0041fa00	func	Func_0041fa00	steps a moving object or resets it to its start point, then builds its rotation matrix
+0x00420080	func	Func_00420080	named in u41f490.c
+0x00420340	func	Func_00420340	named in u41f490.c
+0x00421370	func	Func_421370	named in u41f490.c
+0x004219d0	func	Func_4219d0	named in u4219d0.c
+0x00421bf0	func	Func_421bf0	named in u4219d0.c
+0x00422600	func	Func_422600	named in u4219d0.c
+0x00422620	func	Func_422620	named in u4219d0.c
+0x00422a20	func	Func_422a20	named in u4219d0.c
+0x00422d50	func	Func_422d50	named in u4219d0.c
+0x00422da0	func	Func_422da0	named in u4219d0.c
+0x00423d30	func	Func_423d30	named in u423d30.c
+0x00423db0	func	Func_423db0	named in u423d30.c
+0x00423f40	func	Func_423f40	named in u423d30.c
+0x00424620	func	Func_424620	named in u423d30.c
+0x00424f40	func	Func_424f40	named in u423d30.c
+0x00424f90	func	Func_424f90	named in u423d30.c
+0x00425ea0	func	Func_00425ea0	named in u424fd0.c
+0x00425f70	func	Func_00425f70	named in u424fd0.c
+0x004263d0	func	Func_004263d0	named in u424fd0.c
+0x00426440	func	Func_00426440	named in u424fd0.c
+0x00427b20	func	Func_00427b20	named in u401000.c
+0x00427b70	func	Func_00427b70	named in u401000.c
+0x00427bc0	func	Func_00427bc0	named in u404930.c
+0x00427c40	func	Func_00427c40	named in u417a80.c
+0x00427c80	func	Func_00427c80	named in u427c40.c
+0x00428760	func	Func_00428760	named in u427cd0.c
+0x00428950	func	Func_00428950	named in u428950.c
+0x004290d0	func	Func_004290d0	named in u428950.c
+0x004290e0	func	Func_004290e0	named in u404930.c
+0x004295a0	func	Func_004295a0	named in u4290e0.c
+0x00429630	func	Func_00429630	named in u429630.c
+0x0042a070	func	Func_42a070	named in u429630.c
+0x0042a0f0	func	Func_42a0f0	named in u429630.c
+0x0042a180	func	Func_42a180	named in u429630.c
+0x0042a2f0	func	Func_42a2f0	named in u429630.c
+0x0042a330	func	Func_42a330	named in u42a330.c
+0x0042a470	func	Func_42a470	named in u42a330.c
+0x0042a500	func	Func_42a500	named in u42a330.c
+0x0042a530	func	Func_42a530	named in u42a330.c
+0x0042a610	func	Func_42a610	named in u427cd0.c
+0x0042a670	func	Func_42a670	named in u427cd0.c
+0x0042a6b0	func	Func_42a6b0	named in u41d480.c
+0x0042a740	func	Func_42a740	named in u4219d0.c
+0x0042adb0	func	Func_42adb0	named in u42a330.c
+0x0042ae10	func	Func_42ae10	named in u42a330.c
+0x0042ae30	func	Func_42ae30	named in u41d480.c
+0x0042ae50	func	Func_42ae50	named in u41d480.c
+0x0042ae80	func	Func_42ae80	named in u42a330.c
+0x0042b400	func	Func_42b400	named in u42a330.c
+0x0042b500	func	Func_42b500	named in u42a330.c
+0x0042b560	func	Func_42b560	named in u41db20.c
+0x0042b5f0	func	Func_42b5f0	named in u42a330.c
+0x0042b680	func	Func_42b680	named in u42a330.c
+0x0042b980	func	Func_42b980	named in u42a330.c
+0x0042b9a0	func	Func_42b9a0	named in u42a330.c
+0x0042bb20	func	Func_42bb20	named in u4219d0.c
+0x0042bb40	func	Func_42bb40	named in u41d480.c
+0x0042bb60	func	Func_42bb60	named in u429630.c
+0x0042bba0	func	Func_42bba0	named in u42a330.c
+0x0042bbc0	func	Func_42bbc0	named in u42a330.c
+0x0042bd20	func	Func_42bd20	named in u42a330.c
+0x0042bd60	func	Func_42bd60	named in u404930.c
+0x0042bdd0	func	Func_42bdd0	named in u414860.c
+0x0042bfb0	func	Func_42bfb0	named in u42a330.c
+0x0042c020	func	Func_42c020	named in u427cd0.c
+0x0042d560	func	Func_42d560	named in u40e870.c
+0x0042d8c0	func	Func_42d8c0	named in u40e870.c
+0x0042e500	func	Func_42e500	named in u42c050.c
+0x0042e740	func	Func_42e740	named in u42c050.c
+0x0042e790	func	Func_42e790	named in u40d150.c
+0x0042ee70	func	Func_42ee70	named in u42c050.c
+0x0042eea0	func	Func_42eea0	named in u404930.c
+0x0042eed0	func	Func_42eed0	named in u404930.c
+0x0042f940	func	Func_42f940	named in u42f060.c
+0x0042fa20	func	Func_42fa20	named in u42f060.c
+0x0042fb00	func	Func_42fb00	named in u42f060.c
+0x0042fb80	func	Func_42fb80	named in u42f060.c
+0x0042fbb0	func	Func_42fbb0	named in u42f060.c
+0x0042fcb0	func	Func_42fcb0	named in u42f060.c
+0x0042fd00	func	Func_42fd00	named in u42f060.c
+0x0042fda0	func	Func_42fda0	named in u42f060.c
+0x0042fea0	func	Func_42fea0	named in u42f060.c
+0x0042ff00	func	Func_42ff00	named in u42f060.c
+0x0042ffe0	func	Func_42ffe0	named in u42f060.c
+0x00430040	func	Func_430040	named in u42f060.c
+0x00430080	func	Func_430080	named in u42f060.c
+0x004300a0	func	Func_4300a0	named in u40e870.c
+0x004300e0	func	Func_4300e0	named in u40e870.c
+0x00430110	func	Func_430110	named in u42f060.c
+0x00430140	func	Func_430140	named in u42f060.c
+0x00430170	func	Func_430170	named in u4231e0.c
+0x004301c0	func	Func_4301c0	named in u4231e0.c
+0x00430560	func	Func_430560	named in u430170.c
+0x00430870	func	Func_430870	named in u404930.c
+0x00430e70	func	Func_430e70	named in u430170.c
+0x00430eb0	func	Func_430eb0	named in u430170.c
+0x00430fb0	func	Func_430fb0	named in u401000.c
+0x00430ff0	func	Func_430ff0	named in u4219d0.c
+0x00431040	func	Func_431040	named in u430170.c
+0x00431080	func	Func_431080	named in u404930.c
+0x004310d0	func	Func_4310d0	named in u430170.c
+0x004319e0	func	Func_4319e0	named in u40d150.c
+0x00432660	func	Func_432660	named in u430170.c
+0x004328b0	func	Func_4328b0	named in u430170.c
+0x00434c40	func	Func_434c40	named in u404930.c
+0x00434c60	func	Func_434c60	named in u42a330.c
+0x00434c90	func	Func_434c90	named in u430170.c
+0x00434d50	func	Func_434d50	named in u430170.c
+0x00434dc0	func	Func_434dc0	named in u42f060.c
+0x00434e70	func	Func_434e70	named in u430170.c
+0x00434ee0	func	Func_434ee0	named in u430170.c
+0x00435490	func	Func_435490	named in u430170.c
+0x004354e0	func	Func_4354e0	named in u430170.c
+0x004357a0	func	Func_4357a0	named in u404930.c
+0x00435cf0	func	Func_435cf0	named in u4357f0.c
+0x00435f80	func	Func_435f80	named in u4357f0.c
+0x00436060	func	Func_436060	named in u4357f0.c
+0x00436280	func	Func_436280	named in u4357f0.c
+0x00436460	func	Func_436460	named in u4357f0.c
+0x004364d0	func	Func_4364d0	named in u4357f0.c
+0x00436700	func	Func_436700	named in u4357f0.c
+0x00436890	func	Func_436890	named in u430170.c
+0x004368a0	func	Func_4368a0	named in u430170.c
+0x00436920	func	Func_436920	named in u436920.c
+0x00436a90	func	Func_436a90	named in u436920.c
+0x00436e60	func	Func_436e60	named in u436920.c
+0x004370a0	func	Func_4370a0	named in u430170.c
+0x004370e0	func	Func_4370e0	named in u436920.c
+0x00437100	func	Func_437100	named in u436920.c
+0x00437140	func	Func_437140	named in u4231e0.c
+0x00437170	func	Func_437170	named in u4231e0.c
+0x00437200	func	Func_437200	named in u437120.c
+0x00437210	func	Func_437210	named in u41b020.c
+0x00438380	func	Func_438380	named in u41d480.c
+0x004383d0	func	Func_4383d0	named in u41d480.c
+0x00438430	func	Func_438430	named in u40e870.c
+0x00438740	func	Func_438740	named in u404930.c
+0x00438780	func	Func_438780	named in u437210.c
+0x00438840	func	Func_438840	named in u437210.c
+0x004388e0	func	Func_4388e0	named in u40e870.c
+0x00438940	func	Func_438940	named in u40e870.c
+0x00438970	func	Func_438970	named in u40e870.c
+0x004389b0	func	Func_4389b0	named in u40e870.c
+0x004389f0	func	Func_4389f0	named in u430170.c
+0x00438a50	func	Func_438a50	named in u40e870.c
+0x00438a90	func	Func_438a90	named in u437210.c
+0x00438b30	func	Func_438b30	named in u437210.c
+0x00439050	func	Func_439050	named in u437210.c
+0x004390a0	func	Func_4390a0	named in u437210.c
+0x00439150	func	Func_439150	named in u437210.c
+0x004391f0	func	Func_4391f0	named in u437210.c
+0x00439280	func	Func_439280	named in u437210.c
+0x00439300	func	Func_439300	named in u437210.c
+0x00439390	func	Func_439390	named in u437210.c
+0x00439930	func	Func_439930	named in u404930.c
+0x00439a30	func	Func_439a30	named in u430170.c
+0x00439ac0	func	Func_439ac0	named in u430170.c
+0x00439b00	func	Func_439b00	named in u430170.c
+0x00439b70	func	Func_439b70	named in u430170.c
+0x00439bd0	func	Func_439bd0	named in u430170.c
+0x00439c10	func	Func_439c10	named in u40e870.c
+0x00439c50	func	Func_439c50	named in u40e870.c
+0x00439cd0	func	Func_439cd0	named in u40e870.c
+0x00439d10	func	Func_439d10	named in u437210.c
+0x00439d30	func	Func_439d30	named in u404930.c
+0x00439e20	func	Func_439e20	named in u437210.c
+0x0043a360	func	Func_43a360	named in u404930.c
+0x0043a3a0	func	Func_43a3a0	named in u43a3a0.c
+0x0043a3d0	func	Func_43a3d0	named in u43a3a0.c
+0x0043a400	func	Func_43a400	named in u43a3a0.c
+0x0043a410	func	Func_43a410	named in u43a3a0.c
+0x0043ab80	func	Func_43ab80	named in u40e870.c
+0x0043abd0	func	Func_43abd0	named in u43a3a0.c
+0x0043ac60	func	Func_43ac60	named in u43a3a0.c
+0x0043ad00	func	Func_43ad00	named in u43a3a0.c
+0x0043aec0	func	Func_43aec0	named in u43a3a0.c
+0x0043af00	func	Func_43af00	named in u43a3a0.c
+0x0043b490	func	Func_43b490	named in u43a3a0.c
+0x0043b510	func	Func_43b510	named in u43a3a0.c
+0x0043b5b0	func	Func_43b5b0	named in u43a3a0.c
+0x0043b610	func	Func_43b610	named in u43a3a0.c
+0x0043b660	func	Func_43b660	named in u43a3a0.c
+0x0043b6a0	func	Func_43b6a0	named in u43a3a0.c
+0x0043d080	func	Func_43d080	named in u43d080.c
+0x0043d0c0	func	Func_43d0c0	named in u43d080.c
+0x0043d570	func	Func_43d570	named in u43d080.c
+0x0043dc70	func	Func_43dc70	named in u43d6a0.c
+0x0043e580	func	Func_43e580	named in u43e580.c
+0x0043e5a0	func	Func_43e5a0	named in u430170.c
+0x0043e5c0	func	Func_43e5c0	named in u43e5c0.c
+0x0043ec90	func	Func_43ec90	named in u43e5c0.c
+0x0043ecd0	func	Func_43ecd0	named in u4160d0.c
+0x0043ed00	func	Func_43ed00	named in u43e5c0.c
+0x0043ee20	func	Func_43ee20	named in u43e5c0.c
+0x0043ef40	func	Func_43ef40	named in u40e870.c
+0x0043f010	func	Func_43f010	named in u43e5c0.c
+0x0043f070	func	Func_43f070	named in u430170.c
+0x0043f080	func	Func_43f080	named in u404930.c
+0x0043f0a0	func	Func_43f0a0	named in u404930.c
+0x0043f1c0	func	Func_43f1c0	named in u404930.c
+0x0043f210	func	Func_43f210	named in u404930.c
+0x0043f550	func	Func_43f550	named in u41f490.c
+0x0043f6b0	func	Func_43f6b0	named in u404930.c
+0x0043fbb0	func	Func_43fbb0	named in u404930.c
+0x0043fbc0	func	Func_43fbc0	named in u43fbc0.c
+0x0043fc90	func	Func_43fc90	named in u43fbc0.c
+0x0043fcb0	func	Func_43fcb0	named in u43fbc0.c
+0x0043fd00	func	Func_43fd00	named in u43fbc0.c
+0x0043fde0	func	Func_43fde0	named in u43fbc0.c
+0x0043fe10	func	Func_43fe10	named in u43fbc0.c
+0x0043fe20	func	Func_43fe20	named in u43fbc0.c
+0x0043fe50	func	Func_43fe50	named in u43fbc0.c
+0x0043fe60	func	Func_43fe60	named in u43fbc0.c
+0x0043fe90	func	Func_43fe90	named in u43fbc0.c
+0x00445a40	func	Func_445a40	named in u40e870.c
+0x00445a70	func	Func_445a70	named in u40e870.c
+0x00445a90	func	Func_445a90	named in u40d150.c
+0x00445b70	func	Func_445b70	named in u43fbc0.c
+0x00445c50	func	Func_445c50	named in u43fbc0.c
+0x00445cc0	func	Func_445cc0	named in u437210.c
+0x00445d00	func	Func_445d00	named in u42c050.c
+0x00445d50	func	Func_445d50	named in u43a3a0.c
+0x00445da0	func	Func_445da0	named in u40e870.c
+0x00446450	func	Func_446450	named in u42c050.c
+0x00446470	func	Func_446470	named in u43fbc0.c
+0x00446540	func	Func_446540	named in u4300a0.c
+0x00446560	func	Func_446560	named in u4300a0.c
+0x00446580	func	Func_446580	named in u4300a0.c
+0x00446c40	func	Func_446c40	named in u4231e0.c
+0x00446ea0	func	Func_446ea0	named in u446b80.c
+0x00446ec0	func	Func_446ec0	named in u446b80.c
+0x00446ed0	func	Func_446ed0	named in u446b80.c
+0x00446ee0	func	Func_446ee0	named in u401000.c
+0x00446f00	func	Func_446f00	named in u401000.c
+0x00446f20	func	Func_446f20	named in u446ee0.c
+0x00446f60	func	Func_446f60	named in u40ab30.c
+0x00446fb0	func	Func_446fb0	named in u446ee0.c
+0x00447000	func	Func_447000	named in u401000.c
+0x00447030	func	Func_447030	named in u446ee0.c
+0x00447080	func	Func_447080	named in u43f070.c
+0x004480d0	func	Func_4480d0	named in u4231e0.c
+0x00448580	func	Func_448580	named in u447e90.c
+0x004485c0	func	Func_4485c0	named in u4231e0.c
+0x0046e400	data	g_46e400	named in u41b020.c
+0x0046e410	data	g_46e410	named in u41b020.c
+0x0046e490	data	g_46e490	named in u41b020.c
+0x0046e590	data	g_46e590	named in u437210.c
+0x0046f158	data	g_46f158	four direction vectors used to snap a frog's facing
+0x0046f278	data	g_handlers_46f278	named in u404930.c
+0x0046f2a0	data	g_update_handlers_46f2a0	named in u404930.c
+0x0046f2d8	data	g_46f2d8	named in u404930.c
+0x0046f710	data	g_modes_46f710	named in u40d150.c
+0x0046f87c	data	g_46f87c	named in u40d150.c
+0x0046f890	data	g_46f890	named in u40e590.c
+0x00470f20	data	g_table_470f20	named in u404930.c
+0x00471110	data	g_471110	0x24-byte entries indexed by g_494768; bit 0 of the first field skips the edge fade
+0x00471970	data	g_471970	named in u43e5c0.c
+0x00471978	data	g_471978	named in u43e5c0.c
+0x00471980	data	g_471980	named in u43e5c0.c
+0x00471984	data	g_471984	named in u43e5c0.c
+0x00471988	data	g_471988	named in u43e5c0.c
+0x0047198c	data	g_47198c	named in u43e5c0.c
+0x00471990	data	g_471990	named in u43e5c0.c
+0x00471994	data	g_471994	named in u43e5c0.c
+0x00471b80	data	g_471b80	high-score scroll state bits
+0x00471b88	data	g_471b88	named in u40e870.c
+0x00471cb8	data	g_471cb8	named in u40e870.c
+0x004728f0	data	g_4728f0	named in u40e870.c
+0x00472b58	data	g_472b58	named in an earlier version of the source; no file has the name now
+0x004731a0	data	g_4731a0	named in u412040.c
+0x004732a8	data	g_4732a8	named in u412040.c
+0x004733b0	data	g_4733b0	named in u412040.c
+0x004734b8	data	g_4734b8	named in u412040.c
+0x004735c0	data	g_4735c0	named in u412040.c
+0x004736c8	data	g_4736c8	named in u412040.c
+0x004737d0	data	g_4737d0	named in u412040.c
+0x00473ac0	data	g_473ac0	named in u4219d0.c
+0x00473b18	data	g_473b18	named in u412040.c
+0x00473d58	data	g_473d58	named in u412040.c
+0x00474318	data	g_474318	named in u40d150.c
+0x00474330	data	g_474330	named in u40d150.c
+0x004746f8	data	g_4746f8	named in u412040.c
+0x0047471c	data	g_47471c	named in u412040.c
+0x00474720	data	g_474720	named in u412040.c
+0x00474724	data	g_474724	named in u412040.c
+0x00474728	data	g_474728	named in u412040.c
+0x00474af8	data	g_474af8	named in an earlier version of the source; no file has the name now
+0x00474bb0	data	g_474bb0	named in u417a80.c
+0x00474d3c	data	g_474d3c	named in u41b020.c
+0x00474d40	data	g_474d40	named in u41b020.c
+0x00474d44	data	g_474d44	named in u41b020.c
+0x00474d48	data	g_474d48	named in u41b020.c
+0x00474d50	data	g_474d50	named in u41b020.c
+0x00474d54	data	g_474d54	named in u41b020.c
+0x00474d58	data	g_474d58	named in u41b020.c
+0x00474d5c	data	g_474d5c	named in u41b020.c
+0x00474d60	data	g_474d60	named in u41b020.c
+0x00474d64	data	g_474d64	named in u41b020.c
+0x00474d68	data	g_474d68	named in u41b020.c
+0x00474d6c	data	g_474d6c	named in u41b020.c
+0x00474dac	data	g_474dac	named in u41b020.c
+0x00474db0	data	g_474db0	named in u41b020.c
+0x00474db4	data	g_474db4	named in u41b020.c
+0x00474db8	data	g_474db8	named in u41b020.c
+0x00474dbc	data	g_474dbc	named in u41b020.c
+0x00474dc0	data	g_474dc0	named in u41b020.c
+0x00474dc4	data	g_474dc4	named in u40e870.c
+0x00474dc8	data	g_474dc8	named in u41b020.c
+0x00474dcc	data	g_474dcc	named in u41b020.c
+0x00474ddc	data	g_474ddc	named in u41b020.c
+0x00474df8	data	g_474df8	named in u41cc70.c
+0x00475170	data	g_handlers_475170	named in u404930.c
+0x004751a8	data	g_update_handlers_4751a8	named in u404930.c
+0x00475230	data	g_475230	named in u4219d0.c
+0x00475768	data	g_475768	named in u40d150.c
+0x00475778	data	g_475778	named in u401000.c
+0x00475920	data	g_475920	named in u430170.c
+0x00475928	data	g_475928	named in u437210.c
+0x0047592c	data	g_47592c	named in u4231e0.c
+0x00475934	data	g_475934	named in u404930.c
+0x0047593c	data	g_47593c	named in u404930.c
+0x00475940	data	g_475940	named in u40d150.c
+0x00475944	data	g_475944	named in u40d150.c
+0x00475dc0	data	g_475dc0	named in u429630.c
+0x00475df0	data	g_475df0	named in u429630.c
+0x00475eb0	data	g_475eb0	named in u404930.c
+0x00475f90	data	g_475f90	named in u404930.c
+0x00476130	data	g_476130	named in u4219d0.c
+0x00476180	data	g_476180	named in u404930.c
+0x00476644	data	g_476644	named in u427c40.c
+0x00476aa8	data	g_476aa8	named in u4290e0.c
+0x004772a0	data	g_4772a0	named in u42a330.c
+0x004772c8	data	g_4772c8	named in u42a330.c
+0x004773e8	data	g_4773e8	named in u4160d0.c
+0x00478338	data	g_478338	named in u42f060.c
+0x00478340	data	g_478340	named in u42f060.c
+0x00478344	data	g_478344	named in u42f060.c
+0x00478348	data	g_478348	named in u42f060.c
+0x0047834c	data	g_47834c	named in u42f060.c
+0x00478350	data	g_478350	named in u42f060.c
+0x00478354	data	g_478354	named in u42f060.c
+0x00478358	data	g_478358	named in u42f060.c
+0x0047835c	data	g_47835c	named in u42f060.c
+0x00478360	data	g_478360	named in u42f060.c
+0x00478370	data	g_478370	named in u4231e0.c
+0x00478378	data	g_478378	named in u42f060.c
+0x004783c8	data	g_4783c8	named in u42f060.c
+0x00478430	data	g_478430	named in u42f060.c
+0x004784b8	data	g_4784b8	named in u42f060.c
+0x00478530	data	g_478530	named in u42f060.c
+0x00478534	data	g_478534	named in u42f060.c
+0x00478538	data	g_478538	named in u42f060.c
+0x0047853c	data	g_47853c	named in u42f060.c
+0x00478540	data	g_478540	named in u4300a0.c
+0x00478544	data	g_478544	named in u4300a0.c
+0x00478548	data	g_478548	named in u4300a0.c
+0x00478560	data	g_478560	named in u412040.c
+0x00478564	data	g_478564	named in u412040.c
+0x00478568	data	g_478568	named in u412040.c
+0x0047856c	data	g_47856c	named in u412040.c
+0x00478580	data	g_478580	named in u40d150.c
+0x00478690	data	g_478690	named in u42f060.c
+0x00478694	data	g_478694	named in u430170.c
+0x004786e8	data	g_4786e8	named in u40d150.c
+0x004786ec	data	g_4786ec	named in u430170.c
+0x004786f0	data	g_4786f0	named in u42f060.c
+0x00478780	data	g_478780	named in u430170.c
+0x00478858	data	g_478858	named in u417a80.c
+0x0047c428	data	g_47c428	named in u4357f0.c
+0x0047cef8	data	g_47cef8	named in u437210.c
+0x0047cefc	data	g_47cefc	named in u437210.c
+0x0047cf04	data	g_47cf04	named in an earlier version of the source; no file has the name now
+0x0047cf44	data	g_47cf44	named in an earlier version of the source; no file has the name now
+0x0047d070	data	g_47d070	named in u404930.c
+0x0047d3d3	data	g_47d3d3	named in an earlier version of the source; no file has the name now
+0x0047d650	data	g_47d650	named in u43a3a0.c
+0x0047e2f0	data	g_47e2f0	named in u43a3a0.c
+0x0047f350	data	g_47f350	named in u4231e0.c
+0x00481450	data	g_481450	named in u404930.c
+0x00484768	data	g_484768	named in u40e870.c
+0x00484820	data	g_484820	named in an earlier version of the source; no file has the name now
+0x004853d8	data	g_4853d8	named in u404930.c
+0x004853e8	data	g_4853e8	named in u40e870.c
+0x0048544c	data	g_48544c	named in u43fbc0.c
+0x00485450	data	g_485450	named in u40e870.c
+0x0048545c	data	g_48545c	named in u40e590.c
+0x00485460	data	g_485460	named in u40e870.c
+0x004859f4	data	g_4859f4	named in an earlier version of the source; no file has the name now
+0x00485a18	data	g_485a18	named in u446ee0.c
+0x00488220	data	g_488220	square roots: int(512 * sqrt(n)) for n = 64 to 255; the code uses 0x4881a0 + 2 * n (config/index_bases.tsv)
+0x004883a0	data	g_4883a0	inverse square roots: int(32768 / sqrt(n)) for n = 64 to 255; the code uses 0x488320 + 2 * n (config/index_bases.tsv)
+0x00488548	data	g_488548	named in u447e90.c
+0x0048854c	data	g_48854c	named in u447e90.c
+0x0048871c	data	g_48871c	named in u401000.c
+0x00488720	data	g_488720	pointer to the current rotation matrix
+0x00488984	data	g_488984	named in u40d150.c
+0x00488988	data	g_488988	named in u430170.c
+0x0048a5d4	data	g_48a5d4	named in u446b80.c
+0x0048a888	data	g_48a888	named in u40d150.c
+0x0048a894	data	g_48a894	named in an earlier version of the source; no file has the name now
+0x0048a8a8	data	g_48a8a8	named in an earlier version of the source; no file has the name now
+0x0048a8bc	data	g_48a8bc	named in an earlier version of the source; no file has the name now
+0x0048a8c0	data	g_48a8c0	named in an earlier version of the source; no file has the name now
+0x0048a8d0	data	g_48a8d0	named in an earlier version of the source; no file has the name now
+0x0048a8d4	data	g_48a8d4	named in an earlier version of the source; no file has the name now
+0x0048a8f0	data	g_48a8f0	named in u40d150.c
+0x0048a8f4	data	g_48a8f4	named in u40d150.c
+0x0048a8f8	data	g_48a8f8	named in u40d150.c
+0x0048a8fc	data	g_48a8fc	named in u40d150.c
+0x0048a900	data	g_48a900	named in u40d150.c
+0x0048a99c	data	g_48a99c	language index from GetUserDefaultLCID: 0 English, 1 Italian, 2 German, 3 French, 4 Spanish
+0x0048a9ec	data	g_48a9ec	named in u40d150.c
+0x0048ab30	data	g_48ab30	named in u40d150.c
+0x0048aba0	data	g_48aba0	named in u40d150.c
+0x0048abe0	data	g_48abe0	named in u40e870.c
+0x0048ac00	data	g_48ac00	named in u43fbc0.c
+0x0048ac04	data	g_48ac04	named in an earlier version of the source; no file has the name now
+0x0048ac08	data	g_48ac08	named in an earlier version of the source; no file has the name now
+0x0048ac0c	data	g_48ac0c	named in an earlier version of the source; no file has the name now
+0x0048ac14	data	g_48ac14	named in u43fbc0.c
+0x0048ac50	data	g_48ac50	named in u40d150.c
+0x0048ac54	data	g_48ac54	named in u40d150.c
+0x0048ac5c	data	g_48ac5c	named in u40d150.c
+0x0048ac94	data	g_48ac94	named in u40d150.c
+0x0048ac98	data	g_48ac98	named in u430170.c
+0x0048ac9c	data	g_48ac9c	named in u404930.c
+0x0048acb4	data	g_48acb4	named in u404930.c
+0x0048acc0	data	g_48acc0	named in u41db20.c
+0x0048accc	data	g_48accc	named in u404930.c
+0x0048acf0	data	g_48acf0	named in an earlier version of the source; no file has the name now
+0x0048ad54	data	g_48ad54	named in u43d080.c
+0x0048bd5c	data	g_48bd5c	named in u43d080.c
+0x0048cda0	data	g_48cda0	named in u43a3a0.c
+0x0048cdc0	data	g_48cdc0	named in u43a3a0.c
+0x0048cdf0	data	g_48cdf0	named in u40d150.c
+0x0048ce0c	data	g_48ce0c	named in an earlier version of the source; no file has the name now
+0x0048ce28	data	g_48ce28	named in an earlier version of the source; no file has the name now
+0x0048ce2e	data	g_48ce2e	named in an earlier version of the source; no file has the name now
+0x0048ce31	data	g_48ce31	named in an earlier version of the source; no file has the name now
+0x0048ce32	data	g_48ce32	named in an earlier version of the source; no file has the name now
+0x0048cef0	data	g_48cef0	named in u43a3a0.c
+0x0048cf5c	data	g_48cf5c	named in u43a3a0.c
+0x0048cf64	data	g_48cf64	named in u43a3a0.c
+0x0048cf70	data	g_48cf70	named in u43a3a0.c
+0x0048cf74	data	g_48cf74	named in u43a3a0.c
+0x0048cf9c	data	g_48cf9c	named in u430170.c
+0x0048cfa0	data	g_48cfa0	named in u40ab30.c
+0x0048cfc4	data	g_48cfc4	named in u437210.c
+0x0048cfd0	data	g_48cfd0	named in u437210.c
+0x0048cfe0	data	g_48cfe0	named in u437210.c
+0x0048d000	data	g_48d000	named in u437210.c
+0x0048d010	data	g_48d010	named in u430170.c
+0x0048d02c	data	g_48d02c	named in an earlier version of the source; no file has the name now
+0x0048d030	data	g_48d030	named in u41d480.c
+0x0048d330	data	g_48d330	named in u40e870.c
+0x0048d790	data	g_48d790	named in u43fbc0.c
+0x0048e350	data	g_48e350	named in u412040.c
+0x0048e4d0	data	g_48e4d0	named in u40d150.c
+0x0048e690	data	g_48e690	named in u40d150.c
+0x0048fcd0	data	g_48fcd0	named in u412040.c
+0x004912b0	data	g_4912b0	named in u40e870.c
+0x00491f60	data	g_491f60	named in u40e870.c
+0x004920b0	data	g_4920b0	named in u4357f0.c
+0x00494760	data	g_multiplayer_494760	multiplayer flag; also blocks Func_422e10 from starting
+0x00494764	data	g_part_list_count_494764	named in u401000.c
+0x00494768	data	g_494768	named in u404930.c
+0x0049476c	data	g_49476c	named in u40e870.c
+0x00494774	data	g_494774	named in u401000.c
+0x00494780	data	g_494780	named in u412040.c
+0x00495080	data	g_495080	named in u401000.c
+0x00495094	data	g_495094	named in u412040.c
+0x00495098	data	g_495098	named in u40d150.c
+0x0049509c	data	g_49509c	named in u40d150.c
+0x004950a0	data	g_4950a0	named in u404930.c
+0x004950a4	data	g_flag_4950a4	named in u404930.c
+0x004950ac	data	g_4950ac	named in u430170.c
+0x004950b0	data	g_4950b0	named in u430170.c
+0x004950b4	data	g_4950b4	named in u430170.c
+0x004950b8	data	g_4950b8	named in u42f060.c
+0x004950bc	data	g_4950bc	named in u428950.c
+0x004950c4	data	g_4950c4	named in u417a80.c
+0x004950c8	data	g_4950c8	named in u404930.c
+0x004950cc	data	g_4950cc	named in u40d150.c
+0x004950d0	data	g_4950d0	named in u430170.c
+0x00495118	data	g_event_index_495118	named in u404930.c
+0x00495124	data	g_495124	named in u404930.c
+0x00495128	data	g_495128	named in u41cc70.c
+0x0049512c	data	g_49512c	named in u40d150.c
+0x00495130	data	g_495130	named in u40d150.c
+0x00495134	data	g_495134	named in u430170.c
+0x00495140	data	g_495140	named in u430170.c
+0x00495144	data	g_495144	named in an earlier version of the source; no file has the name now
+0x00495154	data	g_495154	named in an earlier version of the source; no file has the name now
+0x00495164	data	g_495164	named in an earlier version of the source; no file has the name now
+0x00495184	data	g_495184	named in u430170.c
+0x0049518c	data	g_49518c	named in u430170.c
+0x004951a4	data	g_4951a4	named in an earlier version of the source; no file has the name now
+0x004951a6	data	g_4951a6	named in an earlier version of the source; no file has the name now
+0x004951b0	data	g_4951b0	named in u430170.c
+0x004951c8	data	g_4951c8	named in u40d150.c
+0x004951d0	data	g_4951d0	named in u42f060.c
+0x004951f0	data	g_4951f0	named in u42f060.c
+0x00495210	data	g_495210	named in u42f060.c
+0x004952b0	data	g_4952b0	named in u42c050.c
+0x004952c4	data	g_4952c4	named in u42c050.c
+0x004952f8	data	g_4952f8	named in u4160d0.c
+0x004953f0	data	g_4953f0	named in u42c050.c
+0x00495520	data	g_495520	named in u42c050.c
+0x00495548	data	g_495548	named in u42c050.c
+0x00495560	data	g_495560	named in u42c050.c
+0x00496850	data	g_496850	named in u42c050.c
+0x00496854	data	g_496854	named in u42c050.c
+0x00496858	data	g_496858	named in u42c050.c
+0x00496908	data	g_496908	named in u404930.c
+0x0049690c	data	g_49690c	named in an earlier version of the source; no file has the name now
+0x00496910	data	g_496910	named in u42a330.c
+0x00496920	data	g_496920	named in u42a330.c
+0x00496988	data	g_496988	named in u404930.c
+0x0049698c	data	g_49698c	named in an earlier version of the source; no file has the name now
+0x00496990	data	g_496990	named in u429630.c
+0x00496a00	data	g_496a00	named in u404930.c
+0x00496a08	data	g_496a08	named in u404930.c
+0x00496a0c	data	g_496a0c	named in an earlier version of the source; no file has the name now
+0x00496a10	data	g_496a10	named in u404930.c
+0x00496a14	data	g_496a14	named in u404930.c
+0x00496b60	data	g_496b60	named in u428950.c
+0x00496ce4	data	g_496ce4	named in an earlier version of the source; no file has the name now
+0x00496d30	data	g_496d30	named in u404930.c
+0x00496d34	data	g_event_bits_496d34	named in u404930.c
+0x00496d38	data	g_496d38	count of checkpoint rows in g_496d78
+0x00496d44	data	g_496d44	named in an earlier version of the source; no file has the name now
+0x00496d54	data	g_496d54	named in an earlier version of the source; no file has the name now
+0x00496d64	data	g_496d64	named in u404930.c
+0x00496d68	data	g_event_bits_496d68	named in u404930.c
+0x00496d78	data	g_496d78	named in an earlier version of the source; no file has the name now
+0x00496f3c	data	g_496f3c	named in u430170.c
+0x00496fc8	data	g_496fc8	named in u417a80.c
+0x00496fd8	data	g_light_496fd8	named in u404930.c
+0x00496fdc	data	g_496fdc	named in u41cc70.c
+0x00496fe0	data	g_496fe0	named in u417a80.c
+0x00496fe8	data	g_496fe8	named in u41db20.c
+0x00496fea	data	g_496fea	named in an earlier version of the source; no file has the name now
+0x00496fec	data	g_496fec	named in an earlier version of the source; no file has the name now
+0x00496ff0	data	g_496ff0	named in u41db20.c
+0x00496ff2	data	g_496ff2	named in an earlier version of the source; no file has the name now
+0x00496ff4	data	g_496ff4	named in an earlier version of the source; no file has the name now
+0x00496ff8	data	g_496ff8	named in u401000.c
+0x00497000	data	g_497000	named in u41db20.c
+0x00497008	data	g_497008	named in u417a80.c
+0x00497010	data	g_497010	named in u41db20.c
+0x00497014	data	g_497014	named in u41db20.c
+0x00497018	data	g_497018	named in u417a80.c
+0x0049701c	data	g_49701c	named in u41db20.c
+0x00497020	data	g_497020	named in u41db20.c
+0x00497024	data	g_497024	named in u404930.c
+0x00497028	data	g_497028	named in u404930.c
+0x0049702c	data	g_49702c	named in u41cc70.c
+0x00497034	data	g_497034	named in u41db20.c
+0x00497098	data	g_497098	named in u41b020.c
+0x0049709c	data	g_49709c	named in u41b020.c
+0x004970a8	data	g_4970a8	named in u41b020.c
+0x004970b0	data	g_4970b0	named in u41b020.c
+0x00497124	data	g_497124	named in an earlier version of the source; no file has the name now
+0x00497128	data	g_497128	named in an earlier version of the source; no file has the name now
+0x0049713c	data	g_49713c	named in an earlier version of the source; no file has the name now
+0x0049713e	data	g_49713e	named in an earlier version of the source; no file has the name now
+0x00497140	data	g_497140	named in an earlier version of the source; no file has the name now
+0x00497144	data	g_497144	named in an earlier version of the source; no file has the name now
+0x00497146	data	g_497146	named in an earlier version of the source; no file has the name now
+0x00497148	data	g_497148	named in an earlier version of the source; no file has the name now
+0x0049714c	data	g_49714c	named in an earlier version of the source; no file has the name now
+0x00497154	data	g_497154	named in an earlier version of the source; no file has the name now
+0x00497174	data	g_497174	named in an earlier version of the source; no file has the name now
+0x004975c0	data	g_4975c0	named in u417a80.c
+0x004975d0	data	g_4975d0	named in u417a80.c
+0x004975e0	data	g_4975e0	named in u417a80.c
+0x004975f0	data	g_4975f0	named in u417a80.c
+0x00497a00	data	g_497a00	named in u417a80.c
+0x00497a10	data	g_497a10	named in u404930.c
+0x00497a18	data	g_497a18	named in u41db20.c
+0x00497a1c	data	g_497a1c	named in an earlier version of the source; no file has the name now
+0x00497a20	data	g_497a20	named in u417a80.c
+0x00497a30	data	g_497a30	named in u417a80.c
+0x00497a50	data	g_497a50	named in u417a80.c
+0x00497a60	data	g_497a60	named in u404930.c
+0x00497a70	data	g_497a70	named in u417a80.c
+0x00497cd8	data	g_497cd8	named in u4160d0.c
+0x00497d1c	data	g_497d1c	named in u4160d0.c
+0x00497d20	data	g_497d20	named in u412040.c
+0x00497d30	data	g_497d30	named in u412040.c
+0x00497d50	data	g_497d50	named in u412040.c
+0x00497d5e	data	g_497d5e	named in an earlier version of the source; no file has the name now
+0x00497d60	data	g_497d60	named in an earlier version of the source; no file has the name now
+0x00497e40	data	g_497e40	named in u412040.c
+0x00497e44	data	g_497e44	named in u411950.c
+0x00497e7c	data	g_497e7c	named in u40e870.c
+0x00497e84	data	g_497e84	named in u40e870.c
+0x00497e8c	data	g_497e8c	named in u40e870.c
+0x00497e90	data	g_497e90	named in u40e870.c
+0x00497e94	data	g_497e94	named in u40e870.c
+0x00497e98	data	g_497e98	named in u40e870.c
+0x00497e9c	data	g_497e9c	named in u40e870.c
+0x00497ea8	data	g_497ea8	named in u40e870.c
+0x00497eb0	data	g_497eb0	named in u40e870.c
+0x00497ec0	data	g_497ec0	named in u40e870.c
+0x00497ec8	data	g_497ec8	named in u40e870.c
+0x00497ed0	data	g_497ed0	named in u40e870.c
+0x00497ed4	data	g_497ed4	named in u40e870.c
+0x00497ed8	data	g_497ed8	named in u40e870.c
+0x00497edc	data	g_497edc	named in u40e870.c
+0x00497ee0	data	g_497ee0	named in u40e870.c
+0x00497ee4	data	g_497ee4	named in u40e870.c
+0x00497ee8	data	g_497ee8	named in u40e870.c
+0x00497eec	data	g_497eec	named in u40e870.c
+0x00497ef0	data	g_497ef0	named in u40e870.c
+0x00497f00	data	g_497f00	named in u40e870.c
+0x00497f10	data	g_497f10	named in u40e870.c
+0x00497f18	data	g_497f18	named in u40e870.c
+0x00497f24	data	g_497f24	named in u40e870.c
+0x00497f28	data	g_497f28	named in u40e870.c
+0x00497f30	data	g_497f30	named in u40e870.c
+0x00497f34	data	g_497f34	named in u40e870.c
+0x0049830c	data	g_49830c	named in u404930.c
+0x004983d4	data	g_4983d4	named in u40d150.c
+0x004983d8	data	g_4983d8	named in u40e870.c
+0x004983f4	data	g_4983f4	named in u40e870.c
+0x004983f8	data	g_4983f8	named in u40e870.c
+0x004983fc	data	g_4983fc	named in u40e870.c
+0x00498400	data	g_498400	named in u40e870.c
+0x00498404	data	g_498404	named in u40e870.c
+0x00498448	data	g_498448	named in an earlier version of the source; no file has the name now
+0x0049846c	data	g_49846c	named in u40e870.c
+0x00498470	data	g_498470	named in u40e870.c
+0x00498478	data	g_498478	named in u40e870.c
+0x00498488	data	g_498488	named in u40e870.c
+0x00498494	data	g_498494	named in u40e870.c
+0x004984a0	data	g_4984a0	named in u40e870.c
+0x004984b0	data	g_4984b0	named in u40e870.c
+0x004984c0	data	g_4984c0	named in u40e870.c
+0x004984c4	data	g_4984c4	named in u40e870.c
+0x004984c8	data	g_4984c8	named in u40e870.c
+0x004984d0	data	g_4984d0	named in u40e870.c
+0x004984d8	data	g_4984d8	named in u401000.c
+0x004984e0	data	g_4984e0	named in u40d150.c
+0x004984e4	data	g_4984e4	named in u40d150.c
+0x004984f0	data	g_4984f0	named in u40d150.c
+0x00498500	data	g_498500	named in u40d150.c
+0x00498510	data	g_498510	named in u40d150.c
+0x00498514	data	g_498514	named in an earlier version of the source; no file has the name now
+0x00498518	data	g_498518	named in an earlier version of the source; no file has the name now
+0x0049851c	data	g_49851c	named in an earlier version of the source; no file has the name now
+0x00498520	data	g_498520	named in an earlier version of the source; no file has the name now
+0x00498524	data	g_498524	named in an earlier version of the source; no file has the name now
+0x004985b8	data	g_4985b8	named in u40d150.c
+0x004985bc	data	g_4985bc	named in u40d150.c
+0x004985c0	data	g_4985c0	named in u40d150.c
+0x004985d0	data	g_4985d0	named in u40d150.c
+0x004985e0	data	g_4985e0	named in u40d150.c
+0x004985e4	data	g_4985e4	named in u40d150.c
+0x004985f0	data	g_4985f0	named in u404930.c
+0x00498610	data	g_498610	named in u404930.c
+0x00498620	data	g_498620	named in u404930.c
+0x00498628	data	g_498628	named in an earlier version of the source; no file has the name now
+0x00498654	data	g_498654	named in an earlier version of the source; no file has the name now
+0x00498658	data	g_498658	named in an earlier version of the source; no file has the name now
+0x004986d8	data	g_4986d8	named in an earlier version of the source; no file has the name now
+0x0049873c	data	g_49873c	named in an earlier version of the source; no file has the name now
+0x004987a0	data	g_4987a0	named in an earlier version of the source; no file has the name now
+0x004991c8	data	g_4991c8	named in u446540.c
+0x004991cc	data	g_4991cc	named in u446540.c
+0x00499ca2	data	g_499ca2	named in an earlier version of the source; no file has the name now
+0x00499d40	data	g_499d40	named in u40d150.c
+0x00499f90	data	g_499f90	named in u43a3a0.c
+0x00499fc2	data	g_499fc2	named in an earlier version of the source; no file has the name now
+0x0049a000	data	g_49a000	0x190-byte controller records, 64-bit button flags first
+0x0049a720	data	g_49a720	copy of the previous keyboard state (0x100 bytes)
+0x0049aa98	data	g_49aa98	named in u404930.c
+0x0049aaa0	data	g_49aaa0	named in u401000.c
+0x004ab600	data	g_4ab600	decoded animation key (3x3 rotation and translation)
+0x004ab624	data	g_4ab624	named in u447e90.c
+0x004ab6a0	data	g_4ab6a0	named in u414860.c
+0x004ab6c0	data	g_4ab6c0	named in u414860.c
+0x004ab6e0	data	g_4ab6e0	named in u404930.c
+0x004ab700	data	g_4ab700	named in u401000.c
+0x0045b840	func	Func_45b840	empty debug-print stub taking a format string (variadic)
+0x0045b0d0	func	Func_45b0d0	converts a 16-bit quaternion (c,x,y,z) to a 3x3 matrix
+0x0045b5d0	func	Func_45b5d0	converts a signed-byte quaternion to a 3x3 matrix
+0x0045b6d0	func	Func_45b6d0	converts a 3x3 matrix to a signed-byte quaternion
+0x00465e40	func	Func_465e40	reads n bits from a backward bit stream, refilling 4 bytes through a bit-reverse table
+0x00499800	data	g_499800	byte table used to refill the bit reader (likely bit-reversal)
+0x00488fa8	data	g_488fa8	next-axis table {1,2,0} used by matrix-to-quaternion
+0x0045a730	func	Func_45a730	named in u412040.c
+0x0045a7e0	func	Func_45a7e0	named in u412040.c
+0x0045a870	func	Func_45a870	named in u40e870.c
+0x0045a880	func	Func_45a880	named in u437120.c
+0x0045ab10	func	Func_45ab10	named in u45a870.c
+0x0045af60	func	Func_45af60	named in u414860.c
+0x0045b040	func	Func_45b040	named in u4584a0.c
+0x0045b1d0	func	Func_45b1d0	named in u45b0d0.c
+0x0045b830	func	Func_45b830	named in u447e90.c
+0x0045b850	func	Func_45b850	named in u430170.c
+0x0045b860	func	Func_45b860	named in u45b830.c
+0x0045c6c0	func	Func_45c6c0	named in u44ec30.c
+0x0045d3f0	func	Func_45d3f0	named in u44fd00.c
+0x00488fbc	data	g_488fbc	named in an earlier version of the source; no file has the name now
+0x00488fe8	data	g_488fe8	named in an earlier version of the source; no file has the name now
+0x004991f4	data	g_4991f4	named in u465cd0.c
+0x004991f8	data	g_4991f8	named in u465cd0.c
+0x004991fc	data	g_4991fc	named in u465cd0.c
+0x0044b9e0	func	Func_44b9e0	named in u401000.c
+0x0044ba10	func	Func_44ba10	named in u401000.c
+0x0044ba40	func	Func_44ba40	named in u417a80.c
+0x0044bd20	func	Func_44bd20	named in u401000.c
+0x0044c200	func	Func_44c200	named in u4231e0.c
+0x0044c5d0	func	Func_44c5d0	named in u414860.c
+0x0044c6c0	func	Func_44c6c0	named in u404930.c
+0x0044c720	func	Func_44c720	named in u42f060.c
+0x0044c860	func	Func_44c860	named in u40e590.c
+0x0044ccd0	func	Func_44ccd0	named in u404930.c
+0x0044cd10	func	Func_44cd10	named in u430170.c
+0x0044cd40	func	Func_44cd40	named in u40e590.c
+0x0044cd90	func	Func_44cd90	named in u4231e0.c
+0x0044cdf0	func	Func_44cdf0	named in u44cdf0.c
+0x0044ce30	func	Func_44ce30	named in u401000.c
+0x0044ce50	func	Func_44ce50	named in u417a80.c
+0x0044ce60	func	Func_44ce60	named in u44cdf0.c
+0x0044cf60	func	Func_44cf60	named in u404930.c
+0x0044cf90	func	Func_44cf90	named in u44cdf0.c
+0x0044cfd0	func	Func_44cfd0	named in u40e870.c
+0x0044d000	func	Func_44d000	named in u4231e0.c
+0x0044d030	func	Func_44d030	named in u4231e0.c
+0x0044d1b0	func	Func_44d1b0	named in u40d150.c
+0x0044d380	func	Func_44d380	named in u40d150.c
+0x0044d3e0	func	Func_44d3e0	named in u44cdf0.c
+0x0044d3f0	func	Func_44d3f0	named in u44cdf0.c
+0x0044d400	func	Func_44d400	named in u44cdf0.c
+0x0044d470	func	Func_44d470	named in u44cdf0.c
+0x0044d4b0	func	Func_44d4b0	named in u42c050.c
+0x0044d4d0	func	Func_44d4d0	named in u42c050.c
+0x0044d4f0	func	Func_44d4f0	named in u42c050.c
+0x0044d540	func	Func_44d540	named in u4231e0.c
+0x0044d550	func	Func_44d550	named in u44cdf0.c
+0x0044d700	func	Func_44d700	named in u44d580.c
+0x0044dde0	func	Func_44dde0	named in u40d150.c
+0x0044e210	func	Func_44e210	named in u40e870.c
+0x0044e2b0	func	Func_44e2b0	named in u44d580.c
+0x0044e2d0	func	Func_44e2d0	named in u44d580.c
+0x0044e330	func	Func_44e330	named in u44d580.c
+0x0044e350	func	Func_44e350	named in u44d580.c
+0x0044e3a0	func	Func_44e3a0	named in u44d580.c
+0x0044e3c0	func	Func_44e3c0	named in u44d580.c
+0x0044e410	func	Func_44e410	named in u44d580.c
+0x0044e440	func	Func_44e440	named in u44d580.c
+0x0044e9c0	func	Func_44e9c0	named in u40d150.c
+0x0044ea50	func	Func_44ea50	named in u40d150.c
+0x0044ec00	func	Func_44ec00	named in u40d150.c
+0x0044ec30	func	Func_44ec30	named in u41db20.c
+0x0044ec40	func	Func_44ec40	named in u4231e0.c
+0x0044ec50	func	Func_44ec50	named in u437120.c
+0x0044ec70	func	Func_44ec70	named in u437120.c
+0x0044ec90	func	Func_44ec90	named in u437120.c
+0x0044ecc0	func	Func_44ecc0	named in u44ec30.c
+0x00488754	data	g_488754	named in u4485c0.c
+0x00488758	data	g_488758	named in u4485c0.c
+0x0048875c	data	g_48875c	named in u4485c0.c
+0x00488760	data	g_488760	named in u44bdc0.c
+0x00488960	data	g_488960	named in u44bdc0.c
+0x0048896c	data	g_48896c	named in u44cdf0.c
+0x004889e8	data	g_4889e8	named in u44ec30.c
+0x00488a08	data	g_488a08	named in u401000.c
+0x0049a838	data	g_49a838	named in u44ec30.c
+0x0049a840	data	g_49a840	named in u447e90.c
+0x0049a848	data	g_49a848	named in u447e90.c
+0x0049a854	data	g_49a854	named in u447e90.c
+0x0049aa68	data	g_49aa68	named in u447e90.c
+0x0049aa9c	data	g_49aa9c	named in u44cdf0.c
+0x0049aaa4	data	g_49aaa4	named in u44cdf0.c
+0x0049ab10	data	g_49ab10	named in u44cdf0.c
+0x0049ab2c	data	g_49ab2c	named in u44cdf0.c
+0x0049ab30	data	g_49ab30	named in u44cdf0.c
+0x0049ab44	data	g_49ab44	named in an earlier version of the source; no file has the name now
+0x0049ab48	data	g_49ab48	named in an earlier version of the source; no file has the name now
+0x0049afdc	data	g_49afdc	named in u447e90.c
+0x0049afe0	data	g_49afe0	named in u447e90.c
+0x0049afe4	data	g_49afe4	named in u44bdc0.c
+0x0049afe8	data	g_49afe8	named in u44bdc0.c
+0x0049b010	data	g_49b010	named in u44bdc0.c
+0x0049b020	data	g_49b020	named in u44bdc0.c
+0x0049b028	data	g_49b028	named in u44bdc0.c
+0x0049b090	data	g_49b090	named in u44bdc0.c
+0x0049b094	data	g_49b094	named in u44bdc0.c
+0x0049b098	data	g_49b098	named in u44bdc0.c
+0x0049b0b0	data	g_49b0b0	named in u44bdc0.c
+0x0049b470	data	g_49b470	named in u44bdc0.c
+0x0049b480	data	g_49b480	named in u44bdc0.c
+0x0049b484	data	g_49b484	named in u44bdc0.c
+0x0049b488	data	g_49b488	named in u44bdc0.c
+0x0049b490	data	g_49b490	named in u44bdc0.c
+0x0049b4a0	data	g_49b4a0	named in u44bdc0.c
+0x00451470	func	Func_451470	allocates a 0x38-byte single animation environment ('MRAN_ENV')
+0x00452940	func	Func_452940	allocates a 0x50-byte multi-part animation environment ('MRAN_ENV')
+0x00452b70	func	Func_452b70	unlinks and frees an animation environment and its buffers
+0x00452e20	func	Func_452e20	creates an environment instance ('MRANENVI') in the owner's list
+0x00453f50	func	Func_453f50	creates a 2D sprite ('MR2DSPR') in the owner's list
+0x0044fd00	func	Func_44fd00	DirectInput setup: DirectInputCreateA, devices, joystick message
+0x00450600	func	Func_450600	prints changed input-port state (PORT/PAD/STICK/WHEEL)
+0x00499dfc	data	g_env_count_499dfc	count of live animation environments
+0x00499e54	data	g_env_root_499e54	root node of the animation environment list
+0x00488a28	data	g_input_488a28	DirectInput object
+0x00488a34	data	g_device_488a34	DirectInput device (coop level 5)
+0x00499fc0	data	g_slots_499fc0	four 400-byte input port slots
+0x0049a600	data	g_lock_49a600	pointer to the input critical section
+0x0049a820	data	g_lock_49a820	input critical section
+0x00499e70	data	g_joy_message_499e70	registered MSJSTICK_VJOYD_MSGSTR message id
+0x00499e20	data	g_events_499e20	animation event callback set (table at +0x10)
+0x004ab620	data	g_matrix_4ab620	current transform matrix pointer
+0x0044f600	func	Func_44f600	named in u43fbc0.c
+0x0044fa50	func	Func_44fa50	named in u44ec30.c
+0x0044fad0	func	Func_44fad0	named in u44ec30.c
+0x0044fb50	func	Func_44fb50	named in u44ec30.c
+0x0044fb80	func	Func_44fb80	named in u401000.c
+0x0044fcd0	func	Func_44fcd0	named in u44d580.c
+0x0044fdc0	func	Func_44fdc0	named in u4231e0.c
+0x0044fe50	func	Func_44fe50	named in u44fd00.c
+0x0044ff20	func	Func_44ff20	named in u44fd00.c
+0x0044ffb0	func	Func_44ffb0	named in u43a3a0.c
+0x00450020	func	Func_450020	named in u44fd00.c
+0x00450150	func	Func_450150	named in u43a3a0.c
+0x004511f0	func	Func_4511f0	named in u44fd00.c
+0x004512a0	func	Func_4512a0	named in u43a3a0.c
+0x004512e0	func	Func_4512e0	named in u43a3a0.c
+0x00451370	func	Func_451370	named in u44fd00.c
+0x004514c0	func	Func_4514c0	named in u451470.c
+0x004514d0	func	Func_4514d0	named in u404930.c
+0x00451510	func	Func_451510	named in u404930.c
+0x00451560	func	Func_451560	named in u404930.c
+0x00451770	func	Func_451770	named in u44ec30.c
+0x00452900	func	Func_452900	named in u44ec30.c
+0x004529d0	func	Func_4529d0	named in u451580.c
+0x00452a20	func	Func_452a20	named in u451470.c
+0x00452b40	func	Func_452b40	named in u451470.c
+0x00452f40	func	Func_452f40	named in u404930.c
+0x00452f80	func	Func_452f80	named in u42a330.c
+0x00453290	func	Func_453290	named in u451580.c
+0x004533b0	func	Func_4533b0	named in u404930.c
+0x00453430	func	Func_453430	named in u404930.c
+0x004534b0	func	Func_4534b0	named in u404930.c
+0x00453d00	func	Func_453d00	named in u44d580.c
+0x00453d80	func	Func_453d80	named in u404930.c
+0x00453e00	func	Func_453e00	named in u40cbc0.c
+0x00453e50	func	Func_453e50	named in u42a330.c
+0x00453e70	func	Func_453e70	named in u451580.c
+0x0046e0c0	data	g_46e0c0	named in u44fd00.c
+0x0046e1a0	data	g_46e1a0	named in u44fd00.c
+0x0046e1b0	data	g_46e1b0	named in u44fd00.c
+0x00488540	data	g_488540	named in u411950.c
+0x00488a2c	data	g_488a2c	named in u44fd00.c
+0x00488a30	data	g_488a30	named in u44fd00.c
+0x00488a38	data	g_488a38	named in u44fd00.c
+0x00488a90	data	g_488a90	named in u44fd00.c
+0x00499dbc	data	g_499dbc	named in u44fd00.c
+0x00499e60	data	g_499e60	named in u44fd00.c
+0x00499e90	data	g_499e90	named in u44fd00.c
+0x00499fa0	data	g_499fa0	named in u44fd00.c
+0x00499fb0	data	g_499fb0	named in u44fd00.c
+0x004ab678	data	g_4ab678	named in u417a80.c
+0x00454080	func	Func_454080	named in u40d150.c
+0x004540a0	func	Func_4540a0	named in u404930.c
+0x00454150	func	Func_454150	named in u44d580.c
+0x00454160	func	Func_454160	named in u40d150.c
+0x00454f50	func	Func_454f50	named in u44d580.c
+0x004551a0	func	Func_4551a0	named in u453f50.c
+0x00457470	func	Func_457470	named in u4231e0.c
+0x00457930	func	Func_457930	named in u40d150.c
+0x004579c0	func	Func_4579c0	named in u4231e0.c
+0x00457aa0	func	Func_457aa0	named in u4231e0.c
+0x00457b20	func	Func_457b20	named in u4231e0.c
+0x00457b50	func	Func_457b50	named in u4231e0.c
+0x00457bc0	func	Func_457bc0	named in u457200.c
+0x00457be0	func	Func_457be0	named in u40e870.c
+0x00457c90	func	Func_457c90	named in u44d580.c
+0x00457ca0	func	Func_457ca0	named in u457be0.c
+0x00457d10	func	Func_457d10	named in u40d150.c
+0x00458190	func	Func_458190	named in u42c050.c
+0x004581b0	func	Func_4581b0	named in u41d480.c
+0x00458390	func	Func_458390	named in u44fb80.c
+0x00458440	func	Func_458440	named in u40d150.c
+0x00458480	func	Func_458480	named in u40e870.c
+0x004584a0	func	Func_4584a0	named in u40d150.c
+0x00458560	func	Func_458560	named in u40d150.c
+0x004586f0	func	Func_4586f0	named in u40e870.c
+0x004587d0	func	Func_4587d0	named in u40d150.c
+0x00458830	func	Func_458830	named in u40d150.c
+0x00458870	func	Func_458870	named in u44d580.c
+0x00458880	func	Func_458880	named in u44d580.c
+0x00458940	func	Func_458940	named in u44d580.c
+0x004590e0	func	Func_4590e0	named in u4231e0.c
+0x00459100	func	Func_459100	named in u4231e0.c
+0x00459120	func	Func_459120	named in u40e590.c
+0x00459160	func	Func_459160	named in u458e40.c
+0x004593a0	func	Func_4593a0	named in u40e590.c
+0x00459480	func	Func_459480	named in u40e590.c
+0x00459500	func	Func_459500	named in u40e870.c
+0x00459520	func	Func_459520	named in u40e870.c
+0x004595f0	func	Func_4595f0	named in u40e870.c
+0x00459660	func	Func_459660	named in u4231e0.c
+0x00459670	func	Func_459670	named in u412040.c
+0x00459990	func	Func_459990	named in u40e870.c
+0x004599b0	func	Func_4599b0	named in u412040.c
+0x004599e0	func	Func_4599e0	named in u40e870.c
+0x00488c78	data	g_488c78	named in u453f50.c
+0x00488cc4	data	g_488cc4	named in u447e90.c
+0x00488cc8	data	g_488cc8	named in u457200.c
+0x00488f74	data	g_488f74	named in u459660.c
+0x004992b4	data	g_4992b4	named in u459660.c
+0x004992c0	data	g_4992c0	named in u459660.c
+0x004996c0	data	g_4996c0	named in u459660.c
+0x004996c4	data	g_4996c4	named in u459660.c
+0x004997fc	data	g_4997fc	named in u458e40.c
+0x00499908	data	g_499908	named in u458e40.c
+0x00499b10	data	g_499b10	named in u458e40.c
+0x00499c20	data	g_499c20	named in u458e40.c
+0x00499c30	data	g_499c30	named in u458e40.c
+0x00499cb0	data	g_499cb0	named in u447e90.c
+0x00499cb4	data	g_499cb4	named in u447e90.c
+0x00499d44	data	g_499d44	named in u447e90.c
+0x00499d80	data	g_499d80	named in u457200.c
+0x00499db4	data	g_499db4	named in u457200.c
+0x00499db8	data	g_499db8	named in u457200.c
+0x0049aa80	data	g_49aa80	named in u44cdf0.c
+0x0042a1c0	func	Func_42a1c0	named in u429630.c
+0x0042a350	func	Func_42a350	named in u417a80.c
+0x0042b110	func	Func_42b110	named in u40cbc0.c
+0x0042b710	func	Func_42b710	named in u42a330.c
+0x0042b860	func	Func_42b860	named in u40cbc0.c
+0x0042ba00	func	Func_42ba00	named in u42a330.c
+0x0042bc10	func	Func_42bc10	named in u42a330.c
+0x0042be60	func	Func_42be60	named in u414860.c
+0x0042c730	func	Func_42c730	named in u42c050.c
+0x0042dce0	func	Func_42dce0	named in u40e870.c
+0x0042e7c0	func	Func_42e7c0	named in u4160d0.c
+0x0042e920	func	Func_42e920	named in u4160d0.c
+0x0042ef60	func	Func_42ef60	named in u404930.c
+0x00484c30	data	g_484c30	named in an earlier version of the source; no file has the name now
+0x004952c8	data	g_4952c8	named in u42c050.c
+0x00495378	data	g_495378	named in u42c050.c
+0x00495550	data	g_495550	named in u42c050.c
+0x004968dc	data	g_4968dc	named in u42c050.c
+0x00496fd0	data	g_496fd0	named in u41db20.c
+0x00496ffc	data	g_496ffc	named in u41db20.c
+0x004983d0	data	g_4983d0	named in u40e870.c
+0x00498498	data	g_498498	named in u40e870.c
+0x0043f3d0	func	Func_43f3d0	named in u401000.c
+0x0043fa20	func	Func_43fa20	named in u43f070.c
+0x00441ce0	func	Func_441ce0	named in u43fbc0.c
+0x004425e0	func	Func_4425e0	named in u43fbc0.c
+0x004432b0	func	Func_4432b0	named in u40e870.c
+0x00443360	func	Func_443360	named in u40e870.c
+0x004433d0	func	Func_4433d0	named in u43fbc0.c
+0x00443700	func	Func_443700	named in u43fbc0.c
+0x00444040	func	Func_444040	named in u43fbc0.c
+0x00444d60	func	Func_444d60	named in u43fbc0.c
+0x00444d70	func	Func_444d70	named in u43fbc0.c
+0x0046f198	data	g_46f198	named in u40e870.c
+0x00485464	data	g_485464	named in u43fbc0.c
+0x0048a880	data	g_48a880	named in u43fbc0.c
+0x0048ab2c	data	g_48ab2c	named in u43fbc0.c
+0x0048abb0	data	g_48abb0	named in u43fbc0.c
+0x0048abc0	data	g_48abc0	named in u43fbc0.c
+0x0048abd0	data	g_48abd0	named in u43fbc0.c
+0x0048abe4	data	g_48abe4	named in u43fbc0.c
+0x0048ac18	data	g_48ac18	named in u40e870.c
+0x0048ac24	data	g_48ac24	named in u437210.c
+0x0048ac28	data	g_48ac28	named in u437210.c
+0x0048ac2c	data	g_48ac2c	named in u437210.c
+0x0048ac30	data	g_48ac30	named in u437210.c
+0x0048ac64	data	g_48ac64	named in u43fbc0.c
+0x0048ac80	data	g_48ac80	named in u43fbc0.c
+0x0048acec	data	g_48acec	named in an earlier version of the source; no file has the name now
+0x00495084	data	g_495084	named in an earlier version of the source; no file has the name now
+0x00495088	data	g_495088	named in an earlier version of the source; no file has the name now
+0x0049508c	data	g_49508c	named in an earlier version of the source; no file has the name now
+0x00495380	data	g_495380	named in u42c050.c
+0x00495470	data	g_495470	named in u42c050.c
+0x004968e0	data	g_4968e0	named in u43fbc0.c
+0x004010d0	func	CreateShadow_4010d0	creates the shadow effect entry and fills its quad primitives
+0x00403270	func	CreateTrail_403270	creates the trail effect entry and allocates its TRA_TRIS buffer
+0x004034d0	func	CreateTongue_4034d0	creates the tongue effect entry and fills its segment and tip primitives
+0x004054e0	func	UpdatePlayers_4054e0	per-frame update of every player record
+0x004033e0	func	Func_4033e0	named in u401000.c
+0x00404930	func	Func_404930	named in u404930.c
+0x004053f0	func	Func_4053f0	named in u404930.c
+0x00406fd0	func	Func_406fd0	named in u404930.c
+0x00407230	func	Func_407230	named in u404930.c
+0x00407930	func	Func_407930	named in u404930.c
+0x00407c60	func	Func_407c60	named in u404930.c
+0x00407d50	func	Func_407d50	named in u404930.c
+0x00408480	func	Func_408480	named in u404930.c
+0x00408b60	func	Func_408b60	named in u404930.c
+0x00408f10	func	Func_408f10	named in u404930.c
+0x00409300	func	Func_409300	named in u404930.c
+0x00409430	func	Func_409430	named in u404930.c
+0x0046f248	data	g_46f248	named in u404930.c
+0x0046f260	data	g_46f260	named in u404930.c
+0x00493d40	data	g_493d40	named in u401000.c
+0x00494770	data	g_494770	named in u404930.c
+0x00495188	data	g_495188	named in u404930.c
+0x00495190	data	g_495190	named in u404930.c
+0x0049519c	data	g_49519c	counter rounded up to a multiple of 30 for the bonus HUD
+0x004953e0	data	g_4953e0	named in u404930.c
+0x00496d48	data	g_496d48	named in an earlier version of the source; no file has the name now
+0x00496d4a	data	g_496d4a	named in an earlier version of the source; no file has the name now
+0x00496d4c	data	g_496d4c	named in an earlier version of the source; no file has the name now
+0x00498624	data	g_498624	named in an earlier version of the source; no file has the name now
+0x00446d80	func	Func_446d80	links a free block into its size-class list
+0x00446b80	func	Func_446b80	heap init: GlobalAlloc, one free block
+0x00446870	func	Func_446870	plays CD audio track (MCI_PLAY)
+0x004467c0	func	Func_4467c0	stops CD audio thread, sends MCI close
+0x00448480	func	Func_448480	starts VideoSetup.exe from the Windows folder
+0x004472c0	func	Func_4472c0	cross product, 4096 = 1.0
+0x00447170	func	Func_447170	rotation matrix from three angles
+0x004470d0	func	Func_4470d0	scales a vector to length 4096
+0x00445980	func	Func_445980	named in u43fbc0.c
+0x00445ab0	func	Func_445ab0	named in u43fbc0.c
+0x00445ba0	func	Func_445ba0	named in u43fbc0.c
+0x00445c70	func	Func_445c70	named in u40d150.c
+0x00445e10	func	Func_445e10	named in u43fbc0.c
+0x00447400	func	Func_447400	named in u401000.c
+0x00447480	func	Func_447480	named in u40ab30.c
+0x00447860	func	Func_447860	named in u404930.c
+0x00447e30	func	Func_447e30	named in u446ee0.c
+0x00485970	data	g_485970	named in u446540.c
+0x004886fc	data	g_str_4886fc	named in an earlier version of the source; no file has the name now
+0x0048870c	data	g_str_videosetup_48870c	named in an earlier version of the source; no file has the name now
+0x0048a5d0	data	g_48a5d0	named in u446b80.c
+0x0048a5d8	data	g_48a5d8	named in u446b80.c
+0x0048a6e0	data	g_48a6e0	named in u446b80.c
+0x0048a6f8	data	g_48a6f8	named in u446b80.c
+0x004991d0	data	g_4991d0	named in u446540.c
+0x004991e0	data	g_4991e0	named in u446540.c
+0x004991f0	data	g_4991f0	named in u446540.c
+0x0049a008	data	g_49a008	named in an earlier version of the source; no file has the name now
+0x0045a010	func	Func_45a010	formats a number into the text cursor g_4992b4, padded to a width
+0x0045a100	func	Func_45a100	splits text buffer g_4992c0 into 12-byte line records at g_4996d0 that fit the box width
+0x0045adf0	func	Func_45adf0	scales the colors of a square area of a 256-wide 16-bit surface by an RGB factor
+0x0045d430	func	Func_45d430	enum callback: records which known 16-byte format IDs are offered
+0x00496d7c	data	g_slots_496d7c	5 slots of 0x5c bytes: position plus object pointer
+0x0047c790	data	g_callbacks_47c790	script condition callback table
+0x0043d0e0	func	Func_43d0e0	saves options, key layouts, high scores and levels to the registry
+0x0043ad90	func	Func_43ad90	assigns a free slot 0-3 to each player row
+0x0043dbe0	func	Func_43dbe0	shuts down the movie player and shows the cursor
+0x00457200	func	Func_457200	window and app setup: OS check, semaphore, RegisterClass 'MRAPIWindow', CreateWindowEx
+0x004591f0	func	Func_4591f0	loads one resource from the pack or a PC file; returns 1 on success
+0x00458590	func	Func_458590	updates all MR_FRAME transforms, then rebuilds world matrices parent first
+0x00457d60	func	Func_457d60	advances the animation frame timers of one animated mesh object
+0x00423c00	func	Func_423c00	missing-CD dialog procedure: picks retry text by language, retry or cancel
+0x00423900	func	Func_423900	multimedia timer callback, calls 0x4395b0 when 0x47592c is set
+0x00423970	func	Func_423970	window message hook: letter or space key sets 0x478370, WM_CLOSE calls 0x43dbe0
+0x004239c0	func	Func_4239c0	shutdown: stops music, cleanup calls, restores NoDriveTypeAutoRun
+0x00424660	func	Func_424660	up and down movement update for a map entity
+0x00423f90	func	Func_423f90	back and forth movement update along x or z
+0x004772fc	data	s_entity_specials_4772fc	'ENTITY SPECIALS' allocator label
+0x00445660	func	Func_445660	waits for a tick, runs up to two game frames
+0x004461d0	func	Func_4461d0	waits for a tick, runs frames, reads menu buttons
+0x00447500	func	Func_447500	rotates a 32-bit vector with 64-bit products
+0x00447700	func	Func_447700	rotates a 32-bit vector by the transposed matrix
+0x004478f0	func	Func_4478f0	m0 = m0 * m1, rotation part
+0x00447ab0	func	Func_447ab0	m1 = m0 * m1, rotation part
+0x00447c70	func	Func_447c70	m2 = m0 * m1, rotation part
+0x00448600	func	Func_448600	software vertex rotate, translate and project
+0x00444ce0	func	Func_444ce0	sets the language index from the user locale's primary language
+0x00475964	data	g_str_regkey_475964	registry key text 'Software\\Hasbro Interactive\\Frogger'
+0x00448200	func	Func_448200	loads the renderer DLL named in the registry and starts it
+0x0043e5f0	func	Func_43e5f0	loads frog animation sets and builds three animation headers
+0x0043e940	func	Func_43e940	same as Func_43e5f0 with the other resource ids
+0x00438bc0	func	Func_438bc0	launcher dialog procedure (player list, name field, start buttons)
+0x00438480	func	Func_438480	builds and sends network message 0x490 with a player's state
+0x0040ab30	func	Func_40ab30	per-frame frog collision against nearby map-grid objects and the level floor
+0x00419400	func	Func_419400	draws a list of textured triangles using a POLY_DESC layout
+0x00418e90	func	Func_418e90	draws a list of textured quads using a POLY_DESC layout
+0x00417a80	func	Func_417a80	allocates the map poly groups and nodes and builds the sky-land quads and vertices
+0x004323c0	func	Func_4323c0	game-complete sequence update (outro states 0-3)
+0x00431f90	func	Func_431f90	game-complete start: allocates the GAME_MULTI_COMPLETE block and ranks players
+0x004308b0	func	Func_4308b0	creates per-player split-screen viewports and the full-screen view
+0x0041efb0	func	Func_41efb0	builds the water wibble vertex list from flagged map polygons
+0x00475208	data	g_475208	move step counts by slope, uphill (0x41f4d0)
+0x004751e0	data	g_4751e0	move step counts by slope, default (0x41f4d0)
+0x00442c90	func	Func_442c90	name entry on the high-score screen, one key per frame
+0x00444720	func	Func_444720	camera glide between the four high-score views
+0x00403730	func	CreatePolyPieces_403730	builds the 'POLY PIECES' array: each polygon's corners relative to its center
+0x00465cd0	func	Func_465cd0	unpacks a PowerPacker (PP20) buffer backwards into dst; returns 0 if not PP20
+0x0045bdf0	func	Func_45bdf0	model fix-up: file offsets to pointers, builds primitive lists, resets parts
+0x0045b870	func	Func_45b870	steps the screen fade (states 1-2 fill polygon, 3-4 closing bars)
+0x0045c020	func	Func_45c020	applies light-table colors to a model's primitives
+0x0045f5d0	func	Func_45f5d0	adds front-facing triangles as outlined triangles to the depth list
+0x00451580	func	Func_451580	animation file fix-up: offsets in models, key lists and links turned into pointers once
+0x00450740	func	Func_450740	input timer callback: polls keyboard, mouse and joystick devices into the input slots
+0x00488acc	data	g_488acc	busy flag guarding the input poll callback
+0x0049a620	data	g_49a620	keyboard device state read buffer (256 bytes)
+0x00499e80	data	g_499e80	mouse device state read buffer (16 bytes)
+0x0049a610	data	g_49a610	accumulated mouse movement and buttons
+0x00422e10	func	Func_422e10	entity update: rises from a random slot, waits, then hits a player
+0x00424b20	func	Func_424b20	entity update: follows a three-segment path state machine
+0x00496f60	data	g_496f60	matrix filled before spawning an effect (Func_424b20)
+0x0042b200	func	Func_42b200	builds an entity's part list from its model's meshes
+0x00416090	func	Func_416090	script command: sets bit 8 of the owner object's field_06
+0x00414bc0	func	Func_414bc0	script command: conditional jump, 10 condition kinds
+0x00414df0	func	Func_414df0	script command: turns and moves the owner toward player 1 when in range
+0x00415580	func	Func_415580	script command: plays a sound when the nearest player is within range
+0x00416dc0	func	Func_416dc0	inserts a level score with its times into the per-level table
+0x00416810	func	Func_416810	per-frame update of the game scene: timing, player models, end-of-game scores
+0x00415be0	func	Func_415be0	runs one frame of an owner's script: commands, movement, turning
+0x00497aa0	data	g_497aa0	per-player spin entries, 0x10 bytes each
+0x00474850	data	g_script_commands_474850	script command function table
+0x00425670	func	Func_00425670	empty function
+0x00429e20	func	Func_00429e20	clears the linked entity at +0x4c +4 (setting its flag 0x100 first), then calls Func_0042a670
+0x00426730	func	Func_00426730	draws a particle group as sprites with fading size and alpha
+0x00427500	func	Func_00427500	draws a particle group as sprites (depth from GTE, clamped z)
+0x00425b90	func	Func_00425b90	draws a particle group as sprites tinted by a linked color
+0x00428e80	func	Func_00428e80	steps an edge across grid rows and widens the per-row min/max columns
+0x00496be0	data	g_496be0	per-row minimum grid column
+0x00496a60	data	g_496a60	per-row maximum grid column
+0x0043cc20	func	Func_43cc20	frees the frontend sprite and model tables, then saves settings and shuts down
+0x0043d280	func	Func_43d280	loads options, key layouts, high scores and levels from the registry
+0x004395b0	func	Func_4395b0	resends pending join and slot network messages
+0x00435cb0	func	Func_435cb0	path entity cleanup: hide object, free its animation
+0x00436910	func	Func_436910	empty entity callback
+0x00436cc0	func	Func_436cc0	empty entity callback
+0x00435590	func	Func_435590	team home reached: update player and team state
+0x00435920	func	Func_435920	path follower entity update (state machine)
+0x0045b270	func	Func_45b270	spherical interpolation between two s16 quaternions
+0x0045b410	func	Func_45b410	interpolates two byte quaternions and builds a rotation matrix
+0x0045a8c0	func	Func_45a8c0	registers the textures of a 2GRP texture group under an owner id
+0x0042c5b0	func	Func_42c5b0	in-game result step: waits for a level choice, then counts up a value
+0x0042d3d0	func	Func_42d3d0	formats three high-score lines (rank, initials, score, total time)
+0x0042a920	func	Func_42a920	places an entity on the ground and builds its orientation matrix
+0x0042d5a0	func	Func_42d5a0	allocates and fills the water and riverbed polygons and point grids
+0x0044bc70	func	Func_44bc70	curve point from 4 coefficient rows at time t, written as s16 xyz
+0x0044c4d0	func	Func_44c4d0	sound slot upkeep: restart looping buffers, release finished ones
+0x0044d580	func	Func_44d580	sets the viewport position and clips its rectangle to the screen
+0x0049b030	data	g_49b030	status words of the 24 sound buffers
+0x00404a30	func	Func_404a30	sets up one player object: model, part lists, shadow, tongue, trail, particle group, start position
+0x004066c0	func	Func_4066c0	reads a player's queued and held input into a hop direction, rotation or tongue action
+0x00405980	func	Func_405980	starts a player hop (cdecl: object, direction, mode, 1, speed)
+0x0048a9f0	data	g_48a9f0	replay input byte pointer, written when recording and read during playback
+0x00484418	data	g_484418	replay recording flag (1 = recording input bytes)
+0x00450190	func	Func_450190	joystick enumeration callback: sets up the next input slot
+0x00450a70	func	Func_450a70	copies polled device state into input slots as button bits and axes
+0x00450da0	func	Func_450da0	input timer tick: builds held, pressed and released masks per slot
+0x00453550	func	Func_453550	fetches an animation key for one part and applies part transforms
+0x00488a40	data	g_488a40	global joystick button mask list, zero-terminated
+0x0044bdc0	func	Func_44bdc0	sound init: creates DirectSound and the primary buffer, resets slots and tables
+0x0044c010	func	Func_44c010	loads a track's sample bank into sound buffers
+0x0044c290	func	Func_44c290	starts a voice in a free slot of its group
+0x0044baa0	func	Func_44baa0	cubic curve coefficients from four points
+0x0049b024	data	g_49b024	voice group slot ranges (s16 pairs)
+0x0049b09c	data	g_49b09c	track count
+0x0049b0a0	data	g_49b0a0	group count
+0x0049b0a4	data	g_49b0a4	voice count
+0x0049b4a4	data	g_49b4a4	next voice id
+0x0049b4b0	data	g_49b4b0	sound node list head
+0x0049aff0	data	g_49aff0	4-entry sound table
+0x0049b000	data	g_49b000	stereo mode flag
+0x004887e0	data	g_4887e0	primary buffer volume
+0x0045a2a0	func	Func_45a2a0	builds glyph primitives for wrapped text lines
+0x0045ab40	func	Func_45ab40	converts a 32-bit image into a 16-bit texture page area
+0x0045f1e0	func	Func_45f1e0	adds front-facing wireframe quads to the depth-sorted list
+0x00465960	func	Func_465960	adds front-facing lit triangles to the depth-sorted list
+0x00464920	func	Func_464920	adds front-facing lit textured triangles to the depth-sorted list
+0x00421630	func	Func_421630	steps a mover one grid cell down the slope of its polygon, then aligns its matrix to the ground
+0x00421360	func	Func_421360	empty function
+0x00459ae0	func	Func_459ae0	expands one text line with % codes (numbers, strings, colors, alignment) into the text buffer g_4992b4
+0x00456520	func	Func_456520	tests a point against a collision box; on a hit stores the face and bounce vectors in the object
+0x00456ba0	func	Func_456ba0	walks the vertices of one model against the boxes or hulls of another; stores the first hit
+0x00499dc0	data	g_499dc0	matrix last used by Func_456520 (cache key)
+0x00499dd0	data	g_499dd0	converted copy of g_499dc0
+0x00499df0	data	g_499df0	test point relative to the matrix translation
+0x00439420	func	Func_439420	host-or-queue join request message 0x495 for a player slot
+0x00439770	func	Func_439770	links two entities, sends message 0x499 (host) or queues 0x49a
+0x004440e0	func	Func_4440e0	per-frame update of the options screen: matrices, volume keys, menu choice
+0x00443890	func	Func_443890	sets up the options screen: shadow textures, matrices, models, menu sprite
+0x00431240	func	Func_431240	per-frame update: waits for timer ticks, runs 1-2 game steps, multiplayer frame sync
+0x0042f200	func	Func_42f200	pause menu state machine: open, fade in, options, fade out, close
+0x004787b8	data	g_4787b8	per-mode frame handler table (14 entries)
+0x00496f90	data	g_496f90	per-player sync value (4)
+0x00496fb0	data	g_496fb0	per-player last frame counter (4)
+0x004787f0	data	g_4787f0	sync stall counter
+0x004787f4	data	g_4787f4	sync hold counter
+0x004787f8	data	g_4787f8	sync resend counter
+0x0047c7f4	data	g_47c7f4	frame update skip flag
+0x0047833c	data	g_47833c	pause menu text object
+0x00484794	data	g_484794	pause title text table
+0x004853dc	data	g_4853dc	pause fade limit
+0x00495200	data	g_495200	pause fade level
+0x00497ce0	data	g_497ce0	15-word block cleared on quit
+0x0048cdf1	data	g_48cdf1	key state byte (pause key)
+0x0045c700	func	Func_45c700	draws one model instance: picks level of detail by distance, sets matrices, depth range and lighting, dispatches face lists
+0x0045d610	func	Func_45d610	environment-mapped lit quads (texture coords from normals), with mode bits
+0x0045dd50	func	Func_45dd50	environment-mapped lit quads, skipped only when both triangles face away
+0x0045e470	func	Func_45e470	environment-mapped lit triangles, with mode bits (two-sided, negated normals)
+0x0045ebd0	func	Func_45ebd0	environment-mapped lit front-facing triangles
+0x0045f8f0	func	Func_45f8f0	environment-mapped flat-lit quads, with mode bits
+0x00460030	func	Func_460030	environment-mapped flat-lit quads, skipped only when both triangles face away
+0x0049aa60	data	g_49aa60	depth-cue enable used to set lit
+0x0049aa5c	data	g_49aa5c	depth-sort list length
+0x0049aa66	data	g_49aa66	depth-sort shift
+0x004ab650	data	g_4ab650	light matrix work copy
+0x004250e0	func	Func_004250e0	draws an object's screen-facing sprite quad, with an optional second quad
+0x004289f0	func	Func_004289f0	projects the view corners onto the ground grid and builds the visible tile list
+0x0042cb00	func	Func_42cb00	high-score screen scroll and button handling
+0x0042d050	func	Func_42d050	high-score screen slide-in and slide-out update
+0x0042d970	func	Func_42d970	projects two vertex grids into screen quads
+0x0042ea30	func	Func_42ea30	high-score camera hop between table entries
+0x0042dd20	func	Func_42dd20	high-score screen setup (matrices, models, digits)
+0x00497ea0	data	g_497ea0	high-score scroll speed
+0x00498308	data	g_498308	high-score scroll acceleration
+0x0048485c	data	g_48485c	text record table used by 0x42d050
+0x0044d710	func	Func_44d710	sets a viewport's screen rectangle and scale (whole display when the rectangle is 0)
+0x0044d990	func	Func_44d990	creates a viewport with two ordering tables and links it by priority
+0x0044b760	func	Func_44b760	rotates, translates and projects n vertices into g_49b570
+0x0044c8f0	func	Func_44c8f0	updates volume, pan and pitch of playing positioned sounds
+0x0049a850	data	g_49a850	first viewport created
+0x00488730	data	g_488730	pointer to the translation vector
+0x0049b570	data	g_49b570	projected vertex array, 16 bytes each
+0x004ab5f0	data	g_4ab5f0	vertex count of the last projection
+0x004025d0	func	DrawEffects_4025d0	draws every effect in the list into each view
+0x00403b00	func	DrawFlatModel_403b00	draws a model's flat and shaded faces into one view's ordering table
+0x00401290	func	UpdateEffects_401290	updates shadow, sights, trail and tongue effects once per frame
+0x004ab630	data	g_4ab630	scale matrix used by the model renderer
+0x0046f030	data	g_46f030	tongue offset vectors (4 SVECTORs)
+0x00476a58	data	g_476a58	per-kind values passed to Func_411ba0 after the tongue catches something
+0x00439ee0	func	Func_439ee0	rebuilds the player link chain from a network message
+0x0043bf70	func	Func_43bf70	frog selection: per-frame row-picking state machine
+0x0043a190	func	Func_43a190	sets an object's position and grid cell from its map entity
+0x0043d6a0	func	Func_43d6a0	plays a movie file from the disc until it ends or a key is pressed
+0x0048cf30	data	g_48cf30	frog selection state (0 start, 1 pick, 2 fade)
+0x0048cf34	data	g_48cf34	frog selection fade phase
+0x0048cf28	data	g_48cf28	frog selection fade counter
+0x0048ad50	data	g_48ad50	pointer to the current movie name entry
+0x004231e0	func	WinMain	startup entry: init, registry options, game setup
+0x00421d20	func	Func_421d20	per-frame update for STATE_BF0 objects
+0x00434f60	func	Func_434f60	builds the screen-width and screen-height scaling tables and sets screen-size-based layout positions (called once during startup)
+0x0047f618	data	g_47f618	set from the VIDEO registry value
+0x00496fc4	data	g_496fc4	list from Func_457b50(0x14, Func_4238c0)
+0x00496fc0	data	g_496fc0	list from Func_457b50(500, Func_423900)
+0x00475f4c	data	g_475f4c	u16 halved when g_49476c is 0
+0x004951a2	data	g_4951a2	view offset y (s16)
+0x00492d70	data	g_492d70	argument to Func_44d030 at startup
+0x00475fa0	data	g_475fa0	value copied into the effect at +0x2c/+0x30
+0x00426f50	func	Func_00426f50	builds a camera-facing matrix and projects a fan of sprite quads
+0x00425680	func	Func_00425680	projects a ring of eight Gouraud quads around an object, rotating over time
+0x004296c0	func	Func_004296c0	four-state chase-and-return update for an object that follows a player
+0x00476028	data	g_476028	scratch Z-rotation matrix
+0x00475fa8	data	g_475fa8	table of vertex triples for the quad ring
+0x00476020	data	g_476020	center vertex for the quad ring
+0x00476160	data	g_476160	three vertices for the sprite fan
+0x00476178	data	g_476178	single vertex for the sprite fan
+0x004969a0	data	g_4969a0	ray-cast result block
+0x004969a4	data	g_4969a4	ray-cast hit flag
+0x004969bc	data	g_4969bc	ray-cast result field
+0x004770b0	data	g_4770b0	ray-cast parameter block
+0x0048acb8	data	g_48acb8	map grid depth
+0x00448860	func	Func_448860	three-vertex rotate, translate and project
+0x0041bd90	func	Func_41bd90	compares current and saved session lists
+0x0041c750	func	Func_41c750	handles one game network message by type byte
+0x0041cf60	func	Func_41cf60	updates a path runner position and direction
+0x0041db20	func	Func_41db20	loads current level resources and relocates map data
+0x00471100	data	g_471100	per-level resource table (0x24 bytes each)
+0x00471974	data	g_471974	per-theme resource table (0x28 bytes each)
+0x00497110	data	g_497110	value copied from the player list in message 7
+0x004545e0	func	Func_4545e0	builds a 3D sprite quad (camera-facing or flat), sets lighting and adds it to the order table
+0x0044de00	func	Func_44de00	creates a viewport instance of an object (mesh, light, sprite or particle) and links it into the viewport list
+0x0044e470	func	Func_44e470	per-frame viewport update: lights, timed-out instances, mesh, sprite and particle lists
+0x0044ee30	func	Func_44ee30	sets up the primitive buffer of a model part, optionally copying it into a second buffer
+0x00432be0	func	Func_432be0	game outro state machine (camera moves, frog animations, level exit)
+0x0047c7f8	data	g_47c7f8	outro animation direction table, 13 entries per frog, -1 ends
+0x0047c9d0	data	g_47c9d0	outro player-move direction list, -1 ends
+0x00478758	data	g_478758	per-frog bit index table (4-byte stride) tested against g_496d68
+0x00462380	func	Func_462380	adds front-facing Gouraud-lit triangles of a face list to the depth list
+0x00461980	func	Func_461980	adds front-facing Gouraud-lit textured quads of a face list to the depth list
+0x00461e60	func	Func_461e60	Gouraud triangles with draw-mode bits (two-sided, flat color, forced flag)
+0x00461270	func	Func_461270	Gouraud textured quads with draw-mode bits
+0x00460ce0	func	Func_460ce0	environment-mapped triangles (texture coords from normals turned by g_matrix_4ab620)
+0x004606a0	func	Func_4606a0	environment-mapped triangles with draw-mode bits
+0x00462750	func	Func_462750	untextured Gouraud quads with draw-mode bits
+0x00462e60	func	Func_462e60	adds front-facing Gouraud-lit quads (four normals) to the depth-sorted list
+0x00463340	func	Func_463340	Gouraud-lit triangles with draw-mode flags (back faces, flipped normals, unlit)
+0x00463850	func	Func_463850	adds front-facing Gouraud-lit triangles (three normals) to the depth-sorted list
+0x00463c20	func	Func_463c20	textured quads with draw-mode flags
+0x004640e0	func	Func_4640e0	adds front-facing lit textured quads; depth cue only past g_49aa60
+0x00464500	func	Func_464500	textured triangles with draw-mode flags
+0x00464ca0	func	Func_464ca0	flat-lit quads with draw-mode flags
+0x00465140	func	Func_465140	adds front-facing lit flat quads; depth cue only past g_49aa60
+0x00465540	func	Func_465540	flat-lit triangles with draw-mode flags
+0x0043a460	func	Func_43a460	clears key states and sets key-name strings for the current language
+0x0043af20	func	Func_43af20	creates the frog selection screen sprites and text objects
+0x0047e260	data	g_47e260	table of 35 key-name string pointers
+0x0047de88	data	g_key_invio_47de88	second copy of the Italian key name string
+0x0047dc70	data	g_key_intro_47dc70	second copy of the Spanish key name string
+0x0040b6d0	func	Func_40b6d0	frog landing on a map object's height grid: picks state, moves onto the cell, links the object
+0x00440320	func	Func_440320	state machine on g_48ab24 with a four-item menu on g_48ab28
+0x00444dc0	func	Func_444dc0	draws five numbered rows, their sum, then checks the next zone entry
+0x00412460	func	Func_412460	per-frame update of one player's HUD items
+0x00413270	func	Func_413270	creates sprites and polys for one player's HUD item list; returns the list
+0x00494790	data	g_494790	last timer step that played a warning sound
+0x00497d2c	data	g_497d2c	running bonus score shown on the HUD
+0x00473f00	data	g_473f00	timer digit images, indexed 0-9
+0x00473f30	data	g_473f30	bonus digit images, indexed 0-9
+0x00490370	data	g_490370	image data used for HUD digit sprites
+0x0047869c	data	g_47869c	font or sprite set passed to Func_459680 for HUD text
+0x004326d0	func	Func_4326d0	drops every player except the given one, frees their slot, passes the two remaining ids and the slot on in network mode
+0x00416120	func	Func_416120	sets up the high-score screen models and player frogs when a table was made
+0x004951cc	data	g_4951cc	value 0xff skips the high-score screen
+0x004749e0	data	g_4749e0	six model ids for high-score set pieces (other version)
+0x004749f8	data	g_4749f8	six model ids for high-score set pieces (when g_49476c is 1)
+0x00474a10	data	g_474a10	six x/z position pairs for high-score set pieces
+0x00474a40	data	g_474a40	thirty model ids for the high-score grid (when g_49476c is 1)
+0x00474ab8	data	g_474ab8	thirty model ids for the high-score grid (other version)
+0x0048acfc	data	g_48acfc	per-player frog model ids
+0x0048acc4	data	g_48acc4	frog poly piece data pointer
+0x0048acc8	data	g_48acc8	frog poly piece count
+0x00497bb0	data	g_497bb0	four per-player frog matrices
+0x00497a90	data	g_497a90	four words cleared on high-score setup
+0x0043b700	func	Func_43b700	frog selection: per-frame frog-choice state machine (slide, fade, pick)
+0x0043c260	func	Func_43c260	frog selection: per-frame screen-state machine (panel slides and fades)
+0x0043dc80	func	Func_43dc80	reports an error code by passing its message to Func_43dc70
+0x0048cde8	data	g_48cde8	frog-choice state used by Func_43b700
+0x0048cf58	data	g_48cf58	highest frog id the current row may pick
+0x00442120	func	Func_442120	per-frame update of the four-slot select screen (slot sprites, start input)
+0x00477376	data	g_477376	u16 table of base ids read by Func_444040
+0x004517b0	func	Func_4517b0	draws one animated mesh instance: sets matrices, culls it, sends each part's primitives to the renderers
+0x0049a85c	data	g_49a85c	main ordering table
+0x0049a83c	data	g_49a83c	flag set when a mesh is drawn without a bounding-box test
+0x00499e00	data	g_499e00	work matrix for one animated part
+0x004589c0	func	Func_4589c0	sets up lighting for an object and returns which light registers to restore
+0x00437260	func	Func_437260	handles one received network message (ids 0x47c-0x4aa)
+0x00496db8	data	g_496db8	per-team table indexed [team][player], 0x5c-byte rows
+0x00496fa0	data	g_496fa0	per-player value copied from the high-value table g_496f90
+0x0048ab28	data	g_48ab28	set to 2 when the session ends without game over
+0x0048cfb0	data	g_48cfb0	15-byte copy of message 0x4a1
+0x0047cef0	data	g_47cef0	gate flag for the reply to message 0x4a4 in mode 0x1a
+0x0047ceec	data	g_47ceec	flag set by message 0x4a5
+0x0048aae0	data	g_48aae0	name text for slot 0 (message 0x4aa)
+0x0048aa60	data	g_48aa60	name text for slot 1
+0x0048aaa0	data	g_48aaa0	name text for slot 2
+0x0048aa20	data	g_48aa20	name text for slot 3
+0x00455250	func	Func_455250	collision test of a point against a hit shape (box, cylinder, sphere); fills hit point and normals
+0x00499df8	data	g_499df8	cached second matrix of the last hit shape transformed
+0x00415470	func	Func_415470	script command: sets an axis speed (negated for axes above 3) from a register or an immediate
+0x00416f40	func	Func_416f40	inserts a level score into the per-level top-3 table
+0x00417f70	func	Func_417f70	builds one player's polygon group for a map cell (prim buffers, per-type lists)
+0x0041a370	func	Func_41a370	per-frame camera update: offset blend, follow, quarter-turn rotation, shake
+0x00433790	func	Func_433790	sets up the multiplayer game-over screen: tallies wins into player records, places score texts and digits
+0x004349d0	func	Func_4349d0	clears flag 0x800 on each player; on a button press calls Func_434ad0 and sets mode 0x1d
+0x004188f0	func	Func_4188f0	draws one player's grid: unlinks expired slot links, then passes the polygon lists to Func_419400 and Func_418e90
+0x00427fe0	func	Func_00427fe0	toggles an entity's active flags; on activation stores its position and resets its model parts' flags and color
+0x00448100	func	Func_448100	fatal exit: shuts systems down once, shows the formatted message for code 1, then exits
+0x0048855c	data	g_48855c	set once the fatal exit has started
+0x00417220	func	Func_417220	moves a frog over the 10x3 letter grid of the name-entry screen and spins in the chosen letter
+0x00497b00	data	g_497b00	thirty matrix pointers, one per cell of the name-entry letter grid
+0x00497c30	data	g_497c30	letter objects of the name-entry screen, 3 per player
+0x00477310	data	g_477310	effect data passed to Func_4540a0 when a frog lands on a letter
+0x0044f8a0	func	Func_44f8a0	projects a bounding box's corners and tests them against the screen, returning visibility and depth
+0x00453060	func	Func_453060	refreshes part transforms when an animation's key frame changes
+0x00445f10	func	Func_445f10	places three menu text items and two quads behind them
+0x00448dd0	func	Func_448dd0	lights one normal with depth cueing into the color FIFO (NCDS)
+0x004490c0	func	Func_4490c0	lights three normals with depth cueing (NCDT)
+0x00449960	func	Func_449960	lights one normal into the color FIFO (NCS)
+0x00449ba0	func	Func_449ba0	lights three normals (NCT)
+0x00407340	func	Func_407340	counts down an object's jump timer and settles it on its link target or the ground
+0x004241c0	func	Func_4241c0	steps a MOVER to the next grid cell or hop and sets up its movement
+0x00475910	data	g_475910	likely the flag of the dropped command-line parser (config/dropped.tsv); nothing in v3.0e uses it
+0x00487a18	data	g_487a18	arctangents of 0 to 1, 1,025 numbers up to 0x488219; only the dropped function uses it
+0x00488fa0	data	g_488fa0	next-axis table {1,2,0} of the dropped matrix-to-quaternion (press build); nothing in v3.0e uses it
+0x00488520	data	g_488520	four colors (0x80 each) with 0x24, 0x2c, 0x34, 0x3c; nothing in v3.0e uses them. Press has them at 0x46dd48, not with the tables before them
+0x00488530	data	g_488530	16 zero bytes; nothing in v3.0e uses them. Press has them at 0x46dd58, behind its copy of 0x488520

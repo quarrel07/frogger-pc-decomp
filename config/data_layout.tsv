@@ -1,0 +1,83 @@
+start	end	section	kind	owner
+46bef0	46d278	.text	dinput	DINPUT.LIB data formats (keyboard, mouse, joystick)
+46e000	46e5a0	.rdata	const	game: a table of hex digits, then the DirectX GUIDs and the game's own
+46e5a0	46e7e0	.rdata	library	UUID.LIB(cguid_i.obj)
+46e7e0	46ea30	.rdata	const	library code (two unused GUIDs, then the table 0x45d430 uses)
+46ea30	46ee5b	.rdata	library	LIBC.LIB
+46f000	46f030	.data	library	LIBC.LIB .CRT$ tables
+46f030	46f050	.data	vars	game
+46f050	46f0a8	.data	literals	game
+46f0a8	46f2c4	.data	vars	game
+46f2c4	46f2d8	.data	literals	game
+46f2d8	46f880	.data	vars	game
+46f880	46f88d	.data	literals	game
+46f890	471b28	.data	vars	game
+471b28	472b4c	.data	vars	game
+472b4c	472b7c	.data	literals	game
+472b80	472ca0	.data	vars	game
+472ca0	472ca9	.data	literals	game
+472cac	474734	.data	vars	game
+474734	4747bc	.data	literals	game
+4747c0	474b30	.data	vars	game
+474b30	474b3e	.data	literals	game
+474b40	474ce0	.data	vars	game
+474ce0	474d35	.data	literals	game
+474d38	474de4	.data	vars	game
+474de4	474df4	.data	literals	game
+474df8	474e0c	.data	vars	game
+474e0c	474e18	.data	literals	game
+474e18	4750dc	.data	vars	game
+4750dc	475135	.data	literals	game
+475138	475728	.data	vars	game
+475728	475948	.data	vars	game
+475948	475a18	.data	literals	game
+475a18	4772f0	.data	vars	game
+4772f0	47730c	.data	literals	game
+477310	4782e0	.data	vars	game
+4782e0	478336	.data	literals	game
+478338	47854c	.data	vars	game
+47854c	478818	.data	vars	game
+478818	478852	.data	literals	game
+478858	47cf04	.data	vars	game
+47cf04	47d059	.data	literals	game
+47d05c	47f4e4	.data	vars	game
+47f4e4	47f5ad	.data	literals	game
+47f5b0	47f624	.data	vars	game
+47f624	4813fb	.data	literals	game
+481400	481454	.data	vars	game
+481454	481472	.data	literals	game
+481478	484278	.data	vars	game
+484278	485914	.data	vars	game
+485914	485967	.data	literals	game
+485968	485974	.data	vars	cd audio
+485974	485a13	.data	literals	cd audio
+485a18	488560	.data	vars	library
+488560	48871c	.data	literals	library
+48871c	488964	.data	vars	library
+488964	48896c	.data	literals	library
+48896c	488970	.data	vars	library
+488970	488976	.data	literals	library
+488978	48898c	.data	vars	library
+48898c	4889e8	.data	literals	library
+4889e8	488ad0	.data	vars	library
+488ad0	488c19	.data	literals	library
+488c20	488c38	.data	vars	library
+488c38	488c65	.data	literals	library
+488c68	488cbc	.data	vars	library
+488cbc	488cc4	.data	literals	library
+488cc4	488cd8	.data	vars	library
+488cd8	488f37	.data	literals	library
+488f38	488f78	.data	vars	library
+488f78	488f8d	.data	literals	library
+488f90	488f94	.data	vars	library
+488f94	488f9e	.data	literals	library
+488fa0	488fbc	.data	vars	library
+488fbc	489029	.data	literals	library
+48902c	48a5c0	.data	library	LIBC.LIB
+48a5c0	48a5cc	.bss	bss	game
+48a5d0	48a6fc	.bss	bss	library
+48a6fc	48a838	.bss	library	LIBC.LIB
+48a838	4991c0	.bss	common	game
+4991c0	4991f4	.bss	common	cd audio
+4991f4	4ab730	.bss	common	library
+4ab730	4ac864	.bss	library	LIBC.LIB COMMON

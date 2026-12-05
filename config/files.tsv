@@ -1,0 +1,81 @@
+start	evidence	data_order_agrees	our_files
+00401000	start of .text		u401000.c
+00404930	order		u404930.c
+0040ab30	order		u40ab30.c
+0040cbc0	two 1-byte functions moved		u40cbc0.c
+0040d150	order		u40d150.c
+0040e590	order		u40e590.c
+0040e870	order	yes	u40e870.c
+00411950	order	yes	u411950.c
+00412040	order	yes	u412040.c
+00414860	order		u414860.c
+004160d0	order		u4160d0.c
+00417a80	order	yes	u417a80.c
+0041a090	order		u41a090.c
+0041b020	order		u41b020.c
+0041cc70	order		u41cc70.c
+0041d480	order		u41d480.c
+0041db20	order		u41db20.c
+0041f490	order	yes	u41f490.c
+004219d0	order		u4219d0.c
+004231e0	order	yes	u4231e0.c
+00423d30	order		u423d30.c
+00424fd0	order		u424fd0.c
+00427b20	order	yes	u427b20.c
+00427c40	order		u427c40.c
+00427cd0	order		u427cd0.c
+00428950	order	yes	u428950.c
+004290e0	order	yes	u4290e0.c
+00429630	order		u429630.c
+0042a330	order	yes	u42a330.c
+0042c050	order	yes	u42c050.c
+0042eea0	order		u42eea0.c
+0042f060	order	yes	u42f060.c
+004300a0	order		u4300a0.c
+00430170	order	yes	u430170.c
+004357f0	order		u4357f0.c
+00436890	two 1-byte functions moved		u436890.c
+004368b0	two 1-byte functions moved		u4368b0.c
+00436920	order		u436920.c
+00437120	order		u437120.c
+00437210	order	yes	u437210.c
+0043a3a0	order	yes	u43a3a0.c
+0043cd10	order	yes	u43cd10.c
+0043ce10	order		u43ce10.c
+0043d080	order		u43d080.c
+0043d6a0	order	yes	u43d6a0.c
+0043e580	order	yes	u43e580.c
+0043e5c0	order		u43e5c0.c
+0043f070	order		u43f070.c
+0043fbc0	order	yes	u43fbc0.c
+00446540	after the import stubs, other compiler flags		u446540.c
+00446b80	order	yes	u446b80.c
+00446ee0	order	yes	u446ee0.c
+00447e90	order		u447e90.c
+004485c0	order	yes	u4485c0.c
+0044baa0	order		u44baa0.c
+0044bdc0	order	yes	u44bdc0.c
+0044cdf0	order	yes	u44cdf0.c
+0044d580	order		u44d580.c
+0044ec30	order		u44ec30.c
+0044fb80	order		u44fb80.c
+0044fd00	order	yes	u44fd00.c
+00451470	order		u451470.c
+00451580	order		u451580.c
+00453f50	order	yes	u453f50.c
+00455250	order		u455250.c
+00457200	order	yes	u457200.c
+00457be0	order		u457be0.c
+004581e0	order		u4581e0.c
+004584a0	order		u4584a0.c
+00458830	order		u458830.c
+00458e40	order		u458e40.c
+00459660	order	yes	u459660.c
+0045a870	0x488f90 is between u459660.c's texts, and of the four borders that fit (0x45a560, 0x45a730, 0x45a7e0 and this one) the press build of July 21, 1997 leaves only this one (it has 0x45a7e0's and 0x45a8c0's partners in different places). The build of September 3, 1997 has this function's counterpart right in front of 0x45a8c0's: together very strong support, not proof		u45a870.c
+0045af60	order		u45af60.c
+0045b0d0	order		u45b0d0.c
+0045b830	order		u45b830.c
+0045b870	order		u45b870.c
+0045d3f0	order		u45d3f0.c
+0045d610	order		u45d610.c
+00465cd0	order		u465cd0.c

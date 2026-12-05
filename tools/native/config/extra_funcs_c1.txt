@@ -1,0 +1,7 @@
+41a2cd  # startup routine in the _initterm table at 0x45b000
+41a487  # exit-time routine (same table)
+41aa6f  # exit-time routine (same table)
+444c6d  # pointer at 444cb7 (not disassembled)
+444c76  # pointer at 444cd3 (not disassembled)
+44ffc5  # pointer at 44fc2b (not disassembled)
+451263  # pointer at 40552c (not disassembled)

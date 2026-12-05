@@ -1,0 +1,2 @@
+# Check out every file exactly as committed, on Windows too: some tools read sources and tables byte for byte.
+* -text

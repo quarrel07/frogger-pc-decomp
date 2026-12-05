@@ -1,0 +1,3 @@
+address	name	owner	build	addresses	confidence	why
+487a18	g_487a18	00446ee0	press of July 21, 1997	0x0046ff50 0x00438010	likely	press has the same bytes at 0x0046ff50, and only 0x00438010 uses them there. That function is between the partners of 0x446f00 (0x00437ff0) and 0x446f20 (0x004380b0)
+488fa0	g_488fa0	0045b0d0	press of July 21, 1997	0x00470c0c 0x00441af0 0x00470c14 0x004420b0	likely	press has the same 16 bytes at 0x00470c0c (this table and the next one). Only 0x00441af0 uses the first one, between the partners of 0x45b1d0 (0x00441a50) and 0x45b270, and only 0x004420b0 (the partner of 0x45b6d0) uses the second one (0x00470c14)

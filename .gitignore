@@ -1,0 +1,14 @@
+# Game files from the original disc. Never commit them.
+/game/
+
+# Your own Visual C++ 4.2. It is Microsoft's: never commit it.
+/reference/msvc42
+# MSVCRT40.DLL from the Visual C++ 4.2 disc, for build.py --tools microsoft. Microsoft's too.
+/reference/msvc42_redist
+
+# Build output, scratch extractions, logs
+/build/
+/out/
+*.pyc
+__pycache__/
+.DS_Store
