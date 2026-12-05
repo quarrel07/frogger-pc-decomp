@@ -8,7 +8,7 @@ and the exe's own .reloc table lists every absolute address. For each one it tak
 to at that exact place and resolves it like the linker:
 - a symbol the same object defines: the function at that place in the object, and the address its
   /* FUNCTION */ marker gives (code with no marker is a problem, not a guess);
-- an external function: its exact decorated name (_f, _f@8, @f@8) in the objects built from src/game, with one
+- an external function: its exact decorated name (_f, _f@8, @f@8) in the objects built from FROGGER, with one
   definition only; else the member of LIBC.LIB that defines that exact name, whose code must be the exe's code
   at the target (address fields masked); else an import stub;
 - an import: the slot (or the stub's slot) in the exe's import table must be for that name. An import by number
@@ -162,7 +162,7 @@ class Proof:
         self.libdata, self.textdata = libdata.of(self.exe), textdata.of(self.exe)
         self.data_defs = collections.defaultdict(list)           # data that our objects define
         self.bases = collections.defaultdict(lambda: collections.defaultdict(list))   # data symbol -> address -> places
-        for src in sorted(glob.glob(os.path.join(ROOT, 'src/game/*.c'))):
+        for src in sorted(glob.glob(os.path.join(ROOT, 'FROGGER/*.c'))):
             unit = os.path.basename(src)[:-2]
             o = Obj(match.read_obj(os.path.join(objdir, unit + '.obj')), unit)
             if not o.ok:

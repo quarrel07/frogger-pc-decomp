@@ -16,7 +16,7 @@ REAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(REAL, 'out/check_test')
 shutil.rmtree(R, ignore_errors=True)
 os.makedirs(R + '/build')
-for d in ('src', 'include', 'config', 'tools'):
+for d in ('FROGGER', 'MRGLD16R', 'MRD3D', 'config', 'tools'):
     shutil.copytree(os.path.join(REAL, d), os.path.join(R, d), ignore=shutil.ignore_patterns('__pycache__'))
 for d in ('reference', 'game', 'build/native'):      # (build/native: only when the native tools are there)
     if os.path.exists(os.path.join(REAL, d)):
@@ -80,7 +80,7 @@ def fault(what, addr, edits, want, code=None, proof=None, full=False, differs=Fa
     saved = {}
     try:
         for f, change in edits:
-            p = 'src/game/' + f
+            p = 'FROGGER/' + f
             t = open(p).read()
             saved.setdefault(p, t)
             n = change(t)
@@ -130,7 +130,7 @@ def fault(what, addr, edits, want, code=None, proof=None, full=False, differs=Fa
 def home(addr):
     """the source file that holds a function now (files are cut and joined, so no test names one)"""
     mark = f'FUNCTION 0X{addr:08X}'
-    found_in = [x for x in sorted(os.listdir('src/game')) if x.endswith('.c') and mark in open('src/game/' + x).read().upper()]
+    found_in = [x for x in sorted(os.listdir('FROGGER')) if x.endswith('.c') and mark in open('FROGGER/' + x).read().upper()]
     if len(found_in) != 1:
         raise SystemExit(f'{addr:#x} is marked in {found_in}')
     return found_in[0]
@@ -185,15 +185,15 @@ fault('a second definition in another file', None, [(CD, lambda t: t + '\nvoid F
 fault('the same marker twice in a file', 0x446560, [(CD, edit(0x446580, 'FUNCTION 0x00446580', 'FUNCTION 0x00446560'))],
       '0x00446560 is marked in', 12)
 fault('the same marker in two files', None, [(CD, lambda t: t + '\n/* FUNCTION 0x0040d3c0 */\nvoid Planted(void)\n{\n}\n')],
-      f'0x0040d3c0 is marked in src/game/{A} and in src/game/{CD}', 12, full=True)
+      f'0x0040d3c0 is marked in FROGGER/{A} and in FROGGER/{CD}', 12, full=True)
 fault('a marker the pattern cannot read (an empty line)', None, [(CD, edit(0, 'FUNCTION 0x00446540 */\n', 'FUNCTION 0x00446540 */\n\n\n#define PLANTED 1\n'))],
       'MARKER', 11)
 fault('a marker the pattern cannot read (7 digits)', None, [(CD, edit(0, 'FUNCTION 0x00446540 */', 'FUNCTION 0x0446540 */'))], 'MARKER', 11)
 fault('a marker the pattern cannot read (spelling)', None, [(CD, edit(0, 'FUNCTION 0x00446540 */', 'Function: 0x00446540 */'))], 'MARKER', 11)
 fault('a marker for an address that is not a function', None, [(CD, edit(0, 'FUNCTION 0x00446540', 'FUNCTION 0x00446544'))],
-      f'0x00446544 Func_446540 (src/game/{CD}): no game function starts there', 13)
+      f'0x00446544 Func_446540 (FROGGER/{CD}): no game function starts there', 13)
 fault('a marker for an import stub', None, [(CD, edit(0, 'FUNCTION 0x00446540', 'FUNCTION 0x00446490'))],
-      f'0x00446490 Func_446540 (src/game/{CD}): no game function starts there', 13)
+      f'0x00446490 Func_446540 (FROGGER/{CD}): no game function starts there', 13)
 fault('a game function with no marker', None, [(CD, edit(0, '/* FUNCTION 0x00446540 */\n', ''))],
       '0x00446540: a game function with no FUNCTION marker', 14, full=True)
 fault('a marker on a declaration only', 0x446540, [(CD, edit(0x446540, 'void Func_446540(u32 wp)\n{\n    PostMessageA(g_4991c8, 0x400, wp, 0);\n}', 'void Func_446540(u32 wp);'))],
@@ -209,7 +209,7 @@ fault('a function with one more byte (int3, like the filler)', 0x444d60,
 # a file without /Gy has the compiler's own filler, as the original has behind 0x4485c0 and not behind 0x448100
 ENDS = {a: n for a, n in ((0x448580, 11), (0x448100, 1)) if a in MATCHED}     # outside that object: filler bytes that differ
 USED = sorted({home(a) for a in (0x4485c0, 0x44b660, *ENDS)})
-r = subprocess.run([sys.executable, 'tools/check.py', '--no-proof', *('src/game/' + x for x in USED)],
+r = subprocess.run([sys.executable, 'tools/check.py', '--no-proof', *('FROGGER/' + x for x in USED)],
                    capture_output=True, text=True, env=dict(os.environ, CL_FLAGS='/Ox /G5'))
 s = states(r.stdout)
 say(ENDS and s.get(0x4485c0) == s.get(0x44b660) == 'MATCH' and all(s.get(a) == f'DIFF {n} bytes' for a, n in ENDS.items()),
@@ -220,7 +220,7 @@ for u in USED:
     shutil.copy(f'objects/{u[:-2]}.obj.gz', f'build/check/{u[:-2]}.obj.gz')
 
 # an import by number is named by the DLL's export table: the right name is accepted, the wrong one is not
-p = 'src/game/' + home(0x41b570)
+p = 'FROGGER/' + home(0x41b570)
 t = open(p).read()
 before_fix = [x for x in found(run('check.py', '--no-proof', p).stdout) if 'import DirectPlayLobbyCreateA' in x]
 open(p, 'w').write(t.replace('DirectPlayCreate(', 'DirectPlayLobbyCreateA('))
@@ -293,7 +293,7 @@ def other_file(text):
 
 
 # the source can have the name already: then there is nothing to rename first
-NAMED = [] if re.search(r'\bGUID_NULL\b', open('src/game/' + G).read()) else [(G, guid('GUID_NULL'))]
+NAMED = [] if re.search(r'\bGUID_NULL\b', open('FROGGER/' + G).read()) else [(G, guid('GUID_NULL'))]
 GUID_DEF = 'typedef struct { unsigned long a; unsigned short b, c; unsigned char d[8]; } PLANTED_GUID;\n'
 fault('library data: another name of the library at the right address', 0x41c150, [(G, guid('IID_IUnknown'))],
       'the library data is not proven: UUID.LIB(unknwn_i.obj)', 20, proof='the library data is not proven: UUID.LIB(unknwn_i.obj)')
@@ -320,7 +320,7 @@ fault('library data: the same, and a full check.py run fails on it', None,
       [*NAMED, other_file(GUID_DEF + 'PLANTED_GUID GUID_NULL;')], f'but {CD[:-2]} defines it too', full=True)
 
 # the right name is accepted, and an address in a list of names changes nothing: it is refused
-gp, sp = 'src/game/' + G, 'config/symbols.tsv'
+gp, sp = 'FROGGER/' + G, 'config/symbols.tsv'
 gt, st = open(gp).read(), open(sp).read()
 open(gp, 'w').write(guid('GUID_NULL')(gt))
 right = run('check.py', '--no-proof', gp)
@@ -526,7 +526,7 @@ fault('a table in .text: a variable of ours has its name (another file, seen by 
       [(CD, lambda t: t + '\nunsigned char g_46cef0[24];\n')], None, proof='the linker would not find _g_46cef0')
 
 # no list can switch it on: a name with the right address in config/symbols.tsv only
-dp, sp = 'src/game/' + D, 'config/symbols.tsv'
+dp, sp = 'FROGGER/' + D, 'config/symbols.tsv'
 dt, st = open(dp).read(), open(sp).read()
 open(dp, 'w').write(dt.replace('g_46cef0', 'c_dfDIKeyboard'))
 open(sp, 'w').write(st.rstrip('\n') + '\n0x0046cef0\tdata\tc_dfDIKeyboard\tplanted\n')
@@ -667,7 +667,7 @@ for kind, what, why in rows:
 say(len(rows) == 57 and test.returncode == 0, 'a table in .text: every fault in memory was planted', f'{len(rows)} results; {test.stderr[-600:]}')
 
 # a missing input: one clear message and status 2, never a traceback. The folder 'bare' has no links to start with
-for d in ('src', 'include', 'config', 'tools'):
+for d in ('FROGGER', 'MRGLD16R', 'MRD3D', 'config', 'tools'):
     shutil.copytree(d, 'bare/' + d, ignore=shutil.ignore_patterns('__pycache__'))
 for d in ('reference', 'game'):
     os.makedirs('bare/' + d)
@@ -686,7 +686,7 @@ def bare(what, want, *args, env=None):
 
 
 bare('no disc, no VC 4.2, no native tools and no MSVCRT40.DLL', [NO_DISC, NO_VC, *TOOLS, NO_DLL], 'check.py')
-bare('the same, for one file', [NO_DISC, NO_VC, *TOOLS, NO_DLL], 'check.py', '--no-proof', 'bare/src/game/u401000.c')
+bare('the same, for one file', [NO_DISC, NO_VC, *TOOLS, NO_DLL], 'check.py', '--no-proof', 'bare/FROGGER/u401000.c')
 bare('the same, with VC=vcnative', [NO_DISC, NO_VC, NO_CL], 'check.py', env={'VC': 'vcnative'})
 bare('objects_check.py without the disc', [NO_DISC], 'objects_check.py')
 os.symlink(os.path.realpath('reference/msvc42'), 'bare/reference/msvc42')
@@ -710,12 +710,12 @@ r = subprocess.run(ask, capture_output=True, text=True, env=dict(bare_env, VC='n
 say('tools/nothing.sh: not there' in r.stdout, 'VC names a script that is not there', r.stdout.strip() + r.stderr[-200:])
 
 # a file that doesn't compile, with every file checked: the proof can't run, and that's said
-with open('src/game/u401000.c') as f:
+with open('FROGGER/u401000.c') as f:
     text = f.read()
-with open('src/game/u401000.c', 'w') as f:
+with open('FROGGER/u401000.c', 'w') as f:
     f.write(text + '\nthis is not C;\n')
 r = run('check.py')
-with open('src/game/u401000.c', 'w') as f:
+with open('FROGGER/u401000.c', 'w') as f:
     f.write(text)
 new = [x for x in found(r.stdout) if x not in OLD]
 say(r.returncode == 10 and 'Traceback' not in r.stderr and any('PROBLEM PROOF: callproof.py did not run' in x for x in new),

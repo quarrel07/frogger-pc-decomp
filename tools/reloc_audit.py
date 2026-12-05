@@ -47,7 +47,7 @@ def main():
     print(f'.reloc: {len(places)} addresses, {len(table)} different, {len(other)} entries of another type')
     n_match = n_field = n_bytes = rel32 = bad = 0
     differing = []
-    for src in sorted(glob.glob(os.path.join(ROOT, 'src/game/*.c'))):
+    for src in sorted(glob.glob(os.path.join(ROOT, 'FROGGER/*.c'))):
         coff = match.Coff(os.path.join(ROOT, 'build/check', os.path.basename(src)[:-2] + '.obj'))
         for m in check.ANNOT.finditer(open(src).read()):
             addr, name = int(m.group(1), 16), m.group(3)

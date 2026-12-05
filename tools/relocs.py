@@ -1,7 +1,7 @@
 """Checks what a compiled function's relocated fields point at, against FROGGER.EXE.
 
 The byte comparison masks the four bytes of every address the linker fills in; this checks each of them:
-- a function must have a name the linker would find: the name of a function marked in src/game (and then that
+- a function must have a name the linker would find: the name of a function marked in FROGGER (and then that
   address), a C runtime function found by tools/libmatch.py under its exact name (_exit and __exit are two
   functions), or the import a `jmp [import]` stub goes to. A name that ends in an address proves nothing;
 - a Win32 import (__imp__PostMessageA@16) must be that import. An import by number is named by the export table
@@ -128,12 +128,12 @@ _names = None
 
 
 def names():
-    """(game functions {C name: address} from the FUNCTION markers in src/game, data {C name: address} from
+    """(game functions {C name: address} from the FUNCTION markers in FROGGER, data {C name: address} from
     config/symbols.tsv, C runtime functions {exact object name: {addresses}})"""
     global _names
     if _names is None:
         game, data, lib = {}, {}, {}
-        for src in glob.glob(os.path.join(ROOT, 'src/game/*.c')):
+        for src in glob.glob(os.path.join(ROOT, 'FROGGER/*.c')):
             for m in MARKER.finditer(open(src).read()):
                 game.setdefault(m.group(3), int(m.group(1), 16))
         for line in open(os.path.join(ROOT, 'config/symbols.tsv')).read().splitlines()[1:]:
@@ -145,7 +145,7 @@ def names():
             if int(w[0], 16) >= LIB_START:
                 lib.setdefault(w[1], set()).add(int(w[0], 16))
         if not (game and data and lib):
-            raise SystemExit('relocs.py: no names read (src/game, config/symbols.tsv or config/lib_LIBC.tsv is empty)')
+            raise SystemExit('relocs.py: no names read (FROGGER, config/symbols.tsv or config/lib_LIBC.tsv is empty)')
         _names = game, data, lib
     return _names
 

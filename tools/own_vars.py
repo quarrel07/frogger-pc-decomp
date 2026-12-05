@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find which source file owns each of the game's variables, and write config/vars.tsv (layout facts only, no values).
 
-Usage: own_vars.py [--src src/game] [--out config/vars.tsv] [--fault]
+Usage: own_vars.py [--src FROGGER] [--out config/vars.tsv] [--fault]
 It reads the user's exe (which code uses which address, from .reloc), config/data_layout.tsv and config/files.tsv.
 The rules, each measured with VC 4.2 and LINK 4.20:
 - .data and .bss follow the order of the files. In an object: the literals of initializers, the variables in the order
@@ -618,7 +618,7 @@ def range_faults(d):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('exe', nargs='?', default=os.path.join(ROOT, 'game/disc/FROGGER/FROGGER.EXE'))
-    ap.add_argument('--src', default=os.path.join(ROOT, 'src/game'), help='the C files whose names are used')
+    ap.add_argument('--src', default=os.path.join(ROOT, 'FROGGER'), help='the C files whose names are used')
     ap.add_argument('--out', default=os.path.join(ROOT, 'config/vars.tsv'))
     ap.add_argument('--fault', action='store_true')
     a = ap.parse_args()

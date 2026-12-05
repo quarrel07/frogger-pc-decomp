@@ -1190,8 +1190,12 @@ WFN(f_tempnam, "_tempnam", 0) {
     int i = env_find("TMP", 3);
     std::string dir = i >= 0 ? S(g_env[i]) + 4 : a[0] ? S(a[0]) : ".";
     if (dir.back() != '\\' && dir.back() != '/') dir += '\\';
+    // NATIVECC_TEMPNAM_PLAIN: names as Microsoft's runtime gives them (prefix, then 2, 3, ...), for a folder
+    // only this build uses; otherwise the process id goes in too, so builds that share a folder never collide
+    static bool plain = getenv("NATIVECC_TEMPNAM_PLAIN") != nullptr;
+    if (plain && !n) n = 1;
     for (;;) {
-        std::string name = dir + (a[1] ? S(a[1]) : "") + std::to_string(getpid()) + std::to_string(++n);
+        std::string name = dir + (a[1] ? S(a[1]) : "") + (plain ? "" : std::to_string(getpid())) + std::to_string(++n);
         if (access(host_path(name.c_str()).c_str(), F_OK) != 0) return arena_str(name);
     }
 }

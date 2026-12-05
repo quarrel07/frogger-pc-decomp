@@ -278,7 +278,7 @@ refused('PLANTED: the link line differs from A\'s', 'the same link.rsp', lambda:
 
 print('-- A with and without the stand-in files, and stand-ins that get into A')
 tree = os.path.join(OUT, 'tree')
-for d in ('src', 'include', 'config', 'tools'):
+for d in ('FROGGER', 'MRGLD16R', 'MRD3D', 'config', 'tools'):
     shutil.copytree(os.path.join(ROOT, d), os.path.join(tree, d), ignore=shutil.ignore_patterns('linker_standins*', '__pycache__'))
 os.mkdir(os.path.join(tree, 'build'))
 for d in ('game', 'reference', 'build/native'):      # (build/native: only when the native tools are there)

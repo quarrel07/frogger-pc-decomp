@@ -38,9 +38,9 @@ def main():
         return 2
     exe, starts = relocs.Exe(relocs.EXE), extents.load()
     bad, faults, missed, n, stop = [], 0, [], 0, []
-    for src in sorted(glob.glob('src/game/*.c')):
+    for src in sorted(glob.glob('FROGGER/*.c')):
         obj = f'build/exe/obj/{os.path.basename(src)[:-2]}.obj'
-        newest = max(os.path.getmtime(p) for p in (src, 'include/frogger.h'))
+        newest = max(os.path.getmtime(p) for p in (src, 'FROGGER/frogger.h'))
         if not os.path.exists(obj) or os.path.getmtime(obj) < newest:
             stop.append(f'{obj}: {"missing" if not os.path.exists(obj) else "older than its source"}')
             continue

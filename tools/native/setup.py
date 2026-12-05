@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Make native arm64 builds of your own Visual C++ 4.2's CL, C1, C2, LINK and CVTRES, for tools/vcnative.sh and linknative.sh.
+"""Make native arm64 builds of your own Visual C++ 4.2's CL, C1, C2, LINK, CVTRES and CVPACK, for tools/vcnative.sh and
+linknative.sh (LINK /DEBUG starts CVPACK).
 
 Usage: setup.py [new folder]        (default: build/native)
+       setup.py --add PROGRAM [folder]   add one program (e.g. cvpack) to a build made before it was in the list
 Needs: an arm64 Mac with Apple's command line tools (clang++), Python 3.9 or later, CMake 3.20 or later, Ninja, and
 Ghidra 12.1.4 with the Java it needs. It finds cmake, ninja, clang++ and java in PATH, and Ghidra in GHIDRA_INSTALL_DIR
 (the folder that has support/analyzeHeadless), or analyzeHeadless in PATH. No other Python packages.
@@ -28,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 ROOT = os.path.dirname(TOOLS)
 BIN = os.path.join(ROOT, 'reference/msvc42/MSDEV/BIN')
-PROGRAMS = ['cl', 'cvtres', 'c1', 'link', 'c2']
+PROGRAMS = ['cl', 'cvtres', 'c1', 'link', 'c2', 'cvpack']
 MAX_PASSES = 6
 
 
@@ -94,11 +96,11 @@ def find_tools():
     return headless
 
 
-def check_programs():
+def check_programs(programs=PROGRAMS):
     sys.path.insert(0, TOOLS)
     import build
     bad = []
-    for m in PROGRAMS:
+    for m in programs:
         name = f'reference/msvc42/MSDEV/BIN/{m.upper()}.EXE'
         path = os.path.join(ROOT, name)
         if not os.path.exists(path):
@@ -168,8 +170,42 @@ def translate(m, headless, dest):
         fail(f'{m.upper()} has {len(problems)} instructions that recomp.py does not know. See {gen}/problems.txt')
 
 
+def compile_all(dest, n):
+    cmake = os.path.join(dest, 'cmake')
+    run('CMake', ['cmake', '-G', 'Ninja', '-S', HERE, '-B', cmake, '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_CXX_COMPILER=clang++',
+                  f'-DGEN={dest}/gen', f'-DVC_BIN={BIN}'], os.path.join(dest, f'cmake{n}.log'))
+    run('Compile the programs', ['nice', '-n', '10', 'ninja', '-C', cmake, '-j3'], os.path.join(dest, f'ninja{n}.log'))
+    return os.path.join(cmake, 'bin')
+
+
+def add(m, dest):
+    """Translate one more program into an existing build, compile again, and replace bin/ (every program in it is linked
+    again with the same stand-ins)"""
+    if m not in PROGRAMS:
+        fail(f'{m} is not one of {", ".join(PROGRAMS)}')
+    if not os.path.isdir(os.path.join(dest, 'bin')):
+        fail(f'{dest} has no bin/: make a whole build first')
+    if os.path.lexists(os.path.join(dest, 'analysis', m)):
+        fail(f'{dest} already has {m}. Move {dest}/analysis/{m} and gen/recomp/gen_{m} away first to make it again')
+    headless = find_tools()
+    check_programs([m])
+    sys.path.insert(0, HERE)
+    start = time.time()
+    translate(m, headless, dest)
+    built = compile_all(dest, '_' + m)
+    new = os.path.join(dest, 'bin.new')
+    shutil.copytree(built, new)
+    old = os.path.join(dest, 'bin.old')
+    os.rename(os.path.join(dest, 'bin'), old)
+    os.rename(new, os.path.join(dest, 'bin'))
+    shutil.rmtree(old)
+    print(f'{time.strftime("%I:%M:%S %p")}  Done in {time.time() - start:.0f} s: {dest}/bin/{m}')
+
+
 def main():
     args = sys.argv[1:]
+    if args[:1] == ['--add'] and len(args) in (2, 3):
+        return add(args[1], os.path.abspath(args[2] if len(args) == 3 else os.path.join(ROOT, 'build/native')))
     if len(args) > 1 or args and args[0].startswith('-'):
         sys.exit(__doc__)
     dest = os.path.abspath(args[0] if args else os.path.join(ROOT, 'build/native'))
@@ -186,11 +222,7 @@ def main():
         os.makedirs(os.path.join(dest, 'ghidra', k))
     for m in PROGRAMS:
         translate(m, headless, dest)
-    cmake = os.path.join(dest, 'cmake')
-    run('CMake', ['cmake', '-G', 'Ninja', '-S', HERE, '-B', cmake, '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_CXX_COMPILER=clang++',
-                  f'-DGEN={dest}/gen', f'-DVC_BIN={BIN}'], os.path.join(dest, 'cmake.log'))
-    run('Compile the 5 programs', ['nice', '-n', '10', 'ninja', '-C', cmake, '-j3'], os.path.join(dest, 'ninja.log'))
-    os.rename(os.path.join(cmake, 'bin'), os.path.join(dest, 'bin'))
+    os.rename(compile_all(dest, ''), os.path.join(dest, 'bin'))
     print(f'{time.strftime("%I:%M:%S %p")}  Done in {time.time() - start:.0f} s: {dest}/bin')
 
 

@@ -54,12 +54,16 @@ double fpu_pop() {
 // ---- Paths ----
 std::string host_path(const char* w) {
     std::string s = w ? w : "";
+    std::string root;
     if (s.size() >= 2 && s[1] == ':') {
-        if ((s[0] | 0x20) != 'z') rt_log("[nativecc] path on drive %c: %s", s[0], w);
+        // NATIVECC_DRIVE_C: a host folder that stands for drive C: (paths a build must record as they were)
+        const char* c = (s[0] | 0x20) == 'c' ? getenv("NATIVECC_DRIVE_C") : nullptr;
+        if (c) root = c;
+        else if ((s[0] | 0x20) != 'z') rt_log("[nativecc] path on drive %c: %s", s[0], w);
         s = s.substr(2);
     }
     for (char& c : s) if (c == '\\') c = '/';
-    return s;
+    return root + s;
 }
 std::string win_path(const std::string& h) {
     std::string s = h;
@@ -78,6 +82,12 @@ int fd_new(int host, bool text, bool append) {
 }
 int fd_host(int fd) { return fd >= 0 && fd < (int)g_fds.size() && g_fds[fd].open ? g_fds[fd].host : -1; }
 bool fd_text(int fd) { return fd_host(fd) >= 0 && g_fds[fd].text; }
+bool fd_set_text(int fd, bool text) {  // _setmode: gives the old mode
+    if (fd_host(fd) < 0) return false;
+    bool was = g_fds[fd].text;
+    g_fds[fd].text = text;
+    return was;
+}
 void fd_close(int fd) {
     if (fd_host(fd) < 0) return;
     if (fd > 2) close(g_fds[fd].host);

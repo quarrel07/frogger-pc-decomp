@@ -4,7 +4,7 @@
 The objects are near copies of each other, so one archive of all of them is far smaller than
 compressing each alone (check.py already does that for every new object). check.py also calls
 auto() at its end: once at least 500 objects are over an hour old, it packs those. The objects
-of src/game itself stay, and so does everything newer.
+of FROGGER itself stay, and so does everything newer.
 
 Usage:
   pack_check.py pack             pack every object in build/check into build/check_packs/
@@ -74,7 +74,7 @@ def auto():
             except BlockingIOError:   # another check.py is at it
                 return
             try:
-                own = {os.path.basename(f)[:-2] for f in glob.glob(os.path.join(ROOT, 'src/game/*.c'))}
+                own = {os.path.basename(f)[:-2] for f in glob.glob(os.path.join(ROOT, 'FROGGER/*.c'))}
                 names = [n for n in candidates(AUTO_AGE) if n.split('.')[0] not in own]
                 if len(names) >= AUTO_COUNT:
                     print('pack_check.py: ' + pack(names, AUTO_AGE), file=sys.stderr)

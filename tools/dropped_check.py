@@ -5,7 +5,7 @@ Usage: dropped_check.py [--fault]
 LINK drops functions that nothing calls, so v3.0e's exe doesn't have them, and their code can't be recovered from it.
 The press build was linked with its unused functions kept. These few were rebuilt from ITS machine code. They are no
 v3.0e matches: they don't count in the 1198, check.py doesn't read their marker, and this tool says nothing about the
-code that v3.0e's own object had. It may have been different, or not there. In src/game each one has this marker:
+code that v3.0e's own object had. It may have been different, or not there. In FROGGER each one has this marker:
     /* One line: what supports it in v3.0e. */
     /* DROPPED, from the press build of July 21, 1997: 0x0040b040 */
     void OpenDebugConsole(void)
@@ -91,7 +91,7 @@ def compiled(text, name, options):
 
     def z(path):
         return 'Z:' + path.replace('/', '\\')
-    r = subprocess.run([os.path.join(ROOT, 'tools/vcnative.sh'), 'CL.EXE', *check.FLAGS, *options.split(), '/I' + z(os.path.join(ROOT, 'include')),
+    r = subprocess.run([os.path.join(ROOT, 'tools/vcnative.sh'), 'CL.EXE', *check.FLAGS, *options.split(), '/I' + z(os.path.join(ROOT, 'FROGGER')),
                         '/Fo' + z(obj), z(src)], cwd=folder, capture_output=True, text=True, timeout=60, env=dict(os.environ, TMPDIR=WORK))
     if r.returncode or not os.path.exists(obj) or not os.path.getsize(obj):
         raise SystemExit(f'{name} does not compile with {options}: {r.stdout[-400:]}')
@@ -401,7 +401,7 @@ def main():
     with open('config/symbols.tsv') as f:
         symbols = f.read()
     texts = {}
-    for path in sorted(glob.glob('src/game/*.c')):
+    for path in sorted(glob.glob('FROGGER/*.c')):
         with open(path, encoding='latin1', newline='') as f:
             texts[os.path.basename(path)] = f.read()
     c = Checker(rows, texts, press, v3, symbols).run()

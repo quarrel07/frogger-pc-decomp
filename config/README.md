@@ -4,13 +4,13 @@ The tables that the build and the checks read. Notes on the ones whose rows need
 
 ## linker_standins.tsv
 
-**These rows are not recovered code**, and they are no evidence of what the original code was. Some functions of the original were dropped by LINK (/OPT:REF), but they left traces in the exe: the order of some library code and imports, which copy of two texts was kept, and empty space in .reloc. A few of these functions are rebuilt from another build and are in src/game (config/dropped.tsv). The code of the others isn't known: each row stands for a trace that is left without them. The rows were chosen so that the exe fits. Other rows give exactly the same bytes (tools/linker_standins_test.py shows two other sets). build.py links twice: without these rows (the recovered source, which isn't the original) and with them. What they do to the exe:
+**These rows are not recovered code**, and they are no evidence of what the original code was. Some functions of the original were dropped by LINK (/OPT:REF), but they left traces in the exe: the order of some library code and imports, which copy of two texts was kept, and empty space in .reloc. A few of these functions are rebuilt from another build and are in FROGGER (config/dropped.tsv). The code of the others isn't known: each row stands for a trace that is left without them. The rows were chosen so that the exe fits. Other rows give exactly the same bytes (tools/linker_standins_test.py shows two other sets). build.py links twice: without these rows (the recovered source, which isn't the original) and with them. What they do to the exe:
 
 - 3 bytes of its texts come from the two text rows: "-" (2d 00 at 0x474de4) and "" (00 at 0x474de8). They are copies of texts that our own objects have too. LINK keeps one copy of each, and with the rows it is the row's. No other text, data, code, import or address field does.
 - The name rows change only the order of library code, its data and imports, and the alignment and header fields that follow from it.
 - The fields row makes .reloc bigger: 1,024 more zero bytes at the end of the file, and 4 bytes in the headers.
 
-The evidence is only about a row's place. ARBITRARY: chosen only to fit. The columns are explained in tools/linker_standins.py. The numbers of places that fit were measured before the functions of config/dropped.tsv were in src/game, with 13 rows.
+The evidence is only about a row's place. ARBITRARY: chosen only to fit. The columns are explained in tools/linker_standins.py. The numbers of places that fit were measured before the functions of config/dropped.tsv were in FROGGER, with 13 rows.
 
 ## dropped.tsv
 
@@ -23,3 +23,14 @@ Owners of variables from another compiled build, only where v3.0e's exe shows no
 ## index_bases.tsv
 
 Addresses that code uses only as the base of an index, in front of the table itself (table[i - 64]), and inside another variable. The code alone can't say which variable is meant, so each row is outside evidence, "likely" at most. tools/own_vars.py checks what the exe can show.
+
+## dlls/*_vars.tsv
+
+The variables of each DLL that have starting values, and the ones that no source file defines yet (build.py --dll NAME). The kinds:
+
+- c: the C defines it under #ifdef GAME_DATA, and its values are an include file (<address>.h) written at build time from your own DLL: each 4-byte field as a number, or, where the DLL's .reloc lists it, as the name or the text it points to.
+- copied: a variable with starting values, copied from your own DLL at build time (address in the disc DLL), put in front of the owner object. Pointers that the DLL's .reloc lists become relocations to the name at their target. The name - is a variable of the owner that the debug build names nowhere: its bytes, without a name.
+- common: a COMMON (uninitialized) variable of this size. The rows are in the order of their addresses in the disc DLL (the addresses that its code uses for them). LINK 4.20 places COMMON variables in the reverse order of the symbols that define them, so the build writes them last row first. Names and sizes are from the debug builds' types. In MRGLD16R, the two arrays declared without a length have 15 elements (the space before the next variable in both builds).
+- rdata (Direct3D): read-only constants of the DirectX SDK's dxguid.lib (the GUIDs), copied from your own DLL at build time as one block placed after the objects.
+- alias (Direct3D): a second name the C uses for the variable that starts at that address.
+- static (Direct3D): a copied variable that only its owner's C uses (static in that file): its name stays inside the owner's object.

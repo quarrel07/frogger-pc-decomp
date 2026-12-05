@@ -3,7 +3,7 @@
 
 Usage: firstdiff.py BUILT.EXE BUILT.MAP [--original FILE] [--first N] [--all] [--tsv FILE]
 It reads both exes, the built one's map and the layout tables in config/, and changes nothing. It pairs the items of
-the two exes by name: functions (FUNCTION markers in src/game, config/libc_layout.tsv), import stubs (the import
+the two exes by name: functions (FUNCTION markers in FROGGER, config/libc_layout.tsv), import stubs (the import
 they jump to), variables (the address in the name, or config/symbols.tsv) and C runtime variables. String literals
 and the texts of initializers are paired by the code and data that use them. An address inside a variable has no name:
 it is paired by its place in the variable, when the linked object (it has to be next to the map) and the map both say
@@ -158,9 +158,9 @@ class Diff:
     def items(self):
         d = once('data', lambda: extract_data.Data(os.path.join(ROOT, 'game/disc/FROGGER/FROGGER.EXE')))
         game = {}
-        for src in sorted(os.listdir(os.path.join(ROOT, 'src/game'))):
+        for src in sorted(os.listdir(os.path.join(ROOT, 'FROGGER'))):
             if src.endswith('.c'):
-                with open(os.path.join(ROOT, 'src/game', src), encoding='latin1') as f:
+                with open(os.path.join(ROOT, 'FROGGER', src), encoding='latin1') as f:
                     game.update((m.group(3), int(m.group(1), 16)) for m in relocs.MARKER.finditer(f.read()))
         self.layout = d.layout
         self.at = {n: a for a, names in d.names.items() for n in names}
@@ -184,7 +184,7 @@ class Diff:
             x = once(('extent', a, nxt), lambda: extents.extent(self.o.exe, a, nxt))
             self.functions[a] = (name, x.size or nxt - a)
             where = [v for v, m in by_plain[name] if not m.startswith(('LIBC:', 'standins'))]
-            # WinMain is the C name of one function that src/game may still call Func_4231e0
+            # WinMain is the C name of one function that FROGGER may still call Func_4231e0
             if name == 'Func_4231e0' and not where:
                 where = [v for v, m in by_plain['WinMain']]
             if len(where) == 1:

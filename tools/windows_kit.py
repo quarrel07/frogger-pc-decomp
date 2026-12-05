@@ -94,14 +94,14 @@ def run_build(work):
         return real_run(command, cwd=cwd, env=env)
 
     def path(name):
-        for start, folder in ((os.path.join(ROOT, 'src/game'), 'src'), (os.path.join(ROOT, 'include'), 'include'), (work, '')):
+        for start, folder in ((os.path.join(ROOT, 'FROGGER'), 'src'), (os.path.join(ROOT, 'FROGGER'), 'include'), (work, '')):
             if name == start or name.startswith(start + '/'):
                 return os.path.normpath(os.path.join('..', folder, os.path.relpath(name, start))).replace('/', '\\')
         return real_path(name)
 
     def compile_all(files, out, gen):
-        shutil.copytree(os.path.join(ROOT, 'src/game'), os.path.join(work, 'src'))
-        shutil.copytree(os.path.join(ROOT, 'include'), os.path.join(work, 'include'))
+        shutil.copytree(os.path.join(ROOT, 'FROGGER'), os.path.join(work, 'src'))
+        shutil.copytree(os.path.join(ROOT, 'FROGGER'), os.path.join(work, 'include'))
         sources.extend(os.path.basename(f) for f in files)
         objects = real_compile(files, out, gen)
         shutil.copytree(out, os.path.join(work, 'raw'))             # as CL wrote them, before attach.py

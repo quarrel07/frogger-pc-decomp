@@ -1,0 +1,70 @@
+name	kind	size	address	owner
+MRPrim_current_tpage	copied	4	1000e020	mr_d3d
+-	copied	4	1000e024	mr_d3d
+MRD3D_ddraw	copied	4	1000e028	mr_d3d
+MRD3D_ddSPrimary	copied	4	1000e02c	mr_d3d
+MRD3D_ddSBack	copied	4	1000e030	mr_d3d
+MRD3D_d3d2	copied	4	1000e034	mr_d3d
+MRD3D_d3dDevice	copied	4	1000e038	mr_d3d
+MRD3D_d3dDevice2	copied	4	1000e03c	mr_d3d
+MRD3D_d3dViewport2	copied	4	1000e040	mr_d3d
+MRD3D_d3dMaterial2	copied	4	1000e044	mr_d3d
+MRD3D_ddPalette	copied	4	1000e048	mr_d3d
+MRD3D_ddPaletteBack	copied	4	1000e04c	mr_d3d
+MRD3D_ot_term	copied	4	1000e050	mr_d3d
+MRD3D_colour_key	copied	4	1000e054	mr_d3d
+-	copied	4	1000e058	mr_d3d
+MRD3D_current_palette	copied	4	1000e05c	mr_d3d
+MRD3D_colour_trans_ptr	copied	4	1000e060	mr_d3d
+MRD3D_back_buffer	copied	4	1000e064	mr_d3d
+MRD3D_primary_buffer	copied	4	1000e068	mr_d3d
+-	copied	4	1000e06c	mr_d3d
+MRD3D_draw_funcs	static	76	1000e070	mr_d3d
+MRD3D_palette_index	alias	0	1000e054	
+MRD3D_palette_lookup	alias	0	1000e060	
+MRD3D_gdi_handle0	alias	0	1000e064	
+MRD3D_gdi_handle1	alias	0	1000e068	
+IID_IDirect3D2	rdata	16	1000d020	
+IID_IDirect3D	rdata	16	1000d030	
+IID_IDirectDraw2	rdata	16	1000d040	
+IID_IDirectDrawSurface	rdata	16	1000d050	
+IID_IDirectDrawSurface3	rdata	16	1000d060	
+IID_IDirect3DDevice	rdata	16	1000d070	
+MRD3D_hal_guid	rdata	16	1000d080	
+IID_IDirect3DTexture	rdata	16	1000d090	
+MRDisplay_ptr	common	4	1000f864	
+DLLApp_funcs	common	4	1000f868	
+MRD3D_hinstance	common	4	1000f86c	
+MRClip_head	common	4	1000f870	
+MRFree_vertex	common	4	1000f874	
+MRClip_vertices	common	192	1000f880	
+MRClip_vertex_block	common	480	1000f940	
+MRClip_free_vert	common	16	1000fb20	
+MROne_over_z	common	131072	1000fb30	
+MRColour_remap	common	1024	1002fb30	
+MRD3DTPage	common	1836912	1002ff30	
+MRD3D_rs_a	common	4	101f06a0	
+MRD3D_clip_rect	common	16	101f06b0	
+MRD3D_palette	common	1024	101f06c0	
+MRD3D_colour_trans	common	65536	101f0ac0	
+MRD3D_device_guid	common	16	10200ac0	
+MRD3D_driver_guid	common	16	10200ad0	
+MRD3D_device_guid_ptr	common	4	10200ae0	
+MRD3DTPage_ptrs	common	64	10200af0	
+MRD3D_states	common	48	10200b30	
+MRD3D_vertices	common	128	10200b60	
+MRViewport_clip_height	common	4	10200be0	
+MRREDraw_viewport	common	4	10200be4	
+MRPrim_state_gouraud	common	4	10200be8	
+edgeb	common	4	10200bec	
+edgel	common	4	10200bf0	
+edger	common	4	10200bf4	
+edget	common	4	10200bf8	
+MRPrim_state_triangle	common	4	10200bfc	
+MRCurrent_state	common	48	10200c00	
+MROT_current_prim	common	4	10200c30	
+MRPrim_state_textured	common	4	10200c34	
+MRViewport_clip_width	common	4	10200c38	
+MRD3D_rs_b	common	4	10200c3c	
+MRD3D_driver_guid_ptr	alias	0	10200ae0	
+MRPrim_current_clut	alias	0	10200c3c	

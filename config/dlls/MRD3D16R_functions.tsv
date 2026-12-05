@@ -1,0 +1,69 @@
+address	size_to_next	object	name	evidence
+10001000	704	mr_d3d_render2	MRRequestStateChanges	order, called by the draws; 08R size 304
+100012c0	832	mr_d3d_render2	MRD3DDrawF3	table slot (debug 16D and 08R agree); 08R size 848
+10001600	992	mr_d3d_render2	MRD3DDrawF4	table slot (debug 16D and 08R agree); 08R size 1024
+100019e0	896	mr_d3d_render2	MRD3DDrawG3	table slot (debug 16D and 08R agree); 08R size 976
+10001d60	1088	mr_d3d_render2	MRD3DDrawG4	table slot (debug 16D and 08R agree); 08R size 1104
+100021a0	1088	mr_d3d_render2	MRD3DDrawFT3	table slot (debug 16D and 08R agree); 08R size 1072
+100025e0	1328	mr_d3d_render2	MRD3DDrawFT4	table slot (debug 16D and 08R agree); 08R size 1312
+10002b10	1184	mr_d3d_render2	MRD3DDrawGT3	table slot (debug 16D and 08R agree); 08R size 1136
+10002fb0	1472	mr_d3d_render2	MRD3DDrawGT4	table slot (debug 16D and 08R agree); 08R size 1408
+10003570	640	mr_d3d_render2	MRD3DDrawLF2	table slot (debug 16D and 08R agree); 08R size 656
+100037f0	832	mr_d3d_render2	MRD3DDrawLF3	table slot (debug 16D and 08R agree); 08R size 848
+10003b30	1008	mr_d3d_render2	MRD3DDrawLF4	table slot (debug 16D and 08R agree); 08R size 1024
+10003f20	672	mr_d3d_render2	MRD3DDrawLG2	table slot (debug 16D and 08R agree); 08R size 704
+100041c0	896	mr_d3d_render2	MRD3DDrawLG3	table slot (debug 16D and 08R agree); 08R size 928
+10004540	1088	mr_d3d_render2	MRD3DDrawLG4	table slot (debug 16D and 08R agree); 08R size 1120
+10004980	624	mr_d3d_render2	MRD3DDrawTILE	table slot (debug 16D and 08R agree); 08R size 656
+10004bf0	288	mr_d3d_render2	MRD3DDrawTILE1	table slot (debug 16D and 08R agree); 08R size 272
+10004d10	928	mr_d3d_render2	MRD3DDrawSPRT	table slot (debug 16D and 08R agree); 08R size 1120
+100050b0	80	mr_d3d_render2	MRD3DTPageChange	table slot (debug 16D and 08R agree); size as 08R
+10005100	176	mr_d3d_render2	MRDrawClippedTriangle	order, called, size as 08R
+100051b0	224	mr_d3d_render2	MRDrawClippedQuad	order, called, size as 08R
+10005290	128	mr_d3d_render2	MRDrawClippedLineN	order, called, size as 08R
+10005310	368	mr_d3d_render2	MRDrawClippedQuadUsing2Tris	order, called, size as 08R
+10005480	128	mr_d3d_render2	MRD3DDrawNTris	order, called, size as 08R
+10005500	160	mr_d3d_render2	MRD3DDrawNLines	order, called, size as 08R
+100055a0	16	mr_d3d_render2	MRD3DBeginScene	setup slot (debug 16D and 08R agree); size as 08R
+100055b0	16	mr_d3d_render2	MRD3DEndScene	setup slot (debug 16D and 08R agree); size as 08R
+100055c0	432	mr_d3d	MRInitialiseRenderer	setup slot (debug 16D and 08R agree); size as 08R
+10005770	16	mr_d3d	MRDeinitialiseRenderer	setup slot (debug 16D and 08R agree); size as 08R
+10005780	1616	mr_d3d	MRD3DCreateDisplay	setup slot (debug 16D and 08R agree); size as 08R
+10005dd0	480	mr_d3d	MRD3DQWORDAlignSurface	order between slots, called; size as 08R
+10005fb0	208	mr_d3d	MRD3DSetupBuffers	order between slots, called; size as 08R
+10006080	592	mr_d3d	MRD3DInstallNewPalette	order between slots, called; size as 08R
+100062d0	368	mr_d3d	MRD3DSetupD3D	order between slots, called; size as 08R
+10006440	128	mr_d3d	MRD3DResetStates	order between slots, called; size as 08R
+100064c0	288	mr_d3d	MRD3DGetTextureFormat	order between slots, called; size as 08R
+100065e0	688	mr_d3d	MRD3DEnumerateTextureFormats	order between slots, called; size as 08R
+10006890	624	mr_d3d	MRD3DSetRenderCaps	setup slot (debug 16D and 08R agree); 08R size 592
+10006b00	304	mr_d3d	MRD3DCreateTPages	order between slots, called; 08R size 432
+10006c30	128	mr_d3d	MRD3DKillTPages	order between slots, called; 08R size 224
+10006cb0	928	mr_d3d	MRD3DDownloadTPages	setup slot (debug 16D and 08R agree); 08R size 1472
+10007050	192	mr_d3d	MRD3DShutdownBuffers	order between slots, called; size as 08R
+10007110	304	mr_d3d	MRD3DKillDisplay	setup slot (debug 16D and 08R agree); size as 08R
+10007240	48	mr_d3d	MRD3DClearBuffers	setup slot (debug 16D and 08R agree); size as 08R
+10007270	64	mr_d3d	MRD3DSetDrawArea	order between slots, called; size as 08R
+100072b0	80	mr_d3d	MRD3DDrawSync	setup slot (debug 16D and 08R agree); size as 08R
+10007300	128	mr_d3d	MRD3DSwapBuffers	setup slot (debug 16D and 08R agree); own calls differ from debug -MRD3DErrorString; size as 08R
+10007380	208	mr_d3d	MRD3DSetDisplayClearColour	setup slot (debug 16D and 08R agree); size as 08R
+10007450	112	mr_d3d	MRD3DDrawOTag	setup slot (debug 16D and 08R agree); size as 08R
+100074c0	400	mr_d3d	MRD3DWMActivate	setup slot (debug 16D and 08R agree); size as 08R
+10007650	16	mr_d3d	MRD3DGrabScreen	setup slot (debug 16D and 08R agree); size as 08R
+10007660	128	mr_d3d	MRD3DSetPalette	setup slot (debug 16D and 08R agree); size as 08R
+100076e0	16	mr_d3d	MRD3DBuildPaletteIndexLookup	order between slots, called; 08R size 272
+100076f0	896	mr_d3d	MRD3DSetSplashScreen	setup slot (debug 16D and 08R agree); size as 08R
+10007a70	192	mr_d3d	MRClearDDSurface	order between slots, called; size as 08R
+10007b30	80	mr_d3d	FadePrimaryPaletteToBackPalette	order between slots, called; size as 08R
+10007b80	64	mr_d3d	FadePrimaryPaletteToBlack	order between slots, called; size as 08R
+10007bc0	432	mr_d3d	FadePrimaryPaletteTo	order between slots, called; size as 08R
+10007d70	400	mr_d3d	SetupColourTranslationTable	order between slots, called; 08R size 432
+10007f00	32	mr_d3d_clip	cliptest_y0	table slot (debug 16D and 08R agree); size as 08R
+10007f20	48	mr_d3d_clip	cliptest_y1	table slot (debug 16D and 08R agree); size as 08R
+10007f50	16	mr_d3d_clip	cliptest_x0	table slot (debug 16D and 08R agree); size as 08R
+10007f60	48	mr_d3d_clip	cliptest_x1	table slot (debug 16D and 08R agree); size as 08R
+10007f90	144	mr_d3d_clip	MRRectInViewport	order, called; size as 08R
+10008020	720	mr_d3d_clip	MRGenerateNewVertex	order, called; 08R size 736
+100082f0	272	mr_d3d_clip	MRPrimClip	order, called; debug calls itself, release has no self call; size as 08R
+10008400	240	mr_d3d_dll	MRD3DSetupRenderer	export; size as 08R
+100084f0	80	mr_d3d_dll	DllMain	order, called by _DllMainCRTStartup, same shape as 08R DllMain; size as 08R

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that each of the game's variables is in the object of its owner (config/vars.tsv), as LINK will read it.
 
-Usage: owners_check.py BUILD_FOLDER [--src src/game] [--fault]      (BUILD_FOLDER: build.py's output, for example build/exe)
+Usage: owners_check.py BUILD_FOLDER [--src FROGGER] [--fault]      (BUILD_FOLDER: build.py's output, for example build/exe)
 build.py runs the same check before it links, and stops on any difference. It reads only the final objects, so it
 doesn't matter whether the C or the extracted data gives a variable. The file of an owner comes from config/files.tsv.
   another object   the variable is in an object that isn't its owner's (also when it is in the right one as well)
@@ -140,7 +140,7 @@ def faults(data, folder, objects, rows, inside):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('build')
-    ap.add_argument('--src', default=os.path.join(ROOT, 'src/game'))
+    ap.add_argument('--src', default=os.path.join(ROOT, 'FROGGER'))
     ap.add_argument('--fault', action='store_true')
     a = ap.parse_args()
     data = ed.Data(os.path.join(ROOT, 'game/disc/FROGGER/FROGGER.EXE'), a.src)

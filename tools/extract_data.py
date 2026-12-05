@@ -4,7 +4,7 @@
 Usage: extract_data.py [FROGGER.EXE] [--out build/data] [--check]
 It stops on any other file (SHA-1) and on an output folder git would track: nothing it writes may be committed.
 It reads only layout facts from the repository, no game bytes: config/data_layout.tsv (which address ranges are
-which), config/symbols.tsv and the names in src/game. Where the pointers are comes from the exe's .reloc table.
+which), config/symbols.tsv and the names in FROGGER. Where the pointers are comes from the exe's .reloc table.
 
 It writes i386 COFF objects and tables. A pointer is always a relocation against a symbol, never a raw number:
   vars_<address>.obj      an object file's initialized variables and the literals its initializers use
@@ -98,15 +98,15 @@ def without_definitions(text):
 def link_names(src):
     """{name in the C: name in the objects}, from the frogger.h that these sources use"""
     header = os.path.join(src, 'frogger.h')
-    with open(header if os.path.exists(header) else os.path.join(ROOT, 'include/frogger.h')) as f:
+    with open(header if os.path.exists(header) else os.path.join(ROOT, 'FROGGER/frogger.h')) as f:
         return dict(re.findall(r'^#define (\w+) (\w+_(?:00)?4[0-9a-f]{5})$', f.read(), re.M))
 
 
 class Data:
     def __init__(self, path, src=None, plain=False):
-        """src: the folder of C files whose names are used (default: src/game). plain: without the names that only
+        """src: the folder of C files whose names are used (default: FROGGER). plain: without the names that only
         the blocks and parts of variable definitions have, and without link names"""
-        src = src or os.path.join(ROOT, 'src/game')
+        src = src or os.path.join(ROOT, 'FROGGER')
         raw = open(path, 'rb').read()
         if hashlib.sha1(raw).hexdigest() != SHA1:
             raise SystemExit('this is not the FROGGER.EXE the sources were made for (v3.0e, 748,544 bytes)')
@@ -181,7 +181,7 @@ class Data:
 def declared_sizes():
     """Sizes from the notes next to names would be guesses; the only ones used are the COMMON symbols our objects define."""
     sizes = {}
-    ours = {os.path.basename(f)[:-2] + '.obj.gz' for f in glob.glob(os.path.join(ROOT, 'src/game/*.c'))}
+    ours = {os.path.basename(f)[:-2] + '.obj.gz' for f in glob.glob(os.path.join(ROOT, 'FROGGER/*.c'))}
     for f in glob.glob(os.path.join(ROOT, 'build/check/u*.obj.gz')):
         if os.path.basename(f) not in ours:             # check.py's object of a copy that is somewhere else
             continue

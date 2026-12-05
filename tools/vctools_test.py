@@ -98,11 +98,11 @@ def proxies(tools):
     same = [(n, name) for n, name, _ in got] == [(n, name) for n, name, _ in real]
     forwarded = [name for _, name, to in got if to == f'{vctools.REAL_DLL[:-4]}.{name}']
     own = [name for _, name, to in got if to is None]
-    say(same and own == ['time'] and len(forwarded) == len(got) - 1,
+    say(same and own == ['malloc', 'time'] and len(forwarded) == len(got) - 2,
         f'MSVCRT40.DLL: {len(got)} exports with the real DLL\'s names and numbers, {len(forwarded)} forwarded to {vctools.REAL_DLL}, its own: {own}')
     link = vctools.imports(os.path.join(tools, 'BIN', 'LINK.EXE'), 'MSVCRT40.dll')
-    say(all(n in forwarded for n in link if n != 'time') and 'qsort' in forwarded,
-        f'every one of LINK\'s {len(link)} imports from MSVCRT40.dll except time goes to the real DLL (qsort among them)')
+    say(all(n in forwarded for n in link if n not in ('time', 'malloc')) and 'qsort' in forwarded,
+        f'every one of LINK\'s {len(link)} imports from MSVCRT40.dll except time and malloc goes to the real DLL (qsort among them)')
     names = vctools.imports(os.path.join(tools, 'BIN', 'CVTRES.EXE'), 'CRTDLL.dll')
     got = vctools.exports(os.path.join(tools, 'BIN', 'CRTDLL.DLL'))
     own = [name for _, name, to in got if to is None]

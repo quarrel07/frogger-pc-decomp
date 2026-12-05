@@ -3,8 +3,8 @@
 # Visual C++ 4.2's CL, C1 and C2 translated to native arm64 code (never committed: they are
 # Microsoft's compiler). Same arguments and output as tools/vc42.sh, without Wine. Only CL.EXE is available.
 # It uses NATIVE_DIR if it's set, or else build/native (tools/native/setup.py makes it).
-# Measured 2026-11-22: about 0.05 s per compile of a src/game file (vc42.sh: about 0.6 s);
-# objects byte-identical to vc42.sh's for every src/game file that there was then.
+# Measured 2026-11-22: about 0.05 s per compile of a FROGGER file (vc42.sh: about 0.6 s);
+# objects byte-identical to vc42.sh's for every FROGGER file that there was then.
 root=${0:A:h:h}
 [[ $1 == --where || $1 == CL.EXE || $1 == cl.exe ]] || { echo "vcnative.sh: only CL.EXE is available" >&2; exit 2; }
 dir=${NATIVE_DIR:-$root/build/native}

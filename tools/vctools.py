@@ -12,10 +12,13 @@ The microsoft route copies the programs to build/vctools/BIN and puts MSVCRT40.D
 (MSDEV\\REDIST\\ANSI, SHA-1 DLL_SHA1) beside them: without it, LINK gives another order of the imports. You give its path with
 --msvcrt40, or put it in reference/msvc42_redist/MSVCRT40.DLL. The time stamps of the exe come from the tools' clock, so
 setup also builds two small DLLs with your own VC 4.2, from tools/vctools_clock.c (no Microsoft bytes are in the repository):
-  MSVCRT40.DLL  every export is forwarded to the disc's DLL (renamed REAL_DLL), except time(): LINK, CL and the rest
+  MSVCRT40.DLL  every export is forwarded to the disc's DLL (renamed REAL_DLL), except time() and malloc(): LINK, CL and the rest
   CRTDLL.DLL    CVTRES's imports are forwarded to the system's CRTDLL, except time()
 time() gives the number in VC42_TIME (MSVCRT40.DLL) or VC42_RESTIME (CRTDLL.DLL) when it is set, and otherwise the real
 clock. build.py's LINKNATIVE_TIME and LINKNATIVE_RESTIME become those two. Nothing is changed in the exe after the link.
+malloc() is the real one, with the block zero-filled (ZERO_MALLOC): LINK 4.20 never sets the 3 Reserved bytes of the
+IMAGE_DEBUG_MISC record it writes with /DEBUG, a malloc(0x110) block, so they would keep whatever the heap held before,
+which depends on the paths of the build.
 
 Usage: vctools.py setup [--msvcrt40 PATH]      make build/vctools again (build.py does it when it isn't ready)
        vctools.py check                         say whether build/vctools is ready
@@ -50,8 +53,9 @@ VC = os.path.join(ROOT, 'reference', 'msvc42', 'MSDEV')
 DLL_SHA1 = 'b6d1ac4d9f165403898531341d13885c770d4177'      # MSVCRT40.DLL 4.10.6038, 326,656 bytes
 DLL_PLACE = os.path.join(ROOT, 'reference', 'msvc42_redist', 'MSVCRT40.DLL')
 REAL_DLL = 'RT40REAL.DLL'                                     # the disc's DLL, renamed, beside the proxy
+OWN = ('time', 'malloc')                                      # the MSVCRT40 proxy's own exports; the rest are forwarded
 PROGRAMS = ['CL.EXE', 'C1.EXE', 'C2.EXE', 'LINK.EXE', 'LIB.EXE', 'CVTRES.EXE', 'MSPDB41.DLL',
-            'C1.ERR', 'C23.ERR', 'CL.ERR', 'CL32.MSG', 'CVTRES.ERR']
+            'C1.ERR', 'C23.ERR', 'CL.ERR', 'CL32.MSG', 'CVTRES.ERR', 'CVPACK.EXE', 'CVPACK.ERR']   # LINK /DEBUG starts CVPACK
 CLOCK = {'LINKNATIVE_TIME': 'VC42_TIME', 'LINKNATIVE_RESTIME': 'VC42_RESTIME'}
 CLEARED = ['CL', '_CL_', 'LINK', '_LINK_', 'VC42_TIME', 'VC42_RESTIME']      # options and clocks that must not leak in
 CROSSOVER = [p + '/Contents/SharedSupport/CrossOver/bin/wineloader'
@@ -410,18 +414,50 @@ def _def(where, name, rows):
         f.write(f'LIBRARY {name}\nEXPORTS\n' + ''.join(f'    {r}\n' for r in rows))
 
 
-def _proxy(where, name, real, forwarded):
+ZERO_MALLOC = r"""/* malloc() for Visual C++ 4.2's tools: the real runtime's malloc, with the block zero-filled, so that bytes a tool
+   never sets (LINK's IMAGE_DEBUG_MISC Reserved bytes) don't depend on what the heap held before. Written by vctools.py. */
+#include <windows.h>
+#include "clock_cfg.h"
+
+typedef void *(__cdecl *MALLOCFN)(unsigned int);
+
+void * __cdecl malloc(unsigned int n)
+{
+    static MALLOCFN real;
+    unsigned char *p;
+    unsigned int i;
+
+    if (!real)
+        real = (MALLOCFN)GetProcAddress(LoadLibraryA(REAL_DLL), "malloc");
+    p = real ? (unsigned char *)real(n) : NULL;
+    if (p)
+        for (i = 0; i < n; i++)
+            p[i] = 0;
+    return p;
+}
+"""
+
+
+def _proxy(where, name, real, forwarded, zero_malloc=False):
     """Compile and link one proxy with the tools in `real`. LINK 4.20 only writes a forward (name=DLL.name) when a
-    symbol of that name is defined somewhere, so names.obj defines each one, and each one with _ in front, as an absolute symbol. None of them is used."""
+    symbol of that name is defined somewhere, so names.obj defines each one, and each one with _ in front, as an absolute symbol. None of them is used.
+    zero_malloc: the proxy also has its own malloc (ZERO_MALLOC)."""
     import extract_data
     with open(os.path.join(where, 'names.obj'), 'wb') as f:
         f.write(extract_data.coff([], [(x + n, 0, -1, 2) for n in forwarded for x in ('', '_')]))
     src = os.path.join(ROOT, 'tools', 'vctools_clock.c')
-    for program, args in (('CL.EXE', ['/nologo', '/c', '/O2', '/W3', '/Zl', '/I' + winpath(where), '/Foclock.obj', winpath(src)]),
-                          ('LINK.EXE', ['/NOLOGO', '/DLL', '/NODEFAULTLIB', '/ENTRY:DllMain', '/MACHINE:IX86', f'/DEF:{name.lower()}.def',
-                                        f'/OUT:{name}.DLL', 'clock.obj', 'names.obj', 'KERNEL32.LIB'])):
+    cl = ['/nologo', '/c', '/O2', '/W3', '/Zl', '/I' + winpath(where)]
+    steps, objs = [('CL.EXE', cl + ['/Foclock.obj', winpath(src)])], ['clock.obj']
+    if zero_malloc:
+        with open(os.path.join(where, 'zero_malloc.c'), 'w', newline='\r\n') as f:
+            f.write(ZERO_MALLOC)
+        steps.append(('CL.EXE', cl + ['/Fozero_malloc.obj', 'zero_malloc.c']))
+        objs.append('zero_malloc.obj')
+    steps.append(('LINK.EXE', ['/NOLOGO', '/DLL', '/NODEFAULTLIB', '/ENTRY:DllMain', '/MACHINE:IX86', f'/DEF:{name.lower()}.def',
+                               f'/OUT:{name}.DLL', *objs, 'names.obj', 'KERNEL32.LIB']))
+    for n, (program, args) in enumerate(steps):
         r = _raw(program, args, where, real)
-        with open(os.path.join(where, program[:-4].lower() + '.txt'), 'w') as f:
+        with open(os.path.join(where, program[:-4].lower() + f'{n}.txt'), 'w') as f:
             f.write(r.stdout + r.stderr)
         if r.returncode or 'warning' in (r.stdout + r.stderr).lower():
             raise Refused(f'{program} for {name}.DLL: exit status {r.returncode}\n{r.stdout}{r.stderr}')
@@ -442,7 +478,7 @@ def check_proxies(bin_dir):
     if [(n, name) for n, name, _ in got] != [(n, name) for n, name, _ in want]:
         bad.append('MSVCRT40.DLL: its exports are not the same names and numbers as the real one')
     for (n, name, to), (_, _, should) in zip(got, want):
-        if (to is None) != (name == 'time') or (to is not None and to != should):
+        if (to is None) != (name in OWN) or (to is not None and to != should):
             bad.append(f'MSVCRT40.DLL: {name} goes to {to or "the proxy itself"}')
     names = sorted(imports(os.path.join(bin_dir, 'CVTRES.EXE'), 'CRTDLL.dll'))
     got = exports(os.path.join(bin_dir, 'CRTDLL.DLL'))
@@ -512,19 +548,19 @@ def setup(given=None):
             shutil.copyfile(os.path.join(VC, 'BIN', p), os.path.join(d, p))
     shutil.copyfile(dll, os.path.join(real, 'MSVCRT40.DLL'))
     shutil.copyfile(dll, os.path.join(tools, REAL_DLL))
-    # the proxy for LINK, CL and the rest: every export of the real DLL, with its number, except time
+    # the proxy for LINK, CL and the rest: every export of the real DLL, with its number, except time and malloc
     one = os.path.join(where, 'proxy', 'msvcrt40')
     os.makedirs(one)
     _cfg(one, 'VC42_TIME', REAL_DLL)
-    _def(one, 'MSVCRT40', [f'{name} @{n}' if name == 'time' else f'{name}={REAL_DLL[:-4]}.{name} @{n}' for n, name, _ in exports(dll)])
+    _def(one, 'MSVCRT40', [f'{name} @{n}' if name in OWN else f'{name}={REAL_DLL[:-4]}.{name} @{n}' for n, name, _ in exports(dll)])
     # the proxy for CVTRES: what it imports from CRTDLL, forwarded to the system's (by its full path: the proxy has its name)
     two = os.path.join(where, 'proxy', 'crtdll')
     os.makedirs(two)
     _cfg(two, 'VC42_RESTIME', system_crtdll() + '.dll')
     names = sorted(imports(os.path.join(tools, 'CVTRES.EXE'), 'CRTDLL.dll'))
     _def(two, 'CRTDLL', [name if name == 'time' else f'{name}={system_crtdll()}.{name}' for name in names])
-    first = [name for _, name, _ in exports(dll) if name != 'time']
-    shutil.copyfile(_proxy(one, 'MSVCRT40', real, first), os.path.join(tools, 'MSVCRT40.DLL'))
+    first = [name for _, name, _ in exports(dll) if name not in OWN]
+    shutil.copyfile(_proxy(one, 'MSVCRT40', real, first, zero_malloc=True), os.path.join(tools, 'MSVCRT40.DLL'))
     shutil.copyfile(_proxy(two, 'CRTDLL', real, [n for n in names if n != 'time']), os.path.join(tools, 'CRTDLL.DLL'))
     bad = check_proxies(tools)
     bad = bad or smoke(where)

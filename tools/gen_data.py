@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the starting values of the variables that the C defines, from the user's own FROGGER.EXE.
 
-Usage: gen_data.py [--src src/game] [--out build/gen]
+Usage: gen_data.py [--src FROGGER] [--out build/gen]
 A source file says (at its end, and build.py compiles it with /DGAME_DATA /I<out>;
 when a text needs it, the first definitions are in a part of their own in front of a function, with their own names file):
     #include "names_u40e870.h"
@@ -224,7 +224,7 @@ def types_of(text, definitions, flags, where):
             f.write(text + '\n' + '\n'.join(definitions) + '\n')
         import vctools
         z = vctools.winpath
-        r = vctools.run('vcnative.sh', ['CL.EXE', '/nologo', '/c', '/Z7', *flags, '/I' + z(os.path.join(ROOT, 'include')),
+        r = vctools.run('vcnative.sh', ['CL.EXE', '/nologo', '/c', '/Z7', *flags, '/I' + z(os.path.join(ROOT, 'FROGGER')),
                                         '/Fo' + z(c[:-2] + '.obj'), z(c)], cwd=tmp, nice=True, timeout=60)
         if not os.path.exists(c[:-2] + '.obj'):
             return None, '\n'.join(x.split('t.c')[-1] for x in r.stdout.splitlines() if 'error' in x)
@@ -432,7 +432,7 @@ def generate(data, folder, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('exe', nargs='?', default=os.path.join(ROOT, 'game/disc/FROGGER/FROGGER.EXE'))
-    ap.add_argument('--src', default=os.path.join(ROOT, 'src/game'))
+    ap.add_argument('--src', default=os.path.join(ROOT, 'FROGGER'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'build/gen'))
     a = ap.parse_args()
     units, common, total = generate(ed.Data(a.exe, a.src), os.path.abspath(a.src), a.out)

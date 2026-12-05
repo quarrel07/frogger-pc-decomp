@@ -1,0 +1,82 @@
+name	kind	size	address	owner
+MRClip_test	c	36	1000e030	mr_glide_clip
+glide_prev_tpage	c	4	1000e054	mr_gliderender
+MROT_current_prim	c	4	1000e058	mr_gliderender
+MROT_current_colour	c	4	1000e05c	mr_gliderender
+MROT_current_tpage	c	4	1000e060	mr_gliderender
+count	c	4	1000e0c0	mr_glide
+Glide_DLL	c	4	1000e4e0	mr_glide_dll
+DLLFunction_table	c	576	1000e4e8	mr_glide_dll
+MRGlideOT_term	copied	4	1000e068	mr_glide
+-	copied	4	1000e06c	mr_glide
+MRGlide_draw_funcs	copied	80	1000e070	mr_glide
+GRDitherMode	common	4	1000fde4	
+GRGlideShutdown	common	4	1000fde8	
+GRDepthMask	common	4	1000fdec	
+GRTexMaxAddress	common	4	1000fdf0	
+GRClipWindow	common	4	1000fdf4	
+GRDrawTriangle	common	4	1000fdf8	
+GRTexFilterMode	common	4	1000fdfc	
+GRDepthBufferMode	common	4	1000fe00	
+GRTexSource	common	4	1000fe04	
+GRCullMode	common	4	1000fe08	
+GRAlphaBlendFunction	common	4	1000fe0c	
+GRSstControl	common	4	1000fe10	
+MRDisplay_ptr	common	4	1000fe14	
+GRSstQueryHardware	common	4	1000fe18	
+GRFogColorValue	common	4	1000fe1c	
+GRLfbUnlock	common	4	1000fe20	
+GRDrawPoint	common	4	1000fe24	
+GRChromakeyMode	common	4	1000fe28	
+GRTexMinAddress	common	4	1000fe2c	
+GRTexCombine	common	4	1000fe30	
+GRGlideInit	common	4	1000fe34	
+GRSstWinOpen	common	4	1000fe38	
+GRColorMask	common	4	1000fe3c	
+GRAlphaCombine	common	4	1000fe40	
+GRLfbLock	common	4	1000fe44	
+GRTexMipMapMode	common	4	1000fe48	
+GRChromakeyValue	common	4	1000fe4c	
+GRConstantColorValue	common	4	1000fe50	
+GRGammaCorrectionValue	common	4	1000fe54	
+GUFogGenerateExp	common	4	1000fe58	
+GRAlphaTestReferenceValue	common	4	1000fe5c	
+GRSstWinClose	common	4	1000fe60	
+GRBufferClear	common	4	1000fe64	
+DLLApp_funcs	common	4	1000fe68	
+GRFogTable	common	4	1000fe6c	
+GRColorCombine	common	4	1000fe70	
+GRBufferSwap	common	4	1000fe74	
+GRFogMode	common	4	1000fe78	
+GRBufferNumPending	common	4	1000fe7c	
+GRDrawLine	common	4	1000fe80	
+GUFogGenerateExp2	common	4	1000fe84	
+GRGlideGetVersion	common	4	1000fe88	
+GUFogGenerateLinear	common	4	1000fe8c	
+GRTexTextureMemRequired	common	4	1000fe90	
+GRGlideShamelessPlug	common	4	1000fe94	
+GRAlphaTestFunction	common	4	1000fe98	
+GRTexDownloadMipMap	common	4	1000fe9c	
+GRDepthBufferFunction	common	4	1000fea0	
+GRSstSelect	common	4	1000fea4	
+MRGlideTPage_ptrs	common	56	1000feb0	
+MRGlideTPage	common	1835400	1000fef0	
+MRGlide_set_render_caps	common	4	101d0078	
+MRViewport_clip_height	common	4	101d007c	
+MRREDraw_viewport	common	4	101d0080	
+edgeb	common	4	101d0084	
+edgel	common	4	101d0088	
+edger	common	4	101d008c	
+edget	common	4	101d0090	
+MRViewport_clip_width	common	4	101d0094	
+MRPrim_current_abr	common	4	101d0098	
+MRPrim_state_gouraud	common	4	101d009c	
+MRClip_head	common	4	101d00a0	
+MRClip_grvertex_block	common	900	101d00b0	
+MRClip_vertices	common	180	101d0440	
+MRClip_free_vert	common	4	101d04f4	
+MRPrim_state_triangle	common	4	101d04f8	
+MROne_over_z	common	131072	101d0500	
+MRPrim_state_textured	common	4	101f0500	
+MRFree_grvertex	common	4	101f0504	
+MRColour_remap	common	1024	101f0510	

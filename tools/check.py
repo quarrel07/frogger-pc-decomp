@@ -6,7 +6,9 @@ A function is annotated by a comment on the line before its definition:
     /* FUNCTION 0x00401000 */
     void InitEntityList(void)
 
-Usage: check.py [--no-proof] [src/game/u401000.c ...]   (default: every .c under src/game)
+Usage: check.py [--no-proof] [FROGGER/u401000.c ...]   (default: every .c under FROGGER)
+       check.py --dll MRGLD16R [FILE]   compare a built renderer DLL (default build/dlls/<NAME>.DLL, from build.py --dll) with
+                                        game/disc/DLLS/<NAME>.DLL: every differing byte range, by section and name (its .map)
 Prints one line per function and a summary. A function matches only when its size is the original's, switch
 tables included (extents.py), every byte is the same, its addresses are in the places the exe's own .reloc
 table lists, and each of them is known and points at the same thing (relocs.py). On every file it also needs
@@ -139,13 +141,23 @@ def scan_markers(text):
 
 
 def main():
+    if sys.argv[1:2] == ['--dll']:
+        import dll_build    # not at the top: it imports this file
+        if len(sys.argv) < 3 or sys.argv[2] not in dll_build.DLLS:
+            print('check.py --dll NAME [FILE]: NAME is one of ' + ', '.join(sorted(dll_build.DLLS)))
+            sys.exit(2)
+        path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'build/dlls', sys.argv[2] + '.DLL')
+        if not os.path.exists(path) or not os.path.exists(os.path.join(ROOT, 'game/disc/DLLS', sys.argv[2] + '.DLL')):
+            print(f'Nothing was checked: {path} or game/disc/DLLS/{sys.argv[2]}.DLL is not there (build.py --dll {sys.argv[2]})')
+            sys.exit(2)
+        sys.exit(dll_build.report(sys.argv[2], path))
     gone = missing_inputs()
     if gone:
         print('Nothing was checked, because these inputs are missing (README.md, "Installation"):\n  '
               + '\n  '.join(gone))
         sys.exit(2)
     args = [a for a in sys.argv[1:] if a != '--no-proof']
-    files = args or sorted(glob.glob(os.path.join(ROOT, 'src/game/*.c')))
+    files = args or sorted(glob.glob(os.path.join(ROOT, 'FROGGER/*.c')))
     starts = extents.load()
     exe = relocs.EXE
     out_dir = os.path.join(ROOT, 'build/check')
@@ -163,13 +175,13 @@ def main():
 
     def compile_file(src):
         # object name unique per source path, so files with the same base name never collide
-        tag = hashlib.sha1(src.encode()).hexdigest()[:8] if not src.startswith(os.path.join(ROOT, 'src')) else ''
+        tag = hashlib.sha1(src.encode()).hexdigest()[:8] if not src.startswith(os.path.join(ROOT, 'FROGGER')) else ''
         obj = os.path.join(out_dir, os.path.basename(src)[:-2] + (('_' + tag) if tag else '') + '.obj')
         for old in (obj, obj + '.gz'):
             if os.path.exists(old):
                 os.remove(old)
         z = vctools.winpath
-        cl = ['CL.EXE', *FLAGS, *file_flags(src), '/I' + z(os.path.join(ROOT, 'include')), '/Fo' + z(obj), z(src)]
+        cl = ['CL.EXE', *FLAGS, *file_flags(src), '/I' + z(os.path.join(ROOT, 'FROGGER')), '/Fo' + z(obj), z(src)]
         if vc_choice() == 'microsoft':
             return obj, vctools.run('vcnative.sh', cl, out_dir)
         return obj, vctools.limited_run([os.path.join(ROOT, 'tools', vc_choice() + '.sh'), *cl], cwd=out_dir, timeout=vctools.TIMEOUT, stopped=124)
@@ -273,7 +285,7 @@ def main():
         game = extents.game_functions(exe_img)
         game_bytes = sum(x.size for x in game.values())
         for a in sorted(set(game) - set(seen)):
-            problem('NO MARKER', f'{a:#010x}: a game function with no FUNCTION marker in src/game')
+            problem('NO MARKER', f'{a:#010x}: a game function with no FUNCTION marker in FROGGER')
         for a, x in game.items():
             if x.error and a not in seen:
                 problem('ORIGINAL', f'{a:#010x}: the original cannot be read: {x.error}')

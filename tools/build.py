@@ -9,6 +9,7 @@ The recovered source is v3.0e's 1198 functions, and a few functions that v3.0e's
 are rebuilt from another build (press, July 1997), not recovered from v3.0e (config/dropped.tsv, tools/dropped_check.py).
 The stand-ins are NOT recovered code (tools/linker_standins.py, config/linker_standins.tsv). The first link never uses them.
 Usage: build.py [--tools native|microsoft] [--msvcrt40 PATH] [--no-standins] [--real-link] [--fill-missing] [--src DIR] [--out DIR]
+       build.py --dll MRGLD16R [--tools native|microsoft] [--msvcrt40 PATH]    a renderer DLL instead (tools/dll_build.py)
 It needs game/disc (a copy of the whole disc) and Visual C++ 4.2 in reference/msvc42, checked by SHA-1 (NEEDED).
 --tools          native: VC 4.2's tools translated to arm64 code (tools/native/setup.py; only on an arm64 Mac).
                  microsoft: Microsoft's own CL, LIB, CVTRES and LINK, directly on Windows and through Wine or CrossOver
@@ -18,7 +19,7 @@ It needs game/disc (a copy of the whole disc) and Visual C++ 4.2 in reference/ms
                  The default: native on an arm64 Mac when the native tools are set up, microsoft otherwise (vctools.py).
 The steps, all in build/exe/:
   1. gen_data.py: the starting values of the variables that the C defines, from the user's exe (gen/). These bytes are
-     copied too, and the build counts them. Then compile every src/game file with its own options and /DGAME_DATA (obj/)
+     copied too, and the build counts them. Then compile every FROGGER file with its own options and /DGAME_DATA (obj/)
   2. extract_data.py: the variables the C does not define yet (none today), from the user's exe (data/). A BRIDGE: these bytes
      are copied as objects, and counted. attach.py puts each one, and the COMMON variables, in front of the object of its
      owner (config/vars.tsv; some owners are guesses). owners_check.py then stops the build if one is somewhere else
@@ -88,6 +89,7 @@ NEEDED = {
     VC + 'BIN/C1.EXE': 'e6df261b8688fe63aacf800dede913e07f14d3f3',
     VC + 'BIN/C2.EXE': 'c6ebf6446367b9148e7f2f136592d54ac26a1107',
     VC + 'BIN/LINK.EXE': 'cfaea7902c8299505f1b17a3e0b36bb34b2a77d7',
+    VC + 'BIN/CVPACK.EXE': '06969ca1f09d8654b9ec81a54f3089132c865687',
     VC + 'BIN/CVTRES.EXE': 'a1f7e44314b3fdccd3668a68467a368d702f8096',
     VC + 'LIB/LIBC.LIB': '03efc5b18a73efe1e05e529f9a5d20809ab3e757',
     VC + 'LIB/OLDNAMES.LIB': '43181f95719882c180684b6fdd7bade0c29f10f8',
@@ -160,7 +162,7 @@ def tool(script, *args, cwd, env=None, log=None):
 
 def compile_all(sources, out, gen):
     os.makedirs(out)
-    inc = '/I' + mklibs_path(os.path.join(ROOT, 'include'))
+    inc = '/I' + mklibs_path(os.path.join(ROOT, 'FROGGER'))
 
     def one(src):
         obj = os.path.join(out, os.path.basename(src)[:-2] + '.obj')
@@ -372,7 +374,7 @@ def source(folder):
             'or likely dropped, rebuilt from the July 1997 press build)')
 
 
-SOURCE = source(os.path.join(ROOT, 'src/game'))
+SOURCE = source(os.path.join(ROOT, 'FROGGER'))
 
 
 def verdict(want, alone, both=None, count=0):
@@ -407,12 +409,21 @@ def main():
     ap.add_argument('--no-standins', action='store_true')
     ap.add_argument('--fill-missing', action='store_true')
     ap.add_argument('--real-link', action='store_true')
-    ap.add_argument('--src', default=os.path.join(ROOT, 'src/game'))
+    ap.add_argument('--src', default=os.path.join(ROOT, 'FROGGER'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'build/exe'))
+    ap.add_argument('--dll', metavar='NAME', help='build a renderer DLL instead: tools/dll_build.py')
     a = ap.parse_args()
     why = vctools.check_route(a.tools)
     if why:
         fail(f'--tools {a.tools}: {why}')
+    if a.dll:
+        import dll_build    # only here: the exe doesn't need it
+        if a.dll not in dll_build.DLLS:
+            fail(f'--dll {a.dll}: only {", ".join(sorted(dll_build.DLLS))} can be built')
+        os.environ['VC_TOOLS'] = a.tools
+        if a.tools == 'microsoft':
+            check_inputs(a.msvcrt40)
+        sys.exit(dll_build.main([a.dll] + (['--out', os.path.abspath(a.out)] if a.out != ap.get_default('out') else [])))
     if a.tools == 'microsoft' and a.real_link:
         fail('--real-link is only for the native route: the microsoft route links with the real LINK.EXE already')
     os.environ['VC_TOOLS'] = a.tools
@@ -422,7 +433,7 @@ def main():
         fail(f'VC 4.2 breaks on paths with spaces: move the repository, --out and --src to paths without them')
     global SOURCE
     SOURCE = source(src)
-    trial = a.fill_missing or src != os.path.normpath(os.path.join(ROOT, 'src/game'))
+    trial = a.fill_missing or src != os.path.normpath(os.path.join(ROOT, 'FROGGER'))
     t0 = time.time()
     rows, note = [], ''
     if a.no_standins or a.fill_missing:
@@ -583,8 +594,8 @@ def main():
         kinds = collections.Counter('second names' if w.startswith('second') else w for _, w in stood)
         print('MISSING NAMES WERE FILLED IN, SO THIS IS NOT A BUILD OF THE GAME: '
               + ', '.join(f'{n} {k}' for k, n in kinds.items()) + f' ({os.path.join(os.path.relpath(out, ROOT), "filled.tsv")})')
-    if src != os.path.normpath(os.path.join(ROOT, 'src/game')):
-        print(f'A TRIAL: the sources came from {os.path.relpath(src, ROOT)}, not src/game')
+    if src != os.path.normpath(os.path.join(ROOT, 'FROGGER')):
+        print(f'A TRIAL: the sources came from {os.path.relpath(src, ROOT)}, not FROGGER')
     line, status = verdict(want, alone, both, len(rows))
     # firstdiff.py names the differences of each exe that isn't what it must be
     wrong = [(link, 'without the stand-ins')] if sha1(built) != ALONE and alone != want else []

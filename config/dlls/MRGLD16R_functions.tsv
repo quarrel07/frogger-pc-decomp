@@ -1,0 +1,61 @@
+address	size_to_next	object	name	evidence
+10001000	128	mr_glide_clip	MRRectInViewport	order, called
+10001080	32	mr_glide_clip	cliptest_y0	table slot
+100010a0	32	mr_glide_clip	cliptest_y1	table slot
+100010c0	16	mr_glide_clip	cliptest_x0	table slot
+100010d0	32	mr_glide_clip	cliptest_x1	table slot
+100010f0	704	mr_glide_clip	MRGenerateNewVertex	order, called
+100013b0	288	mr_glide_clip	MRPrimClip	order, called
+100014d0	656	mr_gliderender	MRGlideStateChange	order, called
+10001760	736	mr_gliderender	MRGlideDrawF3	table slot
+10001a40	944	mr_gliderender	MRGlideDrawF4	table slot
+10001df0	1008	mr_gliderender	MRGlideDrawG3	table slot
+100021e0	1360	mr_gliderender	MRGlideDrawG4	table slot
+10002730	1040	mr_gliderender	MRGlideDrawFT3	table slot
+10002b40	1408	mr_gliderender	MRGlideDrawFT4	table slot
+100030c0	1312	mr_gliderender	MRGlideDrawGT3	table slot
+100035e0	1792	mr_gliderender	MRGlideDrawGT4	table slot
+10003ce0	512	mr_gliderender	MRGlideDrawLF2	table slot
+10003ee0	752	mr_gliderender	MRGlideDrawLF3	table slot
+100041d0	960	mr_gliderender	MRGlideDrawLF4	table slot
+10004590	688	mr_gliderender	MRGlideDrawLG2	table slot
+10004840	1008	mr_gliderender	MRGlideDrawLG3	table slot
+10004c30	1312	mr_gliderender	MRGlideDrawLG4	table slot
+10005150	528	mr_gliderender	MRGlideDrawTILE	table slot
+10005360	160	mr_gliderender	MRGlideDrawTILE1	table slot
+10005400	992	mr_gliderender	MRGlideDrawSPRT	table slot
+100057e0	48	mr_gliderender	MRGlideTPageChange	table slot
+10005810	176	mr_gliderender	MRGlideDrawClippedTriangle	order
+100058c0	224	mr_gliderender	MRGlideDrawClippedQuad	order
+100059a0	112	mr_gliderender	MRGlideDrawClippedLine2	order
+10005a10	160	mr_gliderender	MRGlideDrawClippedLine3	order
+10005ab0	224	mr_gliderender	MRGlideDrawClippedLine4	order
+10005b90	272	mr_gliderender	MRGlideDrawNTris	order
+10005ca0	112	mr_gliderender	MRGlideDrawNLines	order
+10005d10	624	mr_glide	MRInitialiseRenderer	setup slot
+10005f80	16	mr_glide	MRDeinitialiseRenderer	setup slot
+10005f90	112	mr_glide	MRGlideCreateDisplay	setup slot
+10006000	160	mr_glide	MRGlidePrepDisplay	order between slots
+100060a0	16	mr_glide	MRGlideKillDisplay	setup slot
+100060b0	48	mr_glide	MRGlideClearBuffers	setup slot
+100060e0	48	mr_glide	MRGlideSetDrawArea	order between slots
+10006110	16	mr_glide	MRGlideDrawSync	setup slot
+10006120	16	mr_glide	MRGlideSwapBuffers	setup slot
+10006130	144	mr_glide	MRGlideCreateTPages	order between slots
+100061c0	16	mr_glide	MRGlideKillTPages	order between slots
+100061d0	64	mr_glide	MRGlideDownloadTPages	setup slot
+10006210	128	mr_glide	MRGlideSetRenderCaps	setup slot
+10006290	640	mr_glide	MRGlideGrabScreen	setup slot
+10006510	96	mr_glide	MRGlideDrawOTag	setup slot
+10006570	128	mr_glide	MRGlideWMActivate	setup slot
+100065f0	64	mr_glide	MRGlideSetGammaCorrection	setup slot
+10006630	32	mr_glide	MRGlideEnableFog	setup slot
+10006650	208	mr_glide	MRGlideCreateFog	setup slot
+10006720	16	mr_glide	MRGlideSetDisplayClearColour	setup slot
+10006730	16	mr_glide	MRGlideBeginScene	setup slot
+10006740	16	mr_glide	MRGlideEndScene	setup slot
+10006750	16	mr_glide	MRGlideSetPalette	setup slot
+10006760	240	mr_glide_dll	MRGlideSetupRenderer	export
+10006850	240	mr_glide_dll	DllMain	order (to confirm)
+10006940	80	mr_glide_dll	MRDLLAttach	order (to confirm)
+10006990	48	mr_glide_dll	MRDLLDetach	order (to confirm)
