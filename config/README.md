@@ -34,3 +34,7 @@ The variables of each DLL that have starting values, and the ones that no source
 - rdata (Direct3D): read-only constants of the DirectX SDK's dxguid.lib (the GUIDs), copied from your own DLL at build time as one block placed after the objects.
 - alias (Direct3D): a second name the C uses for the variable that starts at that address.
 - static (Direct3D): a copied variable that only its owner's C uses (static in that file): its name stays inside the owner's object.
+
+## setup/*.tsv
+
+The setup programs' functions. <PROGRAM>_functions.tsv lists every function of the exe with its address and size; <PROGRAM>_names.tsv gives, for each one that the source defines, its symbol in the objects (tools/setupmatch.py). A span in the names file means that the functions table splits that function into several rows, and the whole span is compared.

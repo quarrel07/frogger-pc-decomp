@@ -1,0 +1,94 @@
+address	size_to_next	object	name	evidence
+00401000	6	Class_00421038	Class_00421038::GetMessageMap	vtable 00421038 slot 12 (base CWinApp, 35 of 41 slots agree) overrides ?GetMessageMap@CWinApp@@MBEPBUAFX_MSGMAP@@XZ
+00401006	18	?	Func_00401006	start after ret/jmp
+00401018	28	Class_00421038	Class_00421038::scalar_deleting_dtor	vtable 00421038 slot 1 (base CWinApp, 35 of 41 slots agree) overrides ??_ECWinApp@@UAEPAXI@Z
+00401034	5	?	Func_00401034	-
+00401039	10	?	Func_00401039	-
+00401043	10	?	Func_00401043	-
+0040104d	12	?	Func_0040104d	start after ret/jmp
+00401059	10	?	Func_00401059	start after ret/jmp
+00401063	260	Class_00421038	Class_00421038::InitInstance	vtable 00421038 slot 22 (base CWinApp, 35 of 41 slots agree) overrides ?InitInstance@CWinApp@@UAEHXZ; strings: SCEEUNIN
+00401167	5	?	Func_00401167	start after ret/jmp
+0040116c	152	?	Func_0040116c	-
+00401204	1	?	MFC_inline::?SetText@CCmdUI@@UAEXPBD@Z	in 30 vtables, slot 3
+00401205	3	?	MFC_inline::?SetRadio@CCmdUI@@UAEXH@Z	in 66 vtables, slot 2
+00401208	82	?	Func_00401208	-
+0040125a	28	Class_00421130	Class_00421130::scalar_deleting_dtor	vtable 00421130 slot 1 (base CDialog, 47 of 54 slots agree) overrides ??_ECDialog@@UAEPAXI@Z; bytes as library ??_GCRichEditDoc@@UAEPAXI@Z
+00401276	3	?	MFC_inline::?Serialize@CObject@@UAEXAAVCArchive@@@Z	same bytes as library ?Serialize@CObject@@UAEXAAVCArchive@@@Z; in 1 vtables; bytes as library ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+00401279	6	?	MFC_inline::?GetRuntimeClass@CFileFind@@UBEPAUCRuntimeClass@@XZ	same bytes as library ?GetRuntimeClass@CFileFind@@UBEPAUCRuntimeClass@@XZ; in 1 vtables; bytes as library ?GetRuntimeClass@CFileFind@@UBEPAUCRuntimeClass@@XZ
+0040127f	266	Class_00421130	Class_00421130::OnInitDialog	vtable 00421130 slot 49 (base CDialog, 47 of 54 slots agree) overrides ?OnInitDialog@CDialog@@UAEHXZ
+00401389	181	Class_00421130	Class_00421130::OnPaint	msgmap 004210e8 message 000f
+0040143e	4	Class_00421130	Class_00421130::OnQueryDragIcon	msgmap 004210e8 message 0037
+00401442	12	?	MFC_inline::?BeginModalState@CFrameWnd@@UAEXXZ	in 8 vtables, slot 36
+0040144e	12	?	MFC_inline::?EndModalState@CFrameWnd@@UAEXXZ	in 8 vtables, slot 37
+0040145a	54	?	Func_0040145a	-
+00401490	65	?	Func_00401490	-
+004014d1	109	?	Func_004014d1	-
+0040153e	203	?	Func_0040153e	-
+00401609	28	Class_00421130	Class_00421130::virtual_55	vtable 00421130 slot 55 (base CDialog, 47 of 54 slots agree)
+00401625	195	?	Func_00401625	-
+004016e8	258	?	Func_004016e8	start after ret/jmp
+004017ea	207	?	Func_004017ea	-
+004018b9	80	?	Func_004018b9	-
+00401909	44	?	Func_00401909	start after ret/jmp
+00401935	982	?	Func_00401935	strings: Product | Title | RegistryPath
+00401d0b	242	?	Func_00401d0b	strings: True
+00401dfd	235	?	Func_00401dfd	-
+00401ee8	795	?	Func_00401ee8	strings: English | Spanish | Italian
+00402203	135	?	Func_00402203	-
+0040228a	147	?	Func_0040228a	-
+0040231d	94	?	Func_0040231d	-
+0040237b	557	?	Func_0040237b	start after ret/jmp; strings: rename | WinInit.ini | Temporary SCEE File.ini
+004025a8	77	?	Func_004025a8	start after ret/jmp
+004025f5	57	?	Func_004025f5	start after ret/jmp
+0040262e	130	?	Func_0040262e	start after ret/jmp
+004026b0	90	?	Func_004026b0	start after ret/jmp
+0040270a	196	?	Func_0040270a	start after ret/jmp; strings: \/:?<>|* and a double quote
+004027ce	49	?	Func_004027ce	-
+004027ff	45	?	Func_004027ff	-
+0040282c	175	?	Func_0040282c	-
+004028db	89	?	Func_004028db	-
+00402934	26	?	Func_00402934	-
+0040294e	89	?	Func_0040294e	start after ret/jmp
+004029a7	5	?	Func_004029a7	start after ret/jmp
+004029ac	121	?	Func_004029ac	-
+00402a25	18	?	Func_00402a25	-
+00402a37	13	?	Func_00402a37	-
+00402a44	212	?	Func_00402a44	-
+00402b18	28	Class_00421300	Class_00421300::scalar_deleting_dtor	vtable 00421300 slot 1 (base CDialog, 44 of 54 slots agree) overrides ??_ECDialog@@UAEPAXI@Z
+00402b34	236	?	Func_00402b34	-
+00402c20	111	Class_00421300	Class_00421300::DoDataExchange	vtable 00421300 slot 35 (base CDialog, 44 of 54 slots agree) overrides ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z
+00402c8f	6	Class_00421300	Class_00421300::GetMessageMap	vtable 00421300 slot 12 (base CDialog, 44 of 54 slots agree) overrides ?GetMessageMap@CDialog@@MBEPBUAFX_MSGMAP@@XZ
+00402c95	977	?	Func_00402c95	start after ret/jmp; strings: Shortcuts | Items |         
+00403066	774	?	Func_00403066	start after ret/jmp; strings: FileCount | File | .lnk
+0040336c	418	?	Func_0040336c	start after ret/jmp
+0040350e	128	?	Func_0040350e	-
+0040358e	1065	?	Func_0040358e	start after ret/jmp; strings: Copying | Groups | Group
+004039b7	1274	?	Func_004039b7	start after ret/jmp; strings: Registry | ItemsToRegister | Item
+00403eb1	186	?	Func_00403eb1	start after ret/jmp
+00403f6b	69	?	Func_00403f6b	start after ret/jmp
+00403fb0	148	Class_00421300	Class_00421300::OnInitDialog	vtable 00421300 slot 49 (base CDialog, 44 of 54 slots agree) overrides ?OnInitDialog@CDialog@@UAEHXZ
+00404044	1	?	Func_00404044	-
+00404045	31	?	Func_00404045	-
+00404064	1	?	Func_00404064	-
+00404065	7	?	Func_00404065	-
+0040406c	3	?	Func_0040406c	-
+0040406f	6	?	Func_0040406f	-
+00404075	129	?	Func_00404075	strings: CREATED THREAD
+004040f6	35	Class_00421300	Class_00421300::OnId1005Clicked	msgmap 004212b8 WM_COMMAND code 0 id 1005
+00404119	8	Class_00421300	Class_00421300::OnShowWindow	msgmap 004212b8 message 0018
+00404121	54	?	Func_00404121	start after ret/jmp
+00404157	1	?	Func_00404157	start after ret/jmp
+00404158	22	?	Func_00404158	start after ret/jmp
+0040416e	34	Class_00421300	Class_00421300::OnCommand	vtable 00421300 slot 32 (base CDialog, 44 of 54 slots agree) overrides ?OnCommand@CWnd@@MAEHIJ@Z
+00404190	28	?	Func_00404190_scalar_deleting_dtor	bytes as library ??_GCToolBarCtrl@@UAEPAXI@Z
+004041ac	28	?	Func_004041ac_scalar_deleting_dtor	bytes as library ??_GCToolBarCtrl@@UAEPAXI@Z
+004041c8	28	?	Func_004041c8_scalar_deleting_dtor	bytes as library ??_GCToolBarCtrl@@UAEPAXI@Z
+004041e4	215	?	Func_004041e4	-
+004042bb	28	Class_00421440	Class_00421440::scalar_deleting_dtor	vtable 00421440 slot 1 (base CDialog, 45 of 54 slots agree) overrides ??_ECDialog@@UAEPAXI@Z
+004042d7	100	Class_00421440	Class_00421440::DoDataExchange	vtable 00421440 slot 35 (base CDialog, 45 of 54 slots agree) overrides ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z
+0040433b	6	Class_00421440	Class_00421440::GetMessageMap	vtable 00421440 slot 12 (base CDialog, 45 of 54 slots agree) overrides ?GetMessageMap@CDialog@@MBEPBUAFX_MSGMAP@@XZ
+00404341	8	Class_00421440	Class_00421440::OnId1012Clicked	msgmap 004213e0 WM_COMMAND code 0 id 1012
+00404349	8	Class_00421440	Class_00421440::OnId1010Clicked	msgmap 004213e0 WM_COMMAND code 0 id 1010
+00404351	8	Class_00421440	Class_00421440::OnId1011Clicked	msgmap 004213e0 WM_COMMAND code 0 id 1011
+00404359	357	Class_00421440	Class_00421440::OnInitDialog	vtable 00421440 slot 49 (base CDialog, 45 of 54 slots agree) overrides ?OnInitDialog@CDialog@@UAEHXZ

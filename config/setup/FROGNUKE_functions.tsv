@@ -1,0 +1,24 @@
+address	size_to_next	object	name	evidence
+00401000	6	Class_00418038	Class_00418038::GetMessageMap	vtable 00418038 slot 12 (base CWinApp, 35 of 41 slots agree) overrides ?GetMessageMap@CWinApp@@MBEPBUAFX_MSGMAP@@XZ
+00401006	41	?	Func_00401006	start after ret/jmp
+0040102f	28	Class_00418038	Class_00418038::scalar_deleting_dtor	vtable 00418038 slot 1 (base CWinApp, 35 of 41 slots agree) overrides ??_ECWinApp@@UAEPAXI@Z
+0040104b	5	?	Func_0040104b	-
+00401050	10	?	Func_00401050	-
+0040105a	10	?	Func_0040105a	-
+00401064	12	?	Func_00401064	start after ret/jmp
+00401070	10	?	Func_00401070	start after ret/jmp
+0040107a	274	Class_00418038	Class_00418038::InitInstance	vtable 00418038 slot 22 (base CWinApp, 35 of 41 slots agree) overrides ?InitInstance@CWinApp@@UAEHXZ; strings: SOFTWARE\Hasbro Interactive\Frogger\Save | Selectable Levels | Number Of Golden Frogs
+0040118c	101	?	Func_0040118c	-
+004011f1	3	?	MFC_inline::?SetRadio@CCmdUI@@UAEXH@Z	in 50 vtables, slot 2
+004011f4	1	?	MFC_inline::?SetText@CCmdUI@@UAEXPBD@Z	in 23 vtables, slot 3
+004011f5	173	?	Func_004011f5	-
+004012a2	28	Class_00418178	Class_00418178::scalar_deleting_dtor	vtable 00418178 slot 1 (base CDialog, 47 of 54 slots agree) overrides ??_ECDialog@@UAEPAXI@Z
+004012be	79	Class_00418178	Class_00418178::DoDataExchange	vtable 00418178 slot 35 (base CDialog, 47 of 54 slots agree) overrides ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z
+0040130d	6	Class_00418178	Class_00418178::GetMessageMap	vtable 00418178 slot 12 (base CDialog, 47 of 54 slots agree) overrides ?GetMessageMap@CDialog@@MBEPBUAFX_MSGMAP@@XZ
+00401313	465	Class_00418178	Class_00418178::OnInitDialog	vtable 00418178 slot 49 (base CDialog, 47 of 54 slots agree) overrides ?OnInitDialog@CDialog@@UAEHXZ; strings: Clear high scores | Erase keyboard settings | Erase level progress
+004014e4	184	Class_00418178	Class_00418178::OnPaint	msgmap 004180e8 message 000f
+0040159c	7	Class_00418178	Class_00418178::OnQueryDragIcon	msgmap 004180e8 message 0037
+004015a3	38	Class_00418178	Class_00418178::OnClearhighscoresClicked	msgmap 004180e8 WM_COMMAND code 0 id 1000
+004015c9	38	Class_00418178	Class_00418178::OnEraselevelprogressClicked	msgmap 004180e8 WM_COMMAND code 0 id 1001
+004015ef	35	Class_00418178	Class_00418178::OnErasekeyboardsettingsClicked	msgmap 004180e8 WM_COMMAND code 0 id 1002
+00401612	7	?	Func_00401612	start after ret/jmp

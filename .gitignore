@@ -5,6 +5,9 @@
 /reference/msvc42
 # MSVCRT40.DLL from the Visual C++ 4.2 disc, for build.py --tools microsoft. Microsoft's too.
 /reference/msvc42_redist
+# Your own Visual C++ 5.0 and its service pack. Microsoft's too.
+/reference/msvc50
+/reference/msvc50sp1
 
 # Build output, scratch extractions, logs
 /build/

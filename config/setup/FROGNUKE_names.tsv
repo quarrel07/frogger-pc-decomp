@@ -1,0 +1,22 @@
+address	symbol	span
+00401000	?GetMessageMap@CFrogNukeApp@@MBEPBUAFX_MSGMAP@@XZ	
+00401006	??0CFrogNukeApp@@QAE@XZ	
+0040102f	??_GCFrogNukeApp@@UAEPAXI@Z	
+0040104b	??1CFrogNukeApp@@UAE@XZ	
+00401050	_$E166	
+0040105a	_$E163	
+00401064	_$E165	
+00401070	_$E164	
+0040107a	?InitInstance@CFrogNukeApp@@UAEHXZ	
+0040118c	??1CFrogNukeDlg@@UAE@XZ	
+004011f5	??0CFrogNukeDlg@@QAE@PAVCFrogNukeApp@@PAVCWnd@@@Z	
+004012a2	??_GCFrogNukeDlg@@UAEPAXI@Z	
+004012be	?DoDataExchange@CFrogNukeDlg@@MAEXPAVCDataExchange@@@Z	
+0040130d	?GetMessageMap@CFrogNukeDlg@@MBEPBUAFX_MSGMAP@@XZ	
+00401313	?OnInitDialog@CFrogNukeDlg@@MAEHXZ	
+004014e4	?OnPaint@CFrogNukeDlg@@IAEXXZ	
+0040159c	?OnQueryDragIcon@CFrogNukeDlg@@IAEPAUHICON__@@XZ	
+004015a3	?OnClearhighscores@CFrogNukeDlg@@IAEXXZ	
+004015c9	?OnEraselevelprogress@CFrogNukeDlg@@IAEXXZ	
+004015ef	?OnErasekeyboardsettings@CFrogNukeDlg@@IAEXXZ	
+00401612	??1CObject@@UAE@XZ	
