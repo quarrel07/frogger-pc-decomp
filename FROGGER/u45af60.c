@@ -14,7 +14,7 @@ s32 Func_446f60(u32 v);
 /* Unused names: they keep the next functions identical. */
 typedef char pad_45af60_0[1];
 /* FUNCTION 0x0045af60 */
-void Func_45af60(MATRIX *m)
+void MRGenerateYXMatrixFromZColumn_45af60(MATRIX *m)
 {
     s16 y;
     s32 x;
@@ -60,7 +60,7 @@ void Func_4472c0(VECTOR *a, VECTOR *b, VECTOR *out);
 void Func_447000(VECTOR *in, VECTOR *out);
 
 /* FUNCTION 0x0045b040 */
-void Func_45b040(MATRIX *m, VECTOR *z, VECTOR *y)
+void MRGenerateMatrixFromZAxisAndZYPlane_45b040(MATRIX *m, VECTOR *z, VECTOR *y)
 {
     VECTOR x;
     VECTOR y2;

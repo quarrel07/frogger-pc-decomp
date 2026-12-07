@@ -27,7 +27,7 @@ __declspec(dllimport) void *__stdcall GlobalLock(void *mem);
 
 /* Sets up the heap: one free block covering the whole allocation. */
 /* FUNCTION 0x00446b80 */
-s32 Func_446b80(s32 n)
+s32 MRInitMem_446b80(s32 n)
 {
     u32 size = (n + 3) & ~3;
     BLOCK *b;
@@ -70,15 +70,15 @@ void Func_446c40(void)
     }
 }
 
-void Func_446d80(BLOCK *b);
-void Func_446ea0(s32 size, char *label);
+void MRMemOrderBlock_446d80(BLOCK *b);
+void MRShowAllocFail_446ea0(s32 size, char *label);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_446c60_0[1];
 
 /* Allocates n bytes from the heap; the label names the owner. */
 /* FUNCTION 0x00446c60 */
-void *Alloc_446c60(s32 n, char *label)
+void *MRAllocMem_446c60(s32 n, char *label)
 {
     u32 size = (n + 7) & ~3;
     s32 k;
@@ -100,7 +100,7 @@ void *Alloc_446c60(s32 n, char *label)
         do {
             k++;
             if (k >= 12) {
-                Func_446ea0(size, label);
+                MRShowAllocFail_446ea0(size, label);
                 return NULL;
             }
             hi = g_48a5d8[k].fnext;
@@ -121,7 +121,7 @@ void *Alloc_446c60(s32 n, char *label)
                 nb->prev = hi;
                 nb->next = hi->next;
                 nb->size = d - 0x18;
-                Func_446d80(nb);
+                MRMemOrderBlock_446d80(nb);
                 if (hi->next != NULL)
                     hi->next->prev = nb;
                 hi->next = nb;
@@ -140,7 +140,7 @@ void *Alloc_446c60(s32 n, char *label)
 
 /* Links a free block into its size-class list, sorted by size. */
 /* FUNCTION 0x00446d80 */
-void Func_446d80(BLOCK *b)
+void MRMemOrderBlock_446d80(BLOCK *b)
 {
     s32 size = b->size;
     s32 n = 0;
@@ -175,7 +175,7 @@ void Func_446d80(BLOCK *b)
 
 /* Frees a block, merging it with free neighbors. */
 /* FUNCTION 0x00446e00 */
-void Release_446e00(void *mem)
+void MRFreeMem_446e00(void *mem)
 {
     BLOCK *b = (BLOCK *)((u8 *)mem - 0x18);
     BLOCK *p;
@@ -201,25 +201,25 @@ void Release_446e00(void *mem)
         n->fprev->fnext = n->fnext;
         n->fnext->fprev = n->fprev;
     }
-    Func_446d80(b);
+    MRMemOrderBlock_446d80(b);
 }
 
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 
 
 /* FUNCTION 0x00446ea0 */
-void Func_446ea0(s32 size, char *label)
+void MRShowAllocFail_446ea0(s32 size, char *label)
 {
-    Func_45b840("MRAllocMem(%ld, '%s') failed\n\n", size, label);
+    MRPrintf_45b840("MRAllocMem(%ld, '%s') failed\n\n", size, label);
 }
 
 /* FUNCTION 0x00446ec0 */
-s32 Func_446ec0(void)
+s32 MRCheckMem_446ec0(void)
 {
     return 0;
 }
 
 /* FUNCTION 0x00446ed0 */
-void Func_446ed0(void)
+void MRShowMem_446ed0(void)
 {
 }

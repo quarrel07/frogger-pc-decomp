@@ -27,19 +27,19 @@ typedef struct OBJ_43CE10 {
     PTR32(FOG4) field_4c;
 } OBJ_43CE10;
 
-void __fastcall Func_42a610(void *e);
-extern s32 g_48cd5c;
-extern u32 g_497a10;
-extern u32 g_497a60;
+void __fastcall ENTSTRCreateStationaryMOF_42a610(void *e);
+extern s32 g_Cav_light_switch_48cd5c;
+extern u32 g_Map_light_max_r2_497a10;
+extern u32 g_Map_light_min_r2_a_497a60;
 
 /* FUNCTION 0x0043ce10 */
-void __fastcall Func_43ce10(OBJ_43CE10 *o)
+void __fastcall ENTSTRCavCreateFroggerLight_43ce10(OBJ_43CE10 *o)
 {
     FOGSRC *s = (FOGSRC *)(o->field_08 + 0x18);
     FOG4 *f = o->field_4c;
 
-    g_48cd5c = 1;
-    Func_42a610(o);
+    g_Cav_light_switch_48cd5c = 1;
+    ENTSTRCreateStationaryMOF_42a610(o);
     f->field_00 = (s->field_20 * s->field_20) << 16;
     f->field_04 = (s->field_24 * s->field_24) << 16;
     f->field_08 = s->field_28 << 8;
@@ -47,31 +47,31 @@ void __fastcall Func_43ce10(OBJ_43CE10 *o)
     f->field_08 = f->field_08 * f->field_08;
     f->field_08 = f->field_08 >> 8;
     f->field_0c = 0;
-    g_497a10 = f->field_04;
-    g_497a60 = f->field_04 - 0x100000;
-    if (g_497a60 > g_497a10)
-        g_497a60 = 1;
+    g_Map_light_max_r2_497a10 = f->field_04;
+    g_Map_light_min_r2_a_497a60 = f->field_04 - 0x100000;
+    if (g_Map_light_min_r2_a_497a60 > g_Map_light_max_r2_497a10)
+        g_Map_light_min_r2_a_497a60 = 1;
 }
 extern s32 g_46f1c0;
 
 /* FUNCTION 0x0043ce90 */
-void __fastcall Func_43ce90(OBJ_43CE10 *o)
+void __fastcall ENTSTRCavUpdateFroggerLight_43ce90(OBJ_43CE10 *o)
 {
     FOG4 *f;
 
-    if (g_48cd5c) {
+    if (g_Cav_light_switch_48cd5c) {
         f = o->field_4c;
-        if (!g_46f1c0 && g_497a10 > f->field_04) {
-            g_497a10 = f->field_04;
-            g_497a60 = f->field_04 - 0x100000;
-            if (g_497a60 > g_497a10)
-                g_497a60 = 1;
+        if (!g_46f1c0 && g_Map_light_max_r2_497a10 > f->field_04) {
+            g_Map_light_max_r2_497a10 = f->field_04;
+            g_Map_light_min_r2_a_497a60 = f->field_04 - 0x100000;
+            if (g_Map_light_min_r2_a_497a60 > g_Map_light_max_r2_497a10)
+                g_Map_light_min_r2_a_497a60 = 1;
         }
-        if (f->field_00 < g_497a10) {
-            g_497a10 -= f->field_08;
-            g_497a60 = g_497a10 - 0x100000;
-            if (g_497a60 > g_497a10)
-                g_497a60 = 1;
+        if (f->field_00 < g_Map_light_max_r2_497a10) {
+            g_Map_light_max_r2_497a10 -= f->field_08;
+            g_Map_light_min_r2_a_497a60 = g_Map_light_max_r2_497a10 - 0x100000;
+            if (g_Map_light_min_r2_a_497a60 > g_Map_light_max_r2_497a10)
+                g_Map_light_min_r2_a_497a60 = 1;
         }
     }
 }
@@ -92,15 +92,15 @@ typedef struct OBJ_43CF20 {
     PTR32(OBJ_43CF20B) field_188;
 } OBJ_43CF20;
 
-void __fastcall SetState_405960(void *object, s32 state);
+void __fastcall SetFrogUserMode_405960(void *object, s32 state);
 
 /* FUNCTION 0x0043cf20 */
-void __fastcall Func_43cf20(OBJ_43CF20 *a, OBJ_43CF20B *b, s32 c)
+void __fastcall CavBounceWebCallback_43cf20(OBJ_43CF20 *a, OBJ_43CF20B *b, s32 c)
 {
     if (b->field_4c->field_24 == 0) {
         a->field_188 = b;
         a->field_184 = c;
-        SetState_405960(a, 0x105);
+        SetFrogUserMode_405960(a, 0x105);
     }
 }
 
@@ -139,11 +139,11 @@ extern s32 g_476a2c;
 extern s32 g_4769dc;
 extern s32 g_475e44;
 extern u8 g_475e20[];
-void *Func_44fb80(void *a, void *b, s32 c, void *d);
-void Func_430ff0(void *a, PTR32(void) *out);
+void *MRCreatePgen_44fb80(void *a, void *b, s32 c, void *d);
+void GameAddObjectToViewportsStoreInstances_430ff0(void *a, PTR32(void) *out);
 
 /* FUNCTION 0x0043cf50 */
-void __fastcall Func_43cf50(OBJ_43CF50 *o)
+void __fastcall ENTSTRCavCreateFatFireFly_43cf50(OBJ_43CF50 *o)
 {
     SRC_43CF50 *s;
 
@@ -161,10 +161,10 @@ void __fastcall Func_43cf50(OBJ_43CF50 *o)
         g_475e44 = g_476a2c;
     else
         g_475e44 = g_4769dc;
-    o->field_34 = Func_44fb80(g_475e20, o->field_10, 0x80, 0);
-    Func_430ff0(o->field_34, &o->field_3c);
+    o->field_34 = MRCreatePgen_44fb80(g_475e20, o->field_10, 0x80, 0);
+    GameAddObjectToViewportsStoreInstances_430ff0(o->field_34, &o->field_3c);
 }
-extern u32 g_49aa98;
+extern u32 g_MRFrame_number_l_49aa98;
 
 typedef struct DEF_43CFF0 {
     u16 field_00;
@@ -183,24 +183,24 @@ typedef struct OBJ_43CFF0 {
 } OBJ_43CFF0;
 
 #ifdef FROGGER_PORT   /* C++ allows one type per name: the same storage under the type used from here */
-extern s32 g_49aa98_2 __asm__("_g_49aa98");
-#define g_49aa98 g_49aa98_2
+extern s32 g_49aa98_2 __asm__("_g_MRFrame_number_l_49aa98");
+#define g_MRFrame_number_l_49aa98 g_49aa98_2
 #else
-extern s32 g_49aa98;
+extern s32 g_MRFrame_number_l_49aa98;
 #endif
 s32 Func_446ee0(s32 angle);
 s32 rand(void);
-void __fastcall Func_40e620(void *owner, u32 id, s32 range);
+void __fastcall PlaySoundDistance_40e620(void *owner, u32 id, s32 range);
 
 /* FUNCTION 0x0043cff0 */
-void __fastcall Func_43cff0(OBJ_43CFF0 *o)
+void __fastcall ENTSTRCavUpdateFatFireFly_43cff0(OBJ_43CFF0 *o)
 {
     DEF_43CFF0 *d = o->field_08;
 
     if (!(d->field_06 & 4)) {
-        o->field_10->field_18 = d->field_30 + (Func_446ee0((((d->field_02 & 7) + g_49aa98 * 2) & 0x1f) << 7) >> 5);
+        o->field_10->field_18 = d->field_30 + (Func_446ee0((((d->field_02 & 7) + g_MRFrame_number_l_49aa98 * 2) & 0x1f) << 7) >> 5);
         if (rand() % 20 == 1)
-            Func_40e620(o, 0, 20);
+            PlaySoundDistance_40e620(o, 0, 20);
     }
 }
 
@@ -215,21 +215,21 @@ typedef struct OBJ_43D050 {
 } OBJ_43D050;
 
 /* FUNCTION 0x0043d050 */
-void __fastcall Func_43d050(OBJ_43D050 *o)
+void __fastcall ENTSTRCavKillFatFireFly_43d050(OBJ_43D050 *o)
 {
     o->field_34->field_0b |= 1;
 }
 
-void Func_411ba0(void *object, s32 a, s32 b);
+void AddFrogScore_411ba0(void *object, s32 a, s32 b);
 
 /* FUNCTION 0x0043d060 */
-void __fastcall Func_43d060(void *o, s32 unused, s32 c)
+void __fastcall CavFireFlyCallBack_43d060(void *o, s32 unused, s32 c)
 {
-    Func_411ba0(o, 8, 0);
-    g_497a10 += 8;
-    g_497a60 += 8;
+    AddFrogScore_411ba0(o, 8, 0);
+    g_Map_light_max_r2_497a10 += 8;
+    g_Map_light_min_r2_a_497a60 += 8;
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
-s32 g_48cd5c;
+s32 g_Cav_light_switch_48cd5c;
 #endif

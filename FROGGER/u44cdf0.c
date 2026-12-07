@@ -133,22 +133,22 @@ typedef struct VIEW_F {
 } VIEW_F;
 
 extern u32 g_48896c;
-extern PTR32(DLINK) g_49afdc;
-extern s16 g_49afe0;
-extern s32 g_49aa98;
+extern PTR32(DLINK) g_MROT_root_ptr_e_49afdc;
+extern s16 g_MRNumber_of_OTs_b_49afe0;
+extern s32 g_MRFrame_number_l_49aa98;
 extern s32 g_49aa9c;
 extern s32 g_49aaa4;
 extern s32 g_49ab2c;
 extern s32 g_49ab30;
-extern PTR32(OPTIONS_44D) g_app_488980;
+extern PTR32(OPTIONS_44D) g_MRDisplay_ptr_488980;
 extern PTR32(RENDER_API) g_488984;
-extern OPTIONS_44D g_49ab40;     /* g_app_488980 points at it */
-extern s32 g_49aaa0;
+extern OPTIONS_44D g_49ab40;     /* g_MRDisplay_ptr_488980 points at it */
+extern s32 g_MRFrame_index_49aaa0;
 extern s32 g_499284;
 extern s32 g_499288;
 extern s32 g_49928c;
 extern s32 g_499290;
-extern PTR32(PTR32(VIEWPORT)) g_49a848;
+extern PTR32(PTR32(VIEWPORT)) g_MRViewport_root_ptr_49a848;
 extern s32 g_49aaa8;
 extern u8 g_49aa80[];
 extern s32 g_49aa70;
@@ -157,19 +157,19 @@ extern u8 g_49ab10[];
 extern PTR32(VIEWPORT) g_49aa68;
 extern PTR32(u32) g_49a854;
 
-void *Alloc_446c60(u32 size, const char *name);
-void Release_446e00(void *memory);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void MRFreeMem_446e00(void *memory);
 __declspec(dllimport) void *__stdcall SetActiveWindow(s32 window);
 __declspec(dllimport) void *__stdcall SetFocus(s32 window);
 __declspec(dllimport) s32 __stdcall GetDC(s32 window);
 __declspec(dllimport) s32 __stdcall ShowCursor(s32 show);
 s32 Func_446f20(s32 a);
-s32 Func_44d4b0(void);
-void Func_44d4f0(u8 r, u8 g, u8 b);
-void Func_44d400(void);
-void Func_44d3f0(void);
-void Func_44d3e0(void);
-void Func_44dc80(VIEWPORT *vp);
+s32 MREnableDisplayClear_44d4b0(void);
+void MRSetDisplayClearColour_44d4f0(u8 r, u8 g, u8 b);
+void MRClearDisplay_44d400(void);
+void MRShowDisplay_44d3f0(void);
+void MRHideDisplay_44d3e0(void);
+void MRKillViewport_44dc80(VIEWPORT *vp);
 __declspec(dllimport) s32 __stdcall ReleaseDC(void *window, void *dc);
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *section);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void *section);
@@ -221,19 +221,19 @@ void Func_44ce60(u32 *tag, u32 value, u32 *prim)
 }
 
 /* FUNCTION 0x0044ce90 */
-DLINK *Func_44ce90(u16 shift, u16 b, void *c)
+DLINK *MRCreateOT_44ce90(u16 shift, u16 b, void *c)
 {
     s32 n = 1 << shift;
-    DLINK *e = (DLINK *)Alloc_446c60(n * 8 + 0x2c, "MR_OT");
+    DLINK *e = (DLINK *)MRAllocMem_446c60(n * 8 + 0x2c, "MR_OT");
     DLINK *p;
 
-    p = g_49afdc->prev;
+    p = g_MROT_root_ptr_e_49afdc->prev;
     e->prev = p;
     if (p != 0)
-        g_49afdc->prev->next = e;
-    g_49afdc->prev = e;
-    e->next = g_49afdc;
-    g_49afe0++;
+        g_MROT_root_ptr_e_49afdc->prev->next = e;
+    g_MROT_root_ptr_e_49afdc->prev = e;
+    e->next = g_MROT_root_ptr_e_49afdc;
+    g_MRNumber_of_OTs_b_49afe0++;
     e->field_0c = shift;
     e->field_0e = b;
     e->field_14 = (s32)ADDR32(c);
@@ -249,37 +249,37 @@ DLINK *Func_44ce90(u16 shift, u16 b, void *c)
 }
 
 /* FUNCTION 0x0044cf60 */
-void Func_44cf60(DLINK *e)
+void MRKillOT_44cf60(DLINK *e)
 {
     e->next->prev = e->prev;
     if (e->prev != 0)
         e->prev->next = e->next;
-    Release_446e00(e);
-    g_49afe0--;
+    MRFreeMem_446e00(e);
+    g_MRNumber_of_OTs_b_49afe0--;
 }
 
 /* FUNCTION 0x0044cf90 */
-void Func_44cf90(s32 buffer)
+void MRClearOTs_44cf90(s32 buffer)
 {
     DLINK *e;
 
-    for (e = g_49afdc->prev; e != 0; e = e->prev) {
+    for (e = g_MROT_root_ptr_e_49afdc->prev; e != 0; e = e->prev) {
         e->field_08 &= ~1;
         Func_44cdf0(e->field_20[buffer], (u16)(1 << e->field_0c));
     }
 }
 
 /* FUNCTION 0x0044cfd0 */
-void Func_44cfd0(void)
+void MRKillAllOTs_44cfd0(void)
 {
-    while (g_49afdc->prev != 0)
-        Func_44cf60(g_49afdc->prev);
+    while (g_MROT_root_ptr_e_49afdc->prev != 0)
+        MRKillOT_44cf60(g_MROT_root_ptr_e_49afdc->prev);
 }
 
 /* FUNCTION 0x0044d000 */
-void Func_44d000(void)
+void MRInitialiseCallbacks_44d000(void)
 {
-    g_49aa98 = 0;
+    g_MRFrame_number_l_49aa98 = 0;
     g_49aa9c = -1;
     g_49aaa4 = -1;
     g_49ab2c = -1;
@@ -287,35 +287,35 @@ void Func_44d000(void)
 }
 
 /* FUNCTION 0x0044d030 */
-void Func_44d030(void *a)
+void MRSetGatsoImage_44d030(void *a)
 {
 }
 
 /* FUNCTION 0x0044d040 */
-s32 Func_44d040(void)
+s32 MRCreateDisplay_44d040(void)
 {
     PIXFMT_44D *pf;
 
     SetActiveWindow(ADDR32(g_49ab40.field_04));
     SetFocus(ADDR32(g_49ab40.field_04));
     g_49ab40.field_08 = PTR_OF(void *, GetDC(ADDR32(g_49ab40.field_04)));
-    g_app_488980->field_4c = 0;
-    g_app_488980->field_4e = 0;
-    g_app_488980->field_50 = g_app_488980->field_10[0];
-    g_app_488980->field_52 = g_app_488980->field_10[1];
-    g_app_488980->field_54 = 0;
-    g_app_488980->field_56 = 0;
-    g_app_488980->field_58 = g_app_488980->field_10[0];
-    g_app_488980->field_5a = g_app_488980->field_10[1];
+    g_MRDisplay_ptr_488980->field_4c = 0;
+    g_MRDisplay_ptr_488980->field_4e = 0;
+    g_MRDisplay_ptr_488980->field_50 = g_MRDisplay_ptr_488980->field_10[0];
+    g_MRDisplay_ptr_488980->field_52 = g_MRDisplay_ptr_488980->field_10[1];
+    g_MRDisplay_ptr_488980->field_54 = 0;
+    g_MRDisplay_ptr_488980->field_56 = 0;
+    g_MRDisplay_ptr_488980->field_58 = g_MRDisplay_ptr_488980->field_10[0];
+    g_MRDisplay_ptr_488980->field_5a = g_MRDisplay_ptr_488980->field_10[1];
     if (g_488984->field_04() == 0)
         return 0;
     g_49ab40.field_48 |= 1;
-    Func_44d4b0();
-    Func_44d4f0(0, 0, 0);
-    g_49aaa0 = 0;
-    Func_44d400();
-    Func_44d3f0();
-    pf = &g_app_488980->field_24;
+    MREnableDisplayClear_44d4b0();
+    MRSetDisplayClearColour_44d4f0(0, 0, 0);
+    g_MRFrame_index_49aaa0 = 0;
+    MRClearDisplay_44d400();
+    MRShowDisplay_44d3f0();
+    pf = &g_MRDisplay_ptr_488980->field_24;
     g_499284 = 24 - Func_446f20(pf->field_0e);
     g_499290 = 24 - Func_446f20(pf->field_08);
     g_49928c = 24 - Func_446f20(pf->field_0a);
@@ -325,37 +325,37 @@ s32 Func_44d040(void)
 }
 
 /* FUNCTION 0x0044d1b0 */
-void Func_44d1b0(void)
+void MRKillDisplay_44d1b0(void)
 {
-    PTR32(VIEWPORT) *list = g_49a848;
+    PTR32(VIEWPORT) *list = g_MRViewport_root_ptr_49a848;
 
-    g_app_488980->field_48 &= ~1;
+    g_MRDisplay_ptr_488980->field_48 &= ~1;
     if (g_488984 != 0)
         g_488984->field_10(0);
-    Func_44d3e0();
+    MRHideDisplay_44d3e0();
     if (g_488984 != 0)
         g_488984->field_08();
     if (list != 0) {
         while (*list != 0)
-            Func_44dc80(*list);
+            MRKillViewport_44dc80(*list);
     }
     if (g_49ab40.field_04 != 0)
-        ReleaseDC(g_app_488980->field_04, g_app_488980->field_08);
+        ReleaseDC(g_MRDisplay_ptr_488980->field_04, g_MRDisplay_ptr_488980->field_08);
     g_49ab40.field_08 = 0;
 }
 
 /* FUNCTION 0x0044d230 */
-void Func_44d230(void)
+void MRSwapDisplay_44d230(void)
 {
-    PTR32(VIEWPORT) *list = g_49a848;
+    PTR32(VIEWPORT) *list = g_MRViewport_root_ptr_49a848;
     VIEWPORT *vp;
 
-    if (g_app_488980->field_48 & 2) {
+    if (g_MRDisplay_ptr_488980->field_48 & 2) {
         g_49aaa8 = 1;
         EnterCriticalSection(g_49aa80);
-        g_49aa70 = g_49aaa0;
-        g_49aaa0 ^= 1;
-        g_49ab28 = g_49aaa0;
+        g_49aa70 = g_MRFrame_index_49aaa0;
+        g_MRFrame_index_49aaa0 ^= 1;
+        g_49ab28 = g_MRFrame_index_49aaa0;
         LeaveCriticalSection(g_49aa80);
         EnterCriticalSection(g_49ab10);
         g_488984->field_14();
@@ -368,7 +368,7 @@ void Func_44d230(void)
                     vp->field_40[g_49aa70].xy = vp->field_24[g_49aa70];
                     Func_44d550(PORT_CAST(struct VIEW_F *)vp, PORT_CAST(s16 *)&vp->field_40[g_49aa70]);
                     vp->field_40[g_49aa70].flags &= ~2;
-                } else if (g_app_488980->field_40 > 1) {
+                } else if (g_MRDisplay_ptr_488980->field_40 > 1) {
                     Func_44d550(PORT_CAST(struct VIEW_F *)vp, PORT_CAST(s16 *)&vp->field_40[g_49aa70]);
                 }
                 g_488984->field_34(vp, vp->field_5c[g_49aa70] + vp->field_50 - 1);
@@ -377,44 +377,44 @@ void Func_44d230(void)
         g_488984->field_30();
         LeaveCriticalSection(g_49ab10);
         g_49aaa8 = 0;
-        g_49aa98++;
+        g_MRFrame_number_l_49aa98++;
     }
 }
 
 /* FUNCTION 0x0044d380 */
-void Func_44d380(void)
+void MRClearAllViewportOTs_44d380(void)
 {
     VIEWPORT *vp;
     u32 *ot;
 
-    if (g_49a848 != 0) {
-        for (vp = *g_49a848; vp != 0; vp = vp->next) {
-            Func_44cdf0(vp->field_5c[g_49aaa0], vp->field_50);
-            ot = vp->field_5c[g_49aaa0];
+    if (g_MRViewport_root_ptr_49a848 != 0) {
+        for (vp = *g_MRViewport_root_ptr_49a848; vp != 0; vp = vp->next) {
+            Func_44cdf0(vp->field_5c[g_MRFrame_index_49aaa0], vp->field_50);
+            ot = vp->field_5c[g_MRFrame_index_49aaa0];
             vp->field_64 = ot;
             if (g_49aa68 == vp)
                 g_49a854 = ot;
         }
-        Func_44cf90(g_49aaa0);
+        MRClearOTs_44cf90(g_MRFrame_index_49aaa0);
     }
 }
 
 /* FUNCTION 0x0044d3e0 */
-void Func_44d3e0(void)
+void MRHideDisplay_44d3e0(void)
 {
-    g_app_488980->field_48 &= ~2;
+    g_MRDisplay_ptr_488980->field_48 &= ~2;
 }
 
 /* FUNCTION 0x0044d3f0 */
-void Func_44d3f0(void)
+void MRShowDisplay_44d3f0(void)
 {
-    g_app_488980->field_48 |= 2;
+    g_MRDisplay_ptr_488980->field_48 |= 2;
 }
 
 /* FUNCTION 0x0044d400 */
-void Func_44d400(void)
+void MRClearDisplay_44d400(void)
 {
-    VIEWPORT *vp = (VIEWPORT *)g_49a848;
+    VIEWPORT *vp = (VIEWPORT *)g_MRViewport_root_ptr_49a848;
 
     EnterCriticalSection(g_49ab10);
     g_488984->field_10(0);
@@ -427,7 +427,7 @@ void Func_44d400(void)
 }
 
 /* FUNCTION 0x0044d470 */
-void Func_44d470(VIEWPORT *vp)
+void MRClearViewportOT_44d470(VIEWPORT *vp)
 {
     g_488984->field_10(0);
     Func_44cdf0(vp->field_5c[0], vp->field_50);
@@ -435,9 +435,9 @@ void Func_44d470(VIEWPORT *vp)
 }
 
 /* FUNCTION 0x0044d4b0 */
-s32 Func_44d4b0(void)
+s32 MREnableDisplayClear_44d4b0(void)
 {
-    s32 *flag = &g_app_488980->field_60;
+    s32 *flag = &g_MRDisplay_ptr_488980->field_60;
     s32 was_set = *flag == 1;
 
     *flag = 1;
@@ -445,9 +445,9 @@ s32 Func_44d4b0(void)
 }
 
 /* FUNCTION 0x0044d4d0 */
-s32 Func_44d4d0(void)
+s32 MRDisableDisplayClear_44d4d0(void)
 {
-    s32 *flag = &g_app_488980->field_60;
+    s32 *flag = &g_MRDisplay_ptr_488980->field_60;
     s32 was_set = *flag == 1;
 
     *flag = 0;
@@ -455,14 +455,14 @@ s32 Func_44d4d0(void)
 }
 
 /* FUNCTION 0x0044d4f0 */
-void Func_44d4f0(u8 r, u8 g, u8 b)
+void MRSetDisplayClearColour_44d4f0(u8 r, u8 g, u8 b)
 {
-    g_app_488980->field_5c = (g << 8) | (b << 16) | r;
+    g_MRDisplay_ptr_488980->field_5c = (g << 8) | (b << 16) | r;
     g_488984->field_28(r, g, b);
 }
 
 /* FUNCTION 0x0044d540 */
-void Func_44d540(void)
+void MRInitialiseGatso_44d540(void)
 {
 }
 
@@ -476,9 +476,9 @@ void Func_44d550(VIEW_F *v, s16 *xy)
 #ifndef FROGGER_PORT
 s32 g_49aa70;
 u8 g_49aa80[24];
-s32 g_49aa98;
+s32 g_MRFrame_number_l_49aa98;
 s32 g_49aa9c;
-s32 g_49aaa0;
+s32 g_MRFrame_index_49aaa0;
 s32 g_49aaa4;
 s32 g_49aaa8;
 u8 g_49aab0[96];
@@ -488,8 +488,8 @@ s32 g_49ab2c;
 s32 g_49ab30;
 OPTIONS_44D g_49ab40;
 u8 g_49afb0[44];
-PTR32(DLINK) g_49afdc;
-s16 g_49afe0;
+PTR32(DLINK) g_MROT_root_ptr_e_49afdc;
+s16 g_MRNumber_of_OTs_b_49afe0;
 #endif
 
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */

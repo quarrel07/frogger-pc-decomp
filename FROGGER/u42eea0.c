@@ -22,10 +22,10 @@ typedef struct HOTSPOT_SET {
 extern PTR32(HOTSPOT_SET) g_496ffc;
 extern PTR32(PTR32(HOTSPOT)) g_496fd0;
 
-s16 *Func_42eea0(s32 x, s32 y, s16 *rect);
+s16 *CheckCoordsInZoneRegion_42eea0(s32 x, s32 y, s16 *rect);
 
 /* FUNCTION 0x0042eea0 */
-s16 *Func_42eea0(s32 x, s32 y, s16 *rect)
+s16 *CheckCoordsInZoneRegion_42eea0(s32 x, s32 y, s16 *rect)
 {
     if (x < rect[0] || x > rect[2] || y < rect[1] || y > rect[3])
         rect = 0;
@@ -33,7 +33,7 @@ s16 *Func_42eea0(s32 x, s32 y, s16 *rect)
 }
 
 /* FUNCTION 0x0042eed0 */
-s16 *Func_42eed0(s32 x, s32 y, HOTSPOT *h)
+s16 *CheckCoordsInZone_42eed0(s32 x, s32 y, HOTSPOT *h)
 {
     s16 *r;
     u32 n;
@@ -52,7 +52,7 @@ s16 *Func_42eed0(s32 x, s32 y, HOTSPOT *h)
 }
 
 /* FUNCTION 0x0042ef60 */
-s32 Func_42ef60(s32 x, s32 y, u32 id, PTR32(HOTSPOT) *out_h, PTR32(s16) *out_r)
+s32 CheckCoordsInZones_42ef60(s32 x, s32 y, u32 id, PTR32(HOTSPOT) *out_h, PTR32(s16) *out_r)
 {
     HOTSPOT *h;
     PTR32(HOTSPOT) *list = g_496fd0;

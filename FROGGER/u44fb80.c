@@ -10,7 +10,7 @@ typedef struct COLOR6 {
 
 extern COLOR6 g_488540;
 
-/* Definition copied into a new object by Func_44fb80. */
+/* Definition copied into a new object by MRCreatePgen_44fb80. */
 typedef struct OBJ_DEF {
     u16 type;
     u16 flags;
@@ -72,12 +72,12 @@ typedef struct OBJ_HEAD {
     PTR32(OBJ_DATA) field_2c;
 } OBJ_HEAD;
 
-OBJ_HEAD *Func_4581e0(s32 kind, void *a, u16 b, OBJ_DEF *def);
+OBJ_HEAD *MRCreateObject_4581e0(s32 kind, void *a, u16 b, OBJ_DEF *def);
 
 /* FUNCTION 0x0044fb80 */
-OBJ_HEAD *Func_44fb80(OBJ_DEF *def, void *a, u16 b, COLOR6 *color)
+OBJ_HEAD *MRCreatePgen_44fb80(OBJ_DEF *def, void *a, u16 b, COLOR6 *color)
 {
-    OBJ_HEAD *obj = Func_4581e0(4, a, b, def);
+    OBJ_HEAD *obj = MRCreateObject_4581e0(4, a, b, def);
     OBJ_DATA *d = obj->field_2c;
 
     d->records = d->inline_40;
@@ -143,7 +143,7 @@ OBJ_HEAD *Func_44fb80(OBJ_DEF *def, void *a, u16 b, COLOR6 *color)
     }
     return obj;
 }
-void Release_446e00(void *memory);
+void MRFreeMem_446e00(void *memory);
 
 typedef struct OBJ_2C {
     u32 field_00[0xf];
@@ -155,12 +155,12 @@ typedef struct OBJ_44FCD0 {
     PTR32(OBJ_2C) field_2c;
 } OBJ_44FCD0;
 
-void Func_458390(OBJ_44FCD0 *obj);
+void MRKillObject_458390(OBJ_44FCD0 *obj);
 
 /* FUNCTION 0x0044fcd0 */
-void Func_44fcd0(OBJ_44FCD0 *obj)
+void MRKillPgen_44fcd0(OBJ_44FCD0 *obj)
 {
     if (obj->field_2c->field_3c)
-        Release_446e00(obj->field_2c->field_3c);
-    Func_458390(obj);
+        MRFreeMem_446e00(obj->field_2c->field_3c);
+    MRKillObject_458390(obj);
 }

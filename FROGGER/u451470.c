@@ -3,9 +3,9 @@
 #include <string.h>
 #include "frogger.h"
 
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 
-/* An entry of the 4-byte table walked by Func_451510. */
+/* An entry of the 4-byte table walked by MRAnimEnvFlipbookSetAction_451510. */
 typedef struct PAIR16 {
     s16 field_00;
     s16 field_02;
@@ -56,7 +56,7 @@ typedef struct ENV_SINGLE {
     u32 field_10;
 } ENV_SINGLE;
 
-/* The same state as seen by Func_451510. */
+/* The same state as seen by MRAnimEnvFlipbookSetAction_451510. */
 typedef struct ENV_SINGLE_B {
     u32 field_00;
     u16 field_04;
@@ -121,12 +121,12 @@ typedef struct ANIM_ENV {
     } field_20;
 } ANIM_ENV;
 
-extern u16 g_env_count_499dfc;
+extern u16 g_MRNumber_of_anim_envs_499dfc;
 
 /* FUNCTION 0x00451470 */
-ANIM_ENV *Func_451470(void)
+ANIM_ENV *MRAnimEnvFlipbookCreate_451470(void)
 {
-    ANIM_ENV *env = (ANIM_ENV *)Alloc_446c60(0x38, "MRAN_ENV");
+    ANIM_ENV *env = (ANIM_ENV *)MRAllocMem_446c60(0x38, "MRAN_ENV");
 
     env->prev = 0;
     env->next = 0;
@@ -139,32 +139,32 @@ ANIM_ENV *Func_451470(void)
     env->field_18 = 0;
     env->field_20.s = (ENV_SINGLE *)(env + 1);
     env->field_20.s->field_10 = 0;
-    g_env_count_499dfc++;
+    g_MRNumber_of_anim_envs_499dfc++;
     return env;
 }
 
 /* FUNCTION 0x004514c0 */
-void Func_4514c0(ANIM_ENV *env, ANIM_DATA *data)
+void MRAnimEnvFlipbookLoad_4514c0(ANIM_ENV *env, ANIM_DATA *data)
 {
     env->field_14 = data;
 }
 
-void Func_452a20(ANIM_ENV *env, void *p, u16 n);
-void Func_452b40(ANIM_ENV *env);
+void MRAnimEnvCreateMeshes_452a20(ANIM_ENV *env, void *p, u16 n);
+void MRAnimLinkEnv_452b40(ANIM_ENV *env);
 
 /* FUNCTION 0x004514d0 */
-ANIM_ENV *Func_4514d0(ANIM_DATA *data, u16 n, void *p)
+ANIM_ENV *MRAnimEnvFlipbookCreateWhole_4514d0(ANIM_DATA *data, u16 n, void *p)
 {
-    ANIM_ENV *env = Func_451470();
+    ANIM_ENV *env = MRAnimEnvFlipbookCreate_451470();
 
-    Func_4514c0(env, data);
-    Func_452a20(env, p, n);
-    Func_452b40(env);
+    MRAnimEnvFlipbookLoad_4514c0(env, data);
+    MRAnimEnvCreateMeshes_452a20(env, p, n);
+    MRAnimLinkEnv_452b40(env);
     return env;
 }
 
 /* FUNCTION 0x00451510 */
-void Func_451510(ANIM_ENV *env, s16 n)
+void MRAnimEnvFlipbookSetAction_451510(ANIM_ENV *env, s16 n)
 {
     ENV_SINGLE_B *s = env->field_20.b;
 
@@ -180,7 +180,7 @@ void Func_451510(ANIM_ENV *env, s16 n)
 }
 
 /* FUNCTION 0x00451560 */
-void Func_451560(ANIM_ENV *env, s16 n)
+void MRAnimEnvFlipbookSetCel_451560(ANIM_ENV *env, s16 n)
 {
     ENV_SINGLE_B *s = env->field_20.b;
 

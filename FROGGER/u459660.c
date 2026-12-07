@@ -67,24 +67,24 @@ typedef struct FONT {
     u8 height;
 } FONT;
 
-void *Alloc_446c60(u32 size, const char *name);
-void Release_446e00(void *memory);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void MRFreeMem_446e00(void *memory);
 void Func_44ce30(u32 *a, void *b);
-void Func_459660(void *v);
-void Func_459670(void *v);
-u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, s16 d);
-void Func_459990(u8 *obj);
-void Func_4599b0(LNODE *n);
-void Func_4599e0(u8 *obj, char **lines, s16 v);
-void Func_459ae0(u8 *p);
-void Func_45a010(s32 v, u32 width, char pad);
-void Func_45a100(u8 *obj);
-void Func_45a2a0(u8 *obj);
-void Func_45a560(u8 *obj);
-void Func_45a730(PRIMSET *p, u16 idx, s16 on);
-void Func_45a7e0(PRIMSET *p, u16 idx, u32 color);
+void MRSetDefaultFont_459660(void *v);
+void MRSetFontColourTable_459670(void *v);
+u8 *MRAllocateTextArea_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, s16 d);
+void MRFreeTextArea_459990(u8 *obj);
+void MRFreeTextAreaPhysically_4599b0(LNODE *n);
+void MRBuildText_4599e0(u8 *obj, char **lines, s16 v);
+void MRParseText_459ae0(u8 *p);
+void MRAddNumText_45a010(s32 v, u32 width, char pad);
+void MRBuildLineInfo_45a100(u8 *obj);
+void MRBuildTextPrims_45a2a0(u8 *obj);
+void MRRenderTextArea_45a560(u8 *obj);
+void MRSetTextTranslucency_45a730(PRIMSET *p, u16 idx, s16 on);
+void MRSetTextColour_45a7e0(PRIMSET *p, u16 idx, u32 color);
 
-extern PTR32(APP) g_app_488980;
+extern PTR32(APP) g_MRDisplay_ptr_488980;
 extern PTR32(u8) g_488f74;
 extern PTR32(u8) g_4992b4;
 extern u8 g_4992c0[];
@@ -92,16 +92,16 @@ extern s32 g_4996c0;
 extern PTR32(PTR32(char)) g_4996c4;
 extern TEXTLINE g_4996d0[];
 extern PTR32(u8) g_49a85c;
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 
 /* FUNCTION 0x00459660 */
-void Func_459660(void *v)
+void MRSetDefaultFont_459660(void *v)
 {
     g_4996c0 = (s32)ADDR32(v);
 }
 
 /* FUNCTION 0x00459670 */
-void Func_459670(void *v)
+void MRSetFontColourTable_459670(void *v)
 {
     g_488f74 = (u8 *)v;
 }
@@ -109,7 +109,7 @@ void Func_459670(void *v)
 /* Creates a text object of count characters (sprites, or polygons when
  * flags bit 0 is set) and links it into the owner's list. */
 /* FUNCTION 0x00459680 */
-u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, s16 d)
+u8 *MRAllocateTextArea_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, s16 d)
 {
     u8 *p;
     s32 sprite;
@@ -122,12 +122,12 @@ u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, 
     if (font == 0)
         font = PTR_OF(u8 *, g_4996c0);
     if (flags & 1) {
-        p = (u8 *)Alloc_446c60(count * 0x60 + 0x54, "FONTPOLY");
+        p = (u8 *)MRAllocMem_446c60(count * 0x60 + 0x54, "FONTPOLY");
         *(PTR32(u8) *)(p + 0x28) = p + 0x54;
         *(PTR32(u8) *)(p + 0x2c) = p + count * 0x30 + 0x54;
         sprite = 0;
     } else {
-        p = (u8 *)Alloc_446c60(count * 0x30 + 0x54, "FONTSPRT");
+        p = (u8 *)MRAllocMem_446c60(count * 0x30 + 0x54, "FONTSPRT");
         *(PTR32(u8) *)(p + 0x28) = p + 0x54;
         *(PTR32(u8) *)(p + 0x2c) = p + count * 0x18 + 0x54;
         sprite = 1;
@@ -179,14 +179,14 @@ u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, 
                 *(u32 *)(s1 + 4) |= 0x40000;
                 *(u32 *)(s2 + 4) |= 0x40000;
             }
-            if (g_app_488980->field_34 & 0x100000) {
+            if (g_MRDisplay_ptr_488980->field_34 & 0x100000) {
                 *(u32 *)(s1 + 4) |= 0x400;
                 *(u32 *)(s2 + 4) |= 0x400;
             }
             s1 += 0x18;
             s2 += 0x18;
         } else {
-            if (g_app_488980->field_34 & 0x100000) {
+            if (g_MRDisplay_ptr_488980->field_34 & 0x100000) {
                 *(u32 *)(q1 + 4) = 0x20012;
                 *(u16 *)(q1 + 0x16) = 1;
                 *(u16 *)(q1 + 0x1e) = 1;
@@ -224,7 +224,7 @@ u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, 
                 *(u32 *)(q2 + 4) |= 0x40000;
             }
             /* The original sets this on the sprite pointers here. */
-            if (g_app_488980->field_34 & 0x100000) {
+            if (g_MRDisplay_ptr_488980->field_34 & 0x100000) {
                 *(u32 *)(s1 + 4) |= 0x400;
                 *(u32 *)(s2 + 4) |= 0x400;
             }
@@ -244,25 +244,25 @@ u8 *Func_459680(u32 flags, u8 *font, u8 *owner, s16 count, s16 a, s16 b, s16 c, 
 }
 
 /* FUNCTION 0x00459990 */
-void Func_459990(u8 *obj)
+void MRFreeTextArea_459990(u8 *obj)
 {
     *(u16 *)(obj + 0x50) = 2;
     *(s32 *)(obj + 0x10) = 0;
-    *(s16 *)(obj + 0x4a) = (s16)g_49aaa0;
+    *(s16 *)(obj + 0x4a) = (s16)g_MRFrame_index_49aaa0;
 }
 
 /* FUNCTION 0x004599b0 */
-void Func_4599b0(LNODE *n)
+void MRFreeTextAreaPhysically_4599b0(LNODE *n)
 {
     n->field_10 = 0;
     n->prev->next = n->next;
     if (n->next)
         n->next->prev = n->prev;
-    Release_446e00(n);
+    MRFreeMem_446e00(n);
 }
 
 /* FUNCTION 0x004599e0 */
-void Func_4599e0(u8 *obj, char **lines, s16 v)
+void MRBuildText_4599e0(u8 *obj, char **lines, s16 v)
 {
     g_4996c4 = lines;
     g_4992b4 = g_4992c0;
@@ -270,7 +270,7 @@ void Func_4599e0(u8 *obj, char **lines, s16 v)
     obj[0x4d] = 1;
     *(s16 *)(obj + 0x52) = v;
     while (*g_4996c4) {
-        Func_459ae0((u8 *)*g_4996c4);
+        MRParseText_459ae0((u8 *)*g_4996c4);
         g_4996c4++;
     }
     *g_4992b4 = 0;
@@ -281,15 +281,15 @@ void Func_4599e0(u8 *obj, char **lines, s16 v)
             (*(s16 *)(obj + 0x26))++;
         g_4992b4++;
     }
-    Func_45a100(obj);
-    obj[g_49aaa0 + 0x4c] = 0;
-    Func_45a2a0(obj);
-    *(s16 *)(obj + 0x20) = *(s16 *)(*(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4) + 0xc) - *(s16 *)(obj + 0x18);
-    *(s16 *)(obj + 0x22) = *(s16 *)(*(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4) + 0xe) - *(s16 *)(obj + 0x1a);
+    MRBuildLineInfo_45a100(obj);
+    obj[g_MRFrame_index_49aaa0 + 0x4c] = 0;
+    MRBuildTextPrims_45a2a0(obj);
+    *(s16 *)(obj + 0x20) = *(s16 *)(*(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4) + 0xc) - *(s16 *)(obj + 0x18);
+    *(s16 *)(obj + 0x22) = *(s16 *)(*(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4) + 0xe) - *(s16 *)(obj + 0x1a);
 }
 
 /* FUNCTION 0x00459ae0 */
-void Func_459ae0(u8 *p)
+void MRParseText_459ae0(u8 *p)
 {
     s32 state = 0;
     u8 c;
@@ -322,7 +322,7 @@ void Func_459ae0(u8 *p)
                 break;
             case 'B':
                 g_4996c4++;
-                Func_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -333,19 +333,19 @@ void Func_459ae0(u8 *p)
                 break;
             case 'H':
                 g_4996c4++;
-                Func_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'W':
                 g_4996c4++;
-                Func_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'b':
                 g_4996c4++;
-                Func_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -356,7 +356,7 @@ void Func_459ae0(u8 *p)
                 break;
             case 'h':
                 g_4996c4++;
-                Func_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -374,7 +374,7 @@ void Func_459ae0(u8 *p)
                 break;
             case 'w':
                 g_4996c4++;
-                Func_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
+                MRAddNumText_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], ' ');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -388,37 +388,37 @@ void Func_459ae0(u8 *p)
             switch (*p) {
             case 'B':
                 g_4996c4++;
-                Func_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'H':
                 g_4996c4++;
-                Func_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'W':
                 g_4996c4++;
-                Func_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'b':
                 g_4996c4++;
-                Func_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'h':
                 g_4996c4++;
-                Func_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'w':
                 g_4996c4++;
-                Func_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], '0');
+                MRAddNumText_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], '0');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -445,37 +445,37 @@ void Func_459ae0(u8 *p)
             switch (*p) {
             case 'B':
                 g_4996c4++;
-                Func_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(s8 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'H':
                 g_4996c4++;
-                Func_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(s16 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'W':
                 g_4996c4++;
-                Func_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(s32 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'b':
                 g_4996c4++;
-                Func_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(u8 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'h':
                 g_4996c4++;
-                Func_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(u16 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
             case 'w':
                 g_4996c4++;
-                Func_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
+                MRAddNumText_45a010(*(u32 *)g_4996c4[0], (u32)g_4996c4[1], 'l');
                 g_4996c4++;
                 state = 0;
                 break;
@@ -493,7 +493,7 @@ void Func_459ae0(u8 *p)
 }
 
 /* FUNCTION 0x0045a010 */
-void Func_45a010(s32 v, u32 width, char pad)
+void MRAddNumText_45a010(s32 v, u32 width, char pad)
 {
     char buf[16];
     s32 neg;
@@ -536,7 +536,7 @@ void Func_45a010(s32 v, u32 width, char pad)
 
 /* Splits the text buffer into lines that fit the box width. */
 /* FUNCTION 0x0045a100 */
-void Func_45a100(u8 *obj)
+void MRBuildLineInfo_45a100(u8 *obj)
 {
     u8 col;
     u8 *start;
@@ -632,7 +632,7 @@ void Func_45a100(u8 *obj)
 }
 
 /* FUNCTION 0x0045a2a0 */
-void Func_45a2a0(u8 *obj)
+void MRBuildTextPrims_45a2a0(u8 *obj)
 {
     u8 *s;
     u8 *quad = 0;
@@ -651,9 +651,9 @@ void Func_45a2a0(u8 *obj)
     s16 col = *(s16 *)(obj + 0x52);
 
     if (!(*(u16 *)(obj + 0x14) & 1))
-        spr = *(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4);
+        spr = *(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4);
     else
-        quad = *(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4);
+        quad = *(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4);
     line = g_4996d0;
     *(s16 *)(obj + 0x26) = 0;
     y = *(s16 *)(obj + 0x1a);
@@ -721,7 +721,7 @@ void Func_45a2a0(u8 *obj)
 /* Copies the text primitives from the other frame's buffer when needed, moves them
  * by the box offset and adds them to the draw list. */
 /* FUNCTION 0x0045a560 */
-void Func_45a560(u8 *obj)
+void MRRenderTextArea_45a560(u8 *obj)
 {
     u32 *list;
     u8 *src;
@@ -731,12 +731,12 @@ void Func_45a560(u8 *obj)
     s16 dy;
 
     list = (u32 *)(g_49a85c + *(u16 *)(obj + 0x16) * 4);
-    if (obj[g_49aaa0 + 0x4c] && *(PTR32(u8) *)(obj + 0x28)) {
-        obj[g_49aaa0 + 0x4c] = 0;
+    if (obj[g_MRFrame_index_49aaa0 + 0x4c] && *(PTR32(u8) *)(obj + 0x28)) {
+        obj[g_MRFrame_index_49aaa0 + 0x4c] = 0;
         n = *(s16 *)(obj + 0x26);
         if (!(*(u16 *)(obj + 0x14) & 1)) {
-            src = *(PTR32(u8) *)(obj + 0x28 + (g_49aaa0 ^ 1) * 4);
-            dst = *(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4);
+            src = *(PTR32(u8) *)(obj + 0x28 + (g_MRFrame_index_49aaa0 ^ 1) * 4);
+            dst = *(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4);
             for (; n != 0; n--) {
                 *(u32 *)(dst + 0x08) = *(u32 *)(src + 0x08);
                 *(u32 *)(dst + 0x0c) = *(u32 *)(src + 0x0c);
@@ -746,8 +746,8 @@ void Func_45a560(u8 *obj)
                 dst += 0x18;
             }
         } else {
-            src = *(PTR32(u8) *)(obj + 0x28 + (g_49aaa0 ^ 1) * 4);
-            dst = *(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4);
+            src = *(PTR32(u8) *)(obj + 0x28 + (g_MRFrame_index_49aaa0 ^ 1) * 4);
+            dst = *(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4);
             for (; n != 0; n--) {
                 *(u32 *)(dst + 0x0c) = *(u32 *)(src + 0x0c);
                 *(u32 *)(dst + 0x10) = *(u32 *)(src + 0x10);
@@ -766,7 +766,7 @@ void Func_45a560(u8 *obj)
     }
     if (*(s32 *)(obj + 0x10)) {
         n = *(s16 *)(obj + 0x26);
-        dst = *(PTR32(u8) *)(obj + 0x28 + g_49aaa0 * 4);
+        dst = *(PTR32(u8) *)(obj + 0x28 + g_MRFrame_index_49aaa0 * 4);
         dx = *(s16 *)(obj + 0x18) - *(s16 *)(dst + 0x0c) + *(s16 *)(obj + 0x20);
         dy = *(s16 *)(obj + 0x1a) - *(s16 *)(dst + 0x0e) + *(s16 *)(obj + 0x22);
         if (*(u16 *)(obj + 0x14) & 1) {
@@ -795,13 +795,13 @@ void Func_45a560(u8 *obj)
                 Func_44ce30(list, dst);
                 dst += 0x18;
             }
-            Func_44ce30(list, obj + g_49aaa0 * 0xc + 0x30);
+            Func_44ce30(list, obj + g_MRFrame_index_49aaa0 * 0xc + 0x30);
         }
     }
 }
 
 /* FUNCTION 0x0045a730 */
-void Func_45a730(PRIMSET *p, u16 idx, s16 on)
+void MRSetTextTranslucency_45a730(PRIMSET *p, u16 idx, s16 on)
 {
     u16 i;
     u8 *q;
@@ -828,7 +828,7 @@ void Func_45a730(PRIMSET *p, u16 idx, s16 on)
 }
 
 /* FUNCTION 0x0045a7e0 */
-void Func_45a7e0(PRIMSET *p, u16 idx, u32 color)
+void MRSetTextColour_45a7e0(PRIMSET *p, u16 idx, u32 color)
 {
     u16 i;
     u8 *q;

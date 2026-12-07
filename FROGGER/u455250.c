@@ -56,7 +56,7 @@ extern MATRIX_ g_499dd0;
 extern SVEC g_499df0;
 void Func_447660(SVEC *in, s32 *out);
 void Func_447860(MATRIX_ *in, MATRIX_ *out);
-s32 Func_455250(u16 *hb, SVEC *pos, MATRIX_ *m, u8 *obj);
+s32 MRCheckCollPrimWithWorldPoint_455250(u16 *hb, SVEC *pos, MATRIX_ *m, u8 *obj);
 
 extern PTR32(MATRIX_) g_499df8;
 int abs(int n);
@@ -67,14 +67,14 @@ extern u8 g_4ab710[];
 
 void Func_447480(MATRIX_ *m, SVEC *in, SVEC *out);
 
-s32 Func_456520(s16 *box, s16 *pos, MATRIX_ *m, u8 *obj);
-s32 Func_456ba0(u8 *o, u32 f1, u32 f2, s32 arg);
+s32 MRCheckBoundingBoxWithWorldPoint_456520(s16 *box, s16 *pos, MATRIX_ *m, u8 *obj);
+s32 MRCollisionCheck_456ba0(u8 *o, u32 f1, u32 f2, s32 arg);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_455250_0[1], pad_455250_1[1], pad_455250_2[1], pad_455250_3[1];
 
 /* FUNCTION 0x00455250 */
-s32 Func_455250(u16 *hbox, SVEC *pos, MATRIX_ *m, u8 *obj)
+s32 MRCheckCollPrimWithWorldPoint_455250(u16 *hbox, SVEC *pos, MATRIX_ *m, u8 *obj)
 {
     s32 b;
     u32 ky;
@@ -469,7 +469,7 @@ s32 Func_455250(u16 *hbox, SVEC *pos, MATRIX_ *m, u8 *obj)
     /* needs a readable rewrite: kx, ky, kz and hx hold signed values, but as u32 they set the register order */
 }
 /* FUNCTION 0x00456520 */
-s32 Func_456520(s16 *box, s16 *pos, MATRIX_ *m, u8 *obj)
+s32 MRCheckBoundingBoxWithWorldPoint_456520(s16 *box, s16 *pos, MATRIX_ *m, u8 *obj)
 {
     SVEC sv;
     s32 d[4];
@@ -626,7 +626,7 @@ miss:
     return 0;
 }
 /* FUNCTION 0x00456ba0 */
-s32 Func_456ba0(u8 *o, u32 f1, u32 f2, s32 arg)
+s32 MRCollisionCheck_456ba0(u8 *o, u32 f1, u32 f2, s32 arg)
 {
     u8 *part1;
     MATRIX_ *mat20;
@@ -813,7 +813,7 @@ s32 Func_456ba0(u8 *o, u32 f1, u32 f2, s32 arg)
                     }
                     while (m--) {
                         if (hb) {
-                            if (Func_455250(hb, &pos, mat2, o)) {
+                            if (MRCheckCollPrimWithWorldPoint_455250(hb, &pos, mat2, o)) {
                                 *(PTR32(u16) *)(o + 0x2c) = hb;
                                 goto found;
                             }
@@ -821,7 +821,7 @@ s32 Func_456ba0(u8 *o, u32 f1, u32 f2, s32 arg)
                                 goto next_vertex;
                             hb += 0x12;
                         } else if (bx) {
-                            if (Func_456520(bx, (s16 *)&pos, mat2, o)) {
+                            if (MRCheckBoundingBoxWithWorldPoint_456520(bx, (s16 *)&pos, mat2, o)) {
                                 *(PTR32(s16) *)(o + 0x2c) = bx;
                                 goto found;
                             }

@@ -29,14 +29,14 @@ extern s16 g_488fa8[];
 s32 Func_446f60(u32 v);
 s32 Func_446ee0(s32 angle);
 s32 Func_446f00(s32 angle);
-void Func_45b5d0(QUATB *q, MATRIX *m);
-void Func_45b1d0(SVECTOR *in, SVECTOR *out, u16 tol);
-void Func_45b270(s16 *a, s16 *b, s16 *out, u16 t);
-void Func_45b6d0(MATRIX *m, s8 *q);
+void MRQuaternionBToMatrix_45b5d0(QUATB *q, MATRIX *m);
+void MRNormaliseQuaternion_45b1d0(SVECTOR *in, SVECTOR *out, u16 tol);
+void MRInterpolateQuaternions_45b270(s16 *a, s16 *b, s16 *out, u16 t);
+void MRMatrixToQuaternionB_45b6d0(MATRIX *m, s8 *q);
 
 /* Quaternion to matrix. */
 /* FUNCTION 0x0045b0d0 */
-void Func_45b0d0(QUAT *q, MATRIX *m)
+void MRQuaternionToMatrix_45b0d0(QUAT *q, MATRIX *m)
 {
     s32 xs;
     s32 ys;
@@ -75,7 +75,7 @@ void Func_45b0d0(QUAT *q, MATRIX *m)
 }
 
 /* FUNCTION 0x0045b1d0 */
-void Func_45b1d0(SVECTOR *in, SVECTOR *out, u16 tol)
+void MRNormaliseQuaternion_45b1d0(SVECTOR *in, SVECTOR *out, u16 tol)
 {
     s32 len;
 
@@ -132,7 +132,7 @@ typedef char pad_45b270_0[1], pad_45b270_1[1], pad_45b270_2[1];
 /* Spherical interpolation between two quaternions. */
 
 /* FUNCTION 0x0045b270 */
-void Func_45b270(s16 *a, s16 *b, s16 *out, u16 t)
+void MRInterpolateQuaternions_45b270(s16 *a, s16 *b, s16 *out, u16 t)
 {
     s32 neg;
     s16 c;
@@ -179,7 +179,7 @@ typedef char pad_45b410_0[1], pad_45b410_1[1];
 
 /* Interpolates between two byte quaternions and builds the rotation matrix. */
 /* FUNCTION 0x0045b410 */
-void Func_45b410(QUATB *a, QUATB *b, MATRIX *m, u16 t)
+void MRInterpolateQuaternionsBToMatrix_45b410(QUATB *a, QUATB *b, MATRIX *m, u16 t)
 {
     s16 c;
     s32 neg;
@@ -190,7 +190,7 @@ void Func_45b410(QUATB *a, QUATB *b, MATRIX *m, u16 t)
     QUAT q;
 
     if (t == 0) {
-        Func_45b5d0(a, m);
+        MRQuaternionBToMatrix_45b5d0(a, m);
         return;
     }
     c = b->c * a->c + b->y * a->y + b->z * a->z + b->x * a->x;
@@ -219,8 +219,8 @@ void Func_45b410(QUATB *a, QUATB *b, MATRIX *m, u16 t)
     q.y = (s16)((b->y * (s16)t + a->y * c) >> 6);
     q.z = (s16)((b->z * (s16)t + a->z * c) >> 6);
     if (t != 0)
-        Func_45b1d0((SVECTOR *)&q, (SVECTOR *)&q, 0x20);
-    Func_45b0d0(&q, m);
+        MRNormaliseQuaternion_45b1d0((SVECTOR *)&q, (SVECTOR *)&q, 0x20);
+    MRQuaternionToMatrix_45b0d0(&q, m);
 }
 
 /* Unused names: they keep the next functions identical. */
@@ -228,7 +228,7 @@ typedef char pad_45b5d0_0[1], pad_45b5d0_1[1], pad_45b5d0_2[1], pad_45b5d0_3[1],
 
 /* Byte quaternion to matrix. */
 /* FUNCTION 0x0045b5d0 */
-void Func_45b5d0(QUATB *q, MATRIX *m)
+void MRQuaternionBToMatrix_45b5d0(QUATB *q, MATRIX *m)
 {
     s32 xs;
     s32 ys;
@@ -267,7 +267,7 @@ void Func_45b5d0(QUATB *q, MATRIX *m)
 }
 
 /* FUNCTION 0x0045b6d0 */
-void Func_45b6d0(MATRIX *m, s8 *q)
+void MRMatrixToQuaternionB_45b6d0(MATRIX *m, s8 *q)
 {
     s32 tr;
     s32 s;

@@ -13,19 +13,19 @@ __declspec(dllimport) s32 __stdcall DefWindowProcA(void *hwnd, u32 msg, u32 wp, 
 extern u32 g_4991c4;
 
 /* FUNCTION 0x00446540 */
-void Func_446540(u32 wp)
+void MCPlayTrack_446540(u32 wp)
 {
     PostMessageA(g_4991c8, 0x400, wp, 0);
 }
 
 /* FUNCTION 0x00446560 */
-void Func_446560(u32 wp)
+void MCPlayLoopingTrack_446560(u32 wp)
 {
     PostMessageA(g_4991c8, 0x401, wp, 0);
 }
 
 /* FUNCTION 0x00446580 */
-void Func_446580(void)
+void MCStop_446580(void)
 {
     if (g_4991cc != 0)
         PostMessageA(g_4991c8, 0x402, 0, 0);
@@ -47,7 +47,7 @@ __declspec(dllimport) void *__stdcall GetCurrentThread(void);
 __declspec(dllimport) s32 __stdcall SetThreadPriority(void *thread, s32 prio);
 __declspec(dllimport) u32 __stdcall ResumeThread(void *thread);
 int sprintf(char *d, const char *fmt, ...);
-u32 Func_446a80(void);
+u32 MCControlThread_446a80(void);
 extern u32 g_485970;
 extern s32 g_4991d0;
 extern s32 g_4991f0;
@@ -58,7 +58,7 @@ extern s8 g_4991ec;
 
 /* Opens CD drive `drive` for audio and starts the CD thread. */
 /* FUNCTION 0x004465a0 */
-s32 Func_4465a0(s8 drive)
+s32 MCOpenCDAudio_4465a0(s8 drive)
 {
     MCISTATUS_4465A0 st;
     char cmd[256];
@@ -88,7 +88,7 @@ s32 Func_4465a0(s8 drive)
         g_4991c0 = st.ret;
     else
         g_4991c0 = 0;
-    g_4991d4 = CreateThread(0, 0, (void *)Func_446a80, 0, 4, &g_4991d8);
+    g_4991d4 = CreateThread(0, 0, (void *)MCControlThread_446a80, 0, 4, &g_4991d8);
     if (g_4991d4 != 0) {
         SetThreadPriority(GetCurrentThread(), 2);
         SetThreadPriority(g_4991d4, -15);
@@ -111,13 +111,13 @@ __declspec(dllimport) s32 __stdcall PostThreadMessageA(u32 thread, u32 msg, u32 
 
 /* Closes the CD device and stops the CD thread. */
 /* FUNCTION 0x004467c0 */
-s32 Func_4467c0(void)
+s32 MCCloseCDAudio_4467c0(void)
 {
     char cmd[128];
 
     if (g_4991cc == 0)
         return 1;
-    Func_446580();
+    MCStop_446580();
     PostThreadMessageA(g_4991d8, 0x12, 0, 0);
     if (g_4991c8 != 0)
         DestroyWindow(g_4991c8);
@@ -138,7 +138,7 @@ extern MCIPLAY_4991E0 g_4991e0;
 
 /* Plays CD audio track n. */
 /* FUNCTION 0x00446870 */
-void Func_446870(u32 track)
+void MCThreadPlayTrack_446870(u32 track)
 {
     g_4991e0.from = (u8)track;
     g_4991e0.to = (u8)(track + 1);
@@ -155,7 +155,7 @@ void Func_446870(u32 track)
 /* Window procedure of the CD thread window (MM_MCINOTIFY and the 0x400-0x402
  * play/stop requests). The bare returns match the original, which leaves EAX unset there. */
 /* FUNCTION 0x004468e0 */
-s32 __stdcall Func_4468e0(void *hwnd, u32 msg, u32 wp, s32 lp)
+s32 __stdcall MCWndProc_4468e0(void *hwnd, u32 msg, u32 wp, s32 lp)
 {
     char cmd[128];
 
@@ -163,18 +163,18 @@ s32 __stdcall Func_4468e0(void *hwnd, u32 msg, u32 wp, s32 lp)
     case 0x3b9:
         if (wp == 1) {
             if (lp == (s32)g_485970 && g_4991d0)
-                Func_446870(g_4991c4);
+                MCThreadPlayTrack_446870(g_4991c4);
             return PORT_ZERO;
         }
         g_4991c4 = g_4991d0 = g_4991f0 = 0;
         return PORT_ZERO;
     case 0x400:
         g_4991c4 = 0;
-        Func_446870(wp);
+        MCThreadPlayTrack_446870(wp);
         return PORT_ZERO;
     case 0x401:
         g_4991c4 = wp;
-        Func_446870(wp);
+        MCThreadPlayTrack_446870(wp);
         return PORT_ZERO;
     case 0x402:
         sprintf(cmd, "stop %c:", g_4991ec);
@@ -219,7 +219,7 @@ extern PTR32(void) g_48596c;
 
 /* CD thread: creates the hidden message window and runs its message loop. */
 /* FUNCTION 0x00446a80 */
-u32 Func_446a80(void)
+u32 MCControlThread_446a80(void)
 {
     WNDCLASSEX_446A80 wc;
     MSG_446A80 msg;
@@ -234,7 +234,7 @@ u32 Func_446a80(void)
     wc.hInstance = g_48596c;
     wc.cbWndExtra = 0;
     wc.style = 0x1000;
-    wc.lpfnWndProc = Func_4468e0;
+    wc.lpfnWndProc = MCWndProc_4468e0;
     wc.cbClsExtra = 0;
     if (RegisterClassExA(&wc) == 0)
         return 0;

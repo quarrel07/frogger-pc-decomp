@@ -7,7 +7,7 @@ s32 __cdecl Func_446ee0(s32 angle);
 extern s8 g_496f40[32];
 
 /* FUNCTION 0x00427c40 */
-void Func_00427c40(void)
+void WaterInitialiseSinOffsetsTable_427c40(void)
 {
     s32 i;
     s32 prev;
@@ -34,7 +34,7 @@ void Func_00427c40(void)
 extern s16 g_476644;
 
 /* FUNCTION 0x00427c80 */
-void __fastcall Func_00427c80(PTR32(s16) *list, s32 n)
+void __fastcall WaterWibbleVertices_427c80(PTR32(s16) *list, s32 n)
 {
     s32 t = (s16)(g_476644 >> 1);
     for (; n != 0; n--) {

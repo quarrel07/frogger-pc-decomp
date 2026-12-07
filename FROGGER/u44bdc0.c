@@ -178,25 +178,25 @@ s32 __stdcall DirectSoundCreate(void *guid, PTR32(IFACE) *out, void *outer);
 #ifndef FROGGER_PORT   /* declared by the system headers */
 void *memset(void *dst, int value, unsigned int size);
 #endif
-BANK_44C *Func_459500(s32 id);
+BANK_44C *MRGetResourceAddr_459500(s32 id);
 #ifndef FROGGER_PORT   /* declared by the system headers */
 void *memcpy(void *, const void *, unsigned int);
 #endif
-void Func_44c4d0(void);
-void Func_44cd10(void);
-void Func_44c720(void);
+void MRSNDUpdateSound_44c4d0(void);
+void MRSNDKillAllMovingSounds_44cd10(void);
+void MRSNDKillAllSounds_44c720(void);
 int rand(void);
-void Func_44c860(SND_NODE *node);
-void Func_44c8f0(void);
-void *Alloc_446c60(u32, const char *);
-void Release_446e00(void *memory);
+void MRSNDKillMovingSound_44c860(SND_NODE *node);
+void MRSNDUpdateMovingSounds_44c8f0(void);
+void *MRAllocMem_446c60(u32, const char *);
+void MRFreeMem_446e00(void *memory);
 void Func_447000(VEC4_44B *, s32 *);
 s32 Func_446f60(u32 value);
 s32 Func_446ee0(s32 angle);
 void Func_447700(void *, VEC4_44B *, VEC4_44B *);
 
 /* FUNCTION 0x0044bdc0 */
-s32 Func_44bdc0(TRACK_44C *tracks, s16 *ids, VOICE_44C *voices)
+s32 MRSNDInit_44bdc0(TRACK_44C *tracks, s16 *ids, VOICE_44C *voices)
 {
     SNDDESC_44B desc;
     SNDCAPS_44B caps;
@@ -271,7 +271,7 @@ s32 Func_44bdc0(TRACK_44C *tracks, s16 *ids, VOICE_44C *voices)
 }
 
 /* FUNCTION 0x0044c010 */
-void Func_44c010(s32 index, s32 b)
+void MRSNDOpenVab_44c010(s32 index, s32 b)
 {
     TRACK_44C *t;
     BANK_44C *bank;
@@ -288,8 +288,8 @@ void Func_44c010(s32 index, s32 b)
 
     t = &g_49afe8[index];
     if (g_488960 == 1) {
-        bank = Func_459500(t->field_00);
-        data = (u8 *)Func_459500(t->field_04);
+        bank = MRGetResourceAddr_459500(t->field_00);
+        data = (u8 *)MRGetResourceAddr_459500(t->field_04);
         for (i = 0; i < bank->count; i++) {
             if (bank->e[i].field_00 == 1) {
                 v = &g_49b028[i];
@@ -323,7 +323,7 @@ void Func_44c010(s32 index, s32 b)
 }
 
 /* FUNCTION 0x0044c200 */
-void Func_44c200(s32 index)
+void MRSNDCloseVab_44c200(s32 index)
 {
     TRACK_44C *t;
     BANK_44C *bank;
@@ -332,10 +332,10 @@ void Func_44c200(s32 index)
 
     if (g_488960 == 1) {
         t = &g_49afe8[index];
-        Func_44cd10();
-        Func_44c720();
-        Func_44c4d0();
-        bank = Func_459500(t->field_00);
+        MRSNDKillAllMovingSounds_44cd10();
+        MRSNDKillAllSounds_44c720();
+        MRSNDUpdateSound_44c4d0();
+        bank = MRGetResourceAddr_459500(t->field_00);
         for (i = 0; i < bank->count; i++) {
             if (bank->e[i].field_00 == 1) {
                 v = &g_49b028[i];
@@ -348,7 +348,7 @@ void Func_44c200(s32 index)
 }
 
 /* FUNCTION 0x0044c290 */
-s32 Func_44c290(u16 id, s16 *vol, u16 flags, s32 pitch)
+s32 MRSNDPlaySound_44c290(u16 id, s16 *vol, u16 flags, s32 pitch)
 {
     s16 rnd;
     VOICE2_44C *v;
@@ -447,7 +447,7 @@ s32 Func_44c290(u16 id, s16 *vol, u16 flags, s32 pitch)
      * the branches of pan keep a and b in registers) */
 }
 /* FUNCTION 0x0044c4d0 */
-void Func_44c4d0(void)
+void MRSNDUpdateSound_44c4d0(void)
 {
     s32 vol;
     s32 pan;
@@ -455,7 +455,7 @@ void Func_44c4d0(void)
     s32 i;
 
     if (g_488960 == 1) {
-        Func_44c8f0();
+        MRSNDUpdateMovingSounds_44c8f0();
         for (i = 0; i < 24; i++) {
             s16 l;
 
@@ -483,7 +483,7 @@ void Func_44c4d0(void)
                         } else {
                             g_49b0b0[i].field_00 = 0;
                             if (g_49b0b0[i].field_04 != 0)
-                                Func_44c860(g_49b0b0[i].field_04);
+                                MRSNDKillMovingSound_44c860(g_49b0b0[i].field_04);
                             if (g_49b0b0[i].field_24 != 0) {
                                 g_49b0b0[i].field_24->vtbl[2](g_49b0b0[i].field_24);
                                 g_49b0b0[i].field_24 = 0;
@@ -498,14 +498,14 @@ void Func_44c4d0(void)
 }
 
 /* FUNCTION 0x0044c5d0 */
-void Func_44c5d0(u32 id, u16 value)
+void MRSNDPitchBend_44c5d0(u32 id, u16 value)
 {
     if (g_488960 == 1)
         g_49b0b0[id & 0x7fff].field_18 = value;
 }
 
 /* FUNCTION 0x0044c600 */
-void Func_44c600(u32 id, s16 *pan)
+void MRSNDChangeVolume_44c600(u32 id, s16 *pan)
 {
     s16 l;
     s16 r;
@@ -542,7 +542,7 @@ void Func_44c600(u32 id, s16 *pan)
 }
 
 /* FUNCTION 0x0044c6c0 */
-void Func_44c6c0(u32 id)
+void MRSNDKillSound_44c6c0(u32 id)
 {
     SND_SLOT *slot;
 
@@ -560,7 +560,7 @@ void Func_44c6c0(u32 id)
 }
 
 /* FUNCTION 0x0044c720 */
-void Func_44c720(void)
+void MRSNDKillAllSounds_44c720(void)
 {
     s16 i;
 
@@ -583,14 +583,14 @@ void Func_44c720(void)
 }
 
 /* FUNCTION 0x0044c7a0 */
-SND_NODE *Func_44c7a0(void *a, void *b, u16 c, u32 *owner)
+SND_NODE *MRSNDCreateMovingSound_44c7a0(void *a, void *b, u16 c, u32 *owner)
 {
     SND_NODE *node;
     s32 i;
 
     if (g_488960 != 1)
         return 0;
-    node = (SND_NODE *)Alloc_446c60(0x3c, "MOV_SND");
+    node = (SND_NODE *)MRAllocMem_446c60(0x3c, "MOV_SND");
     node->next = *g_49b020;
     if (node->next != 0)
         (*g_49b020)->prev = &node->next;
@@ -618,7 +618,7 @@ SND_NODE *Func_44c7a0(void *a, void *b, u16 c, u32 *owner)
 }
 
 /* FUNCTION 0x0044c860 */
-void Func_44c860(SND_NODE *node)
+void MRSNDKillMovingSound_44c860(SND_NODE *node)
 {
     s32 i;
 
@@ -626,7 +626,7 @@ void Func_44c860(SND_NODE *node)
         for (i = 0; i < g_49b484; i++) {
             if (node->ids[i] >= 0) {
                 g_49b0b0[node->ids[i] & 0x7fff].field_04 = 0;
-                Func_44c6c0(node->ids[i]);
+                MRSNDKillSound_44c6c0(node->ids[i]);
             }
         }
         *node->prev = node->next;
@@ -634,7 +634,7 @@ void Func_44c860(SND_NODE *node)
             node->next->prev = node->prev;
         if (node->field_08 != 0)
             *node->field_08 = 0;
-        Release_446e00(node);
+        MRFreeMem_446e00(node);
         g_49b090--;
     }
 }
@@ -649,7 +649,7 @@ static __inline s32 FadeVolume(u32 dist, u32 outer, u32 inner, s32 high, s32 low
 
 /* Update volume, pan and pitch of every playing positioned sound. */
 /* FUNCTION 0x0044c8f0 */
-void Func_44c8f0(void)
+void MRSNDUpdateMovingSounds_44c8f0(void)
 {
     u16 hi;
     u32 t;
@@ -685,16 +685,16 @@ void Func_44c8f0(void)
             if (node->ids[i] >= 0) {
                 if ((g_49b0b0[node->ids[i] & 0xffff].field_08 & 2) && g_49b0b0[node->ids[i] & 0xffff].field_00 == 0) {
                     PTR32(SND_NODE) *prev = node->prev;
-                    Func_44c860(node);
+                    MRSNDKillMovingSound_44c860(node);
                     node = (SND_NODE *)prev;
                     break;
                 }
                 if (node->field_38 < dist) {
-                    Func_44c6c0(node->ids[i]);
+                    MRSNDKillSound_44c6c0(node->ids[i]);
                     node->ids[i] = -1;
                 }
             } else if (node->field_38 >= dist) {
-                node->ids[i] = Func_44c290(node->field_36, 0, (u16)(1 << i), 0);
+                node->ids[i] = MRSNDPlaySound_44c290(node->field_36, 0, (u16)(1 << i), 0);
                 if (node->ids[i] >= 0)
                     g_49b0b0[node->ids[i] & 0x7fff].field_04 = node;
             }
@@ -733,7 +733,7 @@ void Func_44c8f0(void)
                 pan[0] = level >> 5;
             }
             if (node->field_34 & 3)
-                Func_44c600(node->ids[i], pan);
+                MRSNDChangeVolume_44c600(node->ids[i], pan);
             if (node->field_34 & 4) {
                 lp = PTR_OF(s32 *, g_49b490[i]);
                 d.vx = ((s32 *)node->field_10)[0] - lp[0];
@@ -746,7 +746,7 @@ void Func_44c8f0(void)
                 p = dist - dist2;
                 p = (p) > (-0x200) ? (p) : (-0x200);
                 p = (p) < (0x1ff) ? (p) : (0x1ff);
-                Func_44c5d0(node->ids[i], -(p * 127) / 512);
+                MRSNDPitchBend_44c5d0(node->ids[i], -(p * 127) / 512);
             }
         }
     }
@@ -754,7 +754,7 @@ void Func_44c8f0(void)
 
 
 /* FUNCTION 0x0044ccd0 */
-void Func_44ccd0(u32 id, void *a, void *b, void *c)
+void MRSNDSetMovingSoundTarget_44ccd0(u32 id, void *a, void *b, void *c)
 {
     if (g_488960 == 1) {
         g_49b010[id & 0xffff] = ADDR32(a);
@@ -764,16 +764,16 @@ void Func_44ccd0(u32 id, void *a, void *b, void *c)
 }
 
 /* FUNCTION 0x0044cd10 */
-void Func_44cd10(void)
+void MRSNDKillAllMovingSounds_44cd10(void)
 {
     if (g_488960 == 1) {
         while (*g_49b020 != 0)
-            Func_44c860(*g_49b020);
+            MRSNDKillMovingSound_44c860(*g_49b020);
     }
 }
 
 /* FUNCTION 0x0044cd40 */
-void Func_44cd40(s32 kind, s32 value)
+void MRSNDSetVolumeLevel_44cd40(s32 kind, s32 value)
 {
     if (g_488960 == 1) {
         if (kind == 1) {

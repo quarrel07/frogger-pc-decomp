@@ -11,7 +11,7 @@ extern s32 g_48ad54;
 extern PTR32(void) g_48bd5c;
 
 /* FUNCTION 0x0043d080 */
-void Func_43d080(void)
+void OptionsGetRegistryStatus_43d080(void)
 {
     g_48ad54 = 0;
 #ifdef FROGGER_PORT
@@ -30,7 +30,7 @@ void Func_43d080(void)
 __declspec(dllimport) s32 __stdcall RegCloseKey(void *key);
 
 /* FUNCTION 0x0043d0c0 */
-void Func_43d0c0(void)
+void OptionsCloseRegistry_43d0c0(void)
 {
     if (g_48ad54 == 1)
         RegCloseKey(g_48bd5c);
@@ -52,7 +52,7 @@ typedef struct ROW84 {
 } ROW84;
 
 extern ROW84 g_47d070[4];
-void Func_43d0e0(void);
+void OptionsSaveSaveData_43d0e0(void);
 
 __declspec(dllimport) s32 __stdcall RegCreateKeyExA(void *key, const char *sub, u32 res, char *cls, u32 opt, u32 sam, void *sa, void **out, u32 *disp);
 __declspec(dllimport) s32 __stdcall RegSetValueExA(void *key, const char *name, u32 res, u32 type, const u8 *data, u32 size);
@@ -87,21 +87,21 @@ typedef struct SAVE_43D080 {
 extern SAVE_43D080 g_48ad60;
 /* Unused names: they keep the next functions identical. */
 typedef char pad_43d0e0_s0[1], pad_43d0e0_s1[1], pad_43d0e0_s2[1];
-void Func_43d5d0(void);
+void EncodeSaveData_43d5d0(void);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_43d0e0_0[1], pad_43d0e0_1[1], pad_43d0e0_2[1], pad_43d0e0_3[1], pad_43d0e0_4[1];
 
 /* Save the options, key layouts, high scores and unlocked levels. */
 /* FUNCTION 0x0043d0e0 */
-void Func_43d0e0(void)
+void OptionsSaveSaveData_43d0e0(void)
 {
     void *key;
     s32 sum;
     char name[0x100];
     s32 i;
 
-    Func_43d5d0();
+    EncodeSaveData_43d5d0();
     RegCreateKeyExA((void *)0x80000002, "Software\\Hasbro Interactive\\Frogger\\Save", 0, 0, 0, 0xf003f, 0, &key, 0);
     RegSetValueExA(key, "Music Volume", 0, 4, (u8 *)&g_48ad60.music, 4);
     RegSetValueExA(key, "Sound Volume", 0, 4, (u8 *)&g_48ad60.sound, 4);
@@ -128,17 +128,17 @@ extern SAVE_43D080 g_48bd60;
 /* Unused names: they keep the next functions identical. */
 typedef char pad_43d280_s0[1], pad_43d280_s1[1], pad_43d280_s2[1], pad_43d280_s3[1], pad_43d280_s4[1], pad_43d280_s5[1], pad_43d280_s6[1];
 extern B200_43D5D0 g_hiscores_477400;
-extern B3600_43D5D0 g_level_hiscores_4774c8;
+extern B3600_43D5D0 g_Level_high_scores_4774c8;
 extern u8 g_4853d8;
 extern u8 g_4853dc;
 extern s32 g_47f618;
-extern s32 g_471cb8[][0x17];
-extern u32 g_event_bits_496d68;
-void Func_43d570(void);
+extern s32 g_Sel_arcade_levels_471cb8[][0x17];
+extern u32 g_Gold_frogs_496d68;
+void DecodeSaveData_43d570(void);
 
 /* Load the options, key layouts, high scores and unlocked levels. */
 /* FUNCTION 0x0043d280 */
-void Func_43d280(void)
+void OptionsLoadSaveData_43d280(void)
 {
     u32 size;
     u32 type;
@@ -153,7 +153,7 @@ void Func_43d280(void)
     s32 *r;
     s32 *p;
 
-    Func_43d080();
+    OptionsGetRegistryStatus_43d080();
     if (g_48ad54 == 1) {
         size = 0xf0;
         if (RegQueryValueExA(g_48bd5c, "Selectable Levels", 0, &type, (u8 *)g_48bd60.levels, &size) == 0)
@@ -170,7 +170,7 @@ void Func_43d280(void)
             g_hiscores_477400 = g_48bd60.scores;
         size = 0xe10;
         if (RegQueryValueExA(g_48bd5c, "Level high scores", 0, &type, (u8 *)&g_48bd60.level_scores, &size) == 0)
-            g_level_hiscores_4774c8 = g_48bd60.level_scores;
+            g_Level_high_scores_4774c8 = g_48bd60.level_scores;
         size = 4;
         if (RegQueryValueExA(g_48bd5c, "Music Volume", 0, &type, (u8 *)&g_48bd60.music, &size) == 0)
             g_4853d8 = (u8)g_48bd60.music;
@@ -192,7 +192,7 @@ void Func_43d280(void)
                 sum += *r;
             if (sum == security) {
                 if (levels_ok == 1) {
-                    p = g_471cb8[0];
+                    p = g_Sel_arcade_levels_471cb8[0];
                     if (*p != -1) {
                         q = g_48bd60.levels;
                         do {
@@ -202,24 +202,24 @@ void Func_43d280(void)
                         } while (*p != -1);
                     }
                 }
-                g_event_bits_496d68 = frogs;
+                g_Gold_frogs_496d68 = frogs;
             }
         }
-        Func_43d570();
-        Func_43d0c0();
+        DecodeSaveData_43d570();
+        OptionsCloseRegistry_43d0c0();
     }
 }
 
-extern s32 g_471cb8[][0x17];
-extern u32 g_event_bits_496d68;
+extern s32 g_Sel_arcade_levels_471cb8[][0x17];
+extern u32 g_Gold_frogs_496d68;
 
 /* FUNCTION 0x0043d570 */
-void Func_43d570(void)
+void DecodeSaveData_43d570(void)
 {
     s32 *p;
 
-    if (g_event_bits_496d68 & 0x10) {
-        p = g_471cb8[0];
+    if (g_Gold_frogs_496d68 & 0x10) {
+        p = g_Sel_arcade_levels_471cb8[0];
         for (; *p != -1; p += 0x17) {
             if (*p == 0x12) {
                 *p = 0x13;
@@ -227,7 +227,7 @@ void Func_43d570(void)
             }
         }
     } else {
-        p = g_471cb8[0];
+        p = g_Sel_arcade_levels_471cb8[0];
         for (; *p != -1; p += 0x17) {
             if (*p == 0x13) {
                 *p = 0x12;
@@ -242,34 +242,34 @@ typedef char pad_43d5d0_s0[1];
 
 extern u8 g_4853d8;
 extern u8 g_4853dc;
-extern B16_43D5D0 g_46f0a8;
+extern B16_43D5D0 g_Frog_current_control_methods_46f0a8;
 extern B200_43D5D0 g_hiscores_477400;
-extern B3600_43D5D0 g_level_hiscores_4774c8;
-void Func_40eaa0(s32 id, s32 flags);
+extern B3600_43D5D0 g_Level_high_scores_4774c8;
+void SelectSetLevelFlags_40eaa0(s32 id, s32 flags);
 
 /* FUNCTION 0x0043d5d0 */
-void Func_43d5d0(void)
+void EncodeSaveData_43d5d0(void)
 {
     s32 *p;
     s32 i;
 
     g_48ad60.music = g_4853d8;
     g_48ad60.sound = g_4853dc;
-    for (p = g_471cb8[0]; *p != -1; p += 0x17) {
+    for (p = g_Sel_arcade_levels_471cb8[0]; *p != -1; p += 0x17) {
         if (*p == 0x13) {
-            Func_40eaa0(0x13, 7);
+            SelectSetLevelFlags_40eaa0(0x13, 7);
             break;
         }
     }
-    g_48ad60.field_10.v[0] = g_46f0a8.v[0];
-    g_48ad60.field_10.v[1] = g_46f0a8.v[1];
-    g_48ad60.field_10.v[2] = g_46f0a8.v[2];
-    g_48ad60.field_10.v[3] = g_46f0a8.v[3];
+    g_48ad60.field_10.v[0] = g_Frog_current_control_methods_46f0a8.v[0];
+    g_48ad60.field_10.v[1] = g_Frog_current_control_methods_46f0a8.v[1];
+    g_48ad60.field_10.v[2] = g_Frog_current_control_methods_46f0a8.v[2];
+    g_48ad60.field_10.v[3] = g_Frog_current_control_methods_46f0a8.v[3];
     g_48ad60.scores = g_hiscores_477400;
-    g_48ad60.level_scores = g_level_hiscores_4774c8;
-    for (p = g_471cb8[0], i = 0; *p != -1; p += 0x17, i++)
+    g_48ad60.level_scores = g_Level_high_scores_4774c8;
+    for (p = g_Sel_arcade_levels_471cb8[0], i = 0; *p != -1; p += 0x17, i++)
         g_48ad60.levels[i] = p[0xc];
-    g_48ad60.frogs = g_event_bits_496d68;
+    g_48ad60.frogs = g_Gold_frogs_496d68;
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT

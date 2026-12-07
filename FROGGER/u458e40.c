@@ -34,7 +34,7 @@ typedef struct PACKFILE {
     s32 field_c;
 } PACKFILE;
 
-extern PTR32(u8) g_app_488980;
+extern PTR32(u8) g_MRDisplay_ptr_488980;
 extern s8 g_488cc8;
 extern PTR32(void) g_499c20;
 extern RESTYPE g_499c30[];
@@ -48,9 +48,9 @@ extern s32 g_499904;
 extern s32 g_499900;
 extern s32 g_4997fc;
 
-void Release_446e00(void *memory);
-void *Alloc_446c60(u32 size, const char *name);
-void Func_45b840(const char *fmt, ...);
+void MRFreeMem_446e00(void *memory);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void MRPrintf_45b840(const char *fmt, ...);
 s8 Func_4579c0(char *label);
 char *strcpy(char *dst, const char *src);
 __declspec(dllimport) void *__stdcall FindResourceA(void *module, const char *name, const char *type);
@@ -65,8 +65,8 @@ void *memcpy(void *d, const void *s, unsigned int n);
 #endif
 
 s32 _access(const char *path, s32 mode);
-void Func_459160(s32 id);
-s32 Func_4591f0(s32 id);
+void MRPrepareResource_459160(s32 id);
+s32 MRReadResourceAsync_4591f0(s32 id);
 int printf(const char *fmt, ...);
 int open(const char *path, int flags, ...);
 
@@ -77,17 +77,17 @@ long lseek(int fd, long offset, int origin);
 int read(int fd, void *buf, unsigned int n);
 int close(int fd);
 char *strcat(char *dst, const char *src);
-s32 Func_465cd0(void *src, void *dst, u32 size);
+s32 MRPPDecrunchBuffer_465cd0(void *src, void *dst, u32 size);
 
-s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char *dir, s32 count);
+s32 MRInitialiseResources_458e40(char *file, char *volume, u32 res_id, const char *res_type, char *dir, s32 count);
 void __stdcall Func_4590e0(void);
-void Func_459100(s32 i, void *load);
-s32 Func_459120(s32 id);
-void Func_4593a0(s32 id);
-void Func_459480(s32 id);
-void *Func_459500(s32 id);
-void Func_459520(s32 id);
-void Func_4595f0(s32 id);
+void MRSetFileProcess_459100(s32 i, void *load);
+s32 MRLoadResource_459120(s32 id);
+void MRProcessResource_4593a0(s32 id);
+void MRUnloadResource_459480(s32 id);
+void *MRGetResourceAddr_459500(s32 id);
+void MRAllocPackedResource_459520(s32 id);
+void MRFreePackedResource_4595f0(s32 id);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_458e40_0[1], pad_458e40_1[1];
@@ -95,7 +95,7 @@ typedef char pad_458e40_0[1], pad_458e40_1[1];
 /* Loads the resource table (.MWI) from the exe's resources and opens the
  * merged data file, asking for the CD if needed. */
 /* FUNCTION 0x00458e40 */
-s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char *dir, s32 count)
+s32 MRInitialiseResources_458e40(char *file, char *volume, u32 res_id, const char *res_type, char *dir, s32 count)
 {
     s32 i = 0;
     void *res;
@@ -108,10 +108,10 @@ s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char
     u32 b;
 
     g_499c20 = 0;
-    if ((res = FindResourceA(*(PTR32(void) *)(g_app_488980 + 0xc), PTR_OF(const char *, (res_id & 0xffff)), res_type)) != 0
-        && (size = SizeofResource(*(PTR32(void) *)(g_app_488980 + 0xc), res)) != 0
-        && (g_499c20 = Alloc_446c60(size, "MWIRESRC")) != 0
-        && (h = LoadResource(*(PTR32(void) *)(g_app_488980 + 0xc), res)) != 0
+    if ((res = FindResourceA(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 0xc), PTR_OF(const char *, (res_id & 0xffff)), res_type)) != 0
+        && (size = SizeofResource(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 0xc), res)) != 0
+        && (g_499c20 = MRAllocMem_446c60(size, "MWIRESRC")) != 0
+        && (h = LoadResource(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 0xc), res)) != 0
         && (src = LockResource(h)) != 0) {
     memcpy(g_499c20, src, size);
     g_499b10 = 0;
@@ -143,7 +143,7 @@ s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char
         if (volume) {
             Func_4579c0(volume);
             while (!g_488cc8) {
-                if (MessageBoxA(*(PTR32(void) *)(g_app_488980 + 4), "Please insert the CD", volume, 1) == 2)
+                if (MessageBoxA(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 4), "Please insert the CD", volume, 1) == 2)
                     goto fail;
                 Func_4579c0(volume);
             }
@@ -156,7 +156,7 @@ s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char
             if (_access(g_499b20, 0))
                 goto fail;
         }
-        Func_45b840("merged file: %s\n", g_499b20);
+        MRPrintf_45b840("merged file: %s\n", g_499b20);
     } else {
         g_499900 = 0;
     }
@@ -164,13 +164,13 @@ s32 Func_458e40(char *file, char *volume, u32 res_id, const char *res_type, char
         for (i = 0; i < count; i++)
             g_499908[i].field_0 += (s32)g_499c20;
     } else {
-        Func_45b840("MRInitialiseResources: No filename information available in .MWI\n");
+        MRPrintf_45b840("MRInitialiseResources: No filename information available in .MWI\n");
     }
     return 1;
     }
 fail:
     if (g_499c20)
-        Release_446e00(g_499c20);
+        MRFreeMem_446e00(g_499c20);
     return 0;
 }
 
@@ -178,25 +178,25 @@ fail:
 void __stdcall Func_4590e0(void)
 {
     if (g_499c20)
-        Release_446e00(g_499c20);
+        MRFreeMem_446e00(g_499c20);
 }
 
 /* FUNCTION 0x00459100 */
-void Func_459100(s32 i, void *load)
+void MRSetFileProcess_459100(s32 i, void *load)
 {
     g_499c30[i].used = 1;
     g_499c30[i].load = load;
 }
 
 /* FUNCTION 0x00459120 */
-s32 Func_459120(s32 id)
+s32 MRLoadResource_459120(s32 id)
 {
     s32 n;
 
     g_499b10 = 1;
-    Func_459160(id);
+    MRPrepareResource_459160(id);
     for (n = 6; n; n--) {
-        Func_4591f0(id);
+        MRReadResourceAsync_4591f0(id);
         if (g_4997fc != 1)
             break;
     }
@@ -204,7 +204,7 @@ s32 Func_459120(s32 id)
 }
 
 /* FUNCTION 0x00459160 */
-void Func_459160(s32 id)
+void MRPrepareResource_459160(s32 id)
 {
     RESENTRY *e = &g_499908[id];
     u32 b;
@@ -220,14 +220,14 @@ void Func_459160(s32 id)
         b = (size + safety + 0x7ff) & ~0x7ff;
         if (a >= b)
             a = b;
-        e->data = Alloc_446c60(a, "RESOURCE");
+        e->data = MRAllocMem_446c60(a, "RESOURCE");
         return;
     }
-    e->data = Alloc_446c60((e->field_18 + 0x7ff) & ~0x7ff, "RESOURCE");
+    e->data = MRAllocMem_446c60((e->field_18 + 0x7ff) & ~0x7ff, "RESOURCE");
 }
 
 /* FUNCTION 0x004591f0 */
-s32 Func_4591f0(s32 id)
+s32 MRReadResourceAsync_4591f0(s32 id)
 {
     RESENTRY *e;
     s32 fd;
@@ -262,7 +262,7 @@ s32 Func_4591f0(s32 id)
         }
         fd = open(g_499910[1], 0x8000);
         if (fd == -1) {
-            Func_45b840("Failure to load PC file: %s\n", g_499910[1]);
+            MRPrintf_45b840("Failure to load PC file: %s\n", g_499910[1]);
             g_4997fc = 1;
             return 0;
         }
@@ -273,7 +273,7 @@ s32 Func_4591f0(s32 id)
 }
 
 /* FUNCTION 0x004593a0 */
-void Func_4593a0(s32 id)
+void MRProcessResource_4593a0(s32 id)
 {
     RESENTRY *e = &g_499908[id];
     RESTYPE *rt;
@@ -282,7 +282,7 @@ void Func_4593a0(s32 id)
 
     if (e->flags & 0x10) {
         e->data2 = (u8 *)e->data + ((e->field_1c & 0xff3fffff) >> 22);
-        Func_465cd0(e->data, e->data2, e->field_18);
+        MRPPDecrunchBuffer_465cd0(e->data, e->data2, e->field_18);
         f = e->data2;
     } else {
         f = e->data;
@@ -309,7 +309,7 @@ void Func_4593a0(s32 id)
 }
 
 /* FUNCTION 0x00459480 */
-void Func_459480(s32 id)
+void MRUnloadResource_459480(s32 id)
 {
     RESENTRY *e = &g_499908[id];
     PACKFILE *f;
@@ -330,12 +330,12 @@ void Func_459480(s32 id)
             h = f;
         }
     }
-    Release_446e00(e->data);
+    MRFreeMem_446e00(e->data);
     e->data = 0;
 }
 
 /* FUNCTION 0x00459500 */
-void *Func_459500(s32 id)
+void *MRGetResourceAddr_459500(s32 id)
 {
     RESENTRY *e = &g_499908[id];
 
@@ -345,7 +345,7 @@ void *Func_459500(s32 id)
 }
 
 /* FUNCTION 0x00459520 */
-void Func_459520(s32 id)
+void MRAllocPackedResource_459520(s32 id)
 {
     RESENTRY *e = &g_499908[id];
     PACKFILE *f;
@@ -353,8 +353,8 @@ void Func_459520(s32 id)
     RESENTRY *t;
     RESTYPE *rt;
 
-    e->data2 = Alloc_446c60(e->field_1c & 0xffffff, "PACKEDRESOURCE");
-    Func_465cd0(e->data, e->data2, e->field_18);
+    e->data2 = MRAllocMem_446c60(e->field_1c & 0xffffff, "PACKEDRESOURCE");
+    MRPPDecrunchBuffer_465cd0(e->data, e->data2, e->field_18);
     f = e->data2;
     if (e->flags & 4) {
         h = f;
@@ -374,7 +374,7 @@ void Func_459520(s32 id)
 }
 
 /* FUNCTION 0x004595f0 */
-void Func_4595f0(s32 id)
+void MRFreePackedResource_4595f0(s32 id)
 {
     RESENTRY *e = &g_499908[id];
     PACKFILE *f = e->data2;
@@ -389,7 +389,7 @@ void Func_4595f0(s32 id)
             h = f;
         }
     }
-    Release_446e00(e->data2);
+    MRFreeMem_446e00(e->data2);
     e->data2 = 0;
 }
 

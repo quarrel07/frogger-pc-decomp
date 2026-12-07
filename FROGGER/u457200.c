@@ -1,7 +1,7 @@
 /* FROGGER.EXE, functions 0x457200 to 0x457bc0. */
 #include <stddef.h>
 #include "frogger.h"
-extern PTR32(u8) g_app_488980;
+extern PTR32(u8) g_MRDisplay_ptr_488980;
 
 typedef struct WNDCLASS_ {
     u32 style;
@@ -39,7 +39,7 @@ __declspec(dllimport) void *__stdcall CreateWindowExA(u32 exstyle, const char *c
 __declspec(dllimport) void *__stdcall SetFocus(void *hwnd);
 __declspec(dllimport) s32 __stdcall ShowWindow(void *hwnd, s32 cmd);
 __declspec(dllimport) s32 __stdcall UpdateWindow(void *hwnd);
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 #ifndef FROGGER_PORT   /* declared by the system headers */
 void *memset(void *dst, int c, unsigned int n);
 #endif
@@ -80,7 +80,7 @@ typedef struct WINMSG {
 } WINMSG;
 __declspec(dllimport) s32 __stdcall PeekMessageA(WINMSG *msg, void *hwnd, u32 min, u32 max, u32 remove);
 extern s32 g_499dbc;
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 
 __declspec(dllimport) s32 __stdcall DefWindowProcA(void *hwnd, u32 msg, u32 wparam, s32 lparam);
 __declspec(dllimport) void __stdcall PostQuitMessage(s32 code);
@@ -97,7 +97,7 @@ extern s32 g_488ccc;
 extern s32 g_488cd0;
 extern PTR32(u8) g_488984;
 void Func_448100(s32 code, const char *fmt, ...);
-void Func_44d380(void);
+void MRClearAllViewportOTs_44d380(void);
 void Func_451370(void);
 
 
@@ -160,39 +160,39 @@ s32 Func_457200(void *a, s32 b, const char *module)
     if (b == 0)
         return 0;
     g_499dbc = 1;
-    memset(g_app_488980, 0, 0x464);
+    memset(g_MRDisplay_ptr_488980, 0, 0x464);
     g_499db0 = (s32)ADDR32(a);
     if (module)
-        *(PTR32(void) *)(g_app_488980 + 0xc) = GetModuleHandleA(module);
+        *(PTR32(void) *)(g_MRDisplay_ptr_488980 + 0xc) = GetModuleHandleA(module);
     else
-        *(PTR32(void) *)(g_app_488980 + 0xc) = 0;
+        *(PTR32(void) *)(g_MRDisplay_ptr_488980 + 0xc) = 0;
     os.size = 0x94;
     GetVersionExA(&os);
-    Func_45b840("OS: ");
+    MRPrintf_45b840("OS: ");
     switch (os.platform) {
     case 1:
-        Func_45b840("Win32 on Windows 95.\n");
+        MRPrintf_45b840("Win32 on Windows 95.\n");
         break;
     case 0:
-        Func_45b840("Win32s on Windows 3.1.\n");
+        MRPrintf_45b840("Win32s on Windows 3.1.\n");
         return 0;
     case 2:
-        Func_45b840("Win32 on Windows NT.\n");
+        MRPrintf_45b840("Win32 on Windows NT.\n");
         return 0;
     default:
-        Func_45b840("Unknown\n");
+        MRPrintf_45b840("Unknown\n");
         return 0;
     }
     g_488cc4 = CreateSemaphoreA(0, 1, 1, "SCEE_Cambridge_PC_Application");
     if (g_488cc4 == 0)
         return 0;
     if (GetLastError() == 0xb7) {
-        Func_45b840("Another instance of a game is running.\n");
+        MRPrintf_45b840("Another instance of a game is running.\n");
         return 0;
     }
     InitializeCriticalSection(g_49aa80);
     InitializeCriticalSection(g_49ab10);
-    *(s32 *)g_app_488980 = b;
+    *(s32 *)g_MRDisplay_ptr_488980 = b;
     g_49ab40.dc = 0;
     wc.style = 0x1003;
     wc.proc = Func_457510;
@@ -230,10 +230,10 @@ u32 __stdcall Func_457470(void)
     SetCursor(LoadCursorA(0, (const char *)0x7f00));
     while (ShowCursor(1) < 0)
         ;
-    PostMessageA(*(PTR32(void) *)(g_app_488980 + 4), 0x10, 0, 0);
+    PostMessageA(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 4), 0x10, 0, 0);
     while (Func_457930(&wparam))
         ;
-    *(PTR32(void) *)(g_app_488980 + 4) = 0;
+    *(PTR32(void) *)(g_MRDisplay_ptr_488980 + 4) = 0;
     return wparam;
 }
 
@@ -259,12 +259,12 @@ s32 __stdcall Func_457510(void *hwnd, u32 msg, u32 wparam, s32 lparam)
         if (g_488cd0)
             break;
         PeekMessageA(&m, hwnd, 0x105, 0x105, 1);
-        if (*(u32 *)(g_app_488980 + 0x48) & 1) {
+        if (*(u32 *)(g_MRDisplay_ptr_488980 + 0x48) & 1) {
             if (active == 0) {
                 SetCursor(LoadCursorA(0, (const char *)0x7f00));
                 while (ShowCursor(1) < 0)
                     ;
-                SetCapture(*(PTR32(void) *)(g_app_488980 + 4));
+                SetCapture(*(PTR32(void) *)(g_MRDisplay_ptr_488980 + 4));
             } else {
                 SetCursor(0);
                 while (ShowCursor(0) > 0)
@@ -288,7 +288,7 @@ s32 __stdcall Func_457510(void *hwnd, u32 msg, u32 wparam, s32 lparam)
     case 8:
         if (!g_488ccc && !g_488cd0) {
             SendMessageA(hwnd, 6, 0, (s32)ADDR32(hwnd));
-            if (*(u32 *)(g_app_488980 + 0x48) & 1) {
+            if (*(u32 *)(g_MRDisplay_ptr_488980 + 0x48) & 1) {
                 SetCursor(LoadCursorA(0, (const char *)0x7f00));
                 while (ShowCursor(1) < 0)
                     ;
@@ -304,17 +304,17 @@ s32 __stdcall Func_457510(void *hwnd, u32 msg, u32 wparam, s32 lparam)
         Func_448100(1, "Abnormal Program Termination\nAt line %d, in file %s.", wparam, lparam);
         return 0;
     case 0x1c:
-        Func_45b840("WM_ACTIVATEAPP: %d\n", wparam);
+        MRPrintf_45b840("WM_ACTIVATEAPP: %d\n", wparam);
         if (g_488cd0)
             break;
         if (g_499dbc == wparam)
             return 0;
         g_499dbc = wparam;
-        if (*(u32 *)(g_app_488980 + 0x48) & 1) {
+        if (*(u32 *)(g_MRDisplay_ptr_488980 + 0x48) & 1) {
             g_488cd0 = 1;
             (*(void (**)(void *, u32, u32, s32))(g_488984 + 0x38))(hwnd, msg, wparam, lparam);
             PostMessageA(hwnd, 0x402, 0, 0);
-            Func_44d380();
+            MRClearAllViewportOTs_44d380();
         }
         Func_451370();
         if (g_499dbc) {
@@ -322,7 +322,7 @@ s32 __stdcall Func_457510(void *hwnd, u32 msg, u32 wparam, s32 lparam)
             SetWindowTextA(hwnd, "Frogger v3.0e");
             return 0;
         }
-        if (*(u32 *)(g_app_488980 + 0x48) & 1) {
+        if (*(u32 *)(g_MRDisplay_ptr_488980 + 0x48) & 1) {
             SendMessageA(hwnd, 0x112, 0xf020, 0);
             SetWindowTextA(hwnd, "Frogger v3.0e - Paused");
         }
@@ -395,7 +395,7 @@ s8 Func_4579c0(char *label)
             && GetVolumeInformationA(root, name, 0x50, 0, &max_len, &fs_flags, fs_name, 0x50)
             && _strcmpi(name, label) == 0) {
             g_488cc8 = root[0];
-            Func_45b840("Found CD %s, drive %c:\n", label, root[0]);
+            MRPrintf_45b840("Found CD %s, drive %c:\n", label, root[0]);
             return g_488cc8;
         }
         i++;

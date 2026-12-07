@@ -42,7 +42,7 @@ s32 Player_PlayFrame(s32 movie, s32 video, s32 sound, s32 a, RECT_43D6A0 *r, s32
 s32 Player_GetDDErrorCode(void);
 void Func_43dc80(s32 code);
 s32 Func_457930(void *p);
-void Func_450da0(void);
+void MRReadInput_450da0(void);
 int sprintf(char *d, const char *fmt, ...);
 char *strcpy(char *d, const char *s);
 char *strcat(char *d, const char *s);
@@ -164,7 +164,7 @@ s32 Func_43d6a0(s32 index)
         if (err == 0x1d)
             Func_43dc70("A serious problem. The Streamer internal cyclic buffers are continually empty. Streamer simply cannot get the data rate required to play the movie from the specified device.\n");
         if (g_47f618 == 0) {
-            Func_450da0();
+            MRReadInput_450da0();
             if ((g_48cdf0[1] & 2) || (g_48cdf0[0x1c] & 2) || (g_slots_499fc0[0].held & 0x1000))
                 break;
         }
@@ -204,12 +204,12 @@ void Func_43dbe0(void)
     g_47f614 = 0;
 }
 
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 
 /* FUNCTION 0x0043dc70 */
 void Func_43dc70(const char *msg)
 {
-    Func_45b840(msg);
+    MRPrintf_45b840(msg);
 }
 
 /* Report an error code: passes its message to Func_43dc70. The cases are in the order of their texts in

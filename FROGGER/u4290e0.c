@@ -35,17 +35,17 @@ extern ANIM_OP g_476c58[];
 #endif
 extern u8 g_players_498650[];
 
-void __cdecl Func_451510(void *a, s32 b);
+void __cdecl MRAnimEnvFlipbookSetAction_451510(void *a, s32 b);
 
-void __cdecl Func_453e00(void *a, s32 b);
+void __cdecl MRAnimEnvSingleSetAction_453e00(void *a, s32 b);
 
 extern s32 g_476c80[];
 int __cdecl rand(void);
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 extern s32 g_476aa8;
 
 /* FUNCTION 0x004290e0 */
-void __fastcall Func_004290e0(u8 *obj, s32 id, s32 flag)
+void __fastcall FrogInitialiseAnimation_4290e0(u8 *obj, s32 id, s32 flag)
 {
     ANIM_ENTRY *e;
     void *d;
@@ -70,7 +70,7 @@ void __fastcall Func_004290e0(u8 *obj, s32 id, s32 flag)
 }
 
 /* FUNCTION 0x00429160 */
-void __fastcall Func_00429160(u8 *obj, s32 id, s32 flag, s32 unused)
+void __fastcall FrogRequestAnimation_429160(u8 *obj, s32 id, s32 flag, s32 unused)
 {
     if (flag == 0) {
         ANIM_ENTRY *e = &g_476ab0[id];
@@ -123,7 +123,7 @@ void __fastcall Func_00429160(u8 *obj, s32 id, s32 flag, s32 unused)
 }
 
 /* FUNCTION 0x00429260 */
-void Func_00429260(void)
+void UpdateFrogAnimationScripts_429260(void)
 {
     u8 *pl = g_players_498650;
     s32 n = g_player_count_495180;
@@ -189,7 +189,7 @@ void Func_00429260(void)
 }
 
 /* FUNCTION 0x004293b0 */
-s32 __fastcall Func_004293b0(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_PLAY_ANIM_command_4293b0(u8 *obj, u8 *b, s32 *d)
 {
     if (d[1] != 0) {
         if (*(s32 *)(b + 0x38) != 0) {
@@ -204,9 +204,9 @@ s32 __fastcall Func_004293b0(u8 *obj, u8 *b, s32 *d)
         }
     }
     if (g_player_count_495180 <= 1)
-        Func_453e00(*(PTR32(void) *)(obj + 0xac), d[2]);
+        MRAnimEnvSingleSetAction_453e00(*(PTR32(void) *)(obj + 0xac), d[2]);
     else
-        Func_451510(*(PTR32(void) *)(obj + 0xac), d[2]);
+        MRAnimEnvFlipbookSetAction_451510(*(PTR32(void) *)(obj + 0xac), d[2]);
     switch (d[0]) {
     case 0:
         *(u16 *)(*(PTR32(u8) *)(obj + 0xac) + 8) |= 0x1d00;
@@ -222,7 +222,7 @@ s32 __fastcall Func_004293b0(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x00429460 */
-s32 __fastcall Func_00429460(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_SETLOOP_command_429460(u8 *obj, u8 *b, s32 *d)
 {
     s32 *p;
     *(PTR32(s32) *)(b + 0x24) = d;
@@ -235,20 +235,20 @@ s32 __fastcall Func_00429460(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x00429490 */
-s32 __fastcall Func_00429490(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_ENDLOOP_command_429490(u8 *obj, u8 *b, s32 *d)
 {
     *(s32 *)(b + 8) = *(s32 *)(b + 0x24);
     return 1;
 }
 
 /* FUNCTION 0x004294a0 */
-s32 __fastcall Func_004294a0(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_END_command_4294a0(u8 *obj, u8 *b, s32 *d)
 {
     return 2;
 }
 
 /* FUNCTION 0x004294b0 */
-s32 __fastcall Func_004294b0(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_HOLD_command_4294b0(u8 *obj, u8 *b, s32 *d)
 {
     u8 *q = *(PTR32(u8) *)(obj + 0xac);
     u8 *p;
@@ -269,7 +269,7 @@ s32 __fastcall Func_004294b0(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x00429500 */
-s32 __fastcall Func_00429500(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_SET_TIMER_command_429500(u8 *obj, u8 *b, s32 *d)
 {
     *(s32 *)(b + 0x34) = d[0];
     *(PTR32(s32) *)(b + 8) = d + 1;
@@ -277,7 +277,7 @@ s32 __fastcall Func_00429500(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x00429520 */
-s32 __fastcall Func_00429520(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_WAIT_UNTIL_TIMER_command_429520(u8 *obj, u8 *b, s32 *d)
 {
     if (*(s32 *)(b + 0x34) >= d[0]) {
         *(PTR32(s32) *)(b + 8) = d + 1;
@@ -287,7 +287,7 @@ s32 __fastcall Func_00429520(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x00429550 */
-s32 __fastcall Func_00429550(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_WAIT_ANIM_FINISHED_command_429550(u8 *obj, u8 *b, s32 *d)
 {
     u8 *p;
     if (g_player_count_495180 == 1) {
@@ -307,15 +307,15 @@ s32 __fastcall Func_00429550(u8 *obj, u8 *b, s32 *d)
 }
 
 /* FUNCTION 0x004295a0 */
-s32 __fastcall Func_004295a0(u8 *obj, u8 *b, s32 *d)
+s32 __fastcall FROGSCR_PLAY_SCRIPT_IF_command_4295a0(u8 *obj, u8 *b, s32 *d)
 {
     if (d[0] == 0 && d[1] <= *(s32 *)(obj + 0xc0)) {
         s32 id = d[(rand() & 3) + 3];
-        if ((g_event_index_495118 == 4 || g_event_index_495118 == 10) && g_476aa8++ == 4) {
-            Func_00429160(obj, 0x1b, 0, 0);
+        if ((g_Game_map_theme_g_495118 == 4 || g_Game_map_theme_g_495118 == 10) && g_476aa8++ == 4) {
+            FrogRequestAnimation_429160(obj, 0x1b, 0, 0);
             g_476aa8 = 0;
         } else {
-            Func_00429160(obj, id, 0, 0);
+            FrogRequestAnimation_429160(obj, id, 0, 0);
         }
         *(s32 *)(obj + 0xc0) = 0;
     }

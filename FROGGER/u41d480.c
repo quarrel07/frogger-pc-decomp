@@ -10,10 +10,10 @@ typedef struct PLAYER_REC {
     u8 field_00[0x2d4];
 } PLAYER_REC;
 extern PLAYER_REC g_players_498650[4];
-void __fastcall Func_408c50(PLAYER_REC *p, s32 mode, void *v);
+void __fastcall FrogKill_408c50(PLAYER_REC *p, s32 mode, void *v);
 
 /* FUNCTION 0x0041d480 */
-void __fastcall Func_41d480(u8 *e)
+void __fastcall ScriptCBVolMechanism_41d480(u8 *e)
 {
     u8 *m = *(PTR32(u8) *)(e + 8);
     PLAYER_REC *p;
@@ -22,35 +22,35 @@ void __fastcall Func_41d480(u8 *e)
         && abs(*(s32 *)(*(PTR32(u8) *)(e + 0x10) + 0x18) - *(s32 *)(m + 0x30)) < 0x20) {
         for (i = 0, p = g_players_498650; p < g_players_498650 + 4; p++, i++) {
             if (*(u32 *)(e + 0xc) & (4 << i)) {
-                Func_408c50(p, 2, 0);
+                FrogKill_408c50(p, 2, 0);
             }
         }
     }
 }
 
-void __fastcall Func_42a6b0(u8 *e);
-void __fastcall Func_42bb40(u8 *e, s32 a);
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(u8 *e);
+void __fastcall LiveEntitySetCel_42bb40(u8 *e, s32 a);
 
 /* FUNCTION 0x0041d4e0 */
-void __fastcall Func_41d4e0(u8 *e)
+void __fastcall ENTSTRVolCreateFallingPlatform_41d4e0(u8 *e)
 {
     u8 *p;
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     p = *(PTR32(u8) *)(e + 0x4c);
     p[2] = 0;
     *(u16 *)p = 0;
     p[3] = 0;
     *(u16 *)(*(PTR32(u8) *)(e + 0x34) + 8) &= ~0x400;
-    Func_42bb40(e, 0);
+    LiveEntitySetCel_42bb40(e, 0);
     *(u16 *)(*(PTR32(u8) *)(e + 8) + 6) &= ~8;
 }
 
-void __fastcall Func_409970(u8 *o);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void __fastcall FROG_FALL_409970(u8 *o);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 void Func_438380(u16 a);
 
 /* FUNCTION 0x0041d520 */
-void __fastcall Func_41d520(u8 *e)
+void __fastcall ENTSTRVolUpdateFallingPlatform_41d520(u8 *e)
 {
     u8 *anim = *(PTR32(u8) *)(e + 0x34);
     u8 *m = *(PTR32(u8) *)(e + 8);
@@ -76,14 +76,14 @@ void __fastcall Func_41d520(u8 *e)
     case 1:
         if ((*(u16 *)st)-- == 0) {
             st[2] = 2;
-            Func_44c290(0xab, 0, 0, 0);
+            MRSNDPlaySound_44c290(0xab, 0, 0, 0);
             *(u16 *)(*(PTR32(u8) *)(e + 0x34) + 8) |= 0x500;
             *(u16 *)(*(PTR32(u8) *)(e + 8) + 6) |= 8;
             p = g_players_498650;
             n = 4;
             while (n--) {
                 if (*(PTR32(u8) *)(p->field_00 + 0xec) == *(PTR32(u8) *)(e + 8)) {
-                    Func_409970((u8 *)p);
+                    FROG_FALL_409970((u8 *)p);
                 }
                 p++;
             }
@@ -93,13 +93,13 @@ void __fastcall Func_41d520(u8 *e)
     }
 }
 
-u8 *__fastcall Func_42ae50(s16 id);
+u8 *__fastcall GetNextEntityWithUniqueId_42ae50(s16 id);
 extern PTR32(u8) g_current_object_4991a0;
 
 /* FUNCTION 0x0041d600 */
 void __fastcall Func_41d600(s16 id, s32 owner)
 {
-    u8 *e = Func_42ae50(id);
+    u8 *e = GetNextEntityWithUniqueId_42ae50(id);
     u8 *ent;
     u8 *o;
     if (e != 0) {
@@ -107,32 +107,32 @@ void __fastcall Func_41d600(s16 id, s32 owner)
         *(u16 *)(e + 6) |= 8;
         for (o = *(PTR32(u8) *)(g_current_object_4991a0 + 0x28c); o != 0; o = *(PTR32(u8) *)(o + 0x28c)) {
             if (*(s32 *)(o + 8) == owner) {
-                Func_409970(g_current_object_4991a0);
+                FROG_FALL_409970(g_current_object_4991a0);
             }
         }
-        Func_44c290(0xab, 0, 0, 0);
+        MRSNDPlaySound_44c290(0xab, 0, 0, 0);
         *(u16 *)(*(PTR32(u8) *)(ent + 0x34) + 8) |= 0x500;
     }
 }
 
 extern s32 g_474e18[];
-extern PTR32(void) g_48d030[];
-u8 *Func_4514d0(void *data, u16 n, void *p);
-void Func_451510(u8 *env, s16 n);
-void Func_431080(void *a, void *out);
+extern PTR32(void) g_Map_mof_ptrs_48d030[];
+u8 *MRAnimEnvFlipbookCreateWhole_4514d0(void *data, u16 n, void *p);
+void MRAnimEnvFlipbookSetAction_451510(u8 *env, s16 n);
+void GameAddAnimEnvToViewportsStoreInstances_431080(void *a, void *out);
 
 /* FUNCTION 0x0041d660 */
-void __fastcall Func_41d660(u8 *e)
+void __fastcall ENTSTRVolCreateColourTrigger_41d660(u8 *e)
 {
     s32 *state = *(PTR32(s32) *)(e + 0x4c);
     u8 *m = *(PTR32(u8) *)(e + 8) + 0x18;
     void *model;
     *(PTR32(u8) *)(e + 0x10) = m;
-    model = g_48d030[g_474e18[*(u16 *)(m + 0x22)]];
-    *(PTR32(u8) *)(e + 0x34) = Func_4514d0(model, 0x80, m);
-    Func_451510(*(PTR32(u8) *)(e + 0x34), 1);
+    model = g_Map_mof_ptrs_48d030[g_474e18[*(u16 *)(m + 0x22)]];
+    *(PTR32(u8) *)(e + 0x34) = MRAnimEnvFlipbookCreateWhole_4514d0(model, 0x80, m);
+    MRAnimEnvFlipbookSetAction_451510(*(PTR32(u8) *)(e + 0x34), 1);
     *(u16 *)(*(PTR32(u8) *)(e + 0x34) + 8) |= 0x100;
-    Func_431080(*(PTR32(u8) *)(e + 0x34), e + 0x3c);
+    GameAddAnimEnvToViewportsStoreInstances_431080(*(PTR32(u8) *)(e + 0x34), e + 0x3c);
     *(u32 *)(e + 0xc) |= 0x1002;
     **(PTR32(u32) *)(**(PTR32(PTR32(u8)) *)(*(PTR32(u8) *)(e + 0x34) + 0x20) + 0x2c) |= 0x40;
     state[0] = 0;
@@ -140,10 +140,10 @@ void __fastcall Func_41d660(u8 *e)
     state[2] = 3;
 }
 
-u8 *__fastcall Func_42ae30(s16 id);
+u8 *__fastcall GetNextLiveEntityWithUniqueId_42ae30(s16 id);
 
 /* FUNCTION 0x0041d6f0 */
-void __fastcall Func_41d6f0(u8 *e)
+void __fastcall ENTSTRVolUpdateColourTrigger_41d6f0(u8 *e)
 {
     u8 *m = *(PTR32(u8) *)(e + 8) + 0x18;
     s32 *state = *(PTR32(s32) *)(e + 0x4c);
@@ -159,7 +159,7 @@ void __fastcall Func_41d6f0(u8 *e)
         ids = (s16 *)(m + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 if (t != 0) {
                     ent = *(PTR32(u8) *)(t + 8);
                     if (*(s32 *)(ent + 0x24) == 1) {
@@ -184,16 +184,16 @@ void __fastcall Func_41d6f0(u8 *e)
     if (state[0] == 0 && (state[1] & 2)) {
         switch (state[2]) {
         case 0:
-            Func_451510(*(PTR32(u8) *)(e + 0x34), 1);
+            MRAnimEnvFlipbookSetAction_451510(*(PTR32(u8) *)(e + 0x34), 1);
             state[2] = 1;
             state[0] = 6;
-            Func_44c290(0xad, 0, 0, 0);
+            MRSNDPlaySound_44c290(0xad, 0, 0, 0);
             break;
         case 2:
-            Func_451510(*(PTR32(u8) *)(e + 0x34), 1);
+            MRAnimEnvFlipbookSetAction_451510(*(PTR32(u8) *)(e + 0x34), 1);
             state[2] = 3;
             state[0] = 6;
-            Func_44c290(0xad, 0, 0, 0);
+            MRSNDPlaySound_44c290(0xad, 0, 0, 0);
             break;
         }
     }
@@ -227,11 +227,11 @@ typedef struct PATH_RUNNER {
     PTR32(PATH) path;
 } PATH_RUNNER;
 
-void Func_4581b0(void *mesh, s32 b);
+void MRMeshAnimatedPolysSetCels_4581b0(void *mesh, s32 b);
 void Func_4383d0(u16 id, u32 distance, u8 segment, u8 on);
 
 /* FUNCTION 0x0041d7e0 */
-void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
+void __fastcall VolColourTriggerEntityCallback_41d7e0(u8 *other, u8 *e, s32 unused)
 {
     u8 *m = *(PTR32(u8) *)(e + 8);
     s32 *st = *(PTR32(s32) *)(e + 0x4c);
@@ -253,18 +253,18 @@ void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
         (*(PTR32(s32) *)(other + 0x88))[6] = *(s32 *)(other + 0x2c) - 0x20;
         return;
     case 1:
-        Func_451510(*(PTR32(u8) *)(e + 0x34), 0);
+        MRAnimEnvFlipbookSetAction_451510(*(PTR32(u8) *)(e + 0x34), 0);
         *(u16 *)(*(PTR32(u8) *)(e + 0x34) + 8) |= 0x400;
         st[2] = 2;
         st[0] = 4;
-        Func_4581b0(PTR_OF(void *, *(s32 *)(**(PTR32(PTR32(u8)) *)(*(PTR32(u8) *)(e + 0x34) + 0x20) + 0x2c)), 0);
+        MRMeshAnimatedPolysSetCels_4581b0(PTR_OF(void *, *(s32 *)(**(PTR32(PTR32(u8)) *)(*(PTR32(u8) *)(e + 0x34) + 0x20) + 0x2c)), 0);
         break;
     case 3:
-        Func_451510(*(PTR32(u8) *)(e + 0x34), 0);
+        MRAnimEnvFlipbookSetAction_451510(*(PTR32(u8) *)(e + 0x34), 0);
         *(u16 *)(*(PTR32(u8) *)(e + 0x34) + 8) |= 0x400;
         st[2] = 0;
         st[0] = 4;
-        Func_4581b0(PTR_OF(void *, *(s32 *)(**(PTR32(PTR32(u8)) *)(*(PTR32(u8) *)(e + 0x34) + 0x20) + 0x2c)), 1);
+        MRMeshAnimatedPolysSetCels_4581b0(PTR_OF(void *, *(s32 *)(**(PTR32(PTR32(u8)) *)(*(PTR32(u8) *)(e + 0x34) + 0x20) + 0x2c)), 1);
         break;
     }
     switch (*(u16 *)(sub + 0x20)) {
@@ -272,7 +272,7 @@ void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
         ids = (s16 *)(sub + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 fl = (u16 *)(*(PTR32(u8) *)(t + 8) + 6);
                 if (*fl & 4) {
                     *fl &= ~4;
@@ -295,7 +295,7 @@ void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
         ids = (s16 *)(sub + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 rf = &(*(PTR32(PATH_RUNNER) *)(*(PTR32(u8) *)(t + 8) + 0xc))->flags;
                 if (*rf & 2) {
                     *rf &= ~2;
@@ -310,7 +310,7 @@ void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
         ids = (s16 *)(sub + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 fl = (u16 *)(*(PTR32(u8) *)(t + 8) + 6);
                 if (*fl & 4) {
                     *fl &= ~4;
@@ -347,7 +347,7 @@ void __fastcall Func_41d7e0(u8 *other, u8 *e, s32 unused)
 /* FUNCTION 0x0041da00 */
 void __fastcall Func_41da00(s16 id, s32 unused, s32 distance, u8 segment, u8 on)
 {
-    u8 *e = Func_42ae50(id);
+    u8 *e = GetNextEntityWithUniqueId_42ae50(id);
     u8 *m;
     s16 *ids;
     u8 *t;
@@ -361,7 +361,7 @@ void __fastcall Func_41da00(s16 id, s32 unused, s32 distance, u8 segment, u8 on)
         ids = (s16 *)(m + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 r = *(PTR32(PATH_RUNNER) *)(*(PTR32(u8) *)(t + 8) + 0xc);
                 r->distance = distance;
                 r->segment = segment;
@@ -380,7 +380,7 @@ void __fastcall Func_41da00(s16 id, s32 unused, s32 distance, u8 segment, u8 on)
         ids = (s16 *)(m + 0x24);
         for (i = 0; i < 10; i++) {
             if (*ids != -1) {
-                t = Func_42ae30(*ids);
+                t = GetNextLiveEntityWithUniqueId_42ae30(*ids);
                 r = *(PTR32(PATH_RUNNER) *)(*(PTR32(u8) *)(t + 8) + 0xc);
                 r->distance = distance;
                 r->segment = segment;

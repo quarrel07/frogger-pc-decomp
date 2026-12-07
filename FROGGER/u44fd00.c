@@ -167,7 +167,7 @@ typedef struct INPUT_SLOT {
 
 extern SLOT_499FC0 g_slots_499fc0[4];
 extern PTR32(COM_OBJ) g_input_488a28;
-extern PTR32(APP_INFO) g_app_488980;
+extern PTR32(APP_INFO) g_MRDisplay_ptr_488980;
 extern s32 g_499fa0[4];
 extern s32 g_499e60[4];
 extern u32 g_499f90;
@@ -207,7 +207,7 @@ __declspec(dllimport) void __stdcall LeaveCriticalSection(void *section);
 __declspec(dllimport) s32 __stdcall ResetEvent(void *handle);
 __declspec(dllimport) s32 __stdcall CloseHandle(void *handle);
 __declspec(dllimport) u32 __stdcall joyGetPosEx(u32 id, JOYINFOEX_ *info);
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 __declspec(dllimport) void *__stdcall SetFocus(void *hwnd);
 __declspec(dllimport) s32 __stdcall MessageBoxA(void *hwnd, const char *text, const char *caption, u32 type);
 int sprintf(char *buf, const char *fmt, ...);
@@ -215,18 +215,18 @@ int sprintf(char *buf, const char *fmt, ...);
 char *strncpy(char *dst, const char *src, u32 n);
 #endif
 void Func_45d3f0(SLOT_499FC0 *slot);
-void Func_4512a0(s32 i, void *a, void *b);
+void MRRemapInput_4512a0(s32 i, void *a, void *b);
 u16 Func_4512e0(s32 i, s32 a, s32 b);
 
 /* FUNCTION 0x0044fd00 */
-s32 Func_44fd00(void)
+s32 MRInitialiseInput_44fd00(void)
 {
     memset(g_499fa0, 0xff, sizeof(g_499fa0));
     memset(g_499e60, 0xff, sizeof(g_499e60));
     g_499f90 = 0;
     InitializeCriticalSection(g_lock_49a820);
     g_lock_49a600 = g_lock_49a820;
-    if (DirectInputCreateA(*(PTR32(void) *)g_app_488980, 0x500, &g_input_488a28, 0))
+    if (DirectInputCreateA(*(PTR32(void) *)g_MRDisplay_ptr_488980, 0x500, &g_input_488a28, 0))
         return 0;
     memset(g_slots_499fc0, 0, sizeof(g_slots_499fc0));
     Func_44fe50();
@@ -273,7 +273,7 @@ void Func_44fe50(void)
     obj->vtbl[0](obj, g_46e0c0, &g_488a30);
     obj->vtbl[2](obj);
     g_488a30->vtbl[0x2c / 4](g_488a30, g_46cef0);
-    g_488a30->vtbl[0x34 / 4](g_488a30, g_app_488980->window, 6);
+    g_488a30->vtbl[0x34 / 4](g_488a30, g_MRDisplay_ptr_488980->window, 6);
     g_488a30->vtbl[0x1c / 4](g_488a30);
     slot = g_slots_499fc0;
     for (n = 4; n; n--) {
@@ -297,7 +297,7 @@ void Func_44ff20(void)
     g_device_488a34->vtbl[0x2c / 4](g_device_488a34, g_46cf80);
     memset(&g_499fb0, 0, sizeof(g_499fb0));
     g_488a38 = 0;
-    g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_app_488980->window, 5);
+    g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_MRDisplay_ptr_488980->window, 5);
     g_device_488a34->vtbl[0x1c / 4](g_device_488a34);
 }
 
@@ -393,7 +393,7 @@ s32 __stdcall Func_450190(void *device, void *context)
     SLOT_499FC0 *slot;
     s32 hr;
 
-    SetFocus(g_app_488980->window);
+    SetFocus(g_MRDisplay_ptr_488980->window);
     if (!inst)
         return 1;
     if (g_488a2c == 4)
@@ -405,7 +405,7 @@ s32 __stdcall Func_450190(void *device, void *context)
                 return 1;
             sprintf(text, "%s (%s)\nis currently unplugged. Please plug this device back in.",
                     inst->instance_name, inst->product_name);
-            if (MessageBoxA(g_app_488980->window, text, "Frogger v3.0e", 0x31) == 2)
+            if (MessageBoxA(g_MRDisplay_ptr_488980->window, text, "Frogger v3.0e", 0x31) == 2)
                 return 1;
         }
     } while (hr);
@@ -415,7 +415,7 @@ s32 __stdcall Func_450190(void *device, void *context)
     dev->vtbl[0](dev, g_46e0c0, &slot->field_98);
     dev->vtbl[0x8 / 4](dev);
     slot->field_98->vtbl[0x2c / 4](slot->field_98, g_46d260);
-    slot->field_98->vtbl[0x34 / 4](slot->field_98, g_app_488980->window, 5);
+    slot->field_98->vtbl[0x34 / 4](slot->field_98, g_MRDisplay_ptr_488980->window, 5);
     memset(&caps, 0, sizeof(caps));
     caps.size = sizeof(caps);
     slot->field_98->vtbl[0xc / 4](slot->field_98, &caps);
@@ -436,7 +436,7 @@ s32 __stdcall Func_450190(void *device, void *context)
         slot->state = 3;
         slot->flags |= 0x108;
     default:
-        Func_45b840("WARNING!: Found an unknown joystick type\n");
+        MRPrintf_45b840("WARNING!: Found an unknown joystick type\n");
         slot->state = 2;
         break;
     }
@@ -499,13 +499,13 @@ s32 __stdcall Func_450190(void *device, void *context)
     }
     switch (slot->field_98->vtbl[0x1c / 4](slot->field_98)) {  /* in the order of the texts in the exe */
     case 0x8007001e:
-        Func_45b840("DIERR_INPUTLOST\n");
+        MRPrintf_45b840("DIERR_INPUTLOST\n");
         break;
     case 0x80070057:
-        Func_45b840("DIERR_INVALIDPARAM \n");
+        MRPrintf_45b840("DIERR_INVALIDPARAM \n");
         break;
     case 0x80070005:
-        Func_45b840("DIERR_OTHERAPPHASPRIO\n");
+        MRPrintf_45b840("DIERR_OTHERAPPHASPRIO\n");
         break;
     }
     slot->field_60 = g_488a40;
@@ -523,34 +523,34 @@ void Func_450600(void)
         if (g_499fa0[i] != slot->flags || g_499e60[i] != slot->state) {
             g_499fa0[i] = slot->flags;
             g_499e60[i] = slot->state;
-            Func_45b840("PORT %1d: ", i);
+            MRPrintf_45b840("PORT %1d: ", i);
             if (slot->flags & 8) {
                 switch (slot->state) {
                 case 1:
-                    Func_45b840("PAD: ");
+                    MRPrintf_45b840("PAD: ");
                     break;
                 case 2:
-                    Func_45b840("STICK: ");
+                    MRPrintf_45b840("STICK: ");
                     break;
                 case 3:
-                    Func_45b840("WHEEL: ");
+                    MRPrintf_45b840("WHEEL: ");
                     break;
                 }
                 if (slot->flags & 0x100)
-                    Func_45b840("analogue ");
+                    MRPrintf_45b840("analogue ");
                 if (slot->flags & 0x200)
-                    Func_45b840("feedback ");
+                    MRPrintf_45b840("feedback ");
                 if (slot->flags & 0x400)
-                    Func_45b840("pov ");
+                    MRPrintf_45b840("pov ");
                 if (slot->flags & 0x800)
-                    Func_45b840("throttle ");
+                    MRPrintf_45b840("throttle ");
                 if (slot->flags & 0x1000)
-                    Func_45b840("rudder ");
-                Func_45b840("= %s:%s. ", slot->field_b0, slot->field_c4);
+                    MRPrintf_45b840("rudder ");
+                MRPrintf_45b840("= %s:%s. ", slot->field_b0, slot->field_c4);
             }
             if (slot->flags & 4)
-                Func_45b840("KEYBOARD");
-            Func_45b840("\n");
+                MRPrintf_45b840("KEYBOARD");
+            MRPrintf_45b840("\n");
         }
     }
 }
@@ -762,12 +762,12 @@ void Func_450a70(void)
     } while (--n);
 }
 
-void Func_4511f0(INPUT_SLOT *slot);
+void MRClearInput_4511f0(INPUT_SLOT *slot);
 
 /* Input timer tick: reads every device and turns the raw state into
  * held, pressed and released masks per slot. */
 /* FUNCTION 0x00450da0 */
-void Func_450da0(void)
+void MRReadInput_450da0(void)
 {
     u16 bit;
     INPUT_SLOT *slot;
@@ -783,7 +783,7 @@ void Func_450da0(void)
             reset = 0;
             if (slot->field_04 == 0) {
                 if (slot->flags & 1) {
-                    Func_4511f0(slot);
+                    MRClearInput_4511f0(slot);
                     slot->flags &= ~1;
                     if (slot->flags & 8)
                         g_499f90 &= ~(1 << i);
@@ -879,7 +879,7 @@ void Func_450da0(void)
             }
             if (reset) {
                 slot->flags |= 1;
-                Func_4511f0(slot);
+                MRClearInput_4511f0(slot);
             } else if (slot->field_80) {
                 slot->field_90 = slot->field_8c;
                 slot->field_8c = *slot->field_80;
@@ -903,7 +903,7 @@ void Func_450da0(void)
 
 /* Clears a slot's button masks, values and mouse state. */
 /* FUNCTION 0x004511f0 */
-void Func_4511f0(INPUT_SLOT *slot)
+void MRClearInput_4511f0(INPUT_SLOT *slot)
 {
     slot->released = 0;
     slot->pressed = 0;
@@ -931,7 +931,7 @@ void Func_4511f0(INPUT_SLOT *slot)
 }
 
 /* FUNCTION 0x004512a0 */
-void Func_4512a0(s32 i, void *a, void *b)
+void MRRemapInput_4512a0(s32 i, void *a, void *b)
 {
     if (a)
         g_slots_499fc0[i].field_60 = a;
@@ -979,15 +979,15 @@ void Func_451370(void)
         g_488a30->vtbl[0x20 / 4](g_488a30);
         if (g_device_488a34)
             g_device_488a34->vtbl[0x20 / 4](g_device_488a34);
-        g_488a30->vtbl[0x34 / 4](g_488a30, g_app_488980->window, 6);
+        g_488a30->vtbl[0x34 / 4](g_488a30, g_MRDisplay_ptr_488980->window, 6);
         if (g_499dbc == 1) {
             g_488a30->vtbl[0x1c / 4](g_488a30);
             if (g_device_488a34) {
-                g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_app_488980->window, 5);
+                g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_MRDisplay_ptr_488980->window, 5);
                 g_device_488a34->vtbl[0x1c / 4](g_device_488a34);
             }
         } else if (g_device_488a34) {
-            g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_app_488980->window, 6);
+            g_device_488a34->vtbl[0x34 / 4](g_device_488a34, g_MRDisplay_ptr_488980->window, 6);
         }
     }
 }

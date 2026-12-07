@@ -223,51 +223,51 @@ typedef struct HIT {
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 void Func_447400(MATRIX *m, SVECTOR *in, VECTOR *out);
-void Func_430fb0(EFFECT *e);
-void *AttachModel_404860(FROG *frog, s32 a, void *b);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-s32 __fastcall Func_43f1c0(void *p);
+void GameAddObjectToViewports_430fb0(EFFECT *e);
+void *CreateParticleEffect_404860(FROG *frog, s32 a, void *b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 __fastcall GetGridSquareHeight_43f1c0(void *p);
 void Func_447860(MATRIX *m, MATRIX *out);
-void Func_40bf80(FROG *frog);
-s32 Func_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder);
-void __fastcall Func_408c50(FROG *frog, s32 mode, VECTOR *v);
-EFFECT *Func_4540a0(MATRIX *m, s32 a, char *name);
-void Func_40b430(FROG *frog, u16 flags);
-void __fastcall Func_407930(FROG *frog);
-void __fastcall UpdateFramePosition_4058d0(FROG *frog);
-void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *local, MATRIX *m);
+void CollideFrogWithFrogs_40bf80(FROG *frog);
+s32 CollideFrogWithCollPrims_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder);
+void __fastcall FrogKill_408c50(FROG *frog, s32 mode, VECTOR *v);
+EFFECT *MRCreate3DSprite_4540a0(MATRIX *m, s32 a, char *name);
+void ReactFrogWithGridFlags_40b430(FROG *frog, u16 flags);
+void __fastcall FrogLandedOnLand_407930(FROG *frog);
+void __fastcall UpdateFrogPositionalInfo_4058d0(FROG *frog);
+void ReactFrogWithForm_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *local, MATRIX *m);
 
 #ifndef FROGGER_PORT   /* declared by the system headers */
 void *memset(void *dst, int value, unsigned int size);
 #endif
 
-s32 Func_456ba0(QUERY *q, s32 a, u32 flags, s32 b);
-void Func_40b210(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder, QUERY *q);
-void __fastcall SetState_405960(FROG *frog, s32 state);
+s32 MRCollisionCheck_456ba0(QUERY *q, s32 a, u32 flags, s32 b);
+void ReactFrogWithCollPrim_40b210(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder, QUERY *q);
+void __fastcall SetFrogUserMode_405960(FROG *frog, s32 state);
 int abs(int value);
-void Func_00427bc0(void *src, MATRIX *out);
+void ProjectMatrixOntoWorldXZ_427bc0(void *src, MATRIX *out);
 void Func_4478f0(void *dst, MATRIX *src);
-void __fastcall Func_00429160(FROG *frog, s32 a, s32 b, s32 c);
+void __fastcall FrogRequestAnimation_429160(FROG *frog, s32 a, s32 b, s32 c);
 void Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
-void Func_40c7b0(FROG *frog, MATRIX *m);
-s32 Func_40c6b0(FROG *frog, MATRIX *out, MATRIX *target);
-void Func_40c850(FROG *frog, FROG *other, MATRIX *m);
+void SnapFrogToMatrix_40c7b0(FROG *frog, MATRIX *m);
+s32 SnapFrogRotationToMatrix_40c6b0(FROG *frog, MATRIX *out, MATRIX *target);
+void SnapFrogToOtherFrog_40c850(FROG *frog, FROG *other, MATRIX *m);
 void Func_439770(FROG *frog, FROG *other);
-void __fastcall Func_408480(FROG *frog, MAP_OBJ *obj);
-void __fastcall Func_407a10(FROG *frog, s32 value, u16 flags);
+void __fastcall FrogCollectCheckPoint_408480(FROG *frog, MAP_OBJ *obj);
+void __fastcall FrogReactToFallDistance_407a10(FROG *frog, s32 value, u16 flags);
 s32 Func_446f60(u32 value);
-void Func_41aec0(PLAYER *player);
-s32 Func_40c110(FROG *frog, FROG *other, MATRIX *target);
+void SetupCameraYRotation_41aec0(PLAYER *player);
+s32 CheckFrogStackCollision_40c110(FROG *frog, FROG *other, MATRIX *target);
 void Func_447480(MATRIX *m, SVECTOR *in, SVECTOR *out);
 void Func_447000(VECTOR *in, VECTOR *out);
-s32 Func_40c260(s32 *list, s32 count, s32 value);
+s32 ValidForm_40c260(s32 *list, s32 count, s32 value);
 void Func_4472c0(VECTOR *a, VECTOR *b, VECTOR *out);
-void Func_00427b20(MATRIX *m, VECTOR *a, VECTOR *b, VECTOR *c);
-void __fastcall Func_409430(FROG *frog, FROG *last);
+void WriteAxesAsMatrix_427b20(MATRIX *m, VECTOR *a, VECTOR *b, VECTOR *c);
+void __fastcall UpdateFrogStackMaster_409430(FROG *frog, FROG *last);
 
 extern PTR32(PTR32(GRID_ENTRY)) g_497028;
 extern u32 g_475934;
-extern u32 g_event_index_495118;
+extern u32 g_Game_map_theme_g_495118;
 extern PTR32(COLL_ENTRY) g_4984d8[];
 extern u32 g_part_list_count_494764;
 extern MATRIX g_4985f0;
@@ -278,22 +278,22 @@ extern s32 g_496a10;
 extern s32 g_496a14;
 extern s32 g_496d30;
 extern PTR32(MAP_CELL) g_497024;
-extern PLAYER g_object_records_497120[];
-extern s16 g_496988[3];
-extern s16 g_496908[3];
+extern PLAYER g_Cameras_497120[];
+extern s16 g_Fade_top_left_pos_496988[3];
+extern s16 g_Fade_bottom_right_pos_a_496908[3];
 extern LEVEL_INFO g_47197c[];
 extern u32 g_49830c;
 extern u32 g_player_count_495180;
 extern FROG g_players_498650[];
 extern u32 g_multiplayer_494760;
 extern s32 g_48cfa0[];
-extern u32 g_494768;
+extern u32 g_Game_map_494768;
 extern PTR32(FROG) g_current_object_4991a0;
 extern MATRIX g_4ab6e0;
 extern MATRIX g_4ab600;
 
 /* FUNCTION 0x0040ab30 */
-void Func_40ab30(FROG *frog)
+void CollideFrog_40ab30(FROG *frog)
 {
     VECTOR v;
     s32 min_z;
@@ -328,23 +328,23 @@ void Func_40ab30(FROG *frog)
     case 4:
         return;
     case 3:
-        if (g_object_records_497120[frog->field_08].active == 0)
+        if (g_Cameras_497120[frog->field_08].active == 0)
             return;
         break;
     }
     if (frog->flags & 8)
         return;
-    if (frog->matrix->t[0] >= g_496988[0] && frog->matrix->t[0] <= g_496908[0]
-        && frog->matrix->t[2] >= g_496908[2] && frog->matrix->t[2] <= g_496988[2]) {
+    if (frog->matrix->t[0] >= g_Fade_top_left_pos_496988[0] && frog->matrix->t[0] <= g_Fade_bottom_right_pos_a_496908[0]
+        && frog->matrix->t[2] >= g_Fade_bottom_right_pos_a_496908[2] && frog->matrix->t[2] <= g_Fade_top_left_pos_496988[2]) {
         if ((frog->flags & 0x80) && frog->field_28 != 0
-            && (n = Func_43f1c0(PTR_OF(void *, frog->field_28)), frog->matrix->t[1] > n)) {
-            Func_407930(frog);
-            UpdateFramePosition_4058d0(frog);
-            Func_40b430(frog, (u16)*PTR_OF(u32 *, frog->field_28));
+            && (n = GetGridSquareHeight_43f1c0(PTR_OF(void *, frog->field_28)), frog->matrix->t[1] > n)) {
+            FrogLandedOnLand_407930(frog);
+            UpdateFrogPositionalInfo_4058d0(frog);
+            ReactFrogWithGridFlags_40b430(frog, (u16)*PTR_OF(u32 *, frog->field_28));
             return;
         }
         mat = frog->matrix;
-        n = g_47197c[g_event_index_495118].floor_y;
+        n = g_47197c[g_Game_map_theme_g_495118].floor_y;
         if (mat->t[1] > n) {
             mat->t[1] = n;
             frog->field_70 = 0;
@@ -353,7 +353,7 @@ void Func_40ab30(FROG *frog)
             v.vx = 0;
             v.vz = 0;
             v.vy = 0x10000;
-            Func_408c50(frog, 8, &v);
+            FrogKill_408c50(frog, 8, &v);
             g_4985f0.m[2][2] = 0x1000;
             ((u32 *)&g_4985f0)[0] = 0x1000;
             ((u32 *)&g_4985f0)[1] = 0;
@@ -362,17 +362,17 @@ void Func_40ab30(FROG *frog)
             g_4985f0.t[0] = frog->matrix->t[0];
             g_4985f0.t[1] = frog->matrix->t[1];
             g_4985f0.t[2] = frog->matrix->t[2];
-            e = Func_4540a0(&g_4985f0, 0x80, (char *)g_46f2d8);
+            e = MRCreate3DSprite_4540a0(&g_4985f0, 0x80, (char *)g_46f2d8);
             e->field_2c[6] |= 0x1000;
             e->field_2c[7] = 0xfff0;
-            Func_430fb0(e);
+            GameAddObjectToViewports_430fb0(e);
             if (frog->field_15c == NULL)
-                frog->field_15c = AttachModel_404860(frog, 1, NULL);
-            if (g_event_index_495118 == 8 || g_event_index_495118 == 1)
-                Func_44c290(0xc, NULL, 0, 0);
+                frog->field_15c = CreateParticleEffect_404860(frog, 1, NULL);
+            if (g_Game_map_theme_g_495118 == 8 || g_Game_map_theme_g_495118 == 1)
+                MRSNDPlaySound_44c290(0xc, NULL, 0, 0);
             else
-                Func_44c290(1, NULL, 0, 0);
-            if (g_event_index_495118 == 5 || g_event_index_495118 == 9) {
+                MRSNDPlaySound_44c290(1, NULL, 0, 0);
+            if (g_Game_map_theme_g_495118 == 5 || g_Game_map_theme_g_495118 == 9) {
                 n = g_part_list_count_494764;
                 limb = (PTR32(LIMB_FLAGS) *)frog->field_d0;
                 while (n--)
@@ -403,7 +403,7 @@ void Func_40ab30(FROG *frog)
                                 ((CALLBACK_HOLDER *)entry)->callback(frog, (ACTOR *)holder, NULL);
                                 goto done;
                             }
-                        } else if (Func_40b0f0(frog, (ACTOR *)holder, (CALLBACK_HOLDER *)entry) == 0) {
+                        } else if (CollideFrogWithCollPrims_40b0f0(frog, (ACTOR *)holder, (CALLBACK_HOLDER *)entry) == 0) {
                             model = (MODEL_BOX *)g_497028[obj->model];
                             if (model->field_00 != 0) {
                                 box = model->field_0c;
@@ -415,7 +415,7 @@ void Func_40ab30(FROG *frog)
                                 max_z = model->depth * 0x100 + min_z;
                                 if (local.vx > min_x && local.vx < max_x && local.vz > min_z && local.vz < max_z
                                     && local.vy >= box[1] && local.vy <= model->max_y)
-                                    Func_40b6d0(frog, model, box, obj, &local, &m);
+                                    ReactFrogWithForm_40b6d0(frog, model, box, obj, &local, &m);
                             }
                         }
                     }
@@ -431,22 +431,22 @@ void Func_40ab30(FROG *frog)
                 Func_447860(holder->matrix, &m);
                 Func_447400(&m, &rel, &local);
                 if (frog->field_68 == 1) {
-                    Func_40b6d0(frog, model, box, (MAP_OBJ *)frog->field_ec, &local, &m);
+                    ReactFrogWithForm_40b6d0(frog, model, box, (MAP_OBJ *)frog->field_ec, &local, &m);
                     if (g_475934 == 0)
                         ((ACTOR *)holder)->flags |= 0x40 << frog->field_08;
                 }
             }
 done:
-            Func_40bf80(frog);
+            CollideFrogWithFrogs_40bf80(frog);
         }
     } else {
-        Func_408c50(frog, 2, NULL);
-        Func_44c290(0xd, NULL, 0, 0);
+        FrogKill_408c50(frog, 2, NULL);
+        MRSNDPlaySound_44c290(0xd, NULL, 0, 0);
     }
 }
 
 /* FUNCTION 0x0040b0f0 */
-s32 Func_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder)
+s32 CollideFrogWithCollPrims_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder)
 {
     u16 id;
     QUERY q;
@@ -472,8 +472,8 @@ s32 Func_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder)
         } else {
             flags = 0x4400;
         }
-        if (Func_456ba0(&q, 0x8a, flags, 0) == 1) {
-            Func_40b210(frog, actor, holder, &q);
+        if (MRCollisionCheck_456ba0(&q, 0x8a, flags, 0) == 1) {
+            ReactFrogWithCollPrim_40b210(frog, actor, holder, &q);
             if (g_475934 == 0)
                 actor->flags |= 0x40 << frog->field_08;
             return 1;
@@ -483,7 +483,7 @@ s32 Func_40b0f0(FROG *frog, ACTOR *actor, struct CALLBACK_HOLDER *holder)
 }
 
 /* FUNCTION 0x0040b210 */
-void Func_40b210(FROG *frog, ACTOR *actor, CALLBACK_HOLDER *holder, QUERY *q)
+void ReactFrogWithCollPrim_40b210(FROG *frog, ACTOR *actor, CALLBACK_HOLDER *holder, QUERY *q)
 {
     u16 id;
     VECTOR v;
@@ -500,8 +500,8 @@ void Func_40b210(FROG *frog, ACTOR *actor, CALLBACK_HOLDER *holder, QUERY *q)
         id = actor->form->id;
         switch (g_4984d8[(id & 0x9fff) >> 15][id & 0x7fff].kind) {
         case 0:
-            Func_408c50(frog, 2, NULL);
-            Func_44c290(0xd, NULL, 0, 0);
+            FrogKill_408c50(frog, 2, NULL);
+            MRSNDPlaySound_44c290(0xd, NULL, 0, 0);
             if (g_49830c == 0) {
                 frog->matrix->m[1][0] = 0;
                 frog->matrix->m[1][1] = 0;
@@ -511,35 +511,35 @@ void Func_40b210(FROG *frog, ACTOR *actor, CALLBACK_HOLDER *holder, QUERY *q)
             }
             return;
         default:
-            Func_408c50(frog, 2, NULL);
+            FrogKill_408c50(frog, 2, NULL);
             return;
         case 2:
             v.vx = 0;
             v.vy = 0x10000;
             v.vz = 0;
-            Func_408c50(frog, 8, &v);
+            FrogKill_408c50(frog, 8, &v);
             return;
         case 3:
-            Func_408c50(frog, 10, NULL);
+            FrogKill_408c50(frog, 10, NULL);
             return;
         case 4:
-            Func_408c50(frog, 0xc, NULL);
+            FrogKill_408c50(frog, 0xc, NULL);
             if (frog->field_150 != NULL)
                 *(u16 *)((u8 *)frog->field_150 + 8) |= 4;
             return;
         case 5:
-            Func_408c50(frog, 0x17, NULL);
+            FrogKill_408c50(frog, 0x17, NULL);
             return;
         case 6:
-            Func_408c50(frog, 0x1a, NULL);
+            FrogKill_408c50(frog, 0x1a, NULL);
             return;
         case 7:
-            Func_408c50(frog, 0x21, NULL);
+            FrogKill_408c50(frog, 0x21, NULL);
             return;
         }
         break;
     case 2:
-        SetState_405960(frog, 0x10c);
+        SetFrogUserMode_405960(frog, 0x10c);
         return;
     case 3:
         if (holder->callback != NULL)
@@ -549,7 +549,7 @@ void Func_40b210(FROG *frog, ACTOR *actor, CALLBACK_HOLDER *holder, QUERY *q)
 }
 
 /* FUNCTION 0x0040b430 */
-void Func_40b430(FROG *frog, u16 flags)
+void ReactFrogWithGridFlags_40b430(FROG *frog, u16 flags)
 {
     VECTOR v;
     EFFECT *e;
@@ -564,30 +564,30 @@ void Func_40b430(FROG *frog, u16 flags)
             frog->field_15c = NULL;
         }
         if (frog->flags & 0x800)
-            SetState_405960(frog, 0x10d);
+            SetFrogUserMode_405960(frog, 0x10d);
     } else if (flags & 2) {
         if (frog->field_15c != NULL) {
             *(u16 *)((u8 *)frog->field_15c + 0xa) |= 0x100;
             frog->field_15c = NULL;
         }
     } else if (flags & 4) {
-        if (g_event_index_495118 == 3) {
-            Func_408c50(frog, 0xc, NULL);
+        if (g_Game_map_theme_g_495118 == 3) {
+            FrogKill_408c50(frog, 0xc, NULL);
         } else {
             v.vx = 0;
             v.vy = 0x10000;
             v.vz = 0;
-            Func_408c50(frog, 8, &v);
+            FrogKill_408c50(frog, 8, &v);
         }
-        Func_44c290(0xc, NULL, 0, 0);
+        MRSNDPlaySound_44c290(0xc, NULL, 0, 0);
     } else if (flags & 0x1000) {
-        Func_408c50(frog, 0x17, NULL);
-        Func_44c290(0x11, NULL, 0, 0);
+        FrogKill_408c50(frog, 0x17, NULL);
+        MRSNDPlaySound_44c290(0x11, NULL, 0, 0);
     } else if (flags & 8) {
         v.vx = 0;
         v.vy = 0x10000;
         v.vz = 0;
-        Func_408c50(frog, 8, &v);
+        FrogKill_408c50(frog, 8, &v);
         g_4985f0.m[2][2] = 0x1000;
         ((u32 *)&g_4985f0)[0] = 0x1000;
         ((u32 *)&g_4985f0)[1] = 0;
@@ -596,40 +596,40 @@ void Func_40b430(FROG *frog, u16 flags)
         g_4985f0.t[0] = frog->matrix->t[0];
         g_4985f0.t[1] = frog->matrix->t[1];
         g_4985f0.t[2] = frog->matrix->t[2];
-        e = Func_4540a0(&g_4985f0, 0x80, (char *)g_46f2d8);
+        e = MRCreate3DSprite_4540a0(&g_4985f0, 0x80, (char *)g_46f2d8);
         e->field_2c[6] |= 0x1000;
         e->field_2c[7] = 0xfff0;
-        Func_430fb0(e);
+        GameAddObjectToViewports_430fb0(e);
         if (frog->field_15c == NULL)
-            frog->field_15c = AttachModel_404860(frog, 1, NULL);
-        Func_44c290(2, NULL, 0, 0);
-        if (g_event_index_495118 == 5 || g_event_index_495118 == 9) {
+            frog->field_15c = CreateParticleEffect_404860(frog, 1, NULL);
+        MRSNDPlaySound_44c290(2, NULL, 0, 0);
+        if (g_Game_map_theme_g_495118 == 5 || g_Game_map_theme_g_495118 == 9) {
             n = g_part_list_count_494764;
             limb = (PTR32(LIMB_FLAGS) *)frog->field_d0;
             while (n--)
                 (*limb++)->flags |= 2;
         }
     } else if (flags & 0x10) {
-        SetState_405960(frog, 0x102);
+        SetFrogUserMode_405960(frog, 0x102);
     } else if (flags & 0x400) {
-        SetState_405960(frog, 0x10b);
+        SetFrogUserMode_405960(frog, 0x10b);
     } else if (flags & 0x80) {
-        SetState_405960(frog, 0x106);
+        SetFrogUserMode_405960(frog, 0x106);
     } else if (flags & 0x20) {
         if (frog->field_15c != NULL) {
             *(u16 *)((u8 *)frog->field_15c + 0xa) |= 0x100;
             frog->field_15c = NULL;
         }
-        SetState_405960(frog, 0x10c);
+        SetFrogUserMode_405960(frog, 0x10c);
     }
 }
 
 /* FUNCTION 0x0040b6d0 */
-void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *local, MATRIX *m)
+void ReactFrogWithForm_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *local, MATRIX *m)
 {
     u32 index = frog->field_08;
     HOLDER *holder = obj->holder;
-    PLAYER *player = &g_object_records_497120[index];
+    PLAYER *player = &g_Cameras_497120[index];
     u16 id = obj->id;
     s32 moved;
     u32 state;
@@ -668,11 +668,11 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
         if (state != 0 && state != 0x102 && state != 0x106 && state != 0x10b && !(frog->flags & 0x40))
             return;
         if (frog->field_ec != NULL && frog->field_ec != obj && !(frog->flags & 4)) {
-            Func_00427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
+            ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
             Func_4478f0(&player->field_54, &m1);
             frog->field_ec = NULL;
         }
-        Func_408480(frog, obj);
+        FrogCollectCheckPoint_408480(frog, obj);
         goto done;
     }
     if (flags & 2) {
@@ -699,7 +699,7 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
                     return;
                 }
                 Func_447860(other->matrix, &m1);
-                Func_40c850(frog, other, &m1);
+                SnapFrogToOtherFrog_40c850(frog, other, &m1);
                 return;
             }
             other++;
@@ -707,10 +707,10 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
         if ((frog->flags & 2) && (frog->flags & 0x10))
             goto done;
         if (!(flags & 0x100)) {
-            Func_407a10(frog, frog->matrix->t[1] - frog->field_4c, flags);
+            FrogReactToFallDistance_407a10(frog, frog->matrix->t[1] - frog->field_4c, flags);
         } else {
             frog->field_04 = 0;
-            Func_00429160(frog, 0xe, 0, 0);
+            FrogRequestAnimation_429160(frog, 0xe, 0, 0);
         }
         frog->field_104 = gx;
         frog->field_108 = gz;
@@ -731,9 +731,9 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
         }
         if (moved == 1) {
             if (abs(frog->field_80 - local->vx) < 0x60 && abs(frog->field_84 - local->vz) < 0x60)
-                Func_00429160(frog, 0xe, 0, 0);
+                FrogRequestAnimation_429160(frog, 0xe, 0, 0);
             else
-                Func_00429160(frog, 5, 0, 0);
+                FrogRequestAnimation_429160(frog, 5, 0, 0);
             sv.vx = frog->field_80 - (s16)((s32)frog->field_f0 >> 16);
             sv.vy = frog->field_82 - (s16)((s32)frog->field_f4 >> 16);
             sv.vz = frog->field_84 - (s16)((s32)frog->field_f8 >> 16);
@@ -751,13 +751,13 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
             frog->field_30[1] = (holder->matrix->t[1] + v.vy) << 16;
             frog->field_30[2] = (holder->matrix->t[2] + v.vz) << 16;
         }
-        UpdateFramePosition_4058d0(frog);
+        UpdateFrogPositionalInfo_4058d0(frog);
         frog->field_4c = frog->field_2c = frog->matrix->t[1];
         if (!(entry->flags & 2)) {
             frog->field_2b8 = frog->field_0c;
-            frog->field_0c = Func_40c6b0(frog, holder->matrix, m);
+            frog->field_0c = SnapFrogRotationToMatrix_40c6b0(frog, holder->matrix, m);
         } else {
-            Func_40c7b0(frog, holder->matrix);
+            SnapFrogToMatrix_40c7b0(frog, holder->matrix);
         }
         if (!(entry->flags & 4)) {
             sv.vx = player->field_74;
@@ -778,59 +778,59 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
         frog->flags &= 0xfffebe0d;
         frog->flags |= 4;
         Func_447c70(frog->matrix, m, &frog->field_10c);
-        Func_00427bc0(&frog->field_10c, &frog->field_10c);
+        ProjectMatrixOntoWorldXZ_427bc0(&frog->field_10c, &frog->field_10c);
         if (frog->field_ec != NULL) {
             if (frog->field_ec != obj) {
-                Func_00427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
+                ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
                 Func_4478f0(&player->field_54, &m1);
-                Func_00427bc0(obj->holder->matrix, &m1);
+                ProjectMatrixOntoWorldXZ_427bc0(obj->holder->matrix, &m1);
                 Func_447860(&m1, &m2);
                 Func_4478f0(&player->field_54, &m2);
             }
         } else {
-            Func_00427bc0(obj->holder->matrix, &m1);
+            ProjectMatrixOntoWorldXZ_427bc0(obj->holder->matrix, &m1);
             Func_447860(&m1, &m2);
             Func_4478f0(&player->field_54, &m2);
         }
         if (!(entry->flags & 2))
-            Func_41aec0(player);
+            SetupCameraYRotation_41aec0(player);
         frog->field_ec = obj;
         ((ACTOR *)holder)->flags |= 4 << frog->field_08;
     } else if (flags & 0x1000) {
-            Func_408c50(frog, 0x17, NULL);
+            FrogKill_408c50(frog, 0x17, NULL);
         } else if (flags & 4) {
             switch (entry->kind) {
             case 0:
-                Func_408c50(frog, 2, NULL);
+                FrogKill_408c50(frog, 2, NULL);
                 break;
             default:
-                Func_408c50(frog, 2, NULL);
+                FrogKill_408c50(frog, 2, NULL);
                 break;
             case 2:
                 v.vx = 0;
                 v.vy = 0x10000;
                 v.vz = 0;
-                Func_408c50(frog, 8, &v);
+                FrogKill_408c50(frog, 8, &v);
                 break;
             case 3:
-                Func_408c50(frog, 10, NULL);
+                FrogKill_408c50(frog, 10, NULL);
                 break;
             case 4:
-                if (g_494768 == 2)
-                    Func_408c50(frog, 0xc, (VECTOR *)&frog->field_70);
+                if (g_Game_map_494768 == 2)
+                    FrogKill_408c50(frog, 0xc, (VECTOR *)&frog->field_70);
                 else
-                    Func_408c50(frog, 0xc, NULL);
+                    FrogKill_408c50(frog, 0xc, NULL);
                 if (frog->field_150 != NULL)
                     *(u16 *)((u8 *)frog->field_150 + 8) |= 4;
                 break;
             case 5:
-                Func_408c50(frog, 0x17, NULL);
+                FrogKill_408c50(frog, 0x17, NULL);
                 break;
             case 6:
-                Func_408c50(frog, 0x1a, NULL);
+                FrogKill_408c50(frog, 0x1a, NULL);
                 break;
             case 7:
-                Func_408c50(frog, 0x21, NULL);
+                FrogKill_408c50(frog, 0x21, NULL);
                 break;
             }
         } else if (!(flags & 0x10) && (flags & 0x20)) {
@@ -838,9 +838,9 @@ void Func_40b6d0(FROG *frog, MODEL_BOX *model, s16 *box, MAP_OBJ *obj, VECTOR *l
             if (obj->holder != NULL) {
                 frog->field_30[0] = obj->holder->matrix->t[0] << 16;
                 frog->field_30[2] = obj->holder->matrix->t[2] << 16;
-                UpdateFramePosition_4058d0(frog);
+                UpdateFrogPositionalInfo_4058d0(frog);
             }
-            SetState_405960(frog, 0x10c);
+            SetFrogUserMode_405960(frog, 0x10c);
         }
 done:
     if (g_475934 == 0)
@@ -848,7 +848,7 @@ done:
 }
 
 /* FUNCTION 0x0040bf80 */
-void Func_40bf80(FROG *frog)
+void CollideFrogWithFrogs_40bf80(FROG *frog)
 {
     FROG *other;
     s32 n;
@@ -864,7 +864,7 @@ void Func_40bf80(FROG *frog)
                     state = other->field_2bc;
                     if (state != 1 && state != 2 && state != 8) {
                         Func_447860(other->matrix, &m);
-                        if (Func_40c110(frog, other, &m) == 1 && other->field_2bc == 0
+                        if (CheckFrogStackCollision_40c110(frog, other, &m) == 1 && other->field_2bc == 0
                             && (frog->field_04 == 1 || g_48cfa0[other->field_08] < g_48cfa0[frog->field_08]))
                             Func_439770(frog, other);
                     }
@@ -880,8 +880,8 @@ void Func_40bf80(FROG *frog)
                 state = other->field_04;
                 if (state != 1 && state != 2 && state != 8 && !(other->flags & 8)) {
                     Func_447860(other->matrix, &m);
-                    if (Func_40c110(frog, other, &m) == 1) {
-                        Func_40c850(frog, other, &m);
+                    if (CheckFrogStackCollision_40c110(frog, other, &m) == 1) {
+                        SnapFrogToOtherFrog_40c850(frog, other, &m);
                         return;
                     }
                 }
@@ -892,7 +892,7 @@ void Func_40bf80(FROG *frog)
 }
 
 /* FUNCTION 0x0040c110 */
-s32 Func_40c110(FROG *frog, FROG *other, MATRIX *target)
+s32 CheckFrogStackCollision_40c110(FROG *frog, FROG *other, MATRIX *target)
 {
     VECTOR pos;
     VECTOR dir;
@@ -922,7 +922,7 @@ s32 Func_40c110(FROG *frog, FROG *other, MATRIX *target)
 }
 
 /* FUNCTION 0x0040c260 */
-s32 Func_40c260(s32 *list, s32 count, s32 value)
+s32 ValidForm_40c260(s32 *list, s32 count, s32 value)
 {
     while (count--) {
         if (*list++ == value)
@@ -932,7 +932,7 @@ s32 Func_40c260(s32 *list, s32 count, s32 value)
 }
 
 /* FUNCTION 0x0040c290 */
-u32 Func_40c290(MATRIX *start, VECTOR *dir, HIT_QUERY *query, HIT *hits)
+u32 VisibilityCollisionCheck_40c290(MATRIX *start, VECTOR *dir, HIT_QUERY *query, HIT *hits)
 {
     s32 gx;
     VECTOR pos;
@@ -997,7 +997,7 @@ u32 Func_40c290(MATRIX *start, VECTOR *dir, HIT_QUERY *query, HIT *hits)
         }
         for (obj = g_497024[gz * g_496a10 + gx].list->first; obj != NULL; obj = obj->next) {
             holder = obj->holder;
-            if (holder != NULL && Func_40c260(query->ids, query->id_count, obj->id) && !(obj->flags & 8)) {
+            if (holder != NULL && ValidForm_40c260(query->ids, query->id_count, obj->id) && !(obj->flags & 8)) {
                 entry = &g_4984d8[(obj->id & 0x9fff) >> 15][obj->id & 0x7fff];
                 model = g_497028[obj->model];
                 rel.vx = (s16)pos.vx - (s16)holder->matrix->t[0];
@@ -1032,7 +1032,7 @@ u32 Func_40c290(MATRIX *start, VECTOR *dir, HIT_QUERY *query, HIT *hits)
 }
 
 /* FUNCTION 0x0040c6b0 */
-s32 Func_40c6b0(FROG *frog, MATRIX *out, MATRIX *target)
+s32 SnapFrogRotationToMatrix_40c6b0(FROG *frog, MATRIX *out, MATRIX *target)
 {
     MATRIX *fm = frog->matrix;
     SVECTOR dir;
@@ -1075,7 +1075,7 @@ s32 Func_40c6b0(FROG *frog, MATRIX *out, MATRIX *target)
 }
 
 /* FUNCTION 0x0040c7b0 */
-void Func_40c7b0(FROG *frog, MATRIX *m)
+void SnapFrogToMatrix_40c7b0(FROG *frog, MATRIX *m)
 {
     VECTOR a;
     VECTOR up;
@@ -1090,16 +1090,16 @@ void Func_40c7b0(FROG *frog, MATRIX *m)
     Func_447000(&a, &a);
     Func_4472c0(&up, &a, &b);
     Func_447000(&b, &b);
-    Func_00427b20(frog->matrix, &b, &up, &a);
+    WriteAxesAsMatrix_427b20(frog->matrix, &b, &up, &a);
 }
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_40c850_0[1], pad_40c850_1[1];
 
 /* FUNCTION 0x0040c850 */
-void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
+void SnapFrogToOtherFrog_40c850(FROG *frog, FROG *other, MATRIX *m)
 {
-    PLAYER *player = &g_object_records_497120[frog->field_08];
+    PLAYER *player = &g_Cameras_497120[frog->field_08];
     FROG *p;
     u16 id;
     COLL_ENTRY *entry;
@@ -1115,7 +1115,7 @@ void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
     other->field_288 = frog;
     frog->flags &= 0xfffebe09;
     if (frog->field_ec != NULL) {
-        Func_00427bc0(HOLDER_MATRIX(frog->field_ec), &g_4ab600);
+        ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(frog->field_ec), &g_4ab600);
         Func_4478f0(&player->field_54, &g_4ab600);
         frog->field_ec = NULL;
         frog->flags &= ~4;
@@ -1126,7 +1126,7 @@ void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
         Func_447860(HOLDER_MATRIX(other->field_ec), &m3);
         if (!(entry->flags & 2)) {
             frog->field_2b8 = frog->field_0c;
-            frog->field_0c = Func_40c6b0(frog, HOLDER_MATRIX(other->field_ec), &m3);
+            frog->field_0c = SnapFrogRotationToMatrix_40c6b0(frog, HOLDER_MATRIX(other->field_ec), &m3);
         }
         if (!(entry->flags & 4)) {
             sv.vx = player->field_74;
@@ -1143,7 +1143,7 @@ void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
                 frog->field_100 = 3;
         }
     } else if (g_multiplayer_494760 == 0) {
-        Func_40c6b0(frog, other->matrix, m);
+        SnapFrogRotationToMatrix_40c6b0(frog, other->matrix, m);
     }
     Func_447c70(frog->matrix, m, &frog->field_290);
     if (other->flags & 4) {
@@ -1156,14 +1156,14 @@ void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
         Func_447c70(&frog->field_290, &other->field_10c, &frog->field_10c);
         if (frog->field_ec != NULL) {
             if (other->field_ec != frog->field_ec) {
-                Func_00427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
+                ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(frog->field_ec), &m1);
                 Func_4478f0(&player->field_54, &m1);
-                Func_00427bc0(HOLDER_MATRIX(other->field_ec), &m1);
+                ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(other->field_ec), &m1);
                 Func_447860(&m1, &m2);
                 Func_4478f0(&player->field_54, &m2);
             }
         } else {
-            Func_00427bc0(HOLDER_MATRIX(other->field_ec), &m1);
+            ProjectMatrixOntoWorldXZ_427bc0(HOLDER_MATRIX(other->field_ec), &m1);
             Func_447860(&m1, &m2);
             Func_4478f0(&player->field_54, &m2);
         }
@@ -1175,8 +1175,8 @@ void Func_40c850(FROG *frog, FROG *other, MATRIX *m)
     for (p = other; p->field_28c != NULL; p = p->field_28c)
         ;
     p->field_2b0 = 7;
-    Func_409430(other, p);
-    Func_44c290(0x1d, NULL, 0, 0);
+    UpdateFrogStackMaster_409430(other, p);
+    MRSNDPlaySound_44c290(0x1d, NULL, 0, 0);
 }
 
 /* ---- Variables ---- */

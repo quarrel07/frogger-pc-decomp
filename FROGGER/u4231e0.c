@@ -11,7 +11,7 @@
 #define open _open
 #define close _close
 #endif
-extern u8 g_event_index_495118;
+extern u8 g_Game_map_theme_g_495118;
 extern s32 g_49476c;
 extern u32 g_495124;
 
@@ -19,10 +19,10 @@ typedef void *HKEY;
 __declspec(dllimport) s32 __stdcall RegOpenKeyExA(HKEY key, const char *sub, u32 opt, u32 sam, HKEY *out);
 void Func_423b00(void);
 
-s32 Func_459120(s32 track);
-void Func_4593a0(s32 track);
-void Func_459480(s32 track);
-void __stdcall Func_4238c0(u32 id, u32 msg, u32 user, u32 dw1, u32 dw2);
+s32 MRLoadResource_459120(s32 track);
+void MRProcessResource_4593a0(s32 track);
+void MRUnloadResource_459480(s32 track);
+void __stdcall FrameRateTimerCallBack_4238c0(u32 id, u32 msg, u32 user, u32 dw1, u32 dw2);
 
 __declspec(dllimport) s32 __stdcall RegQueryValueExA(HKEY key, const char *name, u32 *res, u32 *type, u8 *data, u32 *size);
 void Func_423a50(void);
@@ -34,67 +34,67 @@ typedef struct APP_WINDOW {
     PTR32(void) instance;
     PTR32(void) hwnd;
 } APP_WINDOW;
-extern PTR32(APP_WINDOW) g_app_488980;
+extern PTR32(APP_WINDOW) g_MRDisplay_ptr_488980;
 s32 Func_423a10(void);
 void __stdcall Func_423900(u32 id, u32 msg, u32 user, u32 dw1, u32 dw2);
 
-extern u32 g_494774;
+extern u32 g_Game_flags_494774;
 s32 __stdcall Func_423970(void *hwnd, u32 msg, s32 wp, s32 lp);
 extern s32 g_46f890;
-s32 Func_4467c0(void);
+s32 MCCloseCDAudio_4467c0(void);
 void Func_4239c0(void);
 
 /* Startup entry point: the C runtime calls it at 0x466266, in WinMainCRTStartup. */
-s32 Func_4465a0(char drive);
+s32 MCOpenCDAudio_4465a0(char drive);
 s32 Func_457200(void *proc, void *inst, const char *name);
 void Func_4485c0(void);
-s32 Func_446b80(s32 size);
+s32 MRInitMem_446b80(s32 size);
 u32 __stdcall Func_457470(void);
-s32 Func_458e40(const char *file, const char *a, s32 b, const char *ext, const char *path, s32 c);
+s32 MRInitialiseResources_458e40(const char *file, const char *a, s32 b, const char *ext, const char *path, s32 c);
 void Func_446c40(void);
-void Func_459100(s32 slot, void *proc);
+void MRSetFileProcess_459100(s32 slot, void *proc);
 s32 Func_437120(void);
 s32 Func_437140(void);
 s32 Func_437170(void);
 s32 Func_4371e0(void);
 s32 __stdcall Func_457aa0(void);
 void __stdcall Func_4590e0(void);
-s32 Func_44fd00(void);
+s32 MRInitialiseInput_44fd00(void);
 void __stdcall Func_457b20(void);
-void Func_44d000(void);
+void MRInitialiseCallbacks_44d000(void);
 __declspec(dllimport) s32 __stdcall RegQueryValueExA(HKEY key, const char *name, u32 *res, u32 *type, u8 *data, u32 *size);
-s32 Func_447e90(void *proc, s32 a);
+s32 MRInitialise_447e90(void *proc, s32 a);
 void Func_44fdc0(void);
 void *Func_457b50(s32 count, void *proc);
 void Func_4480d0(void);
-s32 Func_44bdc0(void *a, void *b, void *c);
-void Func_44ec40(void *a);
-void Func_459660(void *a);
-s32 Func_44d040(void);
+s32 MRSNDInit_44bdc0(void *a, void *b, void *c);
+void MRSetTextureList_44ec40(void *a);
+void MRSetDefaultFont_459660(void *a);
+s32 MRCreateDisplay_44d040(void);
 void Func_44cd90(void);
 void Func_434f60(void);
 void Func_45a870(void);
-void Func_44d030(void *a);
-void Func_44d540(void);
-void Func_4301c0(void);
-void Func_40e870(void);
-void Func_43d280(void);
-void InitList_401000(void);
+void MRSetGatsoImage_44d030(void *a);
+void MRInitialiseGatso_44d540(void);
+void GameColdInitialise_4301c0(void);
+void SelectLevelInit_40e870(void);
+void OptionsLoadSaveData_43d280(void);
+void InitialiseEffects_401000(void);
 void Func_43ad90(void);
-void Func_44cd40(s32 a, s32 b);
+void MRSNDSetVolumeLevel_44cd40(s32 a, s32 b);
 s32 Func_41b020(void);
-void *Func_40ebb0(s32 id);
-void Func_430170(void);
-void Func_4160d0(void);
-void Func_40e590(void);
-void Func_41b2e0(void);
-void Func_41b1b0(void *proc);
-void Func_41b1e0(void);
-void Func_438a50(s32 id);
+void *SelectGetLevelPointer_40ebb0(s32 id);
+void GameInitialise_430170(void);
+void HighScoreInitialiseData_4160d0(void);
+void InitialiseVab_40e590(void);
+void MNStopPoll_41b2e0(void);
+void MNSetGameMessageHandlerCallback_41b1b0(void *proc);
+void MNIssuePlayerNumbers_41b1e0(void);
+void SendGenericMessage_438a50(s32 id);
 void Func_43ecd0(s32 a);
-s32 Func_40d150(void);
+s32 OptionStart_40d150(void);
 void Func_448100(s32 code, char *fmt, ...);
-s32 Func_437260(void);
+s32 GameMessageHandlerCallBack_437260(void);
 extern s32 g_4950cc;
 extern s32 g_47f618;
 extern PTR32(void) g_496fc4;
@@ -104,8 +104,8 @@ extern u8 g_46f938[];
 extern u8 g_478858[];
 extern u8 g_47f350[];
 extern u16 g_475f30[];
-extern s32 g_4951c8;
-extern s32 g_49512c;
+extern s32 g_Game_display_width_a_4951c8;
+extern s32 g_Game_display_height_49512c;
 extern s32 g_475940;
 extern s32 g_475944;
 extern s32 g_49509c;
@@ -143,54 +143,54 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         Func_423b00();
         return 0;
     }
-    Func_4465a0(g_cd_drive_496f80);
+    MCOpenCDAudio_4465a0(g_cd_drive_496f80);
     if (Func_457200(PORT_CAST(void *)Func_423970, inst, NULL) == 0) {
         Func_423b00();
         return 0;
     }
     Func_4485c0();
-    if (Func_446b80(0x7b8900) == 0) {
+    if (MRInitMem_446b80(0x7b8900) == 0) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         return Func_457470();
     }
-    if (Func_458e40("FROGPSX.MWD", NULL, 0x68, "MWI", "L:\\FROGGER\\", 0x2ea) == 0) {
+    if (MRInitialiseResources_458e40("FROGPSX.MWD", NULL, 0x68, "MWI", "L:\\FROGGER\\", 0x2ea) == 0) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_446c40();
         return Func_457470();
     }
-    Func_459100(0, NULL);
-    Func_459100(1, PORT_CAST(void *)Func_437120);
-    Func_459100(3, PORT_CAST(void *)Func_437140);
-    Func_459100(4, PORT_CAST(void *)Func_437170);
-    Func_459100(2, NULL);
-    Func_459100(6, NULL);
-    Func_459100(7, PORT_CAST(void *)Func_4371e0);
+    MRSetFileProcess_459100(0, NULL);
+    MRSetFileProcess_459100(1, PORT_CAST(void *)Func_437120);
+    MRSetFileProcess_459100(3, PORT_CAST(void *)Func_437140);
+    MRSetFileProcess_459100(4, PORT_CAST(void *)Func_437170);
+    MRSetFileProcess_459100(2, NULL);
+    MRSetFileProcess_459100(6, NULL);
+    MRSetFileProcess_459100(7, PORT_CAST(void *)Func_4371e0);
     if (Func_457aa0() == 0) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_446c40();
         return Func_457470();
     }
-    if (Func_44fd00() == 0) {
+    if (MRInitialiseInput_44fd00() == 0) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_457b20();
         Func_446c40();
         return Func_457470();
     }
-    Func_44d000();
+    MRInitialiseCallbacks_44d000();
     if (RegOpenKeyExA((HKEY)0x80000002, "Software\\Hasbro Interactive\\Frogger", 0, 0xf003f, &key) == 0) {
         size = 4;
         if (RegQueryValueExA(key, "LPMAPS", NULL, &type, (u8 *)&value, &size) == 0 && value > 0) {
@@ -215,10 +215,10 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         g_49476c = 1;
         g_47f618 = 1;
     }
-    if (Func_447e90(PORT_CAST(void *)Func_4239c0, 0) != 0) {
+    if (MRInitialise_447e90(PORT_CAST(void *)Func_4239c0, 0) != 0) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_457b20();
@@ -226,11 +226,11 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         Func_446c40();
         return Func_457470();
     }
-    g_496fc4 = Func_457b50(0x14, PORT_CAST(void *)Func_4238c0);
+    g_496fc4 = Func_457b50(0x14, PORT_CAST(void *)FrameRateTimerCallBack_4238c0);
     if (g_496fc4 == NULL) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_457b20();
@@ -243,7 +243,7 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
     if (g_496fc0 == NULL) {
         Func_423b00();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_457b20();
@@ -252,14 +252,14 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         Func_4480d0();
         return Func_457470();
     }
-    Func_44bdc0(&g_46f890, g_46f920, g_46f938);
-    Func_44ec40(g_478858);
-    Func_459660(g_47f350);
-    if (Func_44d040() == 0) {
+    MRSNDInit_44bdc0(&g_46f890, g_46f920, g_46f938);
+    MRSetTextureList_44ec40(g_478858);
+    MRSetDefaultFont_459660(g_47f350);
+    if (MRCreateDisplay_44d040() == 0) {
         Func_423b00();
         Func_44cd90();
         if (g_cd_drive_496f80) {
-            Func_4467c0();
+            MCCloseCDAudio_4467c0();
         }
         Func_4590e0();
         Func_457b20();
@@ -268,7 +268,7 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         Func_4480d0();
         return Func_457470();
     }
-    app = (u8 *)g_app_488980;
+    app = (u8 *)g_MRDisplay_ptr_488980;
     g_495124 = 0;
     if (*(u32 *)(app + 0x34) & 0x1000) {
         g_495124 = 1;
@@ -287,9 +287,9 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
     if (g_49476c == 0) {
         g_475f30[14] >>= 1;
     }
-    g_4951c8 = **(PTR32(u16) *)(app + 0x10);
-    g_49512c = (*(PTR32(u16) *)(app + 0x10))[1];
-    if (g_4951c8 >= 0x280) {
+    g_Game_display_width_a_4951c8 = **(PTR32(u16) *)(app + 0x10);
+    g_Game_display_height_49512c = (*(PTR32(u16) *)(app + 0x10))[1];
+    if (g_Game_display_width_a_4951c8 >= 0x280) {
         g_475940 = 0xa0;
         g_49509c = 1;
         g_495098 = 1;
@@ -301,43 +301,43 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         g_495098 = 0;
     }
     if (g_4950cc == 1) {
-        g_view_4951a0.w = g_4951c8 * 2 / 3;
-        g_view_4951a0.h = g_49512c * 2 / 3;
-        g_view_4951a0.x = (g_4951c8 - g_view_4951a0.w) >> 1;
-        g_view_4951a0.y = (g_49512c - g_view_4951a0.h) >> 1;
+        g_view_4951a0.w = g_Game_display_width_a_4951c8 * 2 / 3;
+        g_view_4951a0.h = g_Game_display_height_49512c * 2 / 3;
+        g_view_4951a0.x = (g_Game_display_width_a_4951c8 - g_view_4951a0.w) >> 1;
+        g_view_4951a0.y = (g_Game_display_height_49512c - g_view_4951a0.h) >> 1;
     } else {
-        g_view_4951a0.w = g_4951c8;
-        g_view_4951a0.h = g_49512c;
+        g_view_4951a0.w = g_Game_display_width_a_4951c8;
+        g_view_4951a0.h = g_Game_display_height_49512c;
         g_view_4951a0.x = 0;
         g_view_4951a0.y = 0;
     }
     Func_434f60();
-    Func_459120(0);
-    Func_4593a0(0);
-    Func_459480(0);
+    MRLoadResource_459120(0);
+    MRProcessResource_4593a0(0);
+    MRUnloadResource_459480(0);
     Func_45a870();
-    Func_44d030(g_492d70);
-    Func_44d540();
-    g_494774 = 0x21f;
-    Func_4301c0();
+    MRSetGatsoImage_44d030(g_492d70);
+    MRInitialiseGatso_44d540();
+    g_Game_flags_494774 = 0x21f;
+    GameColdInitialise_4301c0();
     g_48a99c = 0;
-    Func_40e870();
-    Func_43d280();
-    InitList_401000();
+    SelectLevelInit_40e870();
+    OptionsLoadSaveData_43d280();
+    InitialiseEffects_401000();
     Func_43ad90();
-    Func_44cd40(2, 0x7f);
-    Func_44cd40(3, 0x7f);
-    Func_459660(g_47f350);
+    MRSNDSetVolumeLevel_44cd40(2, 0x7f);
+    MRSNDSetVolumeLevel_44cd40(3, 0x7f);
+    MRSetDefaultFont_459660(g_47f350);
     if (Func_41b020() == 0) {
         g_4984e4 = 2;
     } else {
         g_4984e4 = 0xf;
-        g_497f10 = Func_40ebb0(0x1d);
+        g_497f10 = SelectGetLevelPointer_40ebb0(0x1d);
         g_49830c = 1;
-        Func_430170();
-        Func_4160d0();
-        *(s32 *)&g_event_index_495118 = 0;
-        Func_40e590();
+        GameInitialise_430170();
+        HighScoreInitialiseData_4160d0();
+        *(s32 *)&g_Game_map_theme_g_495118 = 0;
+        InitialiseVab_40e590();
         g_players_498650[0].score_148[0] = 0;
         g_players_498650[0].score_148[1] = 0;
         g_players_498650[1].score_148[0] = 0;
@@ -346,13 +346,13 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
         g_players_498650[2].score_148[1] = 0;
         g_players_498650[3].score_148[0] = 0;
         g_players_498650[3].score_148[1] = 0;
-        Func_41b2e0();
-        Func_41b1b0(PORT_CAST(void *)Func_437260);
-        Func_41b1e0();
-        Func_438a50(0x47c);
+        MNStopPoll_41b2e0();
+        MNSetGameMessageHandlerCallback_41b1b0(PORT_CAST(void *)GameMessageHandlerCallBack_437260);
+        MNIssuePlayerNumbers_41b1e0();
+        SendGenericMessage_438a50(0x47c);
         Func_43ecd0(0);
     }
-    Func_40d150();
+    OptionStart_40d150();
     Func_448100(0, NULL);
     return 0;
 }
@@ -360,7 +360,7 @@ s32 __stdcall WinMain(void *inst, void *prev, char *cmd, s32 show)
 void __stdcall Func_450740(u32 a, u32 b, u32 c, u32 d, u32 e);
 #ifndef FROGGER_PORT   /* the game never calls these two */
 extern s32 g_475910;
-extern u32 g_494768;
+extern u32 g_Game_map_494768;
 int __cdecl toupper(int c);
 s32 ParseNumber(char *s);
 
@@ -404,7 +404,7 @@ void ParseCommandLine(char *s)
             *p = 0;
             world = ParseNumber(world_text) - 1;
             level = ParseNumber(level_text) - 1;
-            g_494768 = world * 6 + level;
+            g_Game_map_494768 = world * 6 + level;
             g_475910 = 1;
             break;
         }
@@ -441,7 +441,7 @@ extern volatile s32 g_timer_ticks_475918;
 extern s32 g_timer_half_ticks_47591c;
 
 /* FUNCTION 0x004238c0 */
-void __stdcall Func_4238c0(u32 id, u32 msg, u32 user, u32 dw1, u32 dw2)
+void __stdcall FrameRateTimerCallBack_4238c0(u32 id, u32 msg, u32 user, u32 dw1, u32 dw2)
 {
     u32 a, b, c, d, f;
 
@@ -474,8 +474,8 @@ void Func_423920(s32 track, const char *name)
     if (g_music_track_4750c8 != -1) {
         Func_423950();
     }
-    Func_459120(track);
-    Func_4593a0(track);
+    MRLoadResource_459120(track);
+    MRProcessResource_4593a0(track);
     g_music_track_4750c8 = track;
 }
 
@@ -483,7 +483,7 @@ void Func_423920(s32 track, const char *name)
 void Func_423950(void)
 {
     if (g_music_track_4750c8 != -1) {
-        Func_459480(g_music_track_4750c8);
+        MRUnloadResource_459480(g_music_track_4750c8);
         g_music_track_4750c8 = -1;
     }
 }
@@ -494,7 +494,7 @@ void Func_43dbe0(void);
 /* FUNCTION 0x00423970 */
 s32 __stdcall Func_423970(void *hwnd, u32 msg, s32 wp, s32 lp)
 {
-    if ((g_494774 & 0x100) && msg == 0x100) {
+    if ((g_Game_flags_494774 & 0x100) && msg == 0x100) {
         if ((wp >= 'A' && wp <= 'Z') || wp == ' ') {
             g_478370 = 1;
         }
@@ -505,22 +505,22 @@ s32 __stdcall Func_423970(void *hwnd, u32 msg, s32 wp, s32 lp)
     return 1;
 }
 
-void *Func_459500(s32 id);
-void Func_44c200(s32 index);
-void Func_43d0e0(void);
+void *MRGetResourceAddr_459500(s32 id);
+void MRSNDCloseVab_44c200(s32 index);
+void OptionsSaveSaveData_43d0e0(void);
 void Func_4300e0(void);
 
 /* FUNCTION 0x004239c0 */
 void Func_4239c0(void)
 {
-    if (Func_459500(0x2d7) != 0) {
-        Func_44c200(0);
-        Func_459480(g_46f890);
+    if (MRGetResourceAddr_459500(0x2d7) != 0) {
+        MRSNDCloseVab_44c200(0);
+        MRUnloadResource_459480(g_46f890);
     }
-    Func_43d0e0();
+    OptionsSaveSaveData_43d0e0();
     Func_4300e0();
     if (g_cd_drive_496f80 != 0) {
-        Func_4467c0();
+        MCCloseCDAudio_4467c0();
     }
     Func_423b00();
 }
@@ -532,7 +532,7 @@ __declspec(dllimport) s32 __stdcall DialogBoxParamA(void *inst, const char *tmpl
 s32 Func_423a10(void)
 {
     if (Func_423b70() == 0) {
-        if (DialogBoxParamA(g_app_488980->instance, (const char *)0x78, g_app_488980->hwnd, PORT_CAST(void *)Func_423c00, 0) == 0) {
+        if (DialogBoxParamA(g_MRDisplay_ptr_488980->instance, (const char *)0x78, g_MRDisplay_ptr_488980->hwnd, PORT_CAST(void *)Func_423c00, 0) == 0) {
             return 0;
         }
     }
@@ -645,7 +645,7 @@ s32 __stdcall Func_423c00(void *hwnd, u32 msg, u32 wp, s32 lp)
             id = 0x2b;
             break;
         }
-        LoadStringA(g_app_488980->instance, id, text, 0x100);
+        LoadStringA(g_MRDisplay_ptr_488980->instance, id, text, 0x100);
         SetDlgItemTextA(hwnd, 0x409, text);
         return 1;
     }
@@ -663,7 +663,7 @@ PTR32(void) g_496fc4;
 
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */
 #include "names_u4231e0.h"
-u8 g_475768[16] = {
+u8 g_Null_vector_475768[16] = {
 #include "475768.h"
 };
 u32 g_475778[2] = {

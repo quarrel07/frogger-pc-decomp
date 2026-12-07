@@ -136,7 +136,7 @@ typedef struct VECTOR {
 } VECTOR;
 
 extern TEXTURE_INFO g_48f9b0;
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 extern u32 g_part_list_count_494764;
 extern s32 g_49476c;
 extern u32 g_495124;
@@ -146,11 +146,11 @@ extern PTR32(MATRIX) g_4ab700;
 extern s16 g_49aa66;
 extern u16 g_49aa5c;
 extern PTR32(u32) g_49a85c;
-extern s32 g_4951c8;
-extern s32 g_49512c;
+extern s32 g_Game_display_width_a_4951c8;
+extern s32 g_Game_display_height_49512c;
 extern u32 g_475778[2];
-extern PTR32(u8) g_matrix_4ab620;
-extern s32 g_4950c4;
+extern PTR32(u8) g_MRWorldtrans_ptr_4ab620;
+extern s32 g_Game_timer_4950c4;
 extern MATRIX g_476028;
 extern u32 g_475fa8[];
 extern u32 g_476020[2];
@@ -163,20 +163,20 @@ s32 __cdecl Func_446ee0(s32 angle);
 void __cdecl Func_447660(SVEC *in, s32 *out);
 void __cdecl Func_448600(void);
 void __cdecl Func_44ce30(u32 *ot, SPRITE_PRIM *p);
-void __cdecl Func_403250(G4_PRIM *p, s32 a);
+void __cdecl SetupABRChangeFT3_403250(G4_PRIM *p, s32 a);
 s32 __cdecl Func_446f00(s32 angle);
 void __cdecl Func_448860(void);
 int __cdecl rand(void);
 void __cdecl Func_447400(MATRIX *m, SVEC *v, VECTOR *out);
-void __cdecl Func_00425ea0(u8 *obj);
-void Func_00427b20(s16 *m, s32 *a, s32 *b, s32 *c);
+void __cdecl Hilite_exhaust_add_425ea0(u8 *obj);
+void WriteAxesAsMatrix_427b20(s16 *m, s32 *a, s32 *b, s32 *c);
 void __cdecl Func_4472c0(s32 *a, s32 *b, s32 *out);
 void __cdecl Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
 
 #pragma intrinsic(abs)
 
 /* FUNCTION 0x00424fd0 */
-void Func_424fd0(ENTITY *e)
+void Pickup_prim_init_424fd0(ENTITY *e)
 {
     u8 *g = *(PTR32(u8) *)(e->field_08 + 0x2c);
     QUAD_PRIM *p = PTR_OF(QUAD_PRIM *, e->field_0c);
@@ -209,11 +209,11 @@ void Func_424fd0(ENTITY *e)
 }
 
 /* FUNCTION 0x00425090 */
-void Func_00425090(u8 *obj)
+void Pickup_move_425090(u8 *obj)
 {
     u8 *g = *(PTR32(u8) *)(obj + 0x2c);
     u8 *s = *(PTR32(u8) *)(g + 0x20);
-    if (g_49aaa0 == 0) {
+    if (g_MRFrame_index_49aaa0 == 0) {
         if ((*(PTR32(s32) *)(g + 0x2c))[++*(s32 *)(s + 0x20) + 2] == 0)
             *(s32 *)(s + 0x20) = 0;
     }
@@ -221,7 +221,7 @@ void Func_00425090(u8 *obj)
     *(s32 *)(s + 0x20) = (*(s32 *)(s + 0x20) + 0x100) & 0xfff;
 }
 /* FUNCTION 0x004250e0 */
-void Func_004250e0(u8 *obj, u8 *cam)
+void Pickup_disp_4250e0(u8 *obj, u8 *cam)
 {
     SVEC v;
     u8 *g = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
@@ -248,7 +248,7 @@ void Func_004250e0(u8 *obj, u8 *cam)
         g_488720->t[0] = g_4ab700->t[0];
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         s = *(PTR32(u8) *)(g + 0x20);
         t = ((PTR32(TEXTURE_INFO) *)(*(PTR32(u8) *)(g + 0x2c) + 8))[*(s32 *)(s + 0x20)];
         s += 0x28;
@@ -273,8 +273,8 @@ void Func_004250e0(u8 *obj, u8 *cam)
                     shift = 8;
                 if (g_49476c == 1 && (g_495124 & 1)) {
                     r = Func_446ee0(*(s32 *)(s + 0x20)) * 8 + 0x1c000;
-                    w = (*(s16 *)(cam + 0x10) * ((u8 *)&g_48f9b0)[2] * r / g_4951c8 / otz) >> shift;
-                    h = (*(s16 *)(cam + 0x12) * ((u8 *)&g_48f9b0)[3] * r / g_49512c / otz) >> shift;
+                    w = (*(s16 *)(cam + 0x10) * ((u8 *)&g_48f9b0)[2] * r / g_Game_display_width_a_4951c8 / otz) >> shift;
+                    h = (*(s16 *)(cam + 0x12) * ((u8 *)&g_48f9b0)[3] * r / g_Game_display_height_49512c / otz) >> shift;
                     p->v[0].x = ((s16 *)&sxy)[0] - w;
                     p->v[2].x = ((s16 *)&sxy)[0] - w;
                     p->v[1].x = w + ((s16 *)&sxy)[0];
@@ -288,8 +288,8 @@ void Func_004250e0(u8 *obj, u8 *cam)
                 }
                 Func_44ce30(g_49a85c + otz, p);
                 r = *(u32 *)(*(PTR32(u8) *)(g + 0x2c) + 4);
-                w = (((u8 *)t)[2] * *(s16 *)(cam + 0x10) * r / g_4951c8 / otz) >> shift;
-                h = (((u8 *)t)[3] * *(s16 *)(cam + 0x12) * r / g_49512c / otz) >> shift;
+                w = (((u8 *)t)[2] * *(s16 *)(cam + 0x10) * r / g_Game_display_width_a_4951c8 / otz) >> shift;
+                h = (((u8 *)t)[3] * *(s16 *)(cam + 0x12) * r / g_Game_display_height_49512c / otz) >> shift;
                 p->v[0].x = ((s16 *)&sxy)[0] - w;
                 p->v[2].x = ((s16 *)&sxy)[0] - w;
                 p->v[1].x = w + ((s16 *)&sxy)[0];
@@ -310,7 +310,7 @@ void Func_004250e0(u8 *obj, u8 *cam)
 
 /* Sets the flags, the code and the texture of every quad (two for each part). */
 /* FUNCTION 0x00425460 */
-void Func_00425460(u8 *obj)
+void Particle_ft4_prim_init_425460(u8 *obj)
 {
     u8 *g = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     u32 n = *(u16 *)(g + 0x18) * 2;
@@ -335,7 +335,7 @@ void Func_00425460(u8 *obj)
 
 /* The same, but the texture is one more pointer away, and the code stays as it is. */
 /* FUNCTION 0x004254f0 */
-void Func_004254f0(u8 *obj)
+void Particle_ft4_prim_list_init_4254f0(u8 *obj)
 {
     u8 *g = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     u32 n = *(u16 *)(g + 0x18) * 2;
@@ -359,7 +359,7 @@ void Func_004254f0(u8 *obj)
 
 /* Counts the timer down. When it reaches 0, bit 0 of byte 0xb in the object is set. */
 /* FUNCTION 0x00425580 */
-void Func_00425580(u8 *obj)
+void Particle_no_geometry_move_425580(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     if (g->timer > 0) {
@@ -369,13 +369,13 @@ void Func_00425580(u8 *obj)
 }
 
 /* FUNCTION 0x004255a0 */
-void Func_004255a0(u8 *obj)
+void Frog_pop_explosion_prim_init_4255a0(u8 *obj)
 {
     G4_PRIM *p = *(PTR32(G4_PRIM) *)(obj + 0xc);
     s32 k = 2;
     do {
         u32 n;
-        Func_403250(p, 1);
+        SetupABRChangeFT3_403250(p, 1);
         p += 2;
         Func_44ce50(p - 2, p);
         n = 8;
@@ -411,11 +411,11 @@ void Func_004255a0(u8 *obj)
 
 /* Empty function. */
 /* FUNCTION 0x00425670 */
-void __cdecl Func_00425670(void)
+void __cdecl Pickup_explosion_disp_425670(void)
 {
 }
 /* FUNCTION 0x00425680 */
-void Func_00425680(u8 *obj, u8 *cam)
+void Frog_pop_explosion_disp_425680(u8 *obj, u8 *cam)
 {
     u8 *o = *(PTR32(u8) *)(obj + 8);
     u8 *g = *(PTR32(u8) *)(o + 0x2c);
@@ -435,12 +435,12 @@ void Func_00425680(u8 *obj, u8 *cam)
         u8 *pr;
         u8 *pn;
         if (*(u16 *)(o + 0xa) & 0x80)
-            g_matrix_4ab620 = *(PTR32(u8) *)(o + 0xc);
+            g_MRWorldtrans_ptr_4ab620 = *(PTR32(u8) *)(o + 0xc);
         else
-            g_matrix_4ab620 = *(PTR32(u8) *)(o + 0xc) + 0x60;
-        v.x = *(s32 *)(g_matrix_4ab620 + 0x14) - *(s16 *)(cam + 0xa0);
-        v.y = *(s32 *)(g_matrix_4ab620 + 0x18) - *(s16 *)(cam + 0xa4);
-        v.z = *(s32 *)(g_matrix_4ab620 + 0x1c) - *(s16 *)(cam + 0xa8);
+            g_MRWorldtrans_ptr_4ab620 = *(PTR32(u8) *)(o + 0xc) + 0x60;
+        v.x = *(s32 *)(g_MRWorldtrans_ptr_4ab620 + 0x14) - *(s16 *)(cam + 0xa0);
+        v.y = *(s32 *)(g_MRWorldtrans_ptr_4ab620 + 0x18) - *(s16 *)(cam + 0xa4);
+        v.z = *(s32 *)(g_MRWorldtrans_ptr_4ab620 + 0x1c) - *(s16 *)(cam + 0xa8);
         ((u32 *)g_488720)[0] = *(u32 *)(cam + 0x8c);
         ((u32 *)g_488720)[1] = *(u32 *)(cam + 0x90);
         ((u32 *)g_488720)[2] = *(u32 *)(cam + 0x94);
@@ -462,11 +462,11 @@ void Func_00425680(u8 *obj, u8 *cam)
         w = *(s32 *)(g + 0x30) * cnt;
         k = (0x28 - cnt) * 2;
         if (g_495124 & 1) {
-            c = (Func_446f00(g_4950c4 << 7) * k) >> 12;
-            s = (Func_446ee0(g_4950c4 << 7) * k) >> 12;
+            c = (Func_446f00(g_Game_timer_4950c4 << 7) * k) >> 12;
+            s = (Func_446ee0(g_Game_timer_4950c4 << 7) * k) >> 12;
         } else {
-            c = (Func_446f00(g_4950c4 << 7) * k) >> 14;
-            s = (Func_446ee0(g_4950c4 << 7) * k) >> 14;
+            c = (Func_446f00(g_Game_timer_4950c4 << 7) * k) >> 14;
+            s = (Func_446ee0(g_Game_timer_4950c4 << 7) * k) >> 14;
         }
         g_476028.m[0][0] = (s16)c;
         g_476028.m[0][1] = -(s16)s;
@@ -480,7 +480,7 @@ void Func_00425680(u8 *obj, u8 *cam)
         ((u32 *)g_488720)[5] = ((u32 *)&g_476028)[5];
         ((u32 *)g_488720)[6] = ((u32 *)&g_476028)[6];
         ((u32 *)g_488720)[7] = ((u32 *)&g_476028)[7];
-        pc = (u32 *)(*(PTR32(u8) *)(obj + 0xc + g_49aaa0 * 4) + 0x60);
+        pc = (u32 *)(*(PTR32(u8) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4) + 0x60);
         pq = pc + 3;
         pc += 2;
         *(u16 *)&n = 4;
@@ -516,7 +516,7 @@ void Func_00425680(u8 *obj, u8 *cam)
             pq[0] = g_48871c->sxy2;
             pq += 12;
         } while (n--);
-        pr = *(PTR32(u8) *)(obj + 0xc + g_49aaa0 * 4) + 0x1b0;
+        pr = *(PTR32(u8) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4) + 0x1b0;
         g_48871c->v0[0] = g_476020[0];
         g_48871c->v0[1] = g_476020[1];
         Func_448600();
@@ -527,7 +527,7 @@ void Func_00425680(u8 *obj, u8 *cam)
         pr[0x1b] = 0x80;
         pr[0x13] = 0x80;
         pr[0xb] = 0x80;
-        pn = *(PTR32(u8) *)(obj + 0xc + g_49aaa0 * 4) + 0x60;
+        pn = *(PTR32(u8) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4) + 0x60;
         *(u32 *)(pr + 0x14) = *(u32 *)(pn + 0xc);
         pn += 0x150;
         *(u32 *)(pr + 0x24) = *(u32 *)(pn - 0x134);
@@ -562,7 +562,7 @@ void Func_00425680(u8 *obj, u8 *cam)
 typedef char pad_425b90_0[1], pad_425b90_1[1], pad_425b90_2[1], pad_425b90_3[1], pad_425b90_4[1], pad_425b90_5[1], pad_425b90_6[1], pad_425b90_7[1], pad_425b90_8[1], pad_425b90_9[1], pad_425b90_10[1], pad_425b90_11[1], pad_425b90_12[1], pad_425b90_13[1];
 
 /* FUNCTION 0x00425b90 */
-void Func_00425b90(u8 *obj, u8 *cam)
+void Hilite_exhaust_disp_425b90(u8 *obj, u8 *cam)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     u32 h;
@@ -595,7 +595,7 @@ void Func_00425b90(u8 *obj, u8 *cam)
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
         q = g->parts;
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         col = *(PTR32(u8) *)(g->field_24 + 0xc);
         sc = *(u32 *)(g->field_24 + 8);
         w = col[2] * *(s16 *)(cam + 0x10) * sc >> 8;
@@ -660,7 +660,7 @@ void Func_00425b90(u8 *obj, u8 *cam)
 
 /* Starts the next particle at the source's position, with a random speed. */
 /* FUNCTION 0x00425ea0 */
-void Func_00425ea0(u8 *obj)
+void Hilite_exhaust_add_425ea0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     u8 *src = g->src;
@@ -684,14 +684,14 @@ void Func_00425ea0(u8 *obj)
 }
 
 /* FUNCTION 0x00425f70 */
-void Func_00425f70(u8 *obj)
+void Hilite_exhaust_move_425f70(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p;
     u32 n = g->count;
     p = g->parts;
     if (!(g->flags & 1) && (rand() & 1))
-        Func_00425ea0(obj);
+        Hilite_exhaust_add_425ea0(obj);
     g->flags |= 4;
     while (n--) {
         if (p->life != 0) {
@@ -716,7 +716,7 @@ void Func_00425f70(u8 *obj)
 typedef char pad_426020_0[1], pad_426020_1[1], pad_426020_2[1], pad_426020_3[1], pad_426020_4[1], pad_426020_5[1], pad_426020_6[1], pad_426020_7[1], pad_426020_8[1], pad_426020_9[1], pad_426020_10[1], pad_426020_11[1], pad_426020_12[1], pad_426020_13[1], pad_426020_14[1];
 
 /* FUNCTION 0x00426020 */
-void Func_00426020(u8 *obj, u8 *cam)
+void FrogEffectSlippingDisp_426020(u8 *obj, u8 *cam)
 {
     s32 otz;
     u32 sxy;
@@ -741,7 +741,7 @@ void Func_00426020(u8 *obj, u8 *cam)
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
         q = g->parts;
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         sw = ((u8 *)*(PTR32(TEXTURE_INFO) *)(g->field_24 + 0xc))[2] * *(s16 *)(cam + 0x10) * *(u32 *)(g->field_24 + 8) >> 8;
         sh = ((u8 *)*(PTR32(TEXTURE_INFO) *)(g->field_24 + 0xc))[3] * *(s16 *)(cam + 0x12) * *(u32 *)(g->field_24 + 8) >> 8;
         n = g->count;
@@ -792,7 +792,7 @@ void Func_00426020(u8 *obj, u8 *cam)
 }
 
 /* FUNCTION 0x004262b0 */
-void Func_004262b0(u8 *obj)
+void FrogEffectSlippingAdd_4262b0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     SVEC v;
@@ -824,14 +824,14 @@ void Func_004262b0(u8 *obj)
 
 /* Starts a particle in half of the calls, then moves them all, with gravity. */
 /* FUNCTION 0x004263d0 */
-void Func_004263d0(u8 *obj)
+void FrogEffectSlippingMove_4263d0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p;
     u32 n = g->count;
     p = g->parts;
     if (rand() & 1)
-        Func_004262b0(obj);
+        FrogEffectSlippingAdd_4262b0(obj);
     while (n--) {
         if (p->life != 0) {
             p->life--;
@@ -846,7 +846,7 @@ void Func_004263d0(u8 *obj)
 
 /* Starts the next particle at the object's position, with a random speed. */
 /* FUNCTION 0x00426440 */
-void Func_00426440(u8 *obj)
+void FrogEffectBubbleAdd_426440(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     MATRIX *m = *(PTR32(MATRIX) *)(obj + 0xc);
@@ -870,7 +870,7 @@ void Func_00426440(u8 *obj)
 
 /* Starts the next particle near the object's position, with a random y speed. */
 /* FUNCTION 0x00426500 */
-void Func_00426500(u8 *obj)
+void FrogEffectFireAdd_426500(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     MATRIX *m = *(PTR32(MATRIX) *)(obj + 0xc);
@@ -894,7 +894,7 @@ void Func_00426500(u8 *obj)
 }
 
 /* FUNCTION 0x004265e0 */
-void Func_004265e0(u8 *obj)
+void FrogEffectBubbleMove_4265e0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p = g->parts;
@@ -908,7 +908,7 @@ void Func_004265e0(u8 *obj)
                 c = 0;
             g->count = c;
         }
-        Func_00426440(obj);
+        FrogEffectBubbleAdd_426440(obj);
     }
     g->flags |= 4;
     i = n;
@@ -934,13 +934,13 @@ void Func_004265e0(u8 *obj)
 
 /* Starts a particle in half of the calls, then moves them all, without gravity. */
 /* FUNCTION 0x004266c0 */
-void Func_004266c0(u8 *obj)
+void FrogEffectFireMove_4266c0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p = g->parts;
     u32 n = g->count;
     if (rand() & 1)
-        Func_00426500(obj);
+        FrogEffectFireAdd_426500(obj);
     while (n--) {
         if (p->life != 0) {
             p->life--;
@@ -953,7 +953,7 @@ void Func_004266c0(u8 *obj)
 }
 
 /* FUNCTION 0x00426730 */
-void Func_00426730(u8 *obj, u8 *cam)
+void FrogEffectFireDisp_426730(u8 *obj, u8 *cam)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     s32 otz;
@@ -977,7 +977,7 @@ void Func_00426730(u8 *obj, u8 *cam)
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
         q = g->parts;
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         col = *(PTR32(u8) *)(g->field_24 + 0xc);
         n = g->count;
         while (n--) {
@@ -1033,7 +1033,7 @@ void Func_00426730(u8 *obj, u8 *cam)
 }
 
 /* FUNCTION 0x004269f0 */
-void Func_004269f0(u8 *obj)
+void Gold_frog_particle_move_4269f0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p = g->parts;
@@ -1082,7 +1082,7 @@ void Func_004269f0(u8 *obj)
 }
 
 /* FUNCTION 0x00426b90 */
-void Func_00426b90(u8 *obj, u8 *cam)
+void Hilite_dust_disp_426b90(u8 *obj, u8 *cam)
 {
     SVEC v;
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
@@ -1104,7 +1104,7 @@ void Func_00426b90(u8 *obj, u8 *cam)
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
         q = g->parts;
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         n = g->count;
         while (n--) {
             TEXTURE_INFO *t;
@@ -1180,7 +1180,7 @@ void Func_00426b90(u8 *obj, u8 *cam)
 }
 
 /* FUNCTION 0x00426ec0 */
-void Func_00426ec0(u8 *obj)
+void For_swarm_prim_init_426ec0(u8 *obj)
 {
     u8 *g = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     u32 n = *(u16 *)(g + 0x18) * 2;
@@ -1209,7 +1209,7 @@ void Func_00426ec0(u8 *obj)
 typedef char pad_426f50_0[1], pad_426f50_1[1];
 
 /* FUNCTION 0x00426f50 */
-void Func_00426f50(u8 *obj, u8 *cam)
+void For_swarm_disp_426f50(u8 *obj, u8 *cam)
 {
     s32 q[4];
     u8 *h;
@@ -1257,7 +1257,7 @@ void Func_00426f50(u8 *obj, u8 *cam)
         q[1] = b[5];
         q[2] = b[8];
         Func_4472c0(p, q, r);
-        Func_00427b20((s16 *)&m, r, p, q);
+        WriteAxesAsMatrix_427b20((s16 *)&m, r, p, q);
         mat = (MATRIX *)(cam + 0x8c);
         Func_447c70(mat, &m, g_4ab700);
         for (pv = out, s = (SVEC *)(h + 0x44); pv < out + 3; pv++, s++) {
@@ -1280,7 +1280,7 @@ void Func_00426f50(u8 *obj, u8 *cam)
         g_48871c->v0[0] = g_475778[0];
         g_48871c->v0[1] = g_475778[1];
         Func_448600();
-        prim = *(PTR32(u8) *)(obj + 0xc + g_49aaa0 * 4);
+        prim = *(PTR32(u8) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         GTE_STSZ(&otz);
         otz >>= g_49aa66;
         otz = otz - 0x20 > 0 ? otz - 0x20 : 0;
@@ -1315,7 +1315,7 @@ void Func_00426f50(u8 *obj, u8 *cam)
 
 /* Starts the next particle at an offset from the source's position, with a random z speed. */
 /* FUNCTION 0x004273b0 */
-void Func_004273b0(u8 *obj)
+void Hilite_fire_add_4273b0(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     u8 *src = g->src;
@@ -1339,12 +1339,12 @@ void Func_004273b0(u8 *obj)
 }
 
 /* FUNCTION 0x00427470 */
-void Func_00427470(u8 *obj)
+void Hilite_fire_move_427470(u8 *obj)
 {
     PART_GROUP *g = *(PTR32(PART_GROUP) *)(obj + 0x2c);
     PARTICLE *p = g->parts;
     u32 n = g->count;
-    Func_004273b0(obj);
+    Hilite_fire_add_4273b0(obj);
     while (n--) {
         if (p->life != 0) {
             u32 v;
@@ -1370,7 +1370,7 @@ void Func_00427470(u8 *obj)
 }
 
 /* FUNCTION 0x00427500 */
-void Func_00427500(u8 *obj, u8 *cam)
+void Hilite_fire_disp_427500(u8 *obj, u8 *cam)
 {
     u8 *col;
     SVEC v;
@@ -1394,7 +1394,7 @@ void Func_00427500(u8 *obj, u8 *cam)
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
         q = g->parts;
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         col = *(PTR32(u8) *)(g->field_24 + 0xc);
         n = g->count;
         while (n--) {
@@ -1452,7 +1452,7 @@ void Func_00427500(u8 *obj, u8 *cam)
 }
 
 /* FUNCTION 0x00427800 */
-void Func_00427800(u8 *obj)
+void Gold_frog_glow_prim_init_427800(u8 *obj)
 {
     QUAD_PRIM *p = *(PTR32(QUAD_PRIM) *)(obj + 0xc);
     TEXTURE_INFO *t = &g_48f9b0;
@@ -1478,14 +1478,14 @@ void Func_00427800(u8 *obj)
 }
 
 /* FUNCTION 0x00427890 */
-void Func_00427890(u8 *obj)
+void Gold_frog_glow_move_427890(u8 *obj)
 {
     u8 *s = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 0x2c) + 0x20);
     *(s32 *)(s + 0x20) = (*(s32 *)(s + 0x20) + 0x100) & 0xfff;
 }
 
 /* FUNCTION 0x004278b0 */
-void Func_004278b0(u8 *obj, u8 *cam)
+void Gold_frog_glow_disp_4278b0(u8 *obj, u8 *cam)
 {
     u8 *g = *(PTR32(u8) *)(*(PTR32(u8) *)(obj + 8) + 0x2c);
     s32 otz;
@@ -1506,7 +1506,7 @@ void Func_004278b0(u8 *obj, u8 *cam)
         g_488720->t[0] = g_4ab700->t[0];
         g_488720->t[1] = g_4ab700->t[1];
         g_488720->t[2] = g_4ab700->t[2];
-        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_49aaa0 * 4);
+        p = *(PTR32(SPRITE_PRIM) *)(obj + 0xc + g_MRFrame_index_49aaa0 * 4);
         g = *(PTR32(u8) *)(g + 0x20);
         m = *(PTR32(MATRIX) *)(*(PTR32(u8) *)(obj + 8) + 0xc);
         if (!(*(u16 *)(*(PTR32(u8) *)(obj + 8) + 0xa) & 0x80))

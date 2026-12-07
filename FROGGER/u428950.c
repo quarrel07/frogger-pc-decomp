@@ -41,26 +41,26 @@ extern SVEC g_496b60[];
 extern s32 g_496be0[];
 extern VECTOR g_496ce0[5];
 extern s32 g_496d30;
-extern VIEW_ENTRY g_object_records_497120[];
+extern VIEW_ENTRY g_Cameras_497120[];
 extern s16 g_4975f0[][0x81];
 extern s32 g_498610;
 
 void __cdecl Func_447660(SVEC *in, s32 *out);
 void __cdecl Func_447000(s32 *in, s32 *out);
-void Func_004290d0(void);
-void __cdecl Func_00428e80(s32 x0, s32 z0, s32 x1, s32 z1);
+void MapViewDrawPicture_4290d0(void);
+void __cdecl MapViewDrawLine_428e80(s32 x0, s32 z0, s32 x1, s32 z1);
 int __cdecl abs(int);
 
 #pragma intrinsic(abs)
 
-void Func_00428950(void);
-void Func_004289f0(u32 idx);
+void InitialiseMapView_428950(void);
+void CreateMapViewList_4289f0(u32 idx);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_428950_0[1], pad_428950_1[1];
 
 /* FUNCTION 0x00428950 */
-void Func_00428950(void)
+void InitialiseMapView_428950(void)
 {
     s32 i;
     s32 n = g_part_list_count_494764;
@@ -98,7 +98,7 @@ void Func_00428950(void)
 }
 
 /* FUNCTION 0x004289f0 */
-void Func_004289f0(u32 idx)
+void CreateMapViewList_4289f0(u32 idx)
 {
     s32 x;
     s32 lo;
@@ -114,9 +114,9 @@ void Func_004289f0(u32 idx)
     s32 count;
     s16 *out = g_4975f0[idx];
     if (g_multiplayer_494760)
-        m = g_object_records_497120[g_498610].m;
+        m = g_Cameras_497120[g_498610].m;
     else
-        m = g_object_records_497120[idx].m;
+        m = g_Cameras_497120[idx].m;
     ((u32 *)g_488720)[0] = ((u32 *)m)[0];
     ((u32 *)g_488720)[1] = ((u32 *)m)[1];
     ((u32 *)g_488720)[2] = ((u32 *)m)[2];
@@ -168,12 +168,12 @@ void Func_004289f0(u32 idx)
         q[i].x = g_496ce0[i].x - g_496a08[0];
         q[i].z = g_496ce0[i].z - g_496a08[2];
     }
-    Func_00428e80(q[0].x, q[0].z, q[1].x, q[1].z);
-    Func_00428e80(q[1].x, q[1].z, q[2].x, q[2].z);
-    Func_00428e80(q[2].x, q[2].z, q[3].x, q[3].z);
-    Func_00428e80(q[3].x, q[3].z, q[4].x, q[4].z);
-    Func_00428e80(q[4].x, q[4].z, q[0].x, q[0].z);
-    Func_00428e80(q[3].x, q[3].z, q[0].x, q[0].z);
+    MapViewDrawLine_428e80(q[0].x, q[0].z, q[1].x, q[1].z);
+    MapViewDrawLine_428e80(q[1].x, q[1].z, q[2].x, q[2].z);
+    MapViewDrawLine_428e80(q[2].x, q[2].z, q[3].x, q[3].z);
+    MapViewDrawLine_428e80(q[3].x, q[3].z, q[4].x, q[4].z);
+    MapViewDrawLine_428e80(q[4].x, q[4].z, q[0].x, q[0].z);
+    MapViewDrawLine_428e80(q[3].x, q[3].z, q[0].x, q[0].z);
     for (v = q; v < &q[5]; v++) {
         v->x /= g_496a14;
         v->z /= g_496a00;
@@ -201,11 +201,11 @@ void Func_004289f0(u32 idx)
     }
 done:
     *out = -1;
-    Func_004290d0();
+    MapViewDrawPicture_4290d0();
 }
 
 /* FUNCTION 0x00428e80 */
-void __cdecl Func_00428e80(s32 x0, s32 z0, s32 x1, s32 z1)
+void __cdecl MapViewDrawLine_428e80(s32 x0, s32 z0, s32 x1, s32 z1)
 {
     s32 row;
     s32 lo;
@@ -271,7 +271,7 @@ void __cdecl Func_00428e80(s32 x0, s32 z0, s32 x1, s32 z1)
 }
 
 /* FUNCTION 0x004290d0 */
-void Func_004290d0(void)
+void MapViewDrawPicture_4290d0(void)
 {
 }
 

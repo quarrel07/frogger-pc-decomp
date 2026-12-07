@@ -158,7 +158,7 @@ typedef struct FROG_2B4 {
     PTR32(void) frame;
 } FROG_2B4;
 
-/* Name-entry frog: the PLAYER_2D4 fields as Func_417220 uses them. */
+/* Name-entry frog: the PLAYER_2D4 fields as HSInputUpdateFrog_417220 uses them. */
 struct FROG_2D4 {
     u32 flags;
     s32 state;
@@ -191,7 +191,7 @@ struct FROG_2D4 {
     u32 field_2b8[7];
 };
 
-extern SCORE_ENTRY g_level_scores_495590[0x3c][4];
+extern SCORE_ENTRY g_Frog_score_data_495590[0x3c][4];
 extern PLAYER g_players_498650[4];
 extern u32 g_part_list_count_494764;
 extern s32 g_46f87c;
@@ -208,7 +208,7 @@ extern PTR32(OWNER_MATRIX) g_497b00[30];
 extern PTR32(OWNER_MATRIX) g_497ae0[6];
 extern u32 g_player_count_495180;
 extern PTR32(OWNER_MATRIX) g_497b80[];
-extern s32 g_498500;
+extern s32 g_Option_page_request_g_498500;
 extern s32 g_497cd8;
 extern s32 g_4951cc;
 extern s32 g_49830c;
@@ -217,19 +217,19 @@ extern s32 g_49476c;
 extern s32 g_4749e0[6];
 extern s32 g_4749f8[6];
 extern s32 g_474a40[30];
-extern FROG_MODELS g_48acd0;
+extern FROG_MODELS g_Model_MOF_ptrs_48acd0;
 extern s32 g_474a10[12];
-extern PTR32(void) g_48acc4;
+extern PTR32(void) g_Frog_model_pieces_mof_b_48acc4;
 extern s32 g_474ab8[30];
 extern SPIN_ENTRY g_497aa0[];
-extern u32 g_48acc8;
+extern u32 g_Frog_model_pieces_polys_d_48acc8;
 extern PTR32(void) g_48accc;
-extern PTR32(void) g_46f260[];
-extern PTR32(void) g_46f248[];
+extern PTR32(void) g_Frog_jump_shadow_textures_46f260[];
+extern PTR32(void) g_Frog_jump_shadow_offsets_46f248[];
 extern PTR32(void) g_495080;
 extern PTR32(OWNER_MATRIX) g_497bb0[4];
 extern s32 g_497a90[4];
-extern PTR32(CAMERA_OBJECT) g_4984e0;
+extern PTR32(CAMERA_OBJECT) g_Option_viewport_ptr_b_4984e0;
 extern OWNER_MATRIX g_4ab6c0;
 extern OWNER_MATRIX g_4ab630;
 extern volatile s32 g_timer_half_ticks_47591c;
@@ -238,74 +238,74 @@ extern s32 g_4773e4;
 extern s32 g_4773e8;
 extern s32 g_48abe0;
 extern SCORE_ENTRY g_hiscores_477400[10];
-extern SCORE_ENTRY g_level_hiscores_4774c8[][3];
-/* 0x497120 is filled by Func_41a190; the words after it are set here. */
-extern u32 g_object_records_497120[];
+extern SCORE_ENTRY g_Level_high_scores_4774c8[][3];
+/* 0x497120 is filled by InitialiseCamera_41a190; the words after it are set here. */
+extern u32 g_Cameras_497120[];
 extern s32 g_4985e4;
-extern u8 g_475768[];
+extern u8 g_Null_vector_475768[];
 
-void Func_451510(void *, s32);
-s32 Func_416c70(u32 score);
-s32 Func_417090(s32 slot);
-s32 Func_4170d0(s32 slot);
-void Func_4171b0(void);
+void MRAnimEnvFlipbookSetAction_451510(void *, s32);
+s32 HighScoreCheckScore_416c70(u32 score);
+s32 HighScoreCheckAllArcadeTimes_417090(s32 slot);
+s32 HighScoreCheckAllRaceScores_4170d0(s32 slot);
+void HSInputInitialiseCamera_4171b0(void);
 void Func_423920(s32 id, const char *path);
 void Func_43ecd0(s32);
-void Func_445a70(void);
-void *Alloc_446c60(u32 size, const char *name);
-void *Func_459500(s32 id);
-SPRITE *Func_457be0(void *model, OWNER_MATRIX *m, s32 n, s32 kind);
-void Func_44de00(void *obj, void *camera, s32 c);
-HS_MODEL *Func_4514d0(void *model, s32 n, OWNER_MATRIX *m);
-void Func_451560(void *model, s32 a);
-void *Func_452e20(void *model, void *camera, s32 c);
+void LoadOptionsResources_445a70(void);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void *MRGetResourceAddr_459500(s32 id);
+SPRITE *MRCreateMesh_457be0(void *model, OWNER_MATRIX *m, s32 n, s32 kind);
+void MRAddObjectToViewport_44de00(void *obj, void *camera, s32 c);
+HS_MODEL *MRAnimEnvFlipbookCreateWhole_4514d0(void *model, s32 n, OWNER_MATRIX *m);
+void MRAnimEnvFlipbookSetCel_451560(void *model, s32 a);
+void *MRAnimAddEnvToViewport_452e20(void *model, void *camera, s32 c);
 HS_SHADOW *CreateShadow_4010d0(void *texture, OWNER_MATRIX *m, void *b);
-void Func_40e860(void);
+void StopLoadingSfxLoop_40e860(void);
 void Func_40d320(void);
 s32 Func_446ee0(s32 angle);
 s32 Func_446f00(s32 angle);
-void Func_417130(s32 slot);
-void Func_417170(s32 slot);
-void Func_416d20(u32 score);
+void HighScoreAddAllArcadeTimes_417130(s32 slot);
+void HighScoreAddAllRaceScores_417170(s32 slot);
+void HighScoreEnterScore_416d20(u32 score);
 void Func_43ab80(void);
-void Func_42e790(void);
-void Func_42d8c0(void);
+void HSUpdateScrollyCamera_42e790(void);
+void HSUpdateWater_42d8c0(void);
 void Func_42d970(void);
 void UpdateEffects_401290(void);
-void Func_42e920(void *list, s32 n, OWNER_MATRIX *m);
-s32 Func_42e7c0(s32 x, s32 z, u32 *a, u32 *b);
+void HSProjectMatricesOntoWaterSurface_42e920(void *list, s32 n, OWNER_MATRIX *m);
+s32 HSGetWaterSurfaceInfoFromXZ_42e7c0(s32 x, s32 z, u32 *a, u32 *b);
 void Func_447ab0(OWNER_MATRIX *a, OWNER_MATRIX *b);
-void Func_417220(FROG_2D4 *f);
-void UpdateParticleGroup_403a70(PARTICLE_GROUP *);
-void DrawFlatModel_403b00(PARTICLE_GROUP *x, void *v, s32 i);
+void HSInputUpdateFrog_417220(FROG_2D4 *f);
+void UpdatePolyPiecePop_403a70(PARTICLE_GROUP *);
+void RenderPolyPiecePop_403b00(PARTICLE_GROUP *x, void *v, s32 i);
 void Func_40d2f0(void);
-void Release_446e00(void *memory);
-void Func_41a190(u32 *out, CAMERA_OBJECT *object);
+void MRFreeMem_446e00(void *memory);
+void InitialiseCamera_41a190(u32 *out, CAMERA_OBJECT *object);
 
 /* FUNCTION 0x004160d0 */
-void Func_4160d0(void)
+void HighScoreInitialiseData_4160d0(void)
 {
     int i;
     int j;
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 0x3c; j++) {
-            g_level_scores_495590[j][i].initials[0] = 'A';
-            g_level_scores_495590[j][i].initials[1] = 'A';
-            g_level_scores_495590[j][i].initials[2] = 'A';
-            g_level_scores_495590[j][i].score = 0;
-            g_level_scores_495590[j][i].field_08[0] = 0;
-            g_level_scores_495590[j][i].field_08[1] = 0;
-            g_level_scores_495590[j][i].field_08[2] = 0;
-            g_level_scores_495590[j][i].field_08[3] = 0;
-            g_level_scores_495590[j][i].field_08[4] = 0;
+            g_Frog_score_data_495590[j][i].initials[0] = 'A';
+            g_Frog_score_data_495590[j][i].initials[1] = 'A';
+            g_Frog_score_data_495590[j][i].initials[2] = 'A';
+            g_Frog_score_data_495590[j][i].score = 0;
+            g_Frog_score_data_495590[j][i].field_08[0] = 0;
+            g_Frog_score_data_495590[j][i].field_08[1] = 0;
+            g_Frog_score_data_495590[j][i].field_08[2] = 0;
+            g_Frog_score_data_495590[j][i].field_08[3] = 0;
+            g_Frog_score_data_495590[j][i].field_08[4] = 0;
         }
     }
 }
 
 /* Sets up the high-score screen when any player made a table. */
 /* FUNCTION 0x00416120 */
-void Func_416120(void)
+void HighScoreInputStartup_416120(void)
 {
     s32 *q;
     PLAYER_SETUP *p;
@@ -315,35 +315,35 @@ void Func_416120(void)
 
     g_497bc0 = 0;
     if (g_4951cc == 0xff) {
-        g_498500 = 8;
+        g_Option_page_request_g_498500 = 8;
         return;
     }
     for (i = 0; i < g_player_count_495180; i++) {
         p = &((PLAYER_SETUP *)g_players_498650)[i];
-        if (Func_416c70(((PLAYER *)p)->field_134) == 1) {
+        if (HighScoreCheckScore_416c70(((PLAYER *)p)->field_134) == 1) {
             p->flags |= 0x20000;
             g_497bc0 = 1;
         }
         if (g_49830c == 0) {
-            if (Func_417090(i) == 1) {
+            if (HighScoreCheckAllArcadeTimes_417090(i) == 1) {
                 p->flags |= 0x40000;
                 g_497bc0 = 1;
             }
-        } else if (Func_4170d0(i) == 1) {
+        } else if (HighScoreCheckAllRaceScores_4170d0(i) == 1) {
             p->flags |= 0x80000;
             g_497bc0 = 1;
         }
     }
     if (g_497bc0 == 0) {
-        g_498500 = 8;
+        g_Option_page_request_g_498500 = 8;
         return;
     }
     if (g_music_track_4750c8 != 0x5e)
         Func_423920(0x5e, "winmaps\\options.pal");
     Func_43ecd0(0);
-    Func_445a70();
+    LoadOptionsResources_445a70();
     Func_43ecd0(1);
-    g_4952f8 = Alloc_446c60(0x680, "HS matrices 3");
+    g_4952f8 = MRAllocMem_446c60(0x680, "HS matrices 3");
     for (i = 0; i < 30; i++)
         g_497b00[i] = (OWNER_MATRIX *)g_4952f8 + i;
     for (i = 0; i < 4; i++)
@@ -358,10 +358,10 @@ void Func_416120(void)
         g_497ae0[i]->t[0] = g_474a10[i * 2];
         g_497ae0[i]->t[2] = g_474a10[i * 2 + 1];
         if (g_49476c == 1)
-            g_497bd0[i] = Func_457be0(Func_459500(g_4749f8[i]), g_497ae0[i], 0x80, 0);
+            g_497bd0[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_4749f8[i]), g_497ae0[i], 0x80, 0);
         else
-            g_497bd0[i] = Func_457be0(Func_459500(g_4749e0[i]), g_497ae0[i], 0x80, 0);
-        Func_44de00(g_497bd0[i], g_4984e0, 0);
+            g_497bd0[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_4749e0[i]), g_497ae0[i], 0x80, 0);
+        MRAddObjectToViewport_44de00(g_497bd0[i], g_Option_viewport_ptr_b_4984e0, 0);
     }
 
     for (i = 0; i < 30; i++) {
@@ -369,25 +369,25 @@ void Func_416120(void)
         g_497b00[i]->t[0] = (i % 10) * 0x100 - 0x480;
         g_497b00[i]->t[2] = (3 - i / 10) * 0x100;
         if (g_49476c == 1)
-            g_497c60[i] = Func_457be0(Func_459500(g_474a40[i]), g_497b00[i], 0x80, 0);
+            g_497c60[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_474a40[i]), g_497b00[i], 0x80, 0);
         else
-            g_497c60[i] = Func_457be0(Func_459500(g_474ab8[i]), g_497b00[i], 0x80, 0);
-        Func_44de00(g_497c60[i], g_4984e0, 0);
+            g_497c60[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_474ab8[i]), g_497b00[i], 0x80, 0);
+        MRAddObjectToViewport_44de00(g_497c60[i], g_Option_viewport_ptr_b_4984e0, 0);
     }
 
     for (i = 0; i < g_player_count_495180; i++) {
         g_497cd8 = i;
         HS_IDENTITY(g_497bb0[i]);
-        g_497c20[i] = Func_4514d0(PTR_OF(void *, g_48acd0.sets_2c[i]), 0x80, g_497bb0[i]);
-        Func_451510(g_497c20[i], 1);
-        Func_451560(g_497c20[i], 0);
+        g_497c20[i] = MRAnimEnvFlipbookCreateWhole_4514d0(PTR_OF(void *, g_Model_MOF_ptrs_48acd0.sets_2c[i]), 0x80, g_497bb0[i]);
+        MRAnimEnvFlipbookSetAction_451510(g_497c20[i], 1);
+        MRAnimEnvFlipbookSetCel_451560(g_497c20[i], 0);
         ((HS_MODEL *)g_497c20[i])->field_0e = 2;
         ((HS_MODEL *)g_497c20[i])->field_08 |= 0x100;
         p = &((PLAYER_SETUP *)g_players_498650)[i];
         p->field_88 = g_497bb0[i];
         p->field_08 = i;
         p->field_ac = g_497c20[i];
-        p->field_b0 = Func_452e20(g_497c20[i], g_4984e0, 0);
+        p->field_b0 = MRAnimAddEnvToViewport_452e20(g_497c20[i], g_Option_viewport_ptr_b_4984e0, 0);
         p->field_20 = (i & 1) + 4;
         p->field_24 = (i >> 1) + 1;
         p->field_0c = (i & 2) + 1;
@@ -396,14 +396,14 @@ void Func_416120(void)
         p->field_30 = g_497b00[n]->t[0] << 16;
         p->field_34 = g_497b00[n]->t[1] << 16;
         p->field_38 = g_497b00[n]->t[2] << 16;
-        g_495080 = g_4984e0;
+        g_495080 = g_Option_viewport_ptr_b_4984e0;
         g_part_list_count_494764 = 1;
-        p->field_150 = CreateShadow_4010d0(g_46f260[0], p->field_88, g_46f248[0]);
+        p->field_150 = CreateShadow_4010d0(g_Frog_jump_shadow_textures_46f260[0], p->field_88, g_Frog_jump_shadow_offsets_46f248[0]);
         p->field_150->field_08 |= 1;
         p->field_150->field_08 &= ~0x10;
-        p->field_2b4 = Alloc_446c60(g_48acc8 * 0x20 + 0x34, "FROG POLY PIECE POP");
-        p->field_2b4->field_00 = g_48acc4;
-        p->field_2b4->field_04 = g_48acc8;
+        p->field_2b4 = MRAllocMem_446c60(g_Frog_model_pieces_polys_d_48acc8 * 0x20 + 0x34, "FROG POLY PIECE POP");
+        p->field_2b4->field_00 = g_Frog_model_pieces_mof_b_48acc4;
+        p->field_2b4->field_04 = g_Frog_model_pieces_polys_d_48acc8;
         p->field_2b4->field_08 = 0;
         p->field_2b4->field_14 = p->field_88;
         p->field_2b4->field_28 = g_48accc;
@@ -421,16 +421,16 @@ void Func_416120(void)
             g_497b80[n]->t[0] = (j - 1) * 0x100;
             g_497b80[n]->t[2] = -0x80 - i * 0x100;
             if (g_49476c == 1)
-                g_497c30[n] = Func_457be0(Func_459500(0x94), g_497b80[n], 0x80, 0);
+                g_497c30[n] = MRCreateMesh_457be0(MRGetResourceAddr_459500(0x94), g_497b80[n], 0x80, 0);
             else
-                g_497c30[n] = Func_457be0(Func_459500(0x6b), g_497b80[n], 0x80, 0);
-            Func_44de00(g_497c30[n], g_4984e0, 0);
+                g_497c30[n] = MRCreateMesh_457be0(MRGetResourceAddr_459500(0x6b), g_497b80[n], 0x80, 0);
+            MRAddObjectToViewport_44de00(g_497c30[n], g_Option_viewport_ptr_b_4984e0, 0);
         }
         g_497aa0[i].object = 0;
         g_497aa0[i].angle = 0;
         g_497aa0[i].field_0c = 0;
     }
-    Func_4171b0();
+    HSInputInitialiseCamera_4171b0();
     memset(g_497ce0, 0, 0x3c);
     g_497d1c = 0;
     g_497a90[0] = 0;
@@ -442,13 +442,13 @@ void Func_416120(void)
     do {
         *q++ = 0x20;
     } while (n--);
-    Func_40e860();
-    if (g_46f87c == 1 && g_498500 == 0)
+    StopLoadingSfxLoop_40e860();
+    if (g_46f87c == 1 && g_Option_page_request_g_498500 == 0)
         Func_40d320();
 }
 
 /* FUNCTION 0x00416810 */
-void Func_416810(void)
+void HighScoreInputUpdate_416810(void)
 {
     s32 done = 0;
     s32 n;
@@ -471,12 +471,12 @@ void Func_416810(void)
         frames = 2;
     do {
         Func_43ab80();
-        Func_42e790();
-        Func_42d8c0();
+        HSUpdateScrollyCamera_42e790();
+        HSUpdateWater_42d8c0();
         g_4ab630.m[0][0] = 0x1300;
         g_4ab630.m[1][1] = 0x1300;
         g_4ab630.m[2][2] = 0x1300;
-        Func_42e920(g_497b00[0], 0x1e, &g_4ab630);
+        HSProjectMatricesOntoWaterSurface_42e920(g_497b00[0], 0x1e, &g_4ab630);
         mp = g_497b80;
         n = g_player_count_495180 * 3;
         while (n--) {
@@ -485,7 +485,7 @@ void Func_416810(void)
             ((u32 *)*mp)[2] = ((u32 *)&g_4ab630)[2];
             ((u32 *)*mp)[3] = ((u32 *)&g_4ab630)[3];
             ((u16 *)*mp)[8] = ((u16 *)&g_4ab630)[8];
-            (*mp)->t[1] = Func_42e7c0((*mp)->t[0], (*mp)->t[2], 0, 0);
+            (*mp)->t[1] = HSGetWaterSurfaceInfoFromXZ_42e7c0((*mp)->t[0], (*mp)->t[2], 0, 0);
             mp++;
         }
         for (i = 0; i < g_player_count_495180; i++) {
@@ -502,9 +502,9 @@ void Func_416810(void)
                 Func_447ab0(&g_4ab6c0, e->object->field_0c);
             }
         }
-        Func_42e920(g_497ae0[0], 6, &g_4ab630);
+        HSProjectMatricesOntoWaterSurface_42e920(g_497ae0[0], 6, &g_4ab630);
         for (i = 0; i < g_player_count_495180; i++)
-            Func_417220((FROG_2D4 *)&g_players_498650[i]);
+            HSInputUpdateFrog_417220((FROG_2D4 *)&g_players_498650[i]);
         for (i = 0; i < g_player_count_495180; i++) {
             if (g_players_498650[i].field_150) {
                 s16 *v = (s16 *)(((PLAYER_MODEL *)g_players_498650[i].field_150)->field_0c + 0x30a);
@@ -512,7 +512,7 @@ void Func_416810(void)
                 /* The original reuses i here, so only the first model is done. */
                 for (i = 0; i < 4; i++) {
                     v += 4;
-                    v[-4] = Func_42e7c0(v[-5], v[-3], 0, 0);
+                    v[-4] = HSGetWaterSurfaceInfoFromXZ_42e7c0(v[-5], v[-3], 0, 0);
                 }
             }
         }
@@ -528,13 +528,13 @@ void Func_416810(void)
         for (i = 0; i < g_player_count_495180; i++) {
             g_497cd8 = i;
             if (g_players_498650[i].flags & 0x20000)
-                Func_416d20(g_players_498650[i].field_134);
+                HighScoreEnterScore_416d20(g_players_498650[i].field_134);
             if (g_players_498650[i].flags & 0x40000)
-                Func_417130(i);
+                HighScoreAddAllArcadeTimes_417130(i);
             if (g_players_498650[i].flags & 0x80000)
-                Func_417170(i);
+                HighScoreAddAllRaceScores_417170(i);
         }
-        g_498500 = 0x16;
+        g_Option_page_request_g_498500 = 0x16;
         g_4773f8 = 1;
         g_4773e4 = 1;
         g_4773e8 = 0;
@@ -542,8 +542,8 @@ void Func_416810(void)
     }
     for (j = 0; j < g_player_count_495180; j++) {
         if (g_players_498650[j].field_2b4 && ((PARTICLE_GROUP *)g_players_498650[j].field_2b4)->field_08) {
-            UpdateParticleGroup_403a70(g_players_498650[j].field_2b4);
-            DrawFlatModel_403b00(g_players_498650[j].field_2b4, PTR_OF(void *, **(PTR32(s32) *)((u8 *)g_players_498650[j].field_b0 + 0x14)), 0);
+            UpdatePolyPiecePop_403a70(g_players_498650[j].field_2b4);
+            RenderPolyPiecePop_403b00(g_players_498650[j].field_2b4, PTR_OF(void *, **(PTR32(s32) *)((u8 *)g_players_498650[j].field_b0 + 0x14)), 0);
         }
     }
     Func_42d970();
@@ -555,11 +555,11 @@ typedef struct PANEL {
     u8 field_0b;
 } PANEL;
 
-void Func_453d80(void *p);
-void Func_445a40(s32 a);
+void MRAnimEnvDestroyByDisplay_453d80(void *p);
+void OptionsTidyMemory_445a40(s32 a);
 
 /* FUNCTION 0x00416b70 */
-void Func_416b70(void)
+void HighScoreInputShutdown_416b70(void)
 {
     u32 i;
 
@@ -567,7 +567,7 @@ void Func_416b70(void)
         Func_40d2f0();
     if (g_497bc0 == 0)
         return;
-    Release_446e00(g_4952f8);
+    MRFreeMem_446e00(g_4952f8);
     for (i = 0; i < 30; i++)
         g_497c60[i]->field_0a |= 0x100;
     for (i = 0; i < g_player_count_495180 * 3; i++)
@@ -575,19 +575,19 @@ void Func_416b70(void)
     for (i = 0; i < 6; i++)
         g_497bd0[i]->field_0a |= 0x100;
     for (i = 0; i < g_player_count_495180; i++) {
-        Func_453d80(g_497c20[i]);
+        MRAnimEnvDestroyByDisplay_453d80(g_497c20[i]);
         if (g_players_498650[i].field_150)
             ((PANEL *)g_players_498650[i].field_150)->field_0b = 2;
         if (g_players_498650[i].field_2b4) {
-            Release_446e00(g_players_498650[i].field_2b4);
+            MRFreeMem_446e00(g_players_498650[i].field_2b4);
             g_players_498650[i].field_2b4 = 0;
         }
     }
-    Func_445a40(1);
+    OptionsTidyMemory_445a40(1);
 }
 
 /* FUNCTION 0x00416c70 */
-s32 Func_416c70(u32 score)
+s32 HighScoreCheckScore_416c70(u32 score)
 {
     int i;
 
@@ -599,33 +599,33 @@ s32 Func_416c70(u32 score)
 }
 
 /* FUNCTION 0x00416ca0 */
-s32 Func_416ca0(s32 level, u32 score)
+s32 HighScoreCheckArcadeTime_416ca0(s32 level, u32 score)
 {
     u32 i;
 
     if (level == 0x13)
         level = 0x12;
     for (i = 0; i < 3; i++) {
-        if (g_level_hiscores_4774c8[level][i].score < score)
+        if (g_Level_high_scores_4774c8[level][i].score < score)
             return 1;
     }
     return 0;
 }
 
 /* FUNCTION 0x00416ce0 */
-s32 Func_416ce0(s32 level, u32 score)
+s32 HighScoreCheckRaceScore_416ce0(s32 level, u32 score)
 {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        if (g_level_hiscores_4774c8[level][i].score < score)
+        if (g_Level_high_scores_4774c8[level][i].score < score)
             return 1;
     }
     return 0;
 }
 
 /* FUNCTION 0x00416d20 */
-void Func_416d20(u32 score)
+void HighScoreEnterScore_416d20(u32 score)
 {
     s32 i;
     s32 j;
@@ -654,7 +654,7 @@ void Func_416d20(u32 score)
 }
 
 /* FUNCTION 0x00416dc0 */
-void Func_416dc0(u32 level, u32 score)
+void HighScoreEnterArcadeTime_416dc0(u32 level, u32 score)
 {
     s32 i;
     s32 j;
@@ -662,7 +662,7 @@ void Func_416dc0(u32 level, u32 score)
     if (level == 0x13)
         level = 0x12;
     for (i = 0; i < 3; i++) {
-        if (g_level_hiscores_4774c8[level][i].score < score)
+        if (g_Level_high_scores_4774c8[level][i].score < score)
             break;
     }
     if (i == 3)
@@ -671,37 +671,37 @@ void Func_416dc0(u32 level, u32 score)
         j = 2;
         do {
             j--;
-            g_level_hiscores_4774c8[level][j + 1].initials[0] = g_level_hiscores_4774c8[level][j].initials[0];
-            g_level_hiscores_4774c8[level][j + 1].initials[1] = g_level_hiscores_4774c8[level][j].initials[1];
-            g_level_hiscores_4774c8[level][j + 1].initials[2] = g_level_hiscores_4774c8[level][j].initials[2];
-            g_level_hiscores_4774c8[level][j + 1].score = g_level_hiscores_4774c8[level][j].score;
-            g_level_hiscores_4774c8[level][j + 1].field_08[0] = g_level_hiscores_4774c8[level][j].field_08[0];
-            g_level_hiscores_4774c8[level][j + 1].field_08[1] = g_level_hiscores_4774c8[level][j].field_08[1];
-            g_level_hiscores_4774c8[level][j + 1].field_08[2] = g_level_hiscores_4774c8[level][j].field_08[2];
-            g_level_hiscores_4774c8[level][j + 1].field_08[3] = g_level_hiscores_4774c8[level][j].field_08[3];
-            g_level_hiscores_4774c8[level][j + 1].field_08[4] = g_level_hiscores_4774c8[level][j].field_08[4];
+            g_Level_high_scores_4774c8[level][j + 1].initials[0] = g_Level_high_scores_4774c8[level][j].initials[0];
+            g_Level_high_scores_4774c8[level][j + 1].initials[1] = g_Level_high_scores_4774c8[level][j].initials[1];
+            g_Level_high_scores_4774c8[level][j + 1].initials[2] = g_Level_high_scores_4774c8[level][j].initials[2];
+            g_Level_high_scores_4774c8[level][j + 1].score = g_Level_high_scores_4774c8[level][j].score;
+            g_Level_high_scores_4774c8[level][j + 1].field_08[0] = g_Level_high_scores_4774c8[level][j].field_08[0];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[1] = g_Level_high_scores_4774c8[level][j].field_08[1];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[2] = g_Level_high_scores_4774c8[level][j].field_08[2];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[3] = g_Level_high_scores_4774c8[level][j].field_08[3];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[4] = g_Level_high_scores_4774c8[level][j].field_08[4];
         } while (j != i);
     }
-    g_level_hiscores_4774c8[level][i].initials[0] = g_name_input_497bf0[g_497cd8].letters[0];
-    g_level_hiscores_4774c8[level][i].initials[1] = g_name_input_497bf0[g_497cd8].letters[1];
-    g_level_hiscores_4774c8[level][i].initials[2] = g_name_input_497bf0[g_497cd8].letters[2];
-    g_level_hiscores_4774c8[level][i].score = g_level_scores_495590[level][0].score;
-    g_level_hiscores_4774c8[level][i].field_08[0] = g_level_scores_495590[level][0].field_08[0];
-    g_level_hiscores_4774c8[level][i].field_08[1] = g_level_scores_495590[level][0].field_08[1];
-    g_level_hiscores_4774c8[level][i].field_08[2] = g_level_scores_495590[level][0].field_08[2];
-    g_level_hiscores_4774c8[level][i].field_08[3] = g_level_scores_495590[level][0].field_08[3];
-    g_level_hiscores_4774c8[level][i].field_08[4] = g_level_scores_495590[level][0].field_08[4];
+    g_Level_high_scores_4774c8[level][i].initials[0] = g_name_input_497bf0[g_497cd8].letters[0];
+    g_Level_high_scores_4774c8[level][i].initials[1] = g_name_input_497bf0[g_497cd8].letters[1];
+    g_Level_high_scores_4774c8[level][i].initials[2] = g_name_input_497bf0[g_497cd8].letters[2];
+    g_Level_high_scores_4774c8[level][i].score = g_Frog_score_data_495590[level][0].score;
+    g_Level_high_scores_4774c8[level][i].field_08[0] = g_Frog_score_data_495590[level][0].field_08[0];
+    g_Level_high_scores_4774c8[level][i].field_08[1] = g_Frog_score_data_495590[level][0].field_08[1];
+    g_Level_high_scores_4774c8[level][i].field_08[2] = g_Frog_score_data_495590[level][0].field_08[2];
+    g_Level_high_scores_4774c8[level][i].field_08[3] = g_Frog_score_data_495590[level][0].field_08[3];
+    g_Level_high_scores_4774c8[level][i].field_08[4] = g_Frog_score_data_495590[level][0].field_08[4];
     g_497ce0[level] = 1;
 }
 
 /* FUNCTION 0x00416f40 */
-void Func_416f40(u32 level, u32 score)
+void HighScoreEnterRaceScore_416f40(u32 level, u32 score)
 {
     s32 i;
     s32 j;
 
     for (i = 0; i < 3; i++) {
-        if (g_level_hiscores_4774c8[level][i].score < score)
+        if (g_Level_high_scores_4774c8[level][i].score < score)
             break;
     }
     if (i == 3)
@@ -710,37 +710,37 @@ void Func_416f40(u32 level, u32 score)
         j = 2;
         do {
             j--;
-            g_level_hiscores_4774c8[level][j + 1].initials[0] = g_level_hiscores_4774c8[level][j].initials[0];
-            g_level_hiscores_4774c8[level][j + 1].initials[1] = g_level_hiscores_4774c8[level][j].initials[1];
-            g_level_hiscores_4774c8[level][j + 1].initials[2] = g_level_hiscores_4774c8[level][j].initials[2];
-            g_level_hiscores_4774c8[level][j + 1].score = g_level_hiscores_4774c8[level][j].score;
-            g_level_hiscores_4774c8[level][j + 1].field_08[0] = g_level_hiscores_4774c8[level][j].field_08[0];
-            g_level_hiscores_4774c8[level][j + 1].field_08[1] = g_level_hiscores_4774c8[level][j].field_08[1];
-            g_level_hiscores_4774c8[level][j + 1].field_08[2] = g_level_hiscores_4774c8[level][j].field_08[2];
-            g_level_hiscores_4774c8[level][j + 1].field_08[3] = g_level_hiscores_4774c8[level][j].field_08[3];
-            g_level_hiscores_4774c8[level][j + 1].field_08[4] = g_level_hiscores_4774c8[level][j].field_08[4];
+            g_Level_high_scores_4774c8[level][j + 1].initials[0] = g_Level_high_scores_4774c8[level][j].initials[0];
+            g_Level_high_scores_4774c8[level][j + 1].initials[1] = g_Level_high_scores_4774c8[level][j].initials[1];
+            g_Level_high_scores_4774c8[level][j + 1].initials[2] = g_Level_high_scores_4774c8[level][j].initials[2];
+            g_Level_high_scores_4774c8[level][j + 1].score = g_Level_high_scores_4774c8[level][j].score;
+            g_Level_high_scores_4774c8[level][j + 1].field_08[0] = g_Level_high_scores_4774c8[level][j].field_08[0];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[1] = g_Level_high_scores_4774c8[level][j].field_08[1];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[2] = g_Level_high_scores_4774c8[level][j].field_08[2];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[3] = g_Level_high_scores_4774c8[level][j].field_08[3];
+            g_Level_high_scores_4774c8[level][j + 1].field_08[4] = g_Level_high_scores_4774c8[level][j].field_08[4];
         } while (j != i);
     }
-    g_level_hiscores_4774c8[level][i].initials[0] = g_name_input_497bf0[g_497cd8].letters[0];
-    g_level_hiscores_4774c8[level][i].initials[1] = g_name_input_497bf0[g_497cd8].letters[1];
-    g_level_hiscores_4774c8[level][i].initials[2] = g_name_input_497bf0[g_497cd8].letters[2];
-    g_level_hiscores_4774c8[level][i].score = score;
-    g_level_hiscores_4774c8[level][i].field_08[0] = 0;
-    g_level_hiscores_4774c8[level][i].field_08[1] = 0;
-    g_level_hiscores_4774c8[level][i].field_08[2] = 0;
-    g_level_hiscores_4774c8[level][i].field_08[3] = 0;
-    g_level_hiscores_4774c8[level][i].field_08[4] = 0;
+    g_Level_high_scores_4774c8[level][i].initials[0] = g_name_input_497bf0[g_497cd8].letters[0];
+    g_Level_high_scores_4774c8[level][i].initials[1] = g_name_input_497bf0[g_497cd8].letters[1];
+    g_Level_high_scores_4774c8[level][i].initials[2] = g_name_input_497bf0[g_497cd8].letters[2];
+    g_Level_high_scores_4774c8[level][i].score = score;
+    g_Level_high_scores_4774c8[level][i].field_08[0] = 0;
+    g_Level_high_scores_4774c8[level][i].field_08[1] = 0;
+    g_Level_high_scores_4774c8[level][i].field_08[2] = 0;
+    g_Level_high_scores_4774c8[level][i].field_08[3] = 0;
+    g_Level_high_scores_4774c8[level][i].field_08[4] = 0;
     g_497ce0[level] = 1;
 }
 
 /* FUNCTION 0x00417090 */
-s32 Func_417090(s32 slot)
+s32 HighScoreCheckAllArcadeTimes_417090(s32 slot)
 {
     u32 level;
 
     for (level = 0; level < 0x3c; level++) {
-        if (g_level_scores_495590[level][slot].initials[0] == 'Z') {
-            if (Func_416ca0(level, g_level_scores_495590[level][slot].score))
+        if (g_Frog_score_data_495590[level][slot].initials[0] == 'Z') {
+            if (HighScoreCheckArcadeTime_416ca0(level, g_Frog_score_data_495590[level][slot].score))
                 return 1;
         }
     }
@@ -748,13 +748,13 @@ s32 Func_417090(s32 slot)
 }
 
 /* FUNCTION 0x004170d0 */
-s32 Func_4170d0(s32 slot)
+s32 HighScoreCheckAllRaceScores_4170d0(s32 slot)
 {
     u32 i;
 
     for (i = 0; i < 10; i++) {
-        if (g_level_scores_495590[i * 6 + 5][slot].initials[0] == 'Z') {
-            if (Func_416ce0(i * 6 + 5, g_level_scores_495590[i][slot].score))
+        if (g_Frog_score_data_495590[i * 6 + 5][slot].initials[0] == 'Z') {
+            if (HighScoreCheckRaceScore_416ce0(i * 6 + 5, g_Frog_score_data_495590[i][slot].score))
                 return 1;
         }
     }
@@ -762,35 +762,35 @@ s32 Func_4170d0(s32 slot)
 }
 
 /* FUNCTION 0x00417130 */
-void Func_417130(s32 slot)
+void HighScoreAddAllArcadeTimes_417130(s32 slot)
 {
     u32 level;
 
     for (level = 0; level < 0x3c; level++) {
-        if (g_level_scores_495590[level][slot].initials[0] == 'Z')
-            Func_416dc0(level, g_level_scores_495590[level][slot].score);
+        if (g_Frog_score_data_495590[level][slot].initials[0] == 'Z')
+            HighScoreEnterArcadeTime_416dc0(level, g_Frog_score_data_495590[level][slot].score);
     }
 }
 
 /* FUNCTION 0x00417170 */
-void Func_417170(s32 slot)
+void HighScoreAddAllRaceScores_417170(s32 slot)
 {
     u32 i;
 
     for (i = 0; i < 10; i++) {
-        if (g_level_scores_495590[i * 6 + 5][slot].initials[0] == 'Z')
-            Func_416f40(i * 6 + 5, g_level_scores_495590[i * 6 + 5][slot].score);
+        if (g_Frog_score_data_495590[i * 6 + 5][slot].initials[0] == 'Z')
+            HighScoreEnterRaceScore_416f40(i * 6 + 5, g_Frog_score_data_495590[i * 6 + 5][slot].score);
     }
 }
 
 /* FUNCTION 0x004171b0 */
-void Func_4171b0(void)
+void HSInputInitialiseCamera_4171b0(void)
 {
-    g_4984e0->field_68 = g_4985e4;
-    g_4984e0->field_ac = 0x100;
-    Func_41a190(g_object_records_497120, g_4984e0);
+    g_Option_viewport_ptr_b_4984e0->field_68 = g_4985e4;
+    g_Option_viewport_ptr_b_4984e0->field_ac = 0x100;
+    InitialiseCamera_41a190(g_Cameras_497120, g_Option_viewport_ptr_b_4984e0);
     {
-        s16 *v = (s16 *)&g_object_records_497120[7];
+        s16 *v = (s16 *)&g_Cameras_497120[7];
 
         v[0] = 0;
         v[1] = -0x960;
@@ -798,9 +798,9 @@ void Func_4171b0(void)
         v[4] = 0;
         v[5] = 0x400;
         v[6] = 0;
-        *(s32 *)(v - 2) = 0; /* g_object_records_497120[6] */
+        *(s32 *)(v - 2) = 0; /* g_Cameras_497120[6] */
     }
-    *(PTR32(void) *)&g_object_records_497120[1] = g_475768;
+    *(PTR32(void) *)&g_Cameras_497120[1] = g_Null_vector_475768;
 }
 
 typedef struct LETTER_OBJ {
@@ -843,21 +843,21 @@ typedef struct INPUT_190 {    /* an input slot: SLOT_499FC0 in u44fd00.c */
 extern u32 g_495124;
 extern OWNER_MATRIX g_4ab6e0;
 extern u8 g_48cdf0[0x100];
-extern s32 g_46f198;
+extern s32 g_Frog_input_ports_46f198;
 extern u32 g_47d070;
 extern INPUT_190 g_slots_499fc0[4];
 extern char g_475eb0[];
 extern u32 g_475f90[];
 extern u8 g_477310[];
 
-void __fastcall Func_4096b0(FROG_2D4 *f);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void *Func_44fb80(void *, void *, s32, void *);
-void *Func_4540a0(void *, s32, void *);
+void __fastcall FrogStartPolyPiecePop_4096b0(FROG_2D4 *f);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void *MRCreatePgen_44fb80(void *, void *, s32, void *);
+void *MRCreate3DSprite_4540a0(void *, s32, void *);
 
 /* Moves a frog over the 10x3 letter grid of the name-entry screen. */
 /* FUNCTION 0x00417220 */
-void Func_417220(FROG_2D4 *f)
+void HSInputUpdateFrog_417220(FROG_2D4 *f)
 {
     s32 col;
     s32 moved;
@@ -874,53 +874,53 @@ void Func_417220(FROG_2D4 *f)
     case 0:
         moved = 0;
         f->pos[1] = g_497b00[cell]->t[1] << 16;
-        if (((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].held & 4))) && row > 0) {
+        if (((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].held & 4))) && row > 0) {
             f->dir = 0;
             moved = 1;
             f->row--;
-        } else if (((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].held & 8))) && row < 2) {
+        } else if (((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].held & 8))) && row < 2) {
             f->dir = 2;
             moved = 1;
             f->row++;
-        } else if (((g_48cdf0[0xcb] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].held & 1))) && col > 0) {
+        } else if (((g_48cdf0[0xcb] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].held & 1))) && col > 0) {
             f->dir = 3;
             moved = 1;
             f->col--;
-        } else if (((g_48cdf0[0xcd] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].held & 2))) && col < 9) {
+        } else if (((g_48cdf0[0xcd] & 1) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].held & 2))) && col < 9) {
             f->dir = 1;
             moved = 1;
             f->col++;
         } else if (LETTER_SPINS[f->index].model == NULL &&
-                   ((g_48cdf0[0x1c] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].pressed & 0x1010)))) {
+                   ((g_48cdf0[0x1c] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].pressed & 0x1010)))) {
             if (cell == 0x1c) {
                 if (g_497a90[f->index] != 0) {
-                    Func_44c290(5, 0, 0, 0);
+                    MRSNDPlaySound_44c290(5, 0, 0, 0);
                     g_497a90[f->index]--;
                     NAME_LETTERS[g_497a90[f->index] + f->index * 3] = ' ';
                     LETTER_SPINS[f->index].slot = g_497a90[f->index] + f->index * 3;
                     LETTER_SPINS[f->index].object = LETTER_OBJS[LETTER_SPINS[f->index].slot];
                     LETTER_SPINS[f->index].angle = 0;
                     if (g_49476c == 1)
-                        LETTER_SPINS[f->index].model = Func_459500(0x94);
+                        LETTER_SPINS[f->index].model = MRGetResourceAddr_459500(0x94);
                     else
-                        LETTER_SPINS[f->index].model = Func_459500(0x6b);
+                        LETTER_SPINS[f->index].model = MRGetResourceAddr_459500(0x6b);
                 }
             } else if (cell == 0x1d) {
-                Func_44c290(0x11, 0, 0, 0);
+                MRSNDPlaySound_44c290(0x11, 0, 0, 0);
                 if (f->field_2b4 != NULL) {
-                    Func_4096b0(f);
+                    FrogStartPolyPiecePop_4096b0(f);
                     if (g_495124 & 1) {
                         FX_OBJ *fx;
 
-                        fx = (FX_OBJ *)Func_44fb80(g_475eb0, f->field_2b4->frame, 0x80, 0);
+                        fx = (FX_OBJ *)MRCreatePgen_44fb80(g_475eb0, f->field_2b4->frame, 0x80, 0);
                         fx->params->field_30 = g_475f90[f->index];
-                        Func_44de00(fx, g_4984e0, 0);
+                        MRAddObjectToViewport_44de00(fx, g_Option_viewport_ptr_b_4984e0, 0);
                     }
                     f->state = 6;
                     f->field_150->flags |= 6;
                 }
             } else if (g_497a90[f->index] < 3) {
-                Func_44c290(3, 0, 0, 0);
+                MRSNDPlaySound_44c290(3, 0, 0, 0);
                 if (cell < 0x1a)
                     NAME_LETTERS[g_497a90[f->index] + f->index * 3] = cell + 'A';
                 else if (cell == 0x1a)
@@ -931,9 +931,9 @@ void Func_417220(FROG_2D4 *f)
                 LETTER_SPINS[f->index].object = LETTER_OBJS[LETTER_SPINS[f->index].slot];
                 LETTER_SPINS[f->index].angle = 0;
                 if (g_49476c == 1)
-                    LETTER_SPINS[f->index].model = Func_459500(g_474a40[cell]);
+                    LETTER_SPINS[f->index].model = MRGetResourceAddr_459500(g_474a40[cell]);
                 else
-                    LETTER_SPINS[f->index].model = Func_459500(g_474ab8[cell]);
+                    LETTER_SPINS[f->index].model = MRGetResourceAddr_459500(g_474ab8[cell]);
                 g_497a90[f->index]++;
             }
         }
@@ -948,7 +948,7 @@ void Func_417220(FROG_2D4 *f)
                     goto place;
                 }
             }
-            Func_44c290(6, 0, 0, 0);
+            MRSNDPlaySound_44c290(6, 0, 0, 0);
             f->state = 1;
             cell = f->col + f->row * 10;
             f->steps = 6;
@@ -958,8 +958,8 @@ void Func_417220(FROG_2D4 *f)
             f->field_2c = f->pos[1];
             f->vx = (f->to_x * 0x10000 - f->pos[0]) / 6;
             f->vz = (f->to_z * 0x10000 - f->pos[2]) / 6;
-            Func_451510(f->model, 0);
-            Func_451560(f->model, 0);
+            MRAnimEnvFlipbookSetAction_451510(f->model, 0);
+            MRAnimEnvFlipbookSetCel_451560(f->model, 0);
         }
     place:
         *(u32 *)&f->matrix->m[0][0] = *(u32 *)&g_497b00[cell]->m[0][0];
@@ -993,15 +993,15 @@ void Func_417220(FROG_2D4 *f)
             if (g_49476c == 1) {
                 FX_OBJ *puff;
 
-                puff = (FX_OBJ *)Func_4540a0(g_497b00[cell], 0x80, g_477310);
-                Func_44de00(puff, g_4984e0, 0);
+                puff = (FX_OBJ *)MRCreate3DSprite_4540a0(g_497b00[cell], 0x80, g_477310);
+                MRAddObjectToViewport_44de00(puff, g_Option_viewport_ptr_b_4984e0, 0);
                 puff->params->flags |= 0x1000;
                 puff->params->field_0e = -8;
                 puff->params->field_14 = 0xa0000;
             }
-            Func_451510(f->model, 1);
-            Func_451560(f->model, 0);
-            Func_44c290(0xf, 0, 0, 0);
+            MRAnimEnvFlipbookSetAction_451510(f->model, 1);
+            MRAnimEnvFlipbookSetCel_451560(f->model, 0);
+            MRSNDPlaySound_44c290(0xf, 0, 0, 0);
         }
         break;
     }
@@ -1022,17 +1022,17 @@ void Func_417220(FROG_2D4 *f)
         } else {
             k = 0;
         }
-        q[1] = g_46f248[k];
-        q[0] = g_46f260[k];
+        q[1] = g_Frog_jump_shadow_offsets_46f248[k];
+        q[0] = g_Frog_jump_shadow_textures_46f260[k];
     }
     e = &LETTER_SPINS[f->index];
     if (e->model != NULL) {
         e->angle += 0x100;
         if (e->angle == 0x500) {
             e->object->flags |= 0x100;
-            e->object = (LETTER_OBJ *)Func_457be0(e->model, e->object->frame, 0x80, 0);
+            e->object = (LETTER_OBJ *)MRCreateMesh_457be0(e->model, e->object->frame, 0x80, 0);
             LETTER_OBJS[e->slot] = e->object;
-            Func_44de00(e->object, g_4984e0, 0);
+            MRAddObjectToViewport_44de00(e->object, g_Option_viewport_ptr_b_4984e0, 0);
             e->angle = -0x300;
             return;
         }

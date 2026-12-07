@@ -54,18 +54,18 @@ typedef struct NET_CONNECTION {
     PTR32(NET_NAME) player_name;
 } NET_CONNECTION;
 
-s32 Func_41b570(void);
+s32 MNCreateLobbyObject_41b570(void);
 s32 Func_41b540(void);
-void __cdecl Func_41b400(char *name);
-s32 Func_41c400(void);
-void Func_41c290(void);
+void __cdecl MNSetLocalPlayerName_41b400(char *name);
+s32 MNCreatePlayer_41c400(void);
+void MNGetSessionDescription_41c290(void);
 
 /* FUNCTION 0x0041b020 */
 s32 Func_41b020(void)
 {
     NET_CONNECTION *conn = 0;
     u32 size = 0;
-    if (Func_41b570() == 0
+    if (MNCreateLobbyObject_41b570() == 0
         && g_474d40->vtbl[0x20 / 4](g_474d40, 0, 0, &size) == 0x8877001e) {
         conn = (NET_CONNECTION *)malloc(size);
         if (g_474d40->vtbl[0x20 / 4](g_474d40, 0, conn, &size) == 0) {
@@ -79,9 +79,9 @@ s32 Func_41b020(void)
                 } else {
                     g_474db8 = 0;
                 }
-                Func_41b400(conn->player_name->short_name);
-                Func_41c400();
-                Func_41c290();
+                MNSetLocalPlayerName_41b400(conn->player_name->short_name);
+                MNCreatePlayer_41c400();
+                MNGetSessionDescription_41c290();
                 g_474dc4 = 1;
                 if (conn != 0) {
                     free(conn);
@@ -107,19 +107,19 @@ void Func_41b160(void)
         g_474d3c->vtbl[0x7c / 4](g_474d3c, g_474d68, 0);
     }
 }
-void __cdecl Func_41bb20(s32 to, u8 value);
+void __cdecl MNSendMNSystemMessage_41bb20(s32 to, u8 value);
 
 /* FUNCTION 0x0041b190 */
-void Func_41b190(void)
+void MNSignalGameStart_41b190(void)
 {
     if (g_474db8 != 0) {
-        Func_41bb20(0, 7);
+        MNSendMNSystemMessage_41bb20(0, 7);
     }
 }
 extern s32 g_474dcc;
 
 /* FUNCTION 0x0041b1b0 */
-void __cdecl Func_41b1b0(void *value)
+void __cdecl MNSetGameMessageHandlerCallback_41b1b0(void *value)
 {
     g_474dcc = (s32)ADDR32(value);
 }
@@ -143,13 +143,13 @@ typedef struct NET_MSG5 {
 #pragma pack()
 extern s32 g_474dac;
 extern s32 g_497098;
-s32 __cdecl Func_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size);
+s32 __cdecl MNSend_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size);
 
-void Func_41bc10(void);
-s32 *Func_41b4a0(void);
+void MNFindCurrentGamePlayers_41bc10(void);
+s32 *MNGetPlayerList_41b4a0(void);
 
 /* FUNCTION 0x0041b1e0 */
-void Func_41b1e0(void)
+void MNIssuePlayerNumbers_41b1e0(void)
 {
     NET_MSG5 msg;
     s32 *list;
@@ -158,8 +158,8 @@ void Func_41b1e0(void)
     s32 i;
     msg.type = 6;
     if (g_474db8 != 0) {
-        Func_41bc10();
-        list = Func_41b4a0();
+        MNFindCurrentGamePlayers_41bc10();
+        list = MNGetPlayerList_41b4a0();
         if (list != 0) {
             n = *list;
             Func_41b1c0();
@@ -176,61 +176,61 @@ void Func_41b1e0(void)
                     g_474dac = i;
                 } else {
                     msg.id = i;
-                    Func_41c4c0(g_497098, *PTR_OF(s32 *, list[n + 1]), 1, &msg, 5);
+                    MNSend_41c4c0(g_497098, *PTR_OF(s32 *, list[n + 1]), 1, &msg, 5);
                 }
             }
-            Func_41c4c0(g_497098, 0, 1, g_474d64, size);
+            MNSend_41c4c0(g_497098, 0, 1, g_474d64, size);
         }
     }
 }
 extern s32 g_474dc0;
 
 /* FUNCTION 0x0041b2d0 */
-s32 Func_41b2d0(void)
+s32 MNIsNetGameRunning_41b2d0(void)
 {
     return g_474dc0;
 }
 extern s32 g_474dbc;
 
 /* FUNCTION 0x0041b2e0 */
-void Func_41b2e0(void)
+void MNStopPoll_41b2e0(void)
 {
     g_474dbc = 0;
 }
 
 /* FUNCTION 0x0041b2f0 */
-s32 Func_41b2f0(void)
+s32 MNGetPlayerNumber_41b2f0(void)
 {
     return g_474dac;
 }
 
 /* FUNCTION 0x0041b300 */
-s32 Func_41b300(void)
+s32 MNHost_41b300(void)
 {
     return g_474db8;
 }
 extern PTR32(void) g_474db0;
 
 /* FUNCTION 0x0041b310 */
-void __cdecl Func_41b310(void *hwnd)
+void __cdecl MNRegisterWindow_41b310(void *hwnd)
 {
     g_474db0 = hwnd;
 }
 __declspec(dllimport) s32 __stdcall SendMessageA(void *hwnd, u32 msg, u32 wp, s32 lp);
 
 /* FUNCTION 0x0041b320 */
-void __cdecl Func_41b320(u32 msg, u32 wp, s32 lp)
+void __cdecl MNPostMessage_41b320(u32 msg, u32 wp, s32 lp)
 {
     SendMessageA(g_474db0, msg, wp, lp);
 }
 extern PTR32(char) g_474ddc;
-void Func_41b340(void);
+void MNValidateLocalPlayerName_41b340(void);
 
 
 __declspec(dllimport) s32 __stdcall GetComputerNameA(char *buf, u32 *size);
 
 /* FUNCTION 0x0041b340 */
-void Func_41b340(void)
+void MNValidateLocalPlayerName_41b340(void)
 {
     u32 size = 199;
     char name[200];
@@ -243,23 +243,23 @@ void Func_41b340(void)
         strcpy(g_474ddc, name);
     }
 }
-void Func_41b460(void);
+void MNDeleteLocalPlayerName_41b460(void);
 
 /* FUNCTION 0x0041b400 */
-void __cdecl Func_41b400(char *name)
+void __cdecl MNSetLocalPlayerName_41b400(char *name)
 {
     u32 len = strlen(name);
-    Func_41b460();
+    MNDeleteLocalPlayerName_41b460();
     if (len != 0) {
         g_474ddc = malloc(len + 1);
         strcpy(g_474ddc, name);
         return;
     }
-    Func_41b340();
+    MNValidateLocalPlayerName_41b340();
 }
 
 /* FUNCTION 0x0041b460 */
-void Func_41b460(void)
+void MNDeleteLocalPlayerName_41b460(void)
 {
     if (g_474ddc != 0) {
         free(g_474ddc);
@@ -284,7 +284,7 @@ void OpenDebugConsole(void)
 #endif
 
 /* FUNCTION 0x0041b480 */
-void Func_41b480(void)
+void MNKillDebugConsole_41b480(void)
 {
     if (g_474d50 != 0) {
         FreeConsole();
@@ -293,14 +293,14 @@ void Func_41b480(void)
 extern PTR32(s32) g_474d54;
 
 /* FUNCTION 0x0041b490 */
-s32 *Func_41b490(void)
+s32 *MNGetServiceProviderList_41b490(void)
 {
     return g_474d54;
 }
 extern PTR32(s32) g_474d60;
 
 /* FUNCTION 0x0041b4a0 */
-s32 *Func_41b4a0(void)
+s32 *MNGetPlayerList_41b4a0(void)
 {
     return g_474d60;
 }
@@ -337,16 +337,16 @@ s32 Func_41b4e0(void)
     return result;
 }
 extern PTR32(s32) g_474d6c;
-s32 Func_41b5c0(void);
+s32 MNClose_41b5c0(void);
 
 /* FUNCTION 0x0041b520 */
-s32 __cdecl Func_41b520(void *value)
+s32 __cdecl MNInitialise_41b520(void *value)
 {
     s32 result;
-    Func_41b5c0();
+    MNClose_41b5c0();
     g_474d6c = (s32 *)value;
     result = Func_41b4e0();
-    Func_41b570();
+    MNCreateLobbyObject_41b570();
     return result;
 }
 extern PTR32(IFACE) g_474d44;
@@ -366,7 +366,7 @@ extern u8 g_46e490[];
 s32 __stdcall DirectPlayLobbyCreateA(void *guid, PTR32(IFACE) *out, void *outer, s32 a, s32 b);
 
 /* FUNCTION 0x0041b570 */
-s32 Func_41b570(void)
+s32 MNCreateLobbyObject_41b570(void)
 {
     s32 result = 0x80004005;
     Func_41b540();
@@ -381,25 +381,25 @@ s32 Func_41b570(void)
 }
 extern PTR32(s32) g_474d58;
 extern PTR32(s32) g_474d5c;
-void Func_41cc10(void);
-void __cdecl Func_41c220(PTR32(s32) *list);
-void __cdecl Func_41b740(PTR32(s32) *list);
+void MNStopPolling_41cc10(void);
+void __cdecl MNDeleteSessionList_41c220(PTR32(s32) *list);
+void __cdecl MNDeleteServiceProviderList_41b740(PTR32(s32) *list);
 extern u32 g_474da8;
 void Func_41b840(void);
 
 /* FUNCTION 0x0041b5c0 */
-s32 Func_41b5c0(void)
+s32 MNClose_41b5c0(void)
 {
-    Func_41cc10();
+    MNStopPolling_41cc10();
     if (g_474dc8 != 0) {
         Func_41b540();
         Func_41b4b0();
-        Func_41b480();
+        MNKillDebugConsole_41b480();
         Func_41b840();
-        Func_41b460();
-        Func_41b740(&g_474d54);
-        Func_41c220(&g_474d58);
-        Func_41c220(&g_474d5c);
+        MNDeleteLocalPlayerName_41b460();
+        MNDeleteServiceProviderList_41b740(&g_474d54);
+        MNDeleteSessionList_41c220(&g_474d58);
+        MNDeleteSessionList_41c220(&g_474d5c);
         Func_41b1c0();
         g_474dc0 = 0;
         g_474dc8 = 0;
@@ -420,7 +420,7 @@ typedef struct ADDR_LIST {
     u32 count;
     ADDR_ENTRY e[1];
 } ADDR_LIST;
-s32 __stdcall Func_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
+s32 __stdcall MNCallBack_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
                           ADDR_LIST **context);
 
 
@@ -428,7 +428,7 @@ s32 __stdcall Func_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 fl
 /* Unused names: they keep the next functions identical. */
 typedef char pad_41b650_0[1];
 /* FUNCTION 0x0041b650 */
-s32 __stdcall Func_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
+s32 __stdcall MNCallBack_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
                           ADDR_LIST **context)
 {
     ADDR_LIST *old = *context;
@@ -450,7 +450,7 @@ s32 __stdcall Func_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 fl
 typedef char pad_41b740_6[1], pad_41b740_7[1], pad_41b740_8[1], pad_41b740_9[1], pad_41b740_10[1], pad_41b740_11[1], pad_41b740_12[1], pad_41b740_13[1], pad_41b740_14[1], pad_41b740_15[1], pad_41b740_16[1], pad_41b740_17[1], pad_41b740_18[1], pad_41b740_19[1], pad_41b740_20[1], pad_41b740_21[1], pad_41b740_22[1], pad_41b740_23[1], pad_41b740_24[1], pad_41b740_25[1], pad_41b740_26[1], pad_41b740_27[1];
 
 /* FUNCTION 0x0041b740 */
-void __cdecl Func_41b740(PTR32(s32) *list)
+void __cdecl MNDeleteServiceProviderList_41b740(PTR32(s32) *list)
 {
     s32 n;
     s32 *q;
@@ -472,24 +472,24 @@ void __cdecl Func_41b740(PTR32(s32) *list)
 }
 
 /* FUNCTION 0x0041b790 */
-s32 *Func_41b790(void)
+s32 *MNFindServiceProviders_41b790(void)
 {
-    Func_41b740(&g_474d54);
+    MNDeleteServiceProviderList_41b740(&g_474d54);
     g_474d54 = malloc(4);
     if (g_474d54 != 0) {
         *g_474d54 = 0;
-        g_474d3c->vtbl[0x8c / 4](g_474d3c, 0, Func_41b650, &g_474d54, 0);
+        g_474d3c->vtbl[0x8c / 4](g_474d3c, 0, MNCallBack_41b650, &g_474d54, 0);
     }
     return g_474d54;
 }
-s32 __stdcall Func_41b7e0(void *type, u32 size, void *data, void *context);
+s32 __stdcall MNEnumAddressCallback_41b7e0(void *type, u32 size, void *data, void *context);
 
 extern u8 g_46e4f0[];
 extern u8 g_46e500[];
 extern PTR32(void) g_4970ac;
 
 /* FUNCTION 0x0041b7e0 */
-s32 __stdcall Func_41b7e0(void *type, u32 size, void *data, void *context)
+s32 __stdcall MNEnumAddressCallback_41b7e0(void *type, u32 size, void *data, void *context)
 {
     void *p;
     if (memcmp(type, g_46e4f0, 16) == 0) {
@@ -502,7 +502,7 @@ s32 __stdcall Func_41b7e0(void *type, u32 size, void *data, void *context)
 }
 
 /* FUNCTION 0x0041b820 */
-s32 __cdecl Func_41b820(s32 id)
+s32 __cdecl MNInitializeConnection_41b820(s32 id)
 {
     return g_474d3c->vtbl[0x98 / 4](g_474d3c, id, 0);
 }
@@ -519,7 +519,7 @@ void Func_41b840(void)
 extern s32 g_4970a8;
 
 /* FUNCTION 0x0041b860 */
-s32 __cdecl Func_41b860(ADDR_LIST *list, u32 index)
+s32 __cdecl MNCreateConnectionRaw_41b860(ADDR_LIST *list, u32 index)
 {
     void *addr;
     if (list->count < index) {
@@ -527,18 +527,18 @@ s32 __cdecl Func_41b860(ADDR_LIST *list, u32 index)
     }
     Func_41b840();
     addr = list->e[index].addr;
-    if (g_474d40->vtbl[0x14 / 4](g_474d40, Func_41b7e0, list->e[index].addr, list->e[index].size,
+    if (g_474d40->vtbl[0x14 / 4](g_474d40, MNEnumAddressCallback_41b7e0, list->e[index].addr, list->e[index].size,
                                  0) != 0) {
         return 0;
     }
     g_4970a8 = 0;
-    return Func_41b820((s32)ADDR32(addr)) == 0;
+    return MNInitializeConnection_41b820((s32)ADDR32(addr)) == 0;
 }
 
 /* FUNCTION 0x0041b8c0 */
-void __cdecl Func_41b8c0(u32 index)
+void __cdecl MNCreateConnection_41b8c0(u32 index)
 {
-    Func_41b860((ADDR_LIST *)g_474d54, index);
+    MNCreateConnectionRaw_41b860((ADDR_LIST *)g_474d54, index);
 }
 
 /* A player entry in the enumerated player list. */
@@ -550,7 +550,7 @@ typedef struct NET_PLAYER {
 } NET_PLAYER;
 
 /* FUNCTION 0x0041b8e0 */
-s32 __stdcall Func_41b8e0(s32 id, u32 type, NET_NAME *name, u32 flags, NET_PLAYER ***context)
+s32 __stdcall MNEnumPlayerCallBack_41b8e0(s32 id, u32 type, NET_NAME *name, u32 flags, NET_PLAYER ***context)
 {
     NET_PLAYER **old = *context;
     s32 n = (s32)ADDR32(old[0]);
@@ -580,54 +580,54 @@ s32 __stdcall Func_41b8e0(s32 id, u32 type, NET_NAME *name, u32 flags, NET_PLAYE
 }
 
 /* FUNCTION 0x0041ba50 */
-void __cdecl Func_41ba50(s32 to)
+void __cdecl MNSendClientHostID_41ba50(s32 to)
 {
     NET_MSG5 msg;
     msg.id = g_497098;
     msg.type = 1;
-    Func_41c4c0(g_497098, to, 1, &msg, 5);
+    MNSend_41c4c0(g_497098, to, 1, &msg, 5);
 }
 extern s32 g_4970b0;
 
 /* FUNCTION 0x0041ba80 */
-void __cdecl Func_41ba80(void *data, s32 size)
+void __cdecl MNSendHost_41ba80(void *data, s32 size)
 {
-    Func_41c4c0(g_497098, g_4970b0, 0, data, size);
+    MNSend_41c4c0(g_497098, g_4970b0, 0, data, size);
 }
 
 /* FUNCTION 0x0041bab0 */
-void __cdecl Func_41bab0(void *data, s32 size)
+void __cdecl MNSendHostGuaranteed_41bab0(void *data, s32 size)
 {
-    Func_41c4c0(g_497098, g_4970b0, 1, data, size);
+    MNSend_41c4c0(g_497098, g_4970b0, 1, data, size);
 }
 
 /* FUNCTION 0x0041bae0 */
-void __cdecl Func_41bae0(void *data, s32 size)
+void __cdecl MNBroadcastGuaranteed_41bae0(void *data, s32 size)
 {
-    Func_41c4c0(g_497098, 0, 1, data, size);
+    MNSend_41c4c0(g_497098, 0, 1, data, size);
 }
 
 /* FUNCTION 0x0041bb00 */
-void __cdecl Func_41bb00(void *data, s32 size)
+void __cdecl MNBroadcast_41bb00(void *data, s32 size)
 {
-    Func_41c4c0(g_497098, 0, 0, data, size);
+    MNSend_41c4c0(g_497098, 0, 0, data, size);
 }
 
 /* FUNCTION 0x0041bb20 */
-void __cdecl Func_41bb20(s32 to, u8 value)
+void __cdecl MNSendMNSystemMessage_41bb20(s32 to, u8 value)
 {
     u8 b = value;
-    Func_41c4c0(g_497098, to, 1, &b, 1);
+    MNSend_41c4c0(g_497098, to, 1, &b, 1);
 }
 
 /* FUNCTION 0x0041bb50 */
-void Func_41bb50(void)
+void MNRemoveAllRemotePlayers_41bb50(void)
 {
-    Func_41bb20(0, 0);
+    MNSendMNSystemMessage_41bb20(0, 0);
 }
 
 /* FUNCTION 0x0041bb60 */
-void __cdecl Func_41bb60(s32 *list)
+void __cdecl MNDeletePlayerList_41bb60(s32 *list)
 {
     s32 n;
     PTR32(s32) *p;
@@ -652,25 +652,25 @@ void __cdecl Func_41bb60(s32 *list)
 }
 
 /* FUNCTION 0x0041bbc0 */
-s32 *__cdecl Func_41bbc0(void *guid, s32 flags)
+s32 *__cdecl MNFindPlayers_41bbc0(void *guid, s32 flags)
 {
     if (g_474d60 != 0) {
-        Func_41bb60(g_474d60);
+        MNDeletePlayerList_41bb60(g_474d60);
     }
     g_474d60 = malloc(4);
     *g_474d60 = 0;
-    g_474d3c->vtbl[0x30 / 4](g_474d3c, guid, Func_41b8e0, &g_474d60, flags);
+    g_474d3c->vtbl[0x30 / 4](g_474d3c, guid, MNEnumPlayerCallBack_41b8e0, &g_474d60, flags);
     return g_474d60;
 }
 
 /* FUNCTION 0x0041bc10 */
-void Func_41bc10(void)
+void MNFindCurrentGamePlayers_41bc10(void)
 {
-    Func_41bbc0(g_474d68 + 8, 0);
+    MNFindPlayers_41bbc0(g_474d68 + 8, 0);
 }
 
 /* FUNCTION 0x0041bc30 */
-s32 __stdcall Func_41bc30(NET_SESSION_DESC *desc, u32 *timeout, u32 flags, s32 ***context)
+s32 __stdcall MNSessionCallBack_41bc30(NET_SESSION_DESC *desc, u32 *timeout, u32 flags, s32 ***context)
 {
     s32 **old;
     s32 n;
@@ -779,7 +779,7 @@ void Func_41bfb0(void)
     u32 i;
     if (g_474d58 != 0) {
         if (g_474d5c != 0) {
-            Func_41c220(&g_474d5c);
+            MNDeleteSessionList_41c220(&g_474d5c);
         }
         n = g_474d58[0];
         copy = (NET_SESSION_DESC **)malloc(n * 4 + 4);
@@ -805,17 +805,17 @@ void Func_41bfb0(void)
     g_474d5c = (s32 *)copy;
 }
 extern s32 g_49709c;
-s32 *__cdecl Func_41c150(NET_GUID *app, s32 flags);
+s32 *__cdecl MNFindSessions_41c150(NET_GUID *app, s32 flags);
 
 extern NET_GUID GUID_NULL;
 
 /* FUNCTION 0x0041c150 */
-s32 *__cdecl Func_41c150(NET_GUID *app, s32 flags)
+s32 *__cdecl MNFindSessions_41c150(NET_GUID *app, s32 flags)
 {
     NET_SESSION_DESC desc;
     if (g_474d58 != 0) {
         Func_41bfb0();
-        Func_41c220(&g_474d58);
+        MNDeleteSessionList_41c220(&g_474d58);
     }
     g_474d58 = malloc(4);
     if (g_474d58 != 0) {
@@ -823,19 +823,19 @@ s32 *__cdecl Func_41c150(NET_GUID *app, s32 flags)
         memset(&desc, 0, sizeof(desc));
         desc.size = 0x50;
         desc.app_guid = app != 0 ? *app : GUID_NULL;
-        g_49709c = g_474d3c->vtbl[0x34 / 4](g_474d3c, &desc, 1000, Func_41bc30, &g_474d58, flags);
+        g_49709c = g_474d3c->vtbl[0x34 / 4](g_474d3c, &desc, 1000, MNSessionCallBack_41bc30, &g_474d58, flags);
     }
     return g_474d58;
 }
 
 /* FUNCTION 0x0041c200 */
-void Func_41c200(void)
+void MNFindActiveSessions_41c200(void)
 {
-    Func_41c150((NET_GUID *)g_474d6c, 0x11);
+    MNFindSessions_41c150((NET_GUID *)g_474d6c, 0x11);
 }
 
 /* FUNCTION 0x0041c220 */
-void __cdecl Func_41c220(PTR32(s32) *plist)
+void __cdecl MNDeleteSessionList_41c220(PTR32(s32) *plist)
 {
     s32 n;
     s32 *list = *plist;
@@ -862,7 +862,7 @@ void __cdecl Func_41c220(PTR32(s32) *plist)
 }
 
 /* FUNCTION 0x0041c290 */
-void Func_41c290(void)
+void MNGetSessionDescription_41c290(void)
 {
     u32 size = 0;
     s32 result;
@@ -877,31 +877,31 @@ void Func_41c290(void)
 }
 
 /* FUNCTION 0x0041c300 */
-void Func_41c300(void)
+void MNCloseSession_41c300(void)
 {
-    Func_41cc10();
+    MNStopPolling_41cc10();
     g_474d3c->vtbl[0x10 / 4](g_474d3c);
     g_474db8 = 0;
     g_474dc0 = 0;
 }
 
 /* FUNCTION 0x0041c320 */
-s32 __cdecl Func_41c320(void *desc, s32 flags)
+s32 __cdecl MNOpenSession_41c320(void *desc, s32 flags)
 {
     g_49709c = g_474d3c->vtbl[0x60 / 4](g_474d3c, desc, flags);
     return g_49709c == 0;
 }
 
 /* FUNCTION 0x0041c350 */
-void __cdecl Func_41c350(s32 index)
+void __cdecl MNJoinGame_41c350(s32 index)
 {
     g_474db8 = 0;
-    Func_41c320(PTR_OF(void *, g_474d58[index + 1]), 1);
+    MNOpenSession_41c320(PTR_OF(void *, g_474d58[index + 1]), 1);
 }
 extern NET_SESSION_DESC g_session_desc_4970c0;
 
 /* FUNCTION 0x0041c380 */
-void __cdecl Func_41c380(s32 name, s32 max_players)
+void __cdecl MNNewGame_41c380(s32 name, s32 max_players)
 {
     memset(&g_session_desc_4970c0, 0, sizeof(g_session_desc_4970c0));
     g_session_desc_4970c0.size = 0x50;
@@ -910,23 +910,23 @@ void __cdecl Func_41c380(s32 name, s32 max_players)
     g_session_desc_4970c0.name = name;
     g_session_desc_4970c0.flags = 0x44;
     g_474db8 = 1;
-    Func_41c320(&g_session_desc_4970c0, 2);
+    MNOpenSession_41c320(&g_session_desc_4970c0, 2);
 }
-s32 __cdecl Func_41cb70(u32 rate);
+s32 __cdecl MNStartPolling_41cb70(u32 rate);
 
 /* FUNCTION 0x0041c400 */
-s32 Func_41c400(void)
+s32 MNCreatePlayer_41c400(void)
 {
     s32 id;
     NET_NAME name;
-    Func_41b340();
+    MNValidateLocalPlayerName_41b340();
     memset(&name, 0, sizeof(name));
     name.flags = 0;
     name.short_name = g_474ddc;
     name.size = 0x10;
     if (g_474d3c->vtbl[0x18 / 4](g_474d3c, &id, &name, 0, 0, 0, 0) == 0) {
         g_497098 = id;
-        Func_41cb70(0x19);
+        MNStartPolling_41cb70(0x19);
         g_474dc0 = 1;
         return 1;
     }
@@ -934,7 +934,7 @@ s32 Func_41c400(void)
 }
 
 /* FUNCTION 0x0041c480 */
-s32 __cdecl Func_41c480(s32 a, s32 b, s32 c, s32 d, s32 e)
+s32 __cdecl MNReceive_41c480(s32 a, s32 b, s32 c, s32 d, s32 e)
 {
     s32 result = 0x80004005;
     if (g_474d3c != 0) {
@@ -944,7 +944,7 @@ s32 __cdecl Func_41c480(s32 a, s32 b, s32 c, s32 d, s32 e)
 }
 
 /* FUNCTION 0x0041c4c0 */
-s32 __cdecl Func_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size)
+s32 __cdecl MNSend_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size)
 {
     s32 result = 0x80004005;
     if (g_474d3c != 0) {
@@ -953,38 +953,38 @@ s32 __cdecl Func_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size)
     return result;
 }
 
-void Func_41c300(void);
+void MNCloseSession_41c300(void);
 void Func_437210(void);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_41c500_37[1], pad_41c500_38[1], pad_41c500_39[1], pad_41c500_40[1], pad_41c500_41[1], pad_41c500_42[1];
 
 /* FUNCTION 0x0041c500 */
-void __cdecl Func_41c500(s32 *msg, s32 size, s32 from, s32 to)
+void __cdecl MNDPlaySystemMessage_41c500(s32 *msg, s32 size, s32 from, s32 to)
 {
     NET_MSG5 out;
     s32 *p;
     u32 i;
     switch (msg[0]) {
     case 3:
-        Func_41b320(0x47c, 0, 0);
+        MNPostMessage_41b320(0x47c, 0, 0);
         if (g_474db8 != 0) {
-            Func_41ba50(from);
+            MNSendClientHostID_41ba50(from);
             return;
         }
         break;
     case 5:
         if (msg[2] == g_497098 && g_474db8 == 0 && to == g_497098) {
-            Func_41c300();
+            MNCloseSession_41c300();
         }
-        Func_41b320(0x47d, 0, 0);
+        MNPostMessage_41b320(0x47d, 0, 0);
         return;
     case 0x31:
         Func_437210();
         return;
     case 0x101:
         g_474db8 = 1;
-        Func_41ba50(0);
+        MNSendClientHostID_41ba50(0);
         if (g_474d64 != 0) {
             for (i = 0; i < *(u32 *)((u8 *)g_474d64 + 5); i++) {
                 p = (s32 *)((u8 *)g_474d64 + 9) + i * 2;
@@ -993,55 +993,55 @@ void __cdecl Func_41c500(s32 *msg, s32 size, s32 from, s32 to)
                 }
             }
             out.type = 10;
-            Func_41c4c0(g_497098, 0, 1, &out, 5);
-            Func_41b320(0x483, out.id, 0);
+            MNSend_41c4c0(g_497098, 0, 1, &out, 5);
+            MNPostMessage_41b320(0x483, out.id, 0);
         }
-        Func_41b320(0x480, 0, 0);
+        MNPostMessage_41b320(0x480, 0, 0);
         break;
     }
 }
 extern s32 g_497110;
-void __cdecl Func_41c750(void *msg, u32 size, s32 from, s32 to);
+void __cdecl MNSystemMessage_41c750(void *msg, u32 size, s32 from, s32 to);
 
 /* FUNCTION 0x0041c750 */
-void __cdecl Func_41c750(void *msg, u32 size, s32 from, s32 to)
+void __cdecl MNSystemMessage_41c750(void *msg, u32 size, s32 from, s32 to)
 {
     NET_MSG5 *m = (NET_MSG5 *)msg;
     void *copy;
     s32 *list;
     switch (m->type) {
     case 0:
-        Func_41b320(0x47e, 0, 0);
+        MNPostMessage_41b320(0x47e, 0, 0);
         return;
     case 1:
         g_4970b0 = m->id;
-        Func_41b320(0x481, 0, 0);
+        MNPostMessage_41b320(0x481, 0, 0);
         return;
     case 2:
         if (g_474db8 != 0) {
-            Func_41bb00(msg, size);
+            MNBroadcast_41bb00(msg, size);
         }
         if (m->id != 0) {
             copy = malloc(size);
             memcpy(copy, msg, size);
-            Func_41b320(m->id, ADDR32(copy), 0);
+            MNPostMessage_41b320(m->id, ADDR32(copy), 0);
             return;
         }
         break;
     case 3:
         if (g_474db8 != 0) {
-            Func_41bae0(msg, size);
+            MNBroadcastGuaranteed_41bae0(msg, size);
         }
         if (m->id != 0) {
             copy = malloc(size);
             memcpy(copy, msg, size);
-            Func_41b320(m->id, ADDR32(copy), 0);
+            MNPostMessage_41b320(m->id, ADDR32(copy), 0);
             return;
         }
         break;
     case 4:
         if (g_474db8 != 0) {
-            Func_41bb00(msg, size);
+            MNBroadcast_41bb00(msg, size);
         }
         if (g_474dcc != 0) {
             PTR_OF(void (__cdecl *)(void *, u32, s32, s32), g_474dcc)(msg, size, from, to);
@@ -1050,7 +1050,7 @@ void __cdecl Func_41c750(void *msg, u32 size, s32 from, s32 to)
         break;
     case 5:
         if (g_474db8 != 0) {
-            Func_41bae0(msg, size);
+            MNBroadcastGuaranteed_41bae0(msg, size);
         }
         if (g_474dcc != 0) {
             PTR_OF(void (__cdecl *)(void *, u32, s32, s32), g_474dcc)(msg, size, from, to);
@@ -1061,8 +1061,8 @@ void __cdecl Func_41c750(void *msg, u32 size, s32 from, s32 to)
         g_474dac = m->id;
         return;
     case 7:
-        Func_41b320(0x47f, 0, 0);
-        list = Func_41b4a0();
+        MNPostMessage_41b320(0x47f, 0, 0);
+        list = MNGetPlayerList_41b4a0();
         if (list != 0) {
             g_497110 = *list;
             return;
@@ -1074,7 +1074,7 @@ void __cdecl Func_41c750(void *msg, u32 size, s32 from, s32 to)
         memcpy(g_474d64, msg, m->id);
         return;
     case 10:
-        Func_41b320(0x483, m->id, 0);
+        MNPostMessage_41b320(0x483, m->id, 0);
         return;
     case 11:
         if (g_474dcc != 0) {
@@ -1094,7 +1094,7 @@ extern s32 g_474de0;
 extern PTR32(void) g_474da4;
 
 /* FUNCTION 0x0041c9a0 */
-s32 Func_41c9a0(void)
+s32 MNReceiveMessages_41c9a0(void)
 {
     u32 size;
     s32 from;
@@ -1119,7 +1119,7 @@ s32 Func_41c9a0(void)
         for (;;) {
             from = 0;
             to = 0;
-            result = Func_41c480((s32)ADDR32(&from), (s32)ADDR32(&to), 1, (s32)ADDR32(buf), (s32)ADDR32(&size));
+            result = MNReceive_41c480((s32)ADDR32(&from), (s32)ADDR32(&to), 1, (s32)ADDR32(buf), (s32)ADDR32(&size));
             if (result == 0x8877001e) {
                 if (buf == 0) {
                     buf = GlobalLock(GlobalAlloc(0x42, size));
@@ -1139,9 +1139,9 @@ s32 Func_41c9a0(void)
                 }
             } else if (result == 0 && (size >= 1 || size >= 4)) {
                 if (from == 0) {
-                    Func_41c500((s32 *)buf, size, from, to);
+                    MNDPlaySystemMessage_41c500((s32 *)buf, size, from, to);
                 } else {
-                    Func_41c750(buf, size, from, to);
+                    MNSystemMessage_41c750(buf, size, from, to);
                 }
             } else {
                 g_474de0 = 0;
@@ -1151,15 +1151,15 @@ s32 Func_41c9a0(void)
     }
     return result;
 }
-void __stdcall Func_41cb50(u32 id, u32 msg, u32 user, u32 a, u32 b);
+void __stdcall MNTimerEvent_41cb50(u32 id, u32 msg, u32 user, u32 a, u32 b);
 
 
 
 /* FUNCTION 0x0041cb50 */
-void __stdcall Func_41cb50(u32 id, u32 msg, u32 user, u32 a, u32 b)
+void __stdcall MNTimerEvent_41cb50(u32 id, u32 msg, u32 user, u32 a, u32 b)
 {
     if (g_474dbc != 0) {
-        Func_41c9a0();
+        MNReceiveMessages_41c9a0();
     }
 }
 
@@ -1179,9 +1179,9 @@ extern u16 g_timer_period_4970b4;
 extern u32 g_474db4;
 
 /* FUNCTION 0x0041cb70 */
-s32 __cdecl Func_41cb70(u32 rate)
+s32 __cdecl MNStartPolling_41cb70(u32 rate)
 {
-    Func_41cc10();
+    MNStopPolling_41cc10();
     if (g_timer_period_4970b4 == 0 && timeGetDevCaps(&g_timer_caps_4970a0, 8) == 0) {
         g_timer_period_4970b4 = (u16)(g_timer_caps_4970a0.period_max < g_timer_caps_4970a0.period_min
                                           ? g_timer_caps_4970a0.period_max
@@ -1192,7 +1192,7 @@ s32 __cdecl Func_41cb70(u32 rate)
     }
     if (g_timer_period_4970b4 != 0) {
         timeBeginPeriod(g_timer_period_4970b4);
-        g_474db4 = timeSetEvent(1000 / rate, g_timer_period_4970b4, (void *)Func_41cb50, 0, 1);
+        g_474db4 = timeSetEvent(1000 / rate, g_timer_period_4970b4, (void *)MNTimerEvent_41cb50, 0, 1);
     }
     g_474dbc = 1;
 }
@@ -1200,7 +1200,7 @@ __declspec(dllimport) u32 __stdcall timeEndPeriod(u32 period);
 __declspec(dllimport) u32 __stdcall timeKillEvent(u32 id);
 
 /* FUNCTION 0x0041cc10 */
-void Func_41cc10(void)
+void MNStopPolling_41cc10(void)
 {
     g_474dbc = 0;
     if (g_474db4 != 0) {
@@ -1214,7 +1214,7 @@ void Func_41cc10(void)
 /* FUNCTION 0x0041cc50 */
 void __cdecl Func_41cc50(void *data, s32 to, s32 size)
 {
-    Func_41c4c0(g_497098, to, 0, data, size);
+    MNSend_41c4c0(g_497098, to, 0, data, size);
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT

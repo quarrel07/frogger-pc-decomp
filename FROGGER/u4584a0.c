@@ -1,14 +1,14 @@
 /* FROGGER.EXE, functions 0x4584a0 to 0x4587d0. */
 #include <stddef.h>
 #include "frogger.h"
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 extern s16 g_499cb4;
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct NODE;
-void Func_458390(struct NODE *n);
+void MRKillObject_458390(struct NODE *n);
 #else
-void Func_458390(void *obj);
+void MRKillObject_458390(void *obj);
 #endif
 
 typedef struct NODE {
@@ -31,15 +31,15 @@ extern PTR32(NODE) g_499cb0;
 void Func_447170(s16 *rot, void *out);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct FRAME;
-void Func_4586f0(struct FRAME *f);
+void MRUpdateFrameLWTransform_4586f0(struct FRAME *f);
 #else
-void Func_4586f0(void *frame);
+void MRUpdateFrameLWTransform_4586f0(void *frame);
 #endif
 
 /* FUNCTION 0x004584a0 */
-s32 *Func_4584a0(s32 *pos, s16 *rot, void *parent)
+s32 *MRCreateFrame_4584a0(s32 *pos, s16 *rot, void *parent)
 {
-    s32 *f = (s32 *)Alloc_446c60(0x80, "MR_FRAME");
+    s32 *f = (s32 *)MRAllocMem_446c60(0x80, "MR_FRAME");
 
     *(u16 *)(f + 2) = 0;
     f[0] = (s32)g_499cb0->next;
@@ -63,22 +63,22 @@ s32 *Func_4584a0(s32 *pos, s16 *rot, void *parent)
     f[21] = 0;
     f[22] = 0;
     *(u16 *)((u8 *)f + 10) = 0;
-    Func_4586f0(PORT_CAST(struct FRAME *)f);
+    MRUpdateFrameLWTransform_4586f0(PORT_CAST(struct FRAME *)f);
     return f;
 }
 
-void Release_446e00(void *memory);
-void Func_458560(NODE *n);
+void MRFreeMem_446e00(void *memory);
+void MRKillFrame_458560(NODE *n);
 
 
 /* FUNCTION 0x00458560 */
-void Func_458560(NODE *n)
+void MRKillFrame_458560(NODE *n)
 {
     n->prev->next = n->next;
     if (n->next)
         n->next->prev = n->prev;
     if (!(n->type & 0x800))
-        Release_446e00(n);
+        MRFreeMem_446e00(n);
     g_499cb4--;
 }
 
@@ -112,7 +112,7 @@ typedef struct FRAME {
 } FRAME;
 
 /* FUNCTION 0x00458590 */
-void Func_458590(void)
+void MRUpdateFrames_458590(void)
 {
     FRAME *f;
     FRAME *p;
@@ -150,7 +150,7 @@ void Func_458590(void)
                 if (!(p->flags & 8))
                     *sp++ = p;
             while (sp > stack) {
-                Func_4586f0(*--sp);
+                MRUpdateFrameLWTransform_4586f0(*--sp);
                 (*sp)->flags |= 8;
             }
         } else {
@@ -195,7 +195,7 @@ void Func_447400(MATRIX_ *m, void *in, VECTOR_ *out);
 void Func_447ab0(MAT33 *a, MAT33 *b);
 
 /* FUNCTION 0x004586f0 */
-void Func_4586f0(FRAME *f)
+void MRUpdateFrameLWTransform_4586f0(FRAME *f)
 {
     FRAME *p;
     SVEC sv;
@@ -229,10 +229,10 @@ void Func_4586f0(FRAME *f)
 void Func_447000(VECTOR_ *in, VECTOR_ *out);
 
 
-void Func_45b040(void *obj, VEC *v, u32 *out);
+void MRGenerateMatrixFromZAxisAndZYPlane_45b040(void *obj, VEC *v, u32 *out);
 
 /* FUNCTION 0x004587d0 */
-void Func_4587d0(u8 *obj, s32 *pos, u32 *out)
+void MRPointMatrixAtVector_4587d0(u8 *obj, s32 *pos, u32 *out)
 {
     VEC d;
 
@@ -240,7 +240,7 @@ void Func_4587d0(u8 *obj, s32 *pos, u32 *out)
     d.vy = pos[1] - *(s32 *)(obj + 0x18);
     d.vz = pos[2] - *(s32 *)(obj + 0x1c);
     Func_447000(PORT_CAST(struct VECTOR_ *)&d, PORT_CAST(struct VECTOR_ *)&d);
-    Func_45b040(obj, &d, out);
+    MRGenerateMatrixFromZAxisAndZYPlane_45b040(obj, &d, out);
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT

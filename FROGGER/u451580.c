@@ -66,7 +66,7 @@ typedef struct RES_HDR {
     u32 items;
 } RES_HDR;
 
-void Func_45bdf0(void *item);
+void MRStaticResolveMOF_45bdf0(void *item);
 
 /* An environment list: a count and an array of pointers. */
 typedef struct ENV_LIST {
@@ -77,7 +77,7 @@ typedef struct ENV_LIST {
     PTR32(PTR32(void)) items;
 } ENV_LIST;
 
-void Func_45c6c0(void *item, s32 arg);
+void MRStaticPatchMOFTranslucency_45c6c0(void *item, s32 arg);
 
 typedef struct SVECTOR {
     s16 vx, vy, vz, pad;
@@ -90,10 +90,10 @@ typedef struct COLOR6 {
 
 extern COLOR6 g_488540;
 extern PTR32(u32) g_48871c;
-s32 Func_44f710(SVECTOR *v, u32 *z);
-s32 Func_44f8a0(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreen_44f710(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(SVECTOR *v, u32 *z);
 
-/* An entry of the 4-byte table walked by Func_451510. */
+/* An entry of the 4-byte table walked by MRAnimEnvFlipbookSetAction_451510. */
 typedef struct PAIR16 {
     s16 field_00;
     s16 field_02;
@@ -145,7 +145,7 @@ typedef struct ENV_SINGLE {
     u32 field_10;
 } ENV_SINGLE;
 
-/* The same state as seen by Func_451510. */
+/* The same state as seen by MRAnimEnvFlipbookSetAction_451510. */
 typedef struct ENV_SINGLE_B {
     u32 field_00;
     u16 field_04;
@@ -212,7 +212,7 @@ typedef struct ANIM_ENV {
     } field_20;
 } ANIM_ENV;
 
-/* Key request passed to Func_453550. */
+/* Key request passed to MRAnimCalculatePartTransform_453550. */
 typedef struct KEY_REQ {
     PTR32(ENTRY16) entry;
     u16 part;
@@ -228,8 +228,8 @@ typedef struct KEY_OUT {
     s16 field_10;
 } KEY_OUT;
 
-extern s16 g_4ab678[3];
-KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req);
+extern s16 g_MRTemp_svec_h_4ab678[3];
+KEY_OUT *MRAnimCalculatePartTransform_453550(ANIM_ENV *env, KEY_REQ *req);
 
 typedef struct MATRIX {
     s16 m[3][3];
@@ -241,7 +241,7 @@ typedef struct VECTOR {
     s32 vx, vy, vz, pad;
 } VECTOR;
 
-extern PTR32(MATRIX) g_matrix_4ab620;
+extern PTR32(MATRIX) g_MRWorldtrans_ptr_4ab620;
 void Func_447c70(MATRIX *a, KEY_OUT *b, MATRIX *out);
 void Func_447400(MATRIX *m, s16 *v, VECTOR *out);
 
@@ -273,43 +273,43 @@ extern PTR32(u32) g_488720;
 extern u16 g_49aa5c;
 extern u16 g_49aa66;
 extern s32 g_49aa60;
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 extern PTR32(u32) g_49a85c;
 extern s32 g_49a83c;
 extern MATRIX g_4ab650;
 extern MATRIX g_499e00;
 void Func_448600(void);
-s32 Func_44f710(SVECTOR *v, u32 *z);
-s32 Func_44f8a0(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreen_44f710(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(SVECTOR *v, u32 *z);
 void Func_44ce60(u32 *a, u32 b, u32 *c);
-u32 Func_4589c0(void *obj, u32 flags, u8 *a, u8 *b);
+u32 MRCalculateCustomInstanceLights_4589c0(void *obj, u32 flags, u8 *a, u8 *b);
 void __fastcall Func_44b760(void *verts, s32 n);
-void Func_465960(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_465540(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_465140(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_464ca0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_464920(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_464500(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_4640e0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_463c20(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_463850(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_463340(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_462e60(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_462750(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_462380(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_461e60(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_461980(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_461270(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_460ce0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_4606a0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_460030(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_45f8f0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_45f5d0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_45f1e0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_45ebd0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_45e470(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
-void Func_45dd50(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
-void Func_45d610(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_F3_465960(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_F3_465540(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_F4_465140(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_F4_464ca0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_FT3_464920(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_FT3_464500(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_FT4_4640e0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_FT4_463c20(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_G3_463850(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_G3_463340(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_G4_462e60(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_G4_462750(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_GT3_462380(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_GT3_461e60(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_GT4_461980(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_GT4_461270(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_E3_460ce0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_E3_4606a0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_E4_460030(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_E4_45f8f0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_HLF3_45f5d0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRDisplayMeshPolys_HLF4_45f1e0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRDisplayMeshPolys_GE3_45ebd0(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_GE3_45e470(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
+void MRDisplayMeshPolys_GE4_45dd50(void *, void *, u16 *, u32 *, PRIM_CTX *, s32);
+void MRSpecialDisplayMeshPolys_GE4_45d610(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
 
 #define LOAD_GTE_MATRIX(m) \
     g_488720[0] = ((u32 *)(m))[0]; \
@@ -321,11 +321,11 @@ void Func_45d610(void *, void *, u16 *, u32 *, PRIM_CTX *, s32, u32);
     g_488720[6] = ((u32 *)(m))[6]; \
     g_488720[7] = ((u32 *)(m))[7]
 
-void Func_45c020(void *item);
+void MRStaticResolveMOFTextures_45c020(void *item);
 
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 
-extern u16 g_env_count_499dfc;
+extern u16 g_MRNumber_of_anim_envs_499dfc;
 
 typedef struct ANIM_MODEL {
     u32 field_00[2];
@@ -352,17 +352,17 @@ typedef struct ANIM_OBJ {
     PTR32(ANIM_OBJ_SUB) field_2c;
 } ANIM_OBJ;
 
-void Func_452a20(ANIM_ENV *env, void *p, u16 n);
+void MRAnimEnvCreateMeshes_452a20(ANIM_ENV *env, void *p, u16 n);
 
-ANIM_OBJ *Func_457be0(void *src, void *p, u16 n, s32 kind);
-void Func_452b40(ANIM_ENV *env);
+ANIM_OBJ *MRCreateMesh_457be0(void *src, void *p, u16 n, s32 kind);
+void MRAnimLinkEnv_452b40(ANIM_ENV *env);
 
-extern PTR32(ANIM_ENV) g_env_root_499e54;
-void Release_446e00(void *memory);
+extern PTR32(ANIM_ENV) g_MRAnim_env_root_ptr_499e54;
+void MRFreeMem_446e00(void *memory);
 
-void Func_453060(ANIM_ENV *env);
-void Func_453d80(ANIM_ENV *env);
-void Func_453e70(ANIM_ENV *env);
+void MRAnimEnvUpdateLWTransforms_453060(ANIM_ENV *env);
+void MRAnimEnvDestroyByDisplay_453d80(ANIM_ENV *env);
+void MRAnimEnvCheckEvents_453e70(ANIM_ENV *env);
 
 /* Owner of a list of environment instances. */
 typedef struct INST_OWNER {
@@ -383,7 +383,7 @@ typedef struct ENV_INST {
     PTR32(void) inline_1c[1];
 } ENV_INST;
 
-void *Func_44de00(void *obj, INST_OWNER *owner, s16 arg);
+void *MRAddObjectToViewport_44de00(void *obj, INST_OWNER *owner, s16 arg);
 
 typedef struct KEY_RESULT {
     s32 field_00;
@@ -397,16 +397,16 @@ typedef struct KEY_RESULT {
     s32 field_1c;
 } KEY_RESULT;
 
-void Func_453290(ANIM_ENV *env, ENTRY16 *entry, s16 arg, u16 part);
+void MRAnimEnvUpdateModelLWTransforms_453290(ANIM_ENV *env, ENTRY16 *entry, s16 arg, u16 part);
 extern MATRIX g_4ab630;
 extern s32 g_488c20[6];
 void Func_447ab0(MATRIX *rotation, MATRIX *matrix);
-void Func_45b5d0(void *key, KEY_MAT *out);
-void Func_45b410(void *a, void *b, KEY_MAT *out, u16 t);
-void Func_45b0d0(void *key, KEY_MAT *out);
-void Func_45b270(void *a, void *b, s16 *out, u16 t);
+void MRQuaternionBToMatrix_45b5d0(void *key, KEY_MAT *out);
+void MRInterpolateQuaternionsBToMatrix_45b410(void *a, void *b, KEY_MAT *out, u16 t);
+void MRQuaternionToMatrix_45b0d0(void *key, KEY_MAT *out);
+void MRInterpolateQuaternions_45b270(void *a, void *b, s16 *out, u16 t);
 
-void Func_44e2d0(void *item, s32 arg);
+void MRRemoveMeshInstanceFromViewportPhysically_44e2d0(void *item, s32 arg);
 
 /* An event key: a callback number and a parameter byte. */
 typedef struct EVENT_KEY {
@@ -422,7 +422,7 @@ typedef struct EVENT_SET {
 extern PTR32(EVENT_SET) g_events_499e20;
 
 /* FUNCTION 0x00451580 */
-void Func_451580(void *data)
+void MRAnimResolveMOF_451580(void *data)
 {
     RES_HDR *h = (RES_HDR *)data;
     s16 n;
@@ -441,7 +441,7 @@ void Func_451580(void *data)
     n = h->n_items;
     while (n--) {
         *item += ADDR32(h);
-        Func_45bdf0(PTR_OF(void *, *item));
+        MRStaticResolveMOF_45bdf0(PTR_OF(void *, *item));
         item++;
     }
     h->flags |= 3;
@@ -527,13 +527,13 @@ void Func_451580(void *data)
 }
 
 /* FUNCTION 0x00451770 */
-void Func_451770(ENV_LIST *list, s32 arg)
+void MRAnimPatchMOFTranslucency_451770(ENV_LIST *list, s32 arg)
 {
     PTR32(void) *item = list->items;
     s16 n = list->count;
 
     while (n--) {
-        Func_45c6c0(*item, arg);
+        MRStaticPatchMOFTranslucency_45c6c0(*item, arg);
         item++;
     }
 }
@@ -541,7 +541,7 @@ void Func_451770(ENV_LIST *list, s32 arg)
 /* Draws one animated mesh instance: sets up the matrices, culls it and
  * sends every part's primitives to the renderers. */
 /* FUNCTION 0x004517b0 */
-void Func_4517b0(u8 *inst, u8 *vp)
+void MRAnimDisplayMeshInstance_4517b0(u8 *inst, u8 *vp)
 {
     s16 otz;
     u16 flags;
@@ -628,14 +628,14 @@ void Func_4517b0(u8 *inst, u8 *vp)
     else
         base = (MATRIX *)(*(PTR32(u8) *)(obj + 0xc) + 0x60);
     objmat = (PTR32(MATRIX) *)(obj + 0xc);
-    if (base != g_matrix_4ab620) {
-        g_matrix_4ab620 = base;
+    if (base != g_MRWorldtrans_ptr_4ab620) {
+        g_MRWorldtrans_ptr_4ab620 = base;
         Func_447c70((MATRIX *)(vp + 0x8c), (KEY_OUT *)base, g_4ab700);
     }
-    Func_447400(g_matrix_4ab620, (s16 *)(obj + 0x10), &t);
-    v.vx = (s16)g_matrix_4ab620->t[0] - *(s16 *)(vp + 0xa0) + (s16)t.vx;
-    v.vy = (s16)g_matrix_4ab620->t[1] - *(s16 *)(vp + 0xa4) + (s16)t.vy;
-    v.vz = (s16)g_matrix_4ab620->t[2] - *(s16 *)(vp + 0xa8) + (s16)t.vz;
+    Func_447400(g_MRWorldtrans_ptr_4ab620, (s16 *)(obj + 0x10), &t);
+    v.vx = (s16)g_MRWorldtrans_ptr_4ab620->t[0] - *(s16 *)(vp + 0xa0) + (s16)t.vx;
+    v.vy = (s16)g_MRWorldtrans_ptr_4ab620->t[1] - *(s16 *)(vp + 0xa4) + (s16)t.vy;
+    v.vz = (s16)g_MRWorldtrans_ptr_4ab620->t[2] - *(s16 *)(vp + 0xa8) + (s16)t.vz;
     view = (MATRIX *)(vp + 0x8c);
     Func_447400(view, (s16 *)&v, (VECTOR *)g_4ab700->t);
     LOAD_GTE_MATRIX(g_4ab700);
@@ -647,12 +647,12 @@ void Func_4517b0(u8 *inst, u8 *vp)
         return;
     if (*(u16 *)(part + 2) & 2) {
         box = (SVECTOR *)(*(PTR32(u8) *)(*(PTR32(u8) *)(*(PTR32(u8) *)(part + 0x10) + 4) + 4) + frame * 0x40);
-        if (!Func_44f710(box, &z))
+        if (!MRCheckBoundingBoxOnScreen_44f710(box, &z))
             return;
         if ((z >> g_49aa66) >= g_49aa5c)
             return;
     } else if (*(u16 *)(part + 2) & 1) {
-        if (!Func_44f710(*(PTR32(SVECTOR) *)(part + 0xc), &z))
+        if (!MRCheckBoundingBoxOnScreen_44f710(*(PTR32(SVECTOR) *)(part + 0xc), &z))
             return;
         if ((z >> g_49aa66) >= g_49aa5c)
             return;
@@ -671,13 +671,13 @@ void Func_4517b0(u8 *inst, u8 *vp)
                 own = *(PTR32(u8) *)(*(PTR32(u8) *)(inst + 0x20) + 0x14);
                 if ((MATRIX *)own != *objmat) {
                     if (*(u16 *)(obj + 10) & 0x80)
-                        g_matrix_4ab620 = *objmat;
+                        g_MRWorldtrans_ptr_4ab620 = *objmat;
                     else
-                        g_matrix_4ab620 = (MATRIX *)(own + 0x60);
-                    Func_447c70(view, (KEY_OUT *)g_matrix_4ab620, (MATRIX *)&g_4ab600);
-                    v.vx = (s16)g_matrix_4ab620->t[0] - *(s16 *)(vp + 0xa0);
-                    v.vy = (s16)g_matrix_4ab620->t[1] - *(s16 *)(vp + 0xa4);
-                    v.vz = (s16)g_matrix_4ab620->t[2] - *(s16 *)(vp + 0xa8);
+                        g_MRWorldtrans_ptr_4ab620 = (MATRIX *)(own + 0x60);
+                    Func_447c70(view, (KEY_OUT *)g_MRWorldtrans_ptr_4ab620, (MATRIX *)&g_4ab600);
+                    v.vx = (s16)g_MRWorldtrans_ptr_4ab620->t[0] - *(s16 *)(vp + 0xa0);
+                    v.vy = (s16)g_MRWorldtrans_ptr_4ab620->t[1] - *(s16 *)(vp + 0xa4);
+                    v.vz = (s16)g_MRWorldtrans_ptr_4ab620->t[2] - *(s16 *)(vp + 0xa8);
                     Func_447400(view, (s16 *)&v, (VECTOR *)((MATRIX *)&g_4ab600)->t);
                     LOAD_GTE_MATRIX(&g_4ab600);
                     Func_448600();
@@ -689,7 +689,7 @@ void Func_4517b0(u8 *inst, u8 *vp)
                 ot = *(PTR32(u8) *)(inst + 0x20);
                 *(s32 *)(ot + 0x10) += *(s32 *)(ot + 0x28);
             }
-            ctx.ot = *(PTR32(u32) *)(*(PTR32(u8) *)(inst + 0x20) + 0x20 + g_49aaa0 * 4);
+            ctx.ot = *(PTR32(u32) *)(*(PTR32(u8) *)(inst + 0x20) + 0x20 + g_MRFrame_index_49aaa0 * 4);
             ctx.shift = *(u16 *)(*(PTR32(u8) *)(inst + 0x20) + 0xe);
             ctx.ot_size = 1 << *(u8 *)(*(PTR32(u8) *)(inst + 0x20) + 0xc);
             ctx.field_30 = *(s32 *)(*(PTR32(u8) *)(inst + 0x20) + 0x10);
@@ -738,7 +738,7 @@ void Func_4517b0(u8 *inst, u8 *vp)
         ((u16 *)&g_4ab650)[8] = *(u16 *)(vp + 0x124);
         rflags = 0;
     } else {
-        rflags = Func_4589c0(obj, *(u16 *)(inst + 0x1e), inst + 0x10, inst + 0x14);
+        rflags = MRCalculateCustomInstanceLights_4589c0(obj, *(u16 *)(inst + 0x1e), inst + 0x10, inst + 0x14);
     }
     index = 0;
     for (i = 0; (s16)i < nparts; i++) {
@@ -762,7 +762,7 @@ void Func_4517b0(u8 *inst, u8 *vp)
         verts = (*(PTR32(PTR32(void)) *)(part + 0xc))[1];
         cmd = *(PTR32(u16) *)(part + 0x10);
         count = *(u16 *)(part + 8);
-        dst = (u32 *)(((PTR32(u8) *)*(PTR32(u8) *)(inst + 0x18))[index] + (*(u32 *)(part + 0x18) & ~3) * g_49aaa0);
+        dst = (u32 *)(((PTR32(u8) *)*(PTR32(u8) *)(inst + 0x18))[index] + (*(u32 *)(part + 0x18) & ~3) * g_MRFrame_index_49aaa0);
         if (env->field_0a & 0x10) {
             mat = lw;
             Func_447c70(view, (KEY_OUT *)lw, g_4ab700);
@@ -782,10 +782,10 @@ void Func_4517b0(u8 *inst, u8 *vp)
             req.part = sel;
             req.field_06 = i;
             req.field_08 = key;
-            k = Func_453550(env, &req);
+            k = MRAnimCalculatePartTransform_453550(env, &req);
             mat = &g_499e00;
             Func_447c70(om, k, mat);
-            Func_447400(om, g_4ab678, (VECTOR *)mat->t);
+            Func_447400(om, g_MRTemp_svec_h_4ab678, (VECTOR *)mat->t);
             mat->t[0] += om->t[0];
             mat->t[1] += om->t[1];
             mat->t[2] += om->t[2];
@@ -795,14 +795,14 @@ void Func_4517b0(u8 *inst, u8 *vp)
             v.vy = (s16)mat->t[1] - *(s16 *)(vp + 0xa4);
             v.vz = (s16)mat->t[2] - *(s16 *)(vp + 0xa8);
         }
-        g_matrix_4ab620 = mat;
+        g_MRWorldtrans_ptr_4ab620 = mat;
         Func_447400(view, (s16 *)&v, (VECTOR *)g_4ab700->t);
         LOAD_GTE_MATRIX(g_4ab700);
         if (!(*state & 8) && bbox) {
             if (*state & 0x10) {
-                if (!Func_44f8a0(bbox, &z))
+                if (!MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(bbox, &z))
                     goto next;
-            } else if (!Func_44f710(bbox, &z)) {
+            } else if (!MRCheckBoundingBoxOnScreen_44f710(bbox, &z)) {
                 goto next;
             }
             if ((z >> g_49aa66) >= g_49aa5c)
@@ -824,9 +824,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 0:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_465960(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_F3_465960(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_465540(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_F3_465540(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -834,9 +834,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 1:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_465140(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_F4_465140(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_464ca0(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_F4_464ca0(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -844,9 +844,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 2:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_464920(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_FT3_464920(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_464500(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_FT3_464500(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -854,9 +854,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 3:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_4640e0(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_FT4_4640e0(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_463c20(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_FT4_463c20(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -864,9 +864,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 4:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_463850(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_G3_463850(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_463340(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_G3_463340(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -874,9 +874,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 5:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_462e60(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_G4_462e60(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_462750(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_G4_462750(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -884,9 +884,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 6:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_462380(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_GT3_462380(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_461e60(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_GT3_461e60(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -894,9 +894,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 7:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_461980(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_GT4_461980(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_461270(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_GT4_461270(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -904,9 +904,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 8:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_460ce0(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_E3_460ce0(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_4606a0(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_E3_4606a0(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -914,23 +914,23 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 9:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_460030(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_E4_460030(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_45f8f0(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_E4_45f8f0(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
                 break;
             case 12:
                 ctx.field_44 = count;
-                Func_45f5d0(prims, verts, cmd, dst, &ctx, light);
+                MRDisplayMeshPolys_HLF3_45f5d0(prims, verts, cmd, dst, &ctx, light);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
                 break;
             case 13:
                 ctx.field_44 = count;
-                Func_45f1e0(prims, verts, cmd, dst, &ctx, light);
+                MRDisplayMeshPolys_HLF4_45f1e0(prims, verts, cmd, dst, &ctx, light);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -938,9 +938,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 14:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_45ebd0(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_GE3_45ebd0(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_45e470(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_GE3_45e470(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -948,9 +948,9 @@ void Func_4517b0(u8 *inst, u8 *vp)
             case 15:
                 ctx.field_44 = count;
                 if (mode == 0)
-                    Func_45dd50(prims, verts, cmd, dst, &ctx, light);
+                    MRDisplayMeshPolys_GE4_45dd50(prims, verts, cmd, dst, &ctx, light);
                 else
-                    Func_45d610(prims, verts, cmd, dst, &ctx, light, mode);
+                    MRSpecialDisplayMeshPolys_GE4_45d610(prims, verts, cmd, dst, &ctx, light, mode);
                 dst = ctx.field_3c;
                 cmd = ctx.field_40;
                 count = ctx.field_44;
@@ -976,21 +976,21 @@ void Func_4517b0(u8 *inst, u8 *vp)
 }
 
 /* FUNCTION 0x00452900 */
-void Func_452900(ENV_LIST *list)
+void MRAnimResolveMOFTextures_452900(ENV_LIST *list)
 {
     PTR32(void) *item = list->items;
     s16 n = list->count;
 
     while (n--) {
-        Func_45c020(*item);
+        MRStaticResolveMOFTextures_45c020(*item);
         item++;
     }
 }
 
 /* FUNCTION 0x00452940 */
-ANIM_ENV *Func_452940(void)
+ANIM_ENV *MRAnimEnvSingleCreate_452940(void)
 {
-    ANIM_ENV *env = (ANIM_ENV *)Alloc_446c60(0x50, "MRAN_ENV");
+    ANIM_ENV *env = (ANIM_ENV *)MRAllocMem_446c60(0x50, "MRAN_ENV");
 
     env->prev = 0;
     env->next = 0;
@@ -1013,7 +1013,7 @@ ANIM_ENV *Func_452940(void)
     env->field_20.m->field_20 = 0;
     env->field_20.m->field_24 = 0;
     env->field_20.m->field_28 = 0;
-    g_env_count_499dfc++;
+    g_MRNumber_of_anim_envs_499dfc++;
     return env;
 }
 
@@ -1021,7 +1021,7 @@ ANIM_ENV *Func_452940(void)
 typedef char pad_4529d0_0[1], pad_4529d0_1[1], pad_4529d0_2[1], pad_4529d0_3[1], pad_4529d0_4[1], pad_4529d0_5[1], pad_4529d0_6[1], pad_4529d0_7[1], pad_4529d0_8[1], pad_4529d0_9[1];
 
 /* FUNCTION 0x004529d0 */
-void Func_4529d0(ANIM_ENV *env, ANIM_DATA *data, u16 model, u16 part)
+void MRAnimEnvSingleLoad_4529d0(ANIM_ENV *env, ANIM_DATA *data, u16 model, u16 part)
 {
     ENV_MULTI *m = env->field_20.m;
     ANIM_MODEL *mod = data->field_10 + model;
@@ -1038,7 +1038,7 @@ void Func_4529d0(ANIM_ENV *env, ANIM_DATA *data, u16 model, u16 part)
 typedef char pad_452a20_0[1], pad_452a20_1[1], pad_452a20_2[1], pad_452a20_3[1], pad_452a20_4[1], pad_452a20_5[1];
 
 /* FUNCTION 0x00452a20 */
-void Func_452a20(ANIM_ENV *env, void *p, u16 n)
+void MRAnimEnvCreateMeshes_452a20(ANIM_ENV *env, void *p, u16 n)
 {
     if (env->flags & 4) {
         ENV_FLIP *f = env->field_20.f;
@@ -1046,7 +1046,7 @@ void Func_452a20(ANIM_ENV *env, void *p, u16 n)
 
         for (i = 0; i < f->field_08; i++) {
             if (f->field_00[i]) {
-                f->field_04[i] = Func_457be0(env->field_14->field_18[f->field_00[i]->field_06], p, n, 1);
+                f->field_04[i] = MRCreateMesh_457be0(env->field_14->field_18[f->field_00[i]->field_06], p, n, 1);
                 f->field_04[i]->field_28 = env;
                 f->field_04[i]->field_2c->field_04->field_00 = env;
                 f->field_04[i]->field_2c->field_04->field_04 = i;
@@ -1055,12 +1055,12 @@ void Func_452a20(ANIM_ENV *env, void *p, u16 n)
     } else if (env->flags & 0x4000) {
         ENV_SINGLE *s = env->field_20.s;
 
-        s->field_00 = (MODEL_PART *)Func_457be0(env->field_14, p, n, 2);
+        s->field_00 = (MODEL_PART *)MRCreateMesh_457be0(env->field_14, p, n, 2);
         ((ANIM_OBJ *)s->field_00)->field_28 = env;
     } else {
         ENV_SINGLE *s = env->field_20.s;
 
-        s->field_04 = Func_457be0(env->field_14->field_18[s->field_00->field_06], p, n, 1);
+        s->field_04 = MRCreateMesh_457be0(env->field_14->field_18[s->field_00->field_06], p, n, 1);
         s->field_04->field_28 = env;
         s->field_04->field_2c->field_04->field_00 = env;
         s->field_04->field_2c->field_04->field_04 = 0;
@@ -1068,16 +1068,16 @@ void Func_452a20(ANIM_ENV *env, void *p, u16 n)
 }
 
 /* FUNCTION 0x00452b40 */
-void Func_452b40(ANIM_ENV *env)
+void MRAnimLinkEnv_452b40(ANIM_ENV *env)
 {
-    if ((env->next = g_env_root_499e54->next) != 0)
-        g_env_root_499e54->next->prev = env;
-    g_env_root_499e54->next = env;
-    env->prev = g_env_root_499e54;
+    if ((env->next = g_MRAnim_env_root_ptr_499e54->next) != 0)
+        g_MRAnim_env_root_ptr_499e54->next->prev = env;
+    g_MRAnim_env_root_ptr_499e54->next = env;
+    env->prev = g_MRAnim_env_root_ptr_499e54;
 }
 
 /* FUNCTION 0x00452b70 */
-void Func_452b70(ANIM_ENV *env)
+void MRAnimKillEnv_452b70(ANIM_ENV *env)
 {
     if (env->prev) {
         env->prev->next = env->next;
@@ -1089,35 +1089,35 @@ void Func_452b70(ANIM_ENV *env)
         u16 i;
 
         if (f->field_34)
-            Release_446e00(f->field_34);
+            MRFreeMem_446e00(f->field_34);
         for (i = 0; i < f->field_08; i++) {
             if (f->field_2c[i])
-                Release_446e00(f->field_2c[i]);
+                MRFreeMem_446e00(f->field_2c[i]);
             if (f->field_38[i])
-                Release_446e00(f->field_38[i]);
+                MRFreeMem_446e00(f->field_38[i]);
         }
         if (f->field_00)
-            Release_446e00(f->field_00);
+            MRFreeMem_446e00(f->field_00);
     } else {
         ENV_MULTI *m = env->field_20.m;
 
         if ((env->field_0a & 0x21) && m->field_14)
-            Release_446e00(m->field_14);
+            MRFreeMem_446e00(m->field_14);
         if ((env->field_0a & 0x10) && m->field_1c)
-            Release_446e00(m->field_1c);
+            MRFreeMem_446e00(m->field_1c);
         if ((env->field_0a & 0x20) && m->field_20)
-            Release_446e00(m->field_20);
+            MRFreeMem_446e00(m->field_20);
     }
-    g_env_count_499dfc--;
-    Release_446e00(env);
+    g_MRNumber_of_anim_envs_499dfc--;
+    MRFreeMem_446e00(env);
 }
 
 /* FUNCTION 0x00452c60 */
-void Func_452c60(void)
+void MRAnimUpdateEnvironments_452c60(void)
 {
     ANIM_ENV *env;
 
-    for (env = g_env_root_499e54->next; env; env = env->next) {
+    for (env = g_MRAnim_env_root_ptr_499e54->next; env; env = env->next) {
         if (env->flags & 0x2001)
             continue;
         if (env->flags & 0x400) {
@@ -1157,7 +1157,7 @@ void Func_452c60(void)
                     env->field_0c = 0;
                     if (++*cur >= *lim) {
                         if (env->flags & 0x200) {
-                            Func_453d80(env);
+                            MRAnimEnvDestroyByDisplay_453d80(env);
                             goto next;
                         }
                         if (env->flags & 0x100)
@@ -1177,22 +1177,22 @@ void Func_452c60(void)
 next:
         ;
     }
-    for (env = g_env_root_499e54->next; env; env = env->next) {
+    for (env = g_MRAnim_env_root_ptr_499e54->next; env; env = env->next) {
         if ((env->flags & 0x800) && !(env->flags & 0x2001))
-            Func_453060(env);
+            MRAnimEnvUpdateLWTransforms_453060(env);
     }
-    for (env = g_env_root_499e54->next; env; env = env->next) {
+    for (env = g_MRAnim_env_root_ptr_499e54->next; env; env = env->next) {
         if ((env->field_0a & 8) && !(env->flags & 0x2001))
             PTR_OF(void (*)(ANIM_ENV *), env->field_1c)(env);
     }
-    for (env = g_env_root_499e54->next; env; env = env->next) {
+    for (env = g_MRAnim_env_root_ptr_499e54->next; env; env = env->next) {
         if ((env->field_0a & 2) && !(env->flags & 0x2001))
-            Func_453e70(env);
+            MRAnimEnvCheckEvents_453e70(env);
     }
 }
 
 /* FUNCTION 0x00452e20 */
-ENV_INST *Func_452e20(ANIM_ENV *env, INST_OWNER *owner, s16 arg)
+ENV_INST *MRAnimAddEnvToViewport_452e20(ANIM_ENV *env, INST_OWNER *owner, s16 arg)
 {
     ENV_INST *inst;
     ENV_INST *list;
@@ -1203,26 +1203,26 @@ ENV_INST *Func_452e20(ANIM_ENV *env, INST_OWNER *owner, s16 arg)
         u8 n = env->field_20.f->field_08;
         u16 count = n;
 
-        inst = (ENV_INST *)Alloc_446c60(count * 4 + 0x1c, "MRANENVI");
+        inst = (ENV_INST *)MRAllocMem_446c60(count * 4 + 0x1c, "MRANENVI");
         inst->env = env;
         inst->owner = owner;
         inst->count = count;
         item = inst->items = inst->inline_1c;
         while (n--) {
-            *item = Func_44de00(*obj, owner, arg);
+            *item = MRAddObjectToViewport_44de00(*obj, owner, arg);
             obj++;
             item++;
         }
     } else {
-        inst = (ENV_INST *)Alloc_446c60(0x20, "MRANENVI");
+        inst = (ENV_INST *)MRAllocMem_446c60(0x20, "MRANENVI");
         inst->env = env;
         inst->owner = owner;
         inst->count = 1;
         inst->items = inst->inline_1c;
         if (env->flags & 0x4000)
-            inst->inline_1c[0] = Func_44de00(env->field_20.s->field_00, owner, arg);
+            inst->inline_1c[0] = MRAddObjectToViewport_44de00(env->field_20.s->field_00, owner, arg);
         else
-            inst->inline_1c[0] = Func_44de00(env->field_20.s->field_04, owner, arg);
+            inst->inline_1c[0] = MRAddObjectToViewport_44de00(env->field_20.s->field_04, owner, arg);
     }
     env->field_10++;
     list = owner->field_100;
@@ -1236,18 +1236,18 @@ ENV_INST *Func_452e20(ANIM_ENV *env, INST_OWNER *owner, s16 arg)
 }
 
 /* FUNCTION 0x00452f40 */
-ANIM_ENV *Func_452f40(ANIM_DATA *data, u16 model, u16 n, void *p)
+ANIM_ENV *MRAnimEnvSingleCreateWhole_452f40(ANIM_DATA *data, u16 model, u16 n, void *p)
 {
-    ANIM_ENV *env = Func_452940();
+    ANIM_ENV *env = MRAnimEnvSingleCreate_452940();
 
-    Func_4529d0(env, data, model, 0);
-    Func_452a20(env, p, n);
-    Func_452b40(env);
+    MRAnimEnvSingleLoad_4529d0(env, data, model, 0);
+    MRAnimEnvCreateMeshes_452a20(env, p, n);
+    MRAnimLinkEnv_452b40(env);
     return env;
 }
 
 /* FUNCTION 0x00452f80 */
-void Func_452f80(ANIM_ENV *env, KEY_RESULT *out, u16 part, u16 arg)
+void MRAnimEnvGetPartTransform_452f80(ANIM_ENV *env, KEY_RESULT *out, u16 part, u16 arg)
 {
     KEY_REQ req;
     KEY_OUT *key;
@@ -1267,19 +1267,19 @@ void Func_452f80(ANIM_ENV *env, KEY_RESULT *out, u16 part, u16 arg)
         req.field_06 = arg;
         req.field_08 = m->field_10;
     }
-    key = Func_453550(env, &req);
+    key = MRAnimCalculatePartTransform_453550(env, &req);
     out->field_00 = key->field_00;
     out->field_04 = key->field_04;
     out->field_08 = key->field_08;
     out->field_0c = key->field_0c;
     out->field_10 = key->field_10;
-    out->field_14 = g_4ab678[0];
-    out->field_18 = g_4ab678[1];
-    out->field_1c = g_4ab678[2];
+    out->field_14 = g_MRTemp_svec_h_4ab678[0];
+    out->field_18 = g_MRTemp_svec_h_4ab678[1];
+    out->field_1c = g_MRTemp_svec_h_4ab678[2];
 }
 
 /* FUNCTION 0x00453060 */
-void Func_453060(ANIM_ENV *env)
+void MRAnimEnvUpdateLWTransforms_453060(ANIM_ENV *env)
 {
     u16 key;
     ENTRY16 *e;
@@ -1311,9 +1311,9 @@ void Func_453060(ANIM_ENV *env)
                 (!((*objs)->field_0a & 0x80) && ((PTR_OF(u8 *, (*objs)->field_0c[0]))[8] & 0x10))) {
                 f->field_14[i] = anim;
                 f->field_10[i] = key;
-                g_matrix_4ab620 = ((*objs)->field_0a & 0x80) ? PTR_OF(MATRIX *, (*objs)->field_0c[0])
+                g_MRWorldtrans_ptr_4ab620 = ((*objs)->field_0a & 0x80) ? PTR_OF(MATRIX *, (*objs)->field_0c[0])
                                                              : PTR_OF(MATRIX *, (*objs)->field_0c[0]) + 3;
-                Func_453290(env, e, frame, i);
+                MRAnimEnvUpdateModelLWTransforms_453290(env, e, frame, i);
             }
         }
     } else {
@@ -1336,15 +1336,15 @@ void Func_453060(ANIM_ENV *env)
             (!(obj->field_0a & 0x80) && ((PTR_OF(u8 *, obj->field_0c[0]))[8] & 0x10))) {
             m->field_0e = m->field_12;
             m->field_0c = key;
-            g_matrix_4ab620 = (obj->field_0a & 0x80) ? PTR_OF(MATRIX *, obj->field_0c[0])
+            g_MRWorldtrans_ptr_4ab620 = (obj->field_0a & 0x80) ? PTR_OF(MATRIX *, obj->field_0c[0])
                                                      : PTR_OF(MATRIX *, obj->field_0c[0]) + 3;
-            Func_453290(env, e, frame, 0);
+            MRAnimEnvUpdateModelLWTransforms_453290(env, e, frame, 0);
         }
     }
 }
 
 /* FUNCTION 0x00453290 */
-void Func_453290(ANIM_ENV *env, ENTRY16 *entry, s16 arg, u16 part)
+void MRAnimEnvUpdateModelLWTransforms_453290(ANIM_ENV *env, ENTRY16 *entry, s16 arg, u16 part)
 {
     u16 count = ((u16 *)entry)[1];
     u8 *flags = 0;
@@ -1368,24 +1368,24 @@ void Func_453290(ANIM_ENV *env, ENTRY16 *entry, s16 arg, u16 part)
             req.part = part;
             req.field_06 = i;
             req.field_08 = arg;
-            key = Func_453550(env, &req);
-            Func_447c70(g_matrix_4ab620, key, out);
-            Func_447400(g_matrix_4ab620, g_4ab678, &vec);
-            out->t[0] = g_matrix_4ab620->t[0] + vec.vx;
-            out->t[1] = g_matrix_4ab620->t[1] + vec.vy;
-            out->t[2] = g_matrix_4ab620->t[2] + vec.vz;
+            key = MRAnimCalculatePartTransform_453550(env, &req);
+            Func_447c70(g_MRWorldtrans_ptr_4ab620, key, out);
+            Func_447400(g_MRWorldtrans_ptr_4ab620, g_MRTemp_svec_h_4ab678, &vec);
+            out->t[0] = g_MRWorldtrans_ptr_4ab620->t[0] + vec.vx;
+            out->t[1] = g_MRWorldtrans_ptr_4ab620->t[1] + vec.vy;
+            out->t[2] = g_MRWorldtrans_ptr_4ab620->t[2] + vec.vz;
         }
     }
 }
 
 /* FUNCTION 0x004533b0 */
-u8 Func_4533b0(ANIM_ENV *env, u16 part, u8 flag)
+u8 MRAnimEnvSingleSetPartFlags_4533b0(ANIM_ENV *env, u16 part, u8 flag)
 {
     ENV_MULTI *m = env->field_20.m;
 
     if (!m->field_14) {
         u16 n = (m->field_00->field_04 + 3) & 0xfffc;
-        u8 *p = m->field_14 = Alloc_446c60(n, "PARTFLGS");
+        u8 *p = m->field_14 = MRAllocMem_446c60(n, "PARTFLGS");
 
         while (n--)
             *p++ = 1;
@@ -1395,13 +1395,13 @@ u8 Func_4533b0(ANIM_ENV *env, u16 part, u8 flag)
 }
 
 /* FUNCTION 0x00453430 */
-u8 Func_453430(ANIM_ENV *env, u16 part, u8 flag)
+u8 MRAnimEnvSingleClearPartFlags_453430(ANIM_ENV *env, u16 part, u8 flag)
 {
     ENV_MULTI *m = env->field_20.m;
 
     if (!m->field_14) {
         u16 n = (m->field_00->field_04 + 3) & 0xfffc;
-        u8 *p = m->field_14 = Alloc_446c60(n, "PARTFLGS");
+        u8 *p = m->field_14 = MRAllocMem_446c60(n, "PARTFLGS");
 
         while (n--)
             *p++ = 1;
@@ -1411,17 +1411,17 @@ u8 Func_453430(ANIM_ENV *env, u16 part, u8 flag)
 }
 
 /* FUNCTION 0x004534b0 */
-void *Func_4534b0(ANIM_ENV *env)
+void *MRAnimEnvSingleCreateLWTransforms_4534b0(ANIM_ENV *env)
 {
     ENV_MULTI *m = env->field_20.m;
 
-    m->field_1c = Alloc_446c60(m->field_00->field_04 << 5, "LW_TRANS");
+    m->field_1c = MRAllocMem_446c60(m->field_00->field_04 << 5, "LW_TRANS");
     env->field_0a |= 0x10;
     return m->field_1c;
 }
 
 /* FUNCTION 0x004534e0 */
-void Func_4534e0(ANIM_ENV *env, u16 part, void *value)
+void MRAnimEnvSingleSetImportedTransform_4534e0(ANIM_ENV *env, u16 part, void *value)
 {
     ENV_MULTI *m = env->field_20.m;
 
@@ -1429,7 +1429,7 @@ void Func_4534e0(ANIM_ENV *env, u16 part, void *value)
         u16 n = m->field_00->field_04;
         PTR32(void) *p;
 
-        m->field_20 = p = (PTR32(void) *)Alloc_446c60(n << 2, "IM_TRANS");
+        m->field_20 = p = (PTR32(void) *)MRAllocMem_446c60(n << 2, "IM_TRANS");
 
         while (n--)
             *p++ = 0;
@@ -1442,7 +1442,7 @@ void Func_4534e0(ANIM_ENV *env, u16 part, void *value)
  * part transform. */
 
 /* FUNCTION 0x00453550 */
-KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
+KEY_OUT *MRAnimCalculatePartTransform_453550(ANIM_ENV *env, KEY_REQ *req)
 {
     char *hdr;
     s16 q[4];
@@ -1517,7 +1517,7 @@ KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
             p1 = (s8 *)(*(PTR32(u8) *)(*(PTR32(u8) *)(hdr + 0x14) + 0xc) + e->field_0c[fr[1] * count + idx] * size);
             t = fr[2];
 
-            Func_45b410(p0, p1, &g_4ab600, t);
+            MRInterpolateQuaternionsBToMatrix_45b410(p0, p1, &g_4ab600, t);
             if (type == '4' && ((p0[13] & 1) || (p1[13] & 1))) {
                 w = 0x1000 - t;
 
@@ -1537,7 +1537,7 @@ KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
             p = (s8 *)(*(PTR32(u8) *)(*(PTR32(u8) *)(hdr + 0x14) + 0xc) +
                        e->field_0c[frame * count + idx] * size);
 
-            Func_45b5d0(p, &g_4ab600);
+            MRQuaternionBToMatrix_45b5d0(p, &g_4ab600);
             if (type == '4' && (p[13] & 1)) {
                 x = p[10] << 7;
                 y = p[11] << 7;
@@ -1567,8 +1567,8 @@ KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
             r1 = (s16 *)(*(PTR32(u8) *)(*(PTR32(u8) *)(hdr + 0x14) + 0xc) + e->field_0c[fr[1] * count + idx] * size);
             t = fr[2];
 
-            Func_45b270(r0, r1, q, t);
-            Func_45b0d0(q, &g_4ab600);
+            MRInterpolateQuaternions_45b270(r0, r1, q, t);
+            MRQuaternionToMatrix_45b0d0(q, &g_4ab600);
             if (type == '5' && ((((u8 *)r0)[0x11] & 1) || (((u8 *)r1)[0x11] & 1))) {
                 w = 0x1000 - t;
 
@@ -1588,7 +1588,7 @@ KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
             s16 *r = (s16 *)(*(PTR32(u8) *)(*(PTR32(u8) *)(hdr + 0x14) + 0xc) +
                              e->field_0c[frame * count + idx] * size);
 
-            Func_45b0d0(r, &g_4ab600);
+            MRQuaternionToMatrix_45b0d0(r, &g_4ab600);
             if (type == '5' && (((u8 *)r)[0x11] & 1)) {
                 x = ((s8 *)r)[0xe] << 7;
                 y = ((s8 *)r)[0xf] << 7;
@@ -1634,31 +1634,31 @@ KEY_OUT *Func_453550(ANIM_ENV *env, KEY_REQ *req)
     }
     if (a) {
         Func_447c70((MATRIX *)key, (KEY_OUT *)a, (MATRIX *)&g_4ab600);
-        g_4ab678[0] = (s16)a->t[0];
-        g_4ab678[1] = (s16)a->t[1];
-        g_4ab678[2] = (s16)a->t[2];
-        Func_447400((MATRIX *)key, g_4ab678, &vec);
+        g_MRTemp_svec_h_4ab678[0] = (s16)a->t[0];
+        g_MRTemp_svec_h_4ab678[1] = (s16)a->t[1];
+        g_MRTemp_svec_h_4ab678[2] = (s16)a->t[2];
+        Func_447400((MATRIX *)key, g_MRTemp_svec_h_4ab678, &vec);
         out = (KEY_OUT *)&g_4ab600;
-        g_4ab678[0] = key->t[0] + vec.vx;
-        g_4ab678[1] = key->t[1] + vec.vy;
-        g_4ab678[2] = key->t[2] + vec.vz;
+        g_MRTemp_svec_h_4ab678[0] = key->t[0] + vec.vx;
+        g_MRTemp_svec_h_4ab678[1] = key->t[1] + vec.vy;
+        g_MRTemp_svec_h_4ab678[2] = key->t[2] + vec.vz;
     } else if (b) {
         Func_447c70(b, (KEY_OUT *)key, (MATRIX *)&g_4ab600);
         out = (KEY_OUT *)&g_4ab600;
-        g_4ab678[0] = key->t[0] + (s16)b->t[0];
-        g_4ab678[1] = key->t[1] + (s16)b->t[1];
-        g_4ab678[2] = (s16)b->t[2] + key->t[2];
+        g_MRTemp_svec_h_4ab678[0] = key->t[0] + (s16)b->t[0];
+        g_MRTemp_svec_h_4ab678[1] = key->t[1] + (s16)b->t[1];
+        g_MRTemp_svec_h_4ab678[2] = (s16)b->t[2] + key->t[2];
     } else {
         out = (KEY_OUT *)key;
-        g_4ab678[0] = key->t[0];
-        g_4ab678[1] = key->t[1];
-        g_4ab678[2] = key->t[2];
+        g_MRTemp_svec_h_4ab678[0] = key->t[0];
+        g_MRTemp_svec_h_4ab678[1] = key->t[1];
+        g_MRTemp_svec_h_4ab678[2] = key->t[2];
     }
     return out;
 }
 
 /* FUNCTION 0x00453d00 */
-void Func_453d00(ENV_INST *inst, s32 arg)
+void MRAnimRemoveEnvInstanceFromViewportPhysically_453d00(ENV_INST *inst, s32 arg)
 {
     u16 i;
 
@@ -1666,17 +1666,17 @@ void Func_453d00(ENV_INST *inst, s32 arg)
     if (inst->field_00)
         inst->field_00->field_04 = inst->field_04;
     for (i = 0; i < inst->count; i++)
-        Func_44e2d0(inst->items[i], arg);
+        MRRemoveMeshInstanceFromViewportPhysically_44e2d0(inst->items[i], arg);
     if (!inst->field_12) {
         inst->env->field_10--;
         if (!inst->env->field_10)
-            Func_452b70(inst->env);
+            MRAnimKillEnv_452b70(inst->env);
     }
-    Release_446e00(inst);
+    MRFreeMem_446e00(inst);
 }
 
 /* FUNCTION 0x00453d80 */
-void Func_453d80(ANIM_ENV *env)
+void MRAnimEnvDestroyByDisplay_453d80(ANIM_ENV *env)
 {
     if (env->flags & 4) {
         ENV_FLIP *f = env->field_20.f;
@@ -1693,7 +1693,7 @@ void Func_453d80(ANIM_ENV *env)
 }
 
 /* FUNCTION 0x00453e00 */
-void Func_453e00(ANIM_ENV *env, s16 n)
+void MRAnimEnvSingleSetAction_453e00(ANIM_ENV *env, s16 n)
 {
     ENV_MULTI *m = env->field_20.m;
 
@@ -1709,7 +1709,7 @@ void Func_453e00(ANIM_ENV *env, s16 n)
 }
 
 /* FUNCTION 0x00453e50 */
-void Func_453e50(ANIM_ENV *env, s16 n)
+void MRAnimEnvSingleSetCel_453e50(ANIM_ENV *env, s16 n)
 {
     ENV_MULTI *m = env->field_20.m;
 
@@ -1720,7 +1720,7 @@ void Func_453e50(ANIM_ENV *env, s16 n)
 }
 
 /* FUNCTION 0x00453e70 */
-void Func_453e70(ANIM_ENV *env)
+void MRAnimEnvCheckEvents_453e70(ANIM_ENV *env)
 {
     s16 frame;
     s16 *t;
@@ -1760,11 +1760,11 @@ void Func_453e70(ANIM_ENV *env)
 
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
-u16 g_env_count_499dfc;
+u16 g_MRNumber_of_anim_envs_499dfc;
 MATRIX g_499e00;
 PTR32(EVENT_SET) g_events_499e20;
 u8 g_499e30[36];
-PTR32(ANIM_ENV) g_env_root_499e54;
+PTR32(ANIM_ENV) g_MRAnim_env_root_ptr_499e54;
 #endif
 
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */

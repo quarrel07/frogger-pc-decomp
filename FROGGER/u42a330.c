@@ -280,86 +280,86 @@ typedef struct PSYS {
 } PSYS;
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void *Alloc_446c60(u32 size, char *name);
+void *MRAllocMem_446c60(u32 size, char *name);
 #else
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 #endif
 
-void __fastcall Func_415f40(void *script, s32 index, ENTITY *e);
-void __fastcall Func_42b200(ENTITY *e);
-void __fastcall Func_42ae80(ENTITY *e);
-void __fastcall Func_42a470(ENTITY *e);
-void Release_446e00(void *memory);
-void __fastcall Func_42b500(ENTITY *e);
-void __fastcall Func_42c020(ENTITY *e);
-void Func_44c860(SOUND *s);
-void __fastcall Func_415be0(ENTITY *e);
-void __fastcall Func_42b400(ENTITY *e);
-s32 __fastcall Func_42bfb0(ENTITY *e);
-void __fastcall Func_42ac20(ENTITY *e, u32 t);
-void Func_453d80(OBJECT *o);
-void __fastcall Func_42a780(ENTITY *e);
+void __fastcall StartScript_415f40(void *script, s32 index, ENTITY *e);
+void __fastcall CreateLiveEntitySpecials_42b200(ENTITY *e);
+void __fastcall FadeLiveEntity_42ae80(ENTITY *e);
+void __fastcall KillLiveEntity_42a470(ENTITY *e);
+void MRFreeMem_446e00(void *memory);
+void __fastcall KillLiveEntitySpecials_42b500(ENTITY *e);
+void __fastcall LiveEntityFreePop_42c020(ENTITY *e);
+void MRSNDKillMovingSound_44c860(SOUND *s);
+void __fastcall UpdateScriptInfo_415be0(ENTITY *e);
+void __fastcall UpdateLiveEntitySpecials_42b400(ENTITY *e);
+s32 __fastcall LiveEntityUpdatePolyPiecePop_42bfb0(ENTITY *e);
+void __fastcall ENTSTRCreateMOF_42ac20(ENTITY *e, u32 t);
+void MRAnimEnvDestroyByDisplay_453d80(OBJECT *o);
+void __fastcall ENTSTRCreateMovingMOF_42a780(ENTITY *e);
 void Func_4472c0(s32 *a, s32 *b, s32 *out);
 void Func_447000(s32 *in, s32 *out);
-void Func_00427b20(s16 *m, s32 *a, s32 *b, s32 *c);
-void __fastcall Func_42a920(ENTITY *e);
-void __fastcall Func_43f550(s32 x, s32 z, GROUND *out);
+void WriteAxesAsMatrix_427b20(s16 *m, s32 *a, s32 *b, s32 *c);
+void __fastcall ENTSTRUpdateMovingMOF_42a920(ENTITY *e);
+void __fastcall GetGridInfoFromWorldXZ_43f550(s32 x, s32 z, GROUND *out);
 int abs(int);
 
-void Func_451510(OBJECT *o, s32 a);
-void Func_453e00(OBJECT *o, s32 a);
-void Func_451560(OBJECT *o, s32 a);
-void Func_453e50(OBJECT *o, s32 a);
-void Func_430ff0(OBJECT *o, s32 *out);
-OBJECT *Func_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
-OBJECT *Func_4514d0(MODEL *model, s32 n, MATRIX *m);
-OBJECT *Func_457be0(MODEL *model, MATRIX *m, s32 n, s32 kind);
-void Func_431080(OBJECT *o, s32 *out);
-void __fastcall Func_42af80(ENTITY *e, s32 r, s32 g, s32 b);
-OBJECT *Func_4540a0(MATRIX *mat, s32 flags, void *data);
-void *Alloc_446c60(u32 size, char *name);
-OBJECT *Func_44fb80(void *def, void *a, s32 n, s16 *pos);
-void Func_452f80(OBJECT *o, MATRIX *out, s32 a, s16 part);
+void MRAnimEnvFlipbookSetAction_451510(OBJECT *o, s32 a);
+void MRAnimEnvSingleSetAction_453e00(OBJECT *o, s32 a);
+void MRAnimEnvFlipbookSetCel_451560(OBJECT *o, s32 a);
+void MRAnimEnvSingleSetCel_453e50(OBJECT *o, s32 a);
+void GameAddObjectToViewportsStoreInstances_430ff0(OBJECT *o, s32 *out);
+OBJECT *MRAnimEnvSingleCreateWhole_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
+OBJECT *MRAnimEnvFlipbookCreateWhole_4514d0(MODEL *model, s32 n, MATRIX *m);
+OBJECT *MRCreateMesh_457be0(MODEL *model, MATRIX *m, s32 n, s32 kind);
+void GameAddAnimEnvToViewportsStoreInstances_431080(OBJECT *o, s32 *out);
+void __fastcall SetLiveEntityScaleColours_42af80(ENTITY *e, s32 r, s32 g, s32 b);
+OBJECT *MRCreate3DSprite_4540a0(MATRIX *mat, s32 flags, void *data);
+void *MRAllocMem_446c60(u32 size, char *name);
+OBJECT *MRCreatePgen_44fb80(void *def, void *a, s32 n, s16 *pos);
+void MRAnimEnvGetPartTransform_452f80(OBJECT *o, MATRIX *out, s32 a, s16 part);
 void Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
 void Func_447400(MATRIX *m, s16 *in, VECTOR *out);
-void Func_41d350(void);
-void Func_434c60(void);
+void ResetPathRunners_41d350(void);
+void GameClearRender_434c60(void);
 void Func_447480(MATRIX *m, SVEC *in, SVEC *out);
 s32 Func_446f60(u32 v);
 
-void __fastcall Func_42a610(ENTITY *e);
-ENTITY *__fastcall Func_42ae30(s16 id);
-void __fastcall Func_42bb20(ENTITY *e, s32 a);
-s32 __fastcall Func_42bb60(ENTITY *e);
-void __fastcall Func_40e7e0(ENTITY *e);
-void __fastcall Func_40e770(ENTITY *e, s32 b, s32 c, s32 d);
-void Func_44c600(u32 id, s16 *vol);
-void *CreatePolyPieces_403730(MODEL *model);
+void __fastcall ENTSTRCreateStationaryMOF_42a610(ENTITY *e);
+ENTITY *__fastcall GetNextLiveEntityWithUniqueId_42ae30(s16 id);
+void __fastcall LiveEntitySetAction_42bb20(ENTITY *e, s32 a);
+s32 __fastcall LiveEntityCheckAnimationFinished_42bb60(ENTITY *e);
+void __fastcall KillMovingSound_40e7e0(ENTITY *e);
+void __fastcall PlayMovingSound_40e770(ENTITY *e, s32 b, s32 c, s32 d);
+void MRSNDChangeVolume_44c600(u32 id, s16 *vol);
+void *CreateMeshPolyPieces_403730(MODEL *model);
 void Func_447660(s16 *rot, VECTOR *out);
-void UpdateParticleGroup_403a70(EXTRA *x);
-void DrawFlatModel_403b00(EXTRA *x, void *v, s32 i);
+void UpdatePolyPiecePop_403a70(EXTRA *x);
+void RenderPolyPiecePop_403b00(EXTRA *x, void *v, s32 i);
 
 extern PTR32(ENTITY) g_496910;
 extern LIST_HEAD g_496920;
 extern PTR32(TYPE_ENTRY) g_4984d8[];
 extern KIND_INFO g_476180[];
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 extern s32 g_part_list_count_494764;
 extern PLAYER g_players_498650[4];
 extern PTR32(u32) g_497028;
-extern s32 g_478580[4];
-extern u8 g_object_records_497120[];
+extern s32 g_Game_y_axis_pos_478580[4];
+extern u8 g_Cameras_497120[];
 extern s32 g_478570[4];
 extern s32 g_478590[4];
-extern PTR32(MODEL) g_48d030[];
+extern PTR32(MODEL) g_Map_mof_ptrs_48d030[];
 extern PTR32(MAPHDR) g_49702c;
 extern PTR32(PTR32(MAPENT)) g_496fdc;
-extern LEVEL_INFO g_471110[];
-extern s32 g_494768;
-extern s16 g_496988[3];
-extern s16 g_496908[3];
-extern u32 g_497a60;
-extern u32 g_497a10;
+extern LEVEL_INFO g_Map_library_471110[];
+extern s32 g_Game_map_494768;
+extern s16 g_Fade_top_left_pos_496988[3];
+extern s16 g_Fade_bottom_right_pos_a_496908[3];
+extern u32 g_Map_light_min_r2_a_497a60;
+extern u32 g_Map_light_max_r2_497a10;
 extern PTR32(void) g_477258[];
 extern PTR32(void) g_477278[];
 extern s16 g_496a08[3];
@@ -368,49 +368,49 @@ extern s32 g_496a00;
 extern s32 g_496a10;
 extern s32 g_496d30;
 extern PTR32(GRID_CELL) g_497024;
-extern u32 g_495128;
+extern u32 g_Game_reset_flags_495128;
 extern s32 g_49509c;
 extern u32 g_4772c8[]; /* holds pointers; the element type is a placeholder */
 extern u32 g_4772a0[]; /* holds pointers; the element type is a placeholder */
 extern PTR32(MATRIX) g_488720;
-extern s32 g_49aa98;
+extern s32 g_MRFrame_number_l_49aa98;
 
-void Func_42a330(void);
-ENTITY *__fastcall Func_42a350(MAPENT *m);
-void Func_42a500(void);
-void Func_42a530(void);
-void __fastcall Func_42a670(ENTITY *e);
-void __fastcall Func_42a6b0(ENTITY *e);
-void __fastcall Func_42a740(ENTITY *e);
-void __fastcall Func_42a8e0(ENTITY *e);
-void __fastcall Func_42adb0(MAPENT *m, MATRIX *mat, s32 *pos, s32 *vel);
-ENTITY *__fastcall Func_42ae10(ENTITY *e, s16 id);
-MAPENT *__fastcall Func_42ae50(s16 id);
-void __fastcall Func_42b110(ENTITY *e, s32 r, s32 g, s32 b);
-void __fastcall Func_42b560(MAPENT *m, s32 *pos);
-void Func_42b5f0(void);
-void Func_42b680(void);
-void Func_42b710(void);
-s32 __fastcall Func_42b860(ENTITY *e, s8 axis, s32 offset);
-void __fastcall Func_42b980(ENTITY *e);
-void __fastcall Func_42b9a0(ENTITY *e);
-void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused);
-void __fastcall Func_42bb40(ENTITY *e, s32 a);
-s16 __fastcall Func_42bba0(ENTITY *e);
-void __fastcall Func_42bbc0(ENTITY *e, u32 t);
-void __fastcall Func_42bc10(ENTITY *e);
-void __fastcall Func_42bd10(ENTITY *e);
-void __fastcall Func_42bd20(ENTITY *e);
-void __fastcall Func_42bd60(u8 level, s32 mode);
-void __fastcall Func_42bdd0(ENTITY *e);
-void __fastcall Func_42be60(ENTITY *e);
+void InitialiseLiveEntities_42a330(void);
+ENTITY *__fastcall CreateLiveEntity_42a350(MAPENT *m);
+void KillAllLiveEntities_42a500(void);
+void UpdateLiveEntities_42a530(void);
+void __fastcall ENTSTRKillStationaryMOF_42a670(ENTITY *e);
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(ENTITY *e);
+void __fastcall ENTSTRKillDynamicMOF_42a740(ENTITY *e);
+void __fastcall ENTSTRKillMovingMOF_42a8e0(ENTITY *e);
+void __fastcall UpdateEntityWithVelocity_42adb0(MAPENT *m, MATRIX *mat, s32 *pos, s32 *vel);
+ENTITY *__fastcall GetNextLiveEntityOfType_42ae10(ENTITY *e, s16 id);
+MAPENT *__fastcall GetNextEntityWithUniqueId_42ae50(s16 id);
+void __fastcall SetLiveEntityCustomAmbient_42b110(ENTITY *e, s32 r, s32 g, s32 b);
+void __fastcall EntityLinkToMapGroup_42b560(MAPENT *m, s32 *pos);
+void UnlinkEntities_42b5f0(void);
+void LinkEntities_42b680(void);
+void ResetEntities_42b710(void);
+s32 __fastcall DistanceToFrogger_42b860(ENTITY *e, s8 axis, s32 offset);
+void __fastcall ENTSTRCreateTrigger_42b980(ENTITY *e);
+void __fastcall ENTSTRUpdateTrigger_42b9a0(ENTITY *e);
+void __fastcall TriggerEntityCallback_42ba00(volatile u32 *h, ENTITY *e, s32 unused);
+void __fastcall LiveEntitySetCel_42bb40(ENTITY *e, s32 a);
+s16 __fastcall LiveEntityGetAction_42bba0(ENTITY *e);
+void __fastcall ENTSTRCreateSprite_42bbc0(ENTITY *e, u32 t);
+void __fastcall ENTSTRCreateMovingSprite_42bc10(ENTITY *e);
+void __fastcall ENTSTRKillMovingSprite_42bd10(ENTITY *e);
+void __fastcall ENTSTRUpdateMovingPlatformMOF_42bd20(ENTITY *e);
+void __fastcall LiveEntityChangeVolume_42bd60(u8 level, s32 mode);
+void __fastcall LiveEntityInitPop_42bdd0(ENTITY *e);
+void __fastcall LiveEntityStartPolyPiecePop_42be60(ENTITY *e);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_42a330_0[1], pad_42a330_1[1], pad_42a330_2[1], pad_42a330_3[1], pad_42a330_4[1];
 
 /* Empties the list of live entities. */
 /* FUNCTION 0x0042a330 */
-void Func_42a330(void)
+void InitialiseLiveEntities_42a330(void)
 {
     g_496910 = (ENTITY *)&g_496920;
     g_496910->next = 0;
@@ -419,7 +419,7 @@ void Func_42a330(void)
 
 /* Creates the live entity for a map entity and links it into the list. */
 /* FUNCTION 0x0042a350 */
-ENTITY *__fastcall Func_42a350(MAPENT *m)
+ENTITY *__fastcall CreateLiveEntity_42a350(MAPENT *m)
 {
     u32 script;
     TYPE_ENTRY *t;
@@ -434,7 +434,7 @@ ENTITY *__fastcall Func_42a350(MAPENT *m)
     size = k->field_10 + 100;
     if (script != 0)
         size += 0x98;
-    e = (ENTITY *)Alloc_446c60(size, "LIVE ENTITY");
+    e = (ENTITY *)MRAllocMem_446c60(size, "LIVE ENTITY");
     m->entity = e;
     e->next = g_496910->next;
     if (e->next != 0)
@@ -454,22 +454,22 @@ ENTITY *__fastcall Func_42a350(MAPENT *m)
     e->field_50 = 0;
     if (script != 0) {
         e->field_50 = ADDR32(((u8 *)e->field_4c + k->field_10));
-        Func_415f40(PTR_OF(void *, e->field_50), script, e);
+        StartScript_415f40(PTR_OF(void *, e->field_50), script, e);
     }
     if (k->field_00 != 0)
         ((void (__fastcall *)(ENTITY *))PORT_CAST(void (*)(ENTITY *))k->field_00)(e);
-    Func_42b200(e);
-    if (g_event_index_495118 != 1 && !(e->flags & 0x10000))
-        Func_42ae80(e);
+    CreateLiveEntitySpecials_42b200(e);
+    if (g_Game_map_theme_g_495118 != 1 && !(e->flags & 0x10000))
+        FadeLiveEntity_42ae80(e);
     return e;
 }
 
 /* Takes a live entity out of the list, ends it and frees it. */
 /* FUNCTION 0x0042a470 */
-void __fastcall Func_42a470(ENTITY *e)
+void __fastcall KillLiveEntity_42a470(ENTITY *e)
 {
     KIND_INFO *k;
-    Func_42b500(e);
+    KillLiveEntitySpecials_42b500(e);
     k = &g_476180[TYPE_OF(e->mapent->field_04)->kind];
     *(PTR32(ENTITY) *)e->field_04 = e->next;
     if (e->next != 0)
@@ -478,21 +478,21 @@ void __fastcall Func_42a470(ENTITY *e)
         k->kill(e);
     e->mapent->entity = 0;
     if (e->field_54 != 0)
-        Func_44c860(e->field_54);
-    Func_42c020(e);
-    Release_446e00(e);
+        MRSNDKillMovingSound_44c860(e->field_54);
+    LiveEntityFreePop_42c020(e);
+    MRFreeMem_446e00(e);
 }
 
 /* Ends and frees all live entities. */
 /* FUNCTION 0x0042a500 */
-void Func_42a500(void)
+void KillAllLiveEntities_42a500(void)
 {
     while (g_496910->next != 0)
-        Func_42a470(g_496910->next);
+        KillLiveEntity_42a470(g_496910->next);
 }
 
 /* FUNCTION 0x0042a530 */
-void Func_42a530(void)
+void UpdateLiveEntities_42a530(void)
 {
     ENTITY *e;
     KIND_INFO *k;
@@ -504,24 +504,24 @@ void Func_42a530(void)
             if (k->update != 0)
                 k->update(e);
             if (e->field_50 != 0)
-                Func_415be0(e);
+                UpdateScriptInfo_415be0(e);
             if (!(k->flags & 2))
                 *flags |= 1;
             if (!(*flags & 0x10000))
-                Func_42ae80(e);
-            Func_42b400(e);
+                FadeLiveEntity_42ae80(e);
+            UpdateLiveEntitySpecials_42b400(e);
             if (e->field_58 != 0)
-                Func_42bfb0(e);
+                LiveEntityUpdatePolyPiecePop_42bfb0(e);
             *flags &= 0xffff9c03;
         } else {
             e = (ENTITY *)e->field_04;
-            Func_42a470(e->next);
+            KillLiveEntity_42a470(e->next);
         }
     }
 }
 
 /* FUNCTION 0x0042a610 */
-void __fastcall Func_42a610(ENTITY *e)
+void __fastcall ENTSTRCreateStationaryMOF_42a610(ENTITY *e)
 {
     MAPENT *m = e->mapent;
     u32 t = g_497028[e->mapent->field_00];
@@ -530,16 +530,16 @@ void __fastcall Func_42a610(ENTITY *e)
     e->mat = mat;
     id = m->field_04;
     if (!(g_4984d8[(id & 0x9fff) >> 15][id & 0x7fff].flags & 1))
-        Func_42ac20(e, t);
+        ENTSTRCreateMOF_42ac20(e, t);
 }
 
 /* FUNCTION 0x0042a670 */
-void __fastcall Func_42a670(ENTITY *e)
+void __fastcall ENTSTRKillStationaryMOF_42a670(ENTITY *e)
 {
     OBJECT *o;
     if (e->flags & 2) {
         if ((o = e->object) != 0) {
-            Func_453d80(o);
+            MRAnimEnvDestroyByDisplay_453d80(o);
             e->object = 0;
         }
     } else if ((o = e->object) != 0) {
@@ -549,7 +549,7 @@ void __fastcall Func_42a670(ENTITY *e)
 }
 
 /* FUNCTION 0x0042a6b0 */
-void __fastcall Func_42a6b0(ENTITY *e)
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(ENTITY *e)
 {
     MAPENT *m = e->mapent;
     u32 t = g_497028[m->field_00];
@@ -564,16 +564,16 @@ void __fastcall Func_42a6b0(ENTITY *e)
     e->mat_store.t[1] = src->t[1];
     e->mat_store.t[2] = src->t[2];
     if (!(TYPE_OF(m->field_04)->flags & 1))
-        Func_42ac20(e, t);
+        ENTSTRCreateMOF_42ac20(e, t);
 }
 
 /* FUNCTION 0x0042a740 */
-void __fastcall Func_42a740(ENTITY *e)
+void __fastcall ENTSTRKillDynamicMOF_42a740(ENTITY *e)
 {
     OBJECT *o = e->object;
     if (o != 0) {
         if (e->flags & 2) {
-            Func_453d80(o);
+            MRAnimEnvDestroyByDisplay_453d80(o);
             e->object = 0;
             return;
         }
@@ -583,7 +583,7 @@ void __fastcall Func_42a740(ENTITY *e)
 }
 
 /* FUNCTION 0x0042a780 */
-void __fastcall Func_42a780(ENTITY *e)
+void __fastcall ENTSTRCreateMovingMOF_42a780(ENTITY *e)
 {
     MAPENT *me = e->mapent;
     u32 t = g_497028[e->mapent->field_00];
@@ -604,7 +604,7 @@ void __fastcall Func_42a780(ENTITY *e)
         rot[1] = me->form->rot[1];
         rot[2] = me->form->rot[2];
         if (!(me->flags & 0x40)) {
-            Func_4472c0(g_478580, rot, a);
+            Func_4472c0(g_Game_y_axis_pos_478580, rot, a);
         } else {
             v[0] = e->mat->m[0][1];
             v[1] = e->mat->m[1][1];
@@ -613,20 +613,20 @@ void __fastcall Func_42a780(ENTITY *e)
         }
         Func_447000(a, a);
         Func_4472c0(rot, a, v);
-        Func_00427b20(&e->mat->m[0][0], a, v, rot);
+        WriteAxesAsMatrix_427b20(&e->mat->m[0][0], a, v, rot);
     }
     if (!(TYPE_OF(e->mapent->field_04)->flags & 1))
-        Func_42ac20(e, t);
+        ENTSTRCreateMOF_42ac20(e, t);
 }
 
-/* Same body as Func_42a670. */
+/* Same body as ENTSTRKillStationaryMOF_42a670. */
 /* FUNCTION 0x0042a8e0 */
-void __fastcall Func_42a8e0(ENTITY *e)
+void __fastcall ENTSTRKillMovingMOF_42a8e0(ENTITY *e)
 {
     OBJECT *o;
     if (e->flags & 2) {
         if ((o = e->object) != 0) {
-            Func_453d80(o);
+            MRAnimEnvDestroyByDisplay_453d80(o);
             e->object = 0;
         }
     } else if ((o = e->object) != 0) {
@@ -639,7 +639,7 @@ void __fastcall Func_42a8e0(ENTITY *e)
 typedef char pad_42a920_0[1], pad_42a920_1[1], pad_42a920_2[1], pad_42a920_3[1], pad_42a920_4[1], pad_42a920_5[1], pad_42a920_6[1], pad_42a920_7[1], pad_42a920_8[1], pad_42a920_9[1], pad_42a920_10[1];
 
 /* FUNCTION 0x0042a920 */
-void __fastcall Func_42a920(ENTITY *e)
+void __fastcall ENTSTRUpdateMovingMOF_42a920(ENTITY *e)
 {
     s32 a[4];
     s32 b[4];
@@ -647,14 +647,14 @@ void __fastcall Func_42a920(ENTITY *e)
     GROUND g;
     s32 p;
     MAPENT *m = e->mapent;
-    s16 *cm = *(PTR32(s16) *)g_object_records_497120;
+    s16 *cm = *(PTR32(s16) *)g_Cameras_497120;
     e->mat->t[0] = m->form->pos[0];
     e->mat->t[1] = m->form->pos[1];
     e->mat->t[2] = m->form->pos[2];
     if (!(m->flags & 0x10)) {
         if (m->flags & 0x20) {
             s32 q;
-            Func_43f550(e->mat->t[0], e->mat->t[2], &g);
+            GetGridInfoFromWorldXZ_43f550(e->mat->t[0], e->mat->t[2], &g);
             e->mat->t[1] = g.h;
             p = (g.a[1] * m->form->rot[1] + g.a[2] * m->form->rot[2] + g.a[0] * m->form->rot[0]) >> 12;
             q = (g.b[2] * m->form->rot[2] + g.b[1] * m->form->rot[1] + g.b[0] * m->form->rot[0]) >> 12;
@@ -678,10 +678,10 @@ void __fastcall Func_42a920(ENTITY *e)
                 a[1] = cm[5];
                 a[2] = cm[8];
                 Func_4472c0(c, a, b);
-                Func_00427b20(&e->mat->m[0][0], b, c, a);
+                WriteAxesAsMatrix_427b20(&e->mat->m[0][0], b, c, a);
                 return;
             }
-            Func_4472c0(g_478580, a, b);
+            Func_4472c0(g_Game_y_axis_pos_478580, a, b);
         } else {
             c[0] = e->mat->m[0][1];
             c[1] = e->mat->m[1][1];
@@ -698,46 +698,46 @@ void __fastcall Func_42a920(ENTITY *e)
         }
         Func_447000(b, b);
         Func_4472c0(a, b, c);
-        Func_00427b20(&e->mat->m[0][0], b, c, a);
+        WriteAxesAsMatrix_427b20(&e->mat->m[0][0], b, c, a);
     }
 }
 
 /* FUNCTION 0x0042ac20 */
-void __fastcall Func_42ac20(ENTITY *e, u32 t)
+void __fastcall ENTSTRCreateMOF_42ac20(ENTITY *e, u32 t)
 {
     TYPE_ENTRY *type = TYPE_OF(e->mapent->field_04);
     MODEL *model;
     if (!(e->mapent->flags & 2)) {
-        model = g_48d030[type->model];
+        model = g_Map_mof_ptrs_48d030[type->model];
         if (model->field_00[2] & 8) {
-            e->object = Func_452f40(model, 0, 0x80, e->mat);
-            Func_453e00(e->object, 0);
-            Func_453e50(e->object, 0);
-            Func_431080(e->object, e->field_3c);
+            e->object = MRAnimEnvSingleCreateWhole_452f40(model, 0, 0x80, e->mat);
+            MRAnimEnvSingleSetAction_453e00(e->object, 0);
+            MRAnimEnvSingleSetCel_453e50(e->object, 0);
+            GameAddAnimEnvToViewportsStoreInstances_431080(e->object, e->field_3c);
             e->flags |= 2;
             return;
         }
         if (model->field_00[2] & 0x20) {
-            e->object = Func_4514d0(model, 0x80, e->mat);
-            Func_451510(e->object, 0);
-            Func_451560(e->object, 0);
-            Func_431080(e->object, e->field_3c);
+            e->object = MRAnimEnvFlipbookCreateWhole_4514d0(model, 0x80, e->mat);
+            MRAnimEnvFlipbookSetAction_451510(e->object, 0);
+            MRAnimEnvFlipbookSetCel_451560(e->object, 0);
+            GameAddAnimEnvToViewportsStoreInstances_431080(e->object, e->field_3c);
             e->flags |= 0x1002;
             if (type->flags & 0x400)
                 **(PTR32(u32) *)(*(PTR32(u8) *)e->object->field_20 + 0x2c) |= 0x10;
             return;
         }
-        e->object = Func_457be0(model, e->mat, 0x80, 0);
+        e->object = MRCreateMesh_457be0(model, e->mat, 0x80, 0);
         if (type->flags & 0x400)
             **(PTR32(u32) *)((u8 *)e->object + 0x2c) |= 0x10;
-        Func_430ff0(e->object, e->field_3c);
+        GameAddObjectToViewportsStoreInstances_430ff0(e->object, e->field_3c);
         e->flags &= ~2;
     } else {
-        model = g_48d030[type->model];
+        model = g_Map_mof_ptrs_48d030[type->model];
         if (!(model->field_00[2] & 8)) {
-            e->object = Func_457be0(model, e->mat, 0x80, 0);
+            e->object = MRCreateMesh_457be0(model, e->mat, 0x80, 0);
             e->object->flags |= 0x40;
-            Func_430ff0(e->object, e->field_3c);
+            GameAddObjectToViewportsStoreInstances_430ff0(e->object, e->field_3c);
             e->flags &= ~2;
         }
     }
@@ -745,7 +745,7 @@ void __fastcall Func_42ac20(ENTITY *e, u32 t)
 
 /* Unless the map entity has flag 4: adds gravity to the speed, moves pos by it (both 16.16) and sets the matrix position. */
 /* FUNCTION 0x0042adb0 */
-void __fastcall Func_42adb0(MAPENT *m, MATRIX *mat, s32 *pos, s32 *vel)
+void __fastcall UpdateEntityWithVelocity_42adb0(MAPENT *m, MATRIX *mat, s32 *pos, s32 *vel)
 {
     if (!(m->flags & 4)) {
         vel[1] += 0x2d800;
@@ -760,7 +760,7 @@ void __fastcall Func_42adb0(MAPENT *m, MATRIX *mat, s32 *pos, s32 *vel)
 
 /* Returns the next live entity after e (from the start of the list when e is 0) whose type id is id. */
 /* FUNCTION 0x0042ae10 */
-ENTITY *__fastcall Func_42ae10(ENTITY *e, s16 id)
+ENTITY *__fastcall GetNextLiveEntityOfType_42ae10(ENTITY *e, s16 id)
 {
     ENTITY *p = e;
     if (e == 0)
@@ -776,7 +776,7 @@ ENTITY *__fastcall Func_42ae10(ENTITY *e, s16 id)
 
 /* Returns the live entity whose map entity has this field_02. */
 /* FUNCTION 0x0042ae30 */
-ENTITY *__fastcall Func_42ae30(s16 id)
+ENTITY *__fastcall GetNextLiveEntityWithUniqueId_42ae30(s16 id)
 {
     ENTITY *e = g_496910;
     for (;;) {
@@ -790,7 +790,7 @@ ENTITY *__fastcall Func_42ae30(s16 id)
 
 /* Returns the map entity with this field_02. */
 /* FUNCTION 0x0042ae50 */
-MAPENT *__fastcall Func_42ae50(s16 id)
+MAPENT *__fastcall GetNextEntityWithUniqueId_42ae50(s16 id)
 {
     PTR32(MAPENT) *p = g_496fdc;
     u32 n = g_49702c->count;
@@ -808,46 +808,46 @@ MAPENT *__fastcall Func_42ae50(s16 id)
 typedef char pad_42ae80_0[1], pad_42ae80_1[1];
 
 /* FUNCTION 0x0042ae80 */
-void __fastcall Func_42ae80(ENTITY *e)
+void __fastcall FadeLiveEntity_42ae80(ENTITY *e)
 {
     s32 v;
     s32 dx;
     s32 dz;
     if (e->mapent->flags & 2)
         return;
-    if (!(g_471110[g_494768].flags & 1)) {
+    if (!(g_Map_library_471110[g_Game_map_494768].flags & 1)) {
         dx = 0;
         dz = 0;
-        if (e->mat->t[0] < g_496988[0])
-            dx = g_496988[0] - e->mat->t[0];
-        else if (e->mat->t[0] > g_496908[0])
-            dx = e->mat->t[0] - g_496908[0];
-        if (e->mat->t[2] < g_496908[2])
-            dz = g_496908[2] - e->mat->t[2];
-        else if (e->mat->t[2] > g_496988[2])
-            dz = e->mat->t[2] - g_496988[2];
+        if (e->mat->t[0] < g_Fade_top_left_pos_496988[0])
+            dx = g_Fade_top_left_pos_496988[0] - e->mat->t[0];
+        else if (e->mat->t[0] > g_Fade_bottom_right_pos_a_496908[0])
+            dx = e->mat->t[0] - g_Fade_bottom_right_pos_a_496908[0];
+        if (e->mat->t[2] < g_Fade_bottom_right_pos_a_496908[2])
+            dz = g_Fade_bottom_right_pos_a_496908[2] - e->mat->t[2];
+        else if (e->mat->t[2] > g_Fade_top_left_pos_496988[2])
+            dz = e->mat->t[2] - g_Fade_top_left_pos_496988[2];
         v = 0x80 - ((u32)(dx + dz) >> 2);
         v = v > 0 ? v : 0;
     } else {
         dx = g_players_498650[0].field_88->t[0] - e->mat->t[0];
         dz = g_players_498650[0].field_88->t[2] - e->mat->t[2];
         dx = dx * dx + dz * dz;
-        if ((s32)g_497a60 >= dx)
+        if ((s32)g_Map_light_min_r2_a_497a60 >= dx)
             v = 0x80;
-        else if (dx >= (s32)g_497a10)
+        else if (dx >= (s32)g_Map_light_max_r2_497a10)
             v = 0;
         else {
-            dx = dx - g_497a60;
-            dx = (0x800000 / (s32)(g_497a10 - g_497a60)) * dx;
+            dx = dx - g_Map_light_min_r2_a_497a60;
+            dx = (0x800000 / (s32)(g_Map_light_max_r2_497a10 - g_Map_light_min_r2_a_497a60)) * dx;
             v = 0x80 - (dx >> 16);
             v = v > 0 ? v : 0;
         }
     }
-    Func_42af80(e, v, v, v);
+    SetLiveEntityScaleColours_42af80(e, v, v, v);
 }
 
 /* FUNCTION 0x0042af80 */
-void __fastcall Func_42af80(ENTITY *e, s32 r, s32 g, s32 b)
+void __fastcall SetLiveEntityScaleColours_42af80(ENTITY *e, s32 r, s32 g, s32 b)
 {
     s32 color = (b * 0x100 + g) * 0x100 + r;
     s32 *list;
@@ -915,7 +915,7 @@ void __fastcall Func_42af80(ENTITY *e, s32 r, s32 g, s32 b)
 }
 
 /* FUNCTION 0x0042b110 */
-void __fastcall Func_42b110(ENTITY *e, s32 r, s32 g, s32 b)
+void __fastcall SetLiveEntityCustomAmbient_42b110(ENTITY *e, s32 r, s32 g, s32 b)
 {
     u32 n;
     s32 color = (b * 0x100 + g) * 0x100 + r;
@@ -959,7 +959,7 @@ void __fastcall Func_42b110(ENTITY *e, s32 r, s32 g, s32 b)
 }
 
 /* FUNCTION 0x0042b200 */
-void __fastcall Func_42b200(ENTITY *e)
+void __fastcall CreateLiveEntitySpecials_42b200(ENTITY *e)
 {
     TYPE_ENTRY *type;
     MODEL *model;
@@ -975,7 +975,7 @@ void __fastcall Func_42b200(ENTITY *e)
     e->field_60 = 0;
     e->field_5c = 0;
     type = TYPE_OF(e->mapent->field_04);
-    model = g_48d030[type->model];
+    model = g_Map_mof_ptrs_48d030[type->model];
     if (!(type->flags & 1)) {
         if (model->field_00[2] & 8)
             mesh = **(PTR32(PTR32(MESH)) *)((u8 *)model + 0x18);
@@ -991,7 +991,7 @@ void __fastcall Func_42b200(ENTITY *e)
         }
         if (total != 0) {
             e->field_5c = total;
-            e->field_60 = Alloc_446c60(total * 0x44, "ENTITY SPECIALS");
+            e->field_60 = MRAllocMem_446c60(total * 0x44, "ENTITY SPECIALS");
             p = (PART *)e->field_60;
             mp = parts;
             for (i = 0; i < mesh->nparts; i++) {
@@ -1005,8 +1005,8 @@ void __fastcall Func_42b200(ENTITY *e)
                         p->field_02 = i;
                         p->field_08 = *(PTR32(s16) *)(pr + 4);
                         p->field_30[4] = (u32)e->mapent;
-                        p->object = Func_4540a0(&p->mat, 0x80, g_477258[pr[0]]);
-                        Func_430ff0(p->object, (s32 *)p->field_30);
+                        p->object = MRCreate3DSprite_4540a0(&p->mat, 0x80, g_477258[pr[0]]);
+                        GameAddObjectToViewportsStoreInstances_430ff0(p->object, (s32 *)p->field_30);
                         break;
                     case 3:
                     case 4:
@@ -1016,9 +1016,9 @@ void __fastcall Func_42b200(ENTITY *e)
                         p->field_02 = i;
                         p->field_08 = *(PTR32(s16) *)(pr + 4);
                         p->field_30[4] = (u32)e->mapent;
-                        p->object = Func_44fb80(g_477278[pr[0]], 0, 0x80, p->field_08);
+                        p->object = MRCreatePgen_44fb80(g_477278[pr[0]], 0, 0x80, p->field_08);
                         *(PTR32(PART) *)(*(PTR32(u8) *)((u8 *)p->object + 0x2c) + 0x38) = p;
-                        Func_430ff0(p->object, (s32 *)p->field_30);
+                        GameAddObjectToViewportsStoreInstances_430ff0(p->object, (s32 *)p->field_30);
                         break;
                     }
                     p->def = (PART_DEF *)model;
@@ -1032,7 +1032,7 @@ void __fastcall Func_42b200(ENTITY *e)
 }
 
 /* FUNCTION 0x0042b400 */
-void __fastcall Func_42b400(ENTITY *e)
+void __fastcall UpdateLiveEntitySpecials_42b400(ENTITY *e)
 {
     PART *p;
     s32 n;
@@ -1048,7 +1048,7 @@ void __fastcall Func_42b400(ENTITY *e)
             case 1:
                 m = &p->mat;
                 if (p->def->flags & 8) {
-                    Func_452f80(e->object, &tmp, 0, p->field_02);
+                    MRAnimEnvGetPartTransform_452f80(e->object, &tmp, 0, p->field_02);
                     Func_447c70(e->mat, &tmp, m);
                     Func_447400(m, p->field_08, &v);
                     m->t[0] = e->mat->t[0] + v.x;
@@ -1074,7 +1074,7 @@ void __fastcall Func_42b400(ENTITY *e)
 
 /* Sets flag 0x100 in the objects of the entity's parts of kind 0 and 1, then frees the parts. */
 /* FUNCTION 0x0042b500 */
-void __fastcall Func_42b500(ENTITY *e)
+void __fastcall KillLiveEntitySpecials_42b500(ENTITY *e)
 {
     PART *p;
     s32 n = e->field_5c;
@@ -1089,7 +1089,7 @@ void __fastcall Func_42b500(ENTITY *e)
             }
             p++;
         }
-        Release_446e00(e->field_60);
+        MRFreeMem_446e00(e->field_60);
         e->field_60 = 0;
         e->field_5c = 0;
     }
@@ -1100,7 +1100,7 @@ typedef char pad_42b560_0[1], pad_42b560_1[1], pad_42b560_2[1], pad_42b560_3[1],
 
 /* Puts the map entity first in the list of the grid cell that holds pos (the nearest cell when pos is off the grid). */
 /* FUNCTION 0x0042b560 */
-void __fastcall Func_42b560(MAPENT *m, s32 *pos)
+void __fastcall EntityLinkToMapGroup_42b560(MAPENT *m, s32 *pos)
 {
     GRID_CELL *c;
     s32 x = (pos[0] - g_496a08[0]) / g_496a14;
@@ -1125,7 +1125,7 @@ void __fastcall Func_42b560(MAPENT *m, s32 *pos)
 
 /* Takes the map entities of kinds without flag 8 out of their cell lists. */
 /* FUNCTION 0x0042b5f0 */
-void Func_42b5f0(void)
+void UnlinkEntities_42b5f0(void)
 {
     u32 n;
     PTR32(MAPENT) *p;
@@ -1148,7 +1148,7 @@ void Func_42b5f0(void)
 
 /* Puts the map entities of kinds without flag 8 in the list of their cell, except those with flag 1. */
 /* FUNCTION 0x0042b680 */
-void Func_42b680(void)
+void LinkEntities_42b680(void)
 {
     PTR32(MAPENT) *p = g_496fdc;
     u32 n = g_49702c->count;
@@ -1157,16 +1157,16 @@ void Func_42b680(void)
         m = *p;
         if (!(g_476180[TYPE_OF(m->field_04)->kind].flags & 8) && !(m->flags & 1)) {
             if (m->form != 0)
-                Func_42b560(m, m->form->pos);
+                EntityLinkToMapGroup_42b560(m, m->form->pos);
             else
-                Func_42b560(m, m->entity->mat->t);
+                EntityLinkToMapGroup_42b560(m, m->entity->mat->t);
         }
         p++;
     }
 }
 
 /* FUNCTION 0x0042b710 */
-void Func_42b710(void)
+void ResetEntities_42b710(void)
 {
     PTR32(MAPENT) *p;
     MAPENT *m;
@@ -1177,7 +1177,7 @@ void Func_42b710(void)
     ENT_DATA *d;
     KIND_INFO *k;
     u16 v;
-    Func_41d350();
+    ResetPathRunners_41d350();
     p = g_496fdc;
     n = g_49702c->count;
     while (n--) {
@@ -1186,15 +1186,15 @@ void Func_42b710(void)
         t = &g_4984d8[(v & 0x9fff) >> 15][v & 0x7fff];
         e = m->entity;
         if (e != 0) {
-            if (g_495128 & 2) {
+            if (g_Game_reset_flags_495128 & 2) {
                 if (t->flags & 8)
-                    Func_42a470(e);
-            } else if (!(g_495128 & 8) || (t->flags & 0x10))
-                Func_42a470(e);
+                    KillLiveEntity_42a470(e);
+            } else if (!(g_Game_reset_flags_495128 & 8) || (t->flags & 0x10))
+                KillLiveEntity_42a470(e);
         }
         p++;
     }
-    Func_434c60();
+    GameClearRender_434c60();
     p = g_496fdc;
     n = g_49702c->count;
     while (n--) {
@@ -1212,7 +1212,7 @@ void Func_42b710(void)
                 m->flags &= ~2;
                 m->flags &= ~4;
             }
-            Func_42a350(m);
+            CreateLiveEntity_42a350(m);
         }
 next2:
         p++;
@@ -1221,7 +1221,7 @@ next2:
 
 /* Distance from an offset point on the entity to the nearest active player. */
 /* FUNCTION 0x0042b860 */
-s32 __fastcall Func_42b860(ENTITY *e, s8 axis, s32 offset)
+s32 __fastcall DistanceToFrogger_42b860(ENTITY *e, s8 axis, s32 offset)
 {
     u16 i = 0;
     s32 best = 9999999;
@@ -1266,17 +1266,17 @@ s32 __fastcall Func_42b860(ENTITY *e, s8 axis, s32 offset)
 }
 
 /* FUNCTION 0x0042b980 */
-void __fastcall Func_42b980(ENTITY *e)
+void __fastcall ENTSTRCreateTrigger_42b980(ENTITY *e)
 {
     s32 *p;
-    Func_42a610(e);
+    ENTSTRCreateStationaryMOF_42a610(e);
     p = (s32 *)e->field_4c;
     p[0] = 0;
     p[1] = 1;
 }
 
 /* FUNCTION 0x0042b9a0 */
-void __fastcall Func_42b9a0(ENTITY *e)
+void __fastcall ENTSTRUpdateTrigger_42b9a0(ENTITY *e)
 {
     ENT_DATA *m;
     ENTITY *t;
@@ -1288,7 +1288,7 @@ void __fastcall Func_42b9a0(ENTITY *e)
     if (d[1] == 1) {
         for (i = 0; i < 10; i++) {
             if (m->field_24[i] != -1) {
-                t = Func_42ae30(m->field_24[i]);
+                t = GetNextLiveEntityWithUniqueId_42ae30(m->field_24[i]);
                 if (t != 0) {
                     t->mapent->flags |= 4;
                     if (t->mapent->form != 0)
@@ -1301,7 +1301,7 @@ void __fastcall Func_42b9a0(ENTITY *e)
 }
 
 /* FUNCTION 0x0042ba00 */
-void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
+void __fastcall TriggerEntityCallback_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
 {
     ENT_DATA *m = ENT_DATA_OF(e->mapent);
     MAPENT *me = e->mapent;
@@ -1314,7 +1314,7 @@ void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
     case 2:
         for (i = 0; i < 10; i++) {
             if (m->field_24[i] != -1) {
-                t = Func_42ae30(m->field_24[i]);
+                t = GetNextLiveEntityWithUniqueId_42ae30(m->field_24[i]);
                 f = &t->mapent->flags;
                 if (*f & 4) {
                     *f &= ~4;
@@ -1331,7 +1331,7 @@ void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
     case 1:
         for (i = 0; i < 10; i++) {
             if (m->field_24[i] != -1) {
-                t = Func_42ae30(m->field_24[i]);
+                t = GetNextLiveEntityWithUniqueId_42ae30(m->field_24[i]);
                 p = &t->mapent->form->flags;
                 if (*p & 2)
                     *p &= ~2;
@@ -1343,7 +1343,7 @@ void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
     case 3:
         for (i = 0; i < 10; i++) {
             if (m->field_24[i] != -1) {
-                t = Func_42ae30(m->field_24[i]);
+                t = GetNextLiveEntityWithUniqueId_42ae30(m->field_24[i]);
                 if (t->mapent->flags & 4) {
                     t->mapent->flags &= ~4;
                     if (t->mapent->form != 0)
@@ -1358,27 +1358,27 @@ void __fastcall Func_42ba00(volatile u32 *h, ENTITY *e, s32 unused)
 }
 
 /* FUNCTION 0x0042bb20 */
-void __fastcall Func_42bb20(ENTITY *e, s32 a)
+void __fastcall LiveEntitySetAction_42bb20(ENTITY *e, s32 a)
 {
     if (e->flags & 0x1000) {
-        Func_451510(e->object, a);
+        MRAnimEnvFlipbookSetAction_451510(e->object, a);
         return;
     }
-    Func_453e00(e->object, a);
+    MRAnimEnvSingleSetAction_453e00(e->object, a);
 }
 
 /* FUNCTION 0x0042bb40 */
-void __fastcall Func_42bb40(ENTITY *e, s32 a)
+void __fastcall LiveEntitySetCel_42bb40(ENTITY *e, s32 a)
 {
     if (e->flags & 0x1000) {
-        Func_451560(e->object, a);
+        MRAnimEnvFlipbookSetCel_451560(e->object, a);
         return;
     }
-    Func_453e50(e->object, a);
+    MRAnimEnvSingleSetCel_453e50(e->object, a);
 }
 
 /* FUNCTION 0x0042bb60 */
-s32 __fastcall Func_42bb60(ENTITY *e)
+s32 __fastcall LiveEntityCheckAnimationFinished_42bb60(ENTITY *e)
 {
     s16 *anim;
     if (e->flags & 0x1000) {
@@ -1394,7 +1394,7 @@ s32 __fastcall Func_42bb60(ENTITY *e)
 }
 
 /* FUNCTION 0x0042bba0 */
-s16 __fastcall Func_42bba0(ENTITY *e)
+s16 __fastcall LiveEntityGetAction_42bba0(ENTITY *e)
 {
     s16 *anim;
     if (e->flags & 0x1000) {
@@ -1406,18 +1406,18 @@ s16 __fastcall Func_42bba0(ENTITY *e)
 }
 
 /* FUNCTION 0x0042bbc0 */
-void __fastcall Func_42bbc0(ENTITY *e, u32 t)
+void __fastcall ENTSTRCreateSprite_42bbc0(ENTITY *e, u32 t)
 {
     if (g_49509c == 1)
-        e->object = Func_4540a0(e->mat, 0x80, (u8 *)g_4772c8);
+        e->object = MRCreate3DSprite_4540a0(e->mat, 0x80, (u8 *)g_4772c8);
     else
-        e->object = Func_4540a0(e->mat, 0x80, (u8 *)g_4772a0);
+        e->object = MRCreate3DSprite_4540a0(e->mat, 0x80, (u8 *)g_4772a0);
     e->object->flags &= 0xfff8;
-    Func_430ff0(e->object, e->field_3c);
+    GameAddObjectToViewportsStoreInstances_430ff0(e->object, e->field_3c);
 }
 
 /* FUNCTION 0x0042bc10 */
-void __fastcall Func_42bc10(ENTITY *e)
+void __fastcall ENTSTRCreateMovingSprite_42bc10(ENTITY *e)
 {
     MAPENT *me = e->mapent;
     u32 t = g_497028[e->mapent->field_00];
@@ -1437,35 +1437,35 @@ void __fastcall Func_42bc10(ENTITY *e)
         rot[0] = me->form->rot[0];
         rot[1] = me->form->rot[1];
         rot[2] = me->form->rot[2];
-        Func_4472c0(g_478580, rot, a);
+        Func_4472c0(g_Game_y_axis_pos_478580, rot, a);
         Func_447000(a, a);
         Func_4472c0(rot, a, b);
-        Func_00427b20(&e->mat->m[0][0], a, b, rot);
+        WriteAxesAsMatrix_427b20(&e->mat->m[0][0], a, b, rot);
     }
-    Func_42bbc0(e, t);
+    ENTSTRCreateSprite_42bbc0(e, t);
 }
 
 /* FUNCTION 0x0042bd10 */
-void __fastcall Func_42bd10(ENTITY *e)
+void __fastcall ENTSTRKillMovingSprite_42bd10(ENTITY *e)
 {
     ((u8 *)e->object)[0xb] |= 1;
 }
 
 /* FUNCTION 0x0042bd20 */
-void __fastcall Func_42bd20(ENTITY *e)
+void __fastcall ENTSTRUpdateMovingPlatformMOF_42bd20(ENTITY *e)
 {
-    Func_42a920(e);
-    if (g_event_index_495118 == 10) {
+    ENTSTRUpdateMovingMOF_42a920(e);
+    if (g_Game_map_theme_g_495118 == 10) {
         if (e->mapent->flags & 4) {
-            Func_40e7e0(e);
+            KillMovingSound_40e7e0(e);
             return;
         }
-        Func_40e770(e, 0xa6, 0x400, 0x800);
+        PlayMovingSound_40e770(e, 0xa6, 0x400, 0x800);
     }
 }
 
 /* FUNCTION 0x0042bd60 */
-void __fastcall Func_42bd60(u8 level, s32 mode)
+void __fastcall LiveEntityChangeVolume_42bd60(u8 level, s32 mode)
 {
     s16 vol[2];
     ENTITY *e;
@@ -1480,32 +1480,32 @@ void __fastcall Func_42bd60(u8 level, s32 mode)
             else
                 s->flags &= 0xfffc;
             if (e->field_54->id != 0xffffffff)
-                Func_44c600(e->field_54->id, vol);
+                MRSNDChangeVolume_44c600(e->field_54->id, vol);
         }
     }
 }
 
 /* FUNCTION 0x0042bdd0 */
-void __fastcall Func_42bdd0(ENTITY *e)
+void __fastcall LiveEntityInitPop_42bdd0(ENTITY *e)
 {
     u16 id;
     MODEL *model;
     s32 *x;
     if (e->field_58 == 0) {
         id = e->mapent->field_04;
-        model = g_48d030[TYPE_OF(id)->model];
-        x = (s32 *)(e->field_58 = Alloc_446c60(model->count * 0x20 + 0x34, "FROG POLY PIECE POP"));
+        model = g_Map_mof_ptrs_48d030[TYPE_OF(id)->model];
+        x = (s32 *)(e->field_58 = MRAllocMem_446c60(model->count * 0x20 + 0x34, "FROG POLY PIECE POP"));
         x[0] = (s32)ADDR32(model);
         x[1] = model->count;
         x[2] = 0;
         x[5] = (s32)e->mat;
-        x[10] = (s32)ADDR32(CreatePolyPieces_403730(model));
+        x[10] = (s32)ADDR32(CreateMeshPolyPieces_403730(model));
         x[11] = (s32)ADDR32((x + 13));
     }
 }
 
 /* FUNCTION 0x0042be60 */
-void __fastcall Func_42be60(ENTITY *e)
+void __fastcall LiveEntityStartPolyPiecePop_42be60(ENTITY *e)
 {
     PSYS *p = (PSYS *)e->field_58;
     s32 n;
@@ -1548,20 +1548,20 @@ void __fastcall Func_42be60(ENTITY *e)
 }
 
 /* FUNCTION 0x0042bfb0 */
-s32 __fastcall Func_42bfb0(ENTITY *e)
+s32 __fastcall LiveEntityUpdatePolyPiecePop_42bfb0(ENTITY *e)
 {
     EXTRA *x = e->field_58;
     if (x != 0 && x->field_08 != 0) {
-        UpdateParticleGroup_403a70(x);
-        if (x->field_30 != g_49aa98) {
+        UpdatePolyPiecePop_403a70(x);
+        if (x->field_30 != g_MRFrame_number_l_49aa98) {
             s32 i;
 
-            x->field_30 = g_49aa98;
+            x->field_30 = g_MRFrame_number_l_49aa98;
             for (i = 0; i < g_part_list_count_494764; i++) {
                 if (!(e->flags & 0x1000))
-                    DrawFlatModel_403b00(x, PTR_OF(void *, e->field_3c[i]), i);
+                    RenderPolyPiecePop_403b00(x, PTR_OF(void *, e->field_3c[i]), i);
                 else
-                    DrawFlatModel_403b00(x, PTR_OF(void *, **PTR_OF(PTR32(s32) *, (e->field_3c[i] + 0x14))), i);
+                    RenderPolyPiecePop_403b00(x, PTR_OF(void *, **PTR_OF(PTR32(s32) *, (e->field_3c[i] + 0x14))), i);
             }
         }
         return 0;
@@ -1570,13 +1570,13 @@ s32 __fastcall Func_42bfb0(ENTITY *e)
 }
 
 /* FUNCTION 0x0042c020 */
-void __fastcall Func_42c020(ENTITY *e)
+void __fastcall LiveEntityFreePop_42c020(ENTITY *e)
 {
     if (e->field_58 != 0) {
         EXTRA *x = e->field_58;
 
-        Release_446e00(x->field_28);
-        Release_446e00(e->field_58);
+        MRFreeMem_446e00(x->field_28);
+        MRFreeMem_446e00(e->field_58);
     }
     e->field_58 = 0;
 }
@@ -1584,10 +1584,10 @@ void __fastcall Func_42c020(ENTITY *e)
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
 u8 g_4968e0[40];
-s16 g_496908[3];
+s16 g_Fade_bottom_right_pos_a_496908[3];
 PTR32(ENTITY) g_496910;
 LIST_HEAD g_496920;
-s16 g_496988[3];
+s16 g_Fade_top_left_pos_496988[3];
 #endif
 
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */

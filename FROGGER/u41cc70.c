@@ -34,20 +34,20 @@ extern PTR32(PATH_RUNNER) g_path_runner_list_497038;
 extern PATH_RUNNER g_path_runner_head_497040;
 
 /* FUNCTION 0x0041cc70 */
-void Func_41cc70(void)
+void InitialisePathRunners_41cc70(void)
 {
     g_path_runner_list_497038 = &g_path_runner_head_497040;
     g_path_runner_list_497038->next = 0;
     g_path_runner_list_497038->prev = 0;
 }
-void *__cdecl Alloc_446c60(u32 size, char *name);
-void __fastcall Func_41cf60(PATH_RUNNER *r);
-void __fastcall Func_41d2b0(PATH_RUNNER *r);
+void *__cdecl MRAllocMem_446c60(u32 size, char *name);
+void __fastcall EvaluatePathRunnerPosition_41cf60(PATH_RUNNER *r);
+void __fastcall EvaluatePathRunnerTotalDistance_41d2b0(PATH_RUNNER *r);
 
 /* FUNCTION 0x0041cc90 */
-PATH_RUNNER *__fastcall Func_41cc90(PATH *path, s32 segment, s32 distance)
+PATH_RUNNER *__fastcall CreatePathRunner_41cc90(PATH *path, s32 segment, s32 distance)
 {
-    PATH_RUNNER *r = (PATH_RUNNER *)(Alloc_446c60(sizeof(PATH_RUNNER), "PATH RUNNER"));
+    PATH_RUNNER *r = (PATH_RUNNER *)(MRAllocMem_446c60(sizeof(PATH_RUNNER), "PATH RUNNER"));
     r->next = g_path_runner_list_497038->next;
     if (r->next != 0) {
         g_path_runner_list_497038->next->prev = r;
@@ -64,18 +64,18 @@ PATH_RUNNER *__fastcall Func_41cc90(PATH *path, s32 segment, s32 distance)
     r->field_2c = 0;
     r->path = path;
     r->field_28 = *r->field_18;
-    Func_41cf60(r);
-    Func_41d2b0(r);
+    EvaluatePathRunnerPosition_41cf60(r);
+    EvaluatePathRunnerTotalDistance_41d2b0(r);
     return r;
 }
-void __fastcall Func_41cd50(PATH_RUNNER *r);
+void __fastcall UpdatePathRunner_41cd50(PATH_RUNNER *r);
 
 /* FUNCTION 0x0041cd30 */
-void Func_41cd30(void)
+void UpdatePathRunners_41cd30(void)
 {
     PATH_RUNNER *r;
     for (r = g_path_runner_list_497038->next; r != 0; r = r->next) {
-        Func_41cd50(r);
+        UpdatePathRunner_41cd50(r);
     }
 }
 
@@ -83,7 +83,7 @@ void Func_41cd30(void)
 typedef char pad_41cd50_0[1];
 
 /* FUNCTION 0x0041cd50 */
-void __fastcall Func_41cd50(PATH_RUNNER *r)
+void __fastcall UpdatePathRunner_41cd50(PATH_RUNNER *r)
 {
     s32 over;
     r->flags &= 0xffc0ffff;
@@ -164,27 +164,27 @@ done:
         r->distance += r->field_28;
     }
     if (r->field_50 < 0) {
-        Func_41d2b0(r);
+        EvaluatePathRunnerTotalDistance_41d2b0(r);
     }
-    Func_41cf60(r);
+    EvaluatePathRunnerPosition_41cf60(r);
 }
-void __cdecl Release_446e00(void *p);
+void __cdecl MRFreeMem_446e00(void *p);
 
 /* FUNCTION 0x0041cf10 */
-void __fastcall Func_41cf10(PATH_RUNNER *r)
+void __fastcall KillPathRunner_41cf10(PATH_RUNNER *r)
 {
     r->prev->next = r->next;
     if (r->next != 0) {
         r->next->prev = r->prev;
     }
-    Release_446e00(r);
+    MRFreeMem_446e00(r);
 }
 
 /* FUNCTION 0x0041cf30 */
-void Func_41cf30(void)
+void KillAllPathRunners_41cf30(void)
 {
     while (g_path_runner_list_497038->next != 0) {
-        Func_41cf10(g_path_runner_list_497038->next);
+        KillPathRunner_41cf10(g_path_runner_list_497038->next);
     }
 }
 
@@ -219,16 +219,16 @@ typedef struct PATH_ARC {
 } PATH_ARC;
 
 extern PTR32(MATRIX) g_488720;
-void __cdecl Func_44bc70(s32 *spline, s32 t, s16 *out);
-void __cdecl Func_44bd20(s32 *spline, s32 t, s32 *out);
+void __cdecl MRCalculateSplinePoint_44bc70(s32 *spline, s32 t, s16 *out);
+void __cdecl MRCalculateSplineTangentNormalised_44bd20(s32 *spline, s32 t, s32 *out);
 void __cdecl Func_447000(VECTOR *in, VECTOR *out);
 void __cdecl Func_447660(s16 *rot, VECTOR *out);
 s32 __cdecl Func_446f00(s32 angle);
 s32 __cdecl Func_446ee0(s32 angle);
-s32 __fastcall Func_41d2e0(PATH_SPLINE *s, s32 t);
+s32 __fastcall GetSplineParamFromLength_41d2e0(PATH_SPLINE *s, s32 t);
 
 /* FUNCTION 0x0041cf60 */
-void __fastcall Func_41cf60(PATH_RUNNER *r)
+void __fastcall EvaluatePathRunnerPosition_41cf60(PATH_RUNNER *r)
 {
     s16 rot[3];
     s32 sn;
@@ -246,13 +246,13 @@ void __fastcall Func_41cf60(PATH_RUNNER *r)
     switch (r->field_14) {
     case 0:
         q = r->field_18;
-        r->field_20 = Func_41d2e0((PATH_SPLINE *)q, r->distance) * 2;
+        r->field_20 = GetSplineParamFromLength_41d2e0((PATH_SPLINE *)q, r->distance) * 2;
         q++;
-        Func_44bc70(q, r->field_20 >> 1, rot);
+        MRCalculateSplinePoint_44bc70(q, r->field_20 >> 1, rot);
         r->field_30[0] = rot[0];
         r->field_30[1] = rot[1];
         r->field_30[2] = rot[2];
-        Func_44bd20(q, r->field_20 >> 1, &r->field_30[4]);
+        MRCalculateSplineTangentNormalised_44bd20(q, r->field_20 >> 1, &r->field_30[4]);
         break;
     case 1:
         p = (PATH_ARC *)r->field_18;
@@ -317,7 +317,7 @@ void __fastcall Func_41cf60(PATH_RUNNER *r)
 }
 
 /* FUNCTION 0x0041d2b0 */
-void __fastcall Func_41d2b0(PATH_RUNNER *r)
+void __fastcall EvaluatePathRunnerTotalDistance_41d2b0(PATH_RUNNER *r)
 {
     PTR32(s32) *seg = r->segments;
     s32 total = 0;
@@ -331,7 +331,7 @@ void __fastcall Func_41d2b0(PATH_RUNNER *r)
 extern s32 g_474df8[4];
 
 /* FUNCTION 0x0041d2e0 */
-s32 __fastcall Func_41d2e0(PATH_SPLINE *s, s32 t)
+s32 __fastcall GetSplineParamFromLength_41d2e0(PATH_SPLINE *s, s32 t)
 {
     s32 i;
     s32 d;
@@ -382,13 +382,13 @@ typedef struct OBJ_KIND {
 } OBJ_KIND;
 extern PTR32(OBJ_TYPE) g_4984d8[];
 extern u8 g_476180[];
-extern u32 g_495128;
+extern u32 g_Game_reset_flags_495128;
 extern PTR32(u8) g_49702c;
 extern PTR32(PTR32(PATH_OBJECT)) g_496fdc;
-void __fastcall Func_41d3f0(PATH_OBJECT *o);
+void __fastcall ResetPathRunner_41d3f0(PATH_OBJECT *o);
 
 /* FUNCTION 0x0041d350 */
-void Func_41d350(void)
+void ResetPathRunners_41d350(void)
 {
     PTR32(PATH_OBJECT) *p = g_496fdc;
     u32 n = *(u16 *)(g_49702c + 8);
@@ -398,12 +398,12 @@ void Func_41d350(void)
         id = *(u16 *)((*p)->field_00 + 4);
         t = &g_4984d8[(id & 0x9fff) >> 15][id & 0x7fff];
         if (((OBJ_KIND *)(g_476180 + 0xc))[t->kind].flags & 1) {
-            if (g_495128 & 2) {
+            if (g_Game_reset_flags_495128 & 2) {
                 if (t->flags & 8) {
-                    Func_41d3f0(*p);
+                    ResetPathRunner_41d3f0(*p);
                 }
-            } else if (!(g_495128 & 8) || (t->flags & 0x10)) {
-                Func_41d3f0(*p);
+            } else if (!(g_Game_reset_flags_495128 & 8) || (t->flags & 0x10)) {
+                ResetPathRunner_41d3f0(*p);
             }
         }
         p++;
@@ -411,7 +411,7 @@ void Func_41d350(void)
 }
 
 /* FUNCTION 0x0041d3f0 */
-void __fastcall Func_41d3f0(PATH_OBJECT *o)
+void __fastcall ResetPathRunner_41d3f0(PATH_OBJECT *o)
 {
     PATH_INFO *info = &o->info;
     PATH_RUNNER *r = o->runner;
@@ -427,8 +427,8 @@ void __fastcall Func_41d3f0(PATH_OBJECT *o)
     } else {
         o->runner->flags |= 1;
     }
-    Func_41cf60(r);
-    Func_41d2b0(r);
+    EvaluatePathRunnerPosition_41cf60(r);
+    EvaluatePathRunnerTotalDistance_41d2b0(r);
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT

@@ -220,28 +220,28 @@ typedef struct POLYS_41efb0 {
 
 /* Marks vertex v once and appends it to the list. */
 #define WIBBLE_ADD(v) \
-    if (g_496ff8[(v) * 4 + 3] == 0) { g_496ff8[(v) * 4 + 3] = 1; *q++ = (v); }
+    if (g_Map_vertices_496ff8[(v) * 4 + 3] == 0) { g_Map_vertices_496ff8[(v) * 4 + 3] = 1; *q++ = (v); }
 
-void *__cdecl Alloc_446c60(u32 size, const char *name);
-s32 __cdecl Func_459120(s32 id);
-void __cdecl Func_4593a0(s32 id);
-void *__cdecl Func_459500(s32 id);
-void __cdecl Func_459480(s32 id);
+void *__cdecl MRAllocMem_446c60(u32 size, const char *name);
+s32 __cdecl MRLoadResource_459120(s32 id);
+void __cdecl MRProcessResource_4593a0(s32 id);
+void *__cdecl MRGetResourceAddr_459500(s32 id);
+void __cdecl MRUnloadResource_459480(s32 id);
 void __cdecl Func_423920(s32 id, const char *path);
-void __cdecl Func_44ec30(s32 id);
-void Func_40e590(void);
-void Func_0041ec90(void);
-void Func_0041ec20(void);
-void Func_0041eed0(void);
-void Func_0041e0f0(void);
-void Func_0041ed90(void);
-void Func_0041ebc0(void);
-void Func_0041e7a0(void);
+void __cdecl MRSetEnvMap_44ec30(s32 id);
+void InitialiseVab_40e590(void);
+void MapCalculateVertexLimits_41ec90(void);
+void ResolveMapForms_41ec20(void);
+void ResolveMapAnimMapPolys_41eed0(void);
+void ResolveMapPolys_41e0f0(void);
+void ResolveMapAnims_41ed90(void);
+void ResolveMapPaths_41ebc0(void);
+void ResolveMapEntities_41e7a0(void);
 void Func_45a870(void);
-PATH_RUNNER *__fastcall Func_41cc90(void *path, u32 b, u32 c);
-void __fastcall Func_42a350(ENTITY_41e7a0 *e);
-void __fastcall Func_42b560(ENTITY_41e7a0 *e, void *sub);
-void Release_446e00(void *memory);
+PATH_RUNNER *__fastcall CreatePathRunner_41cc90(void *path, u32 b, u32 c);
+void __fastcall CreateLiveEntity_42a350(ENTITY_41e7a0 *e);
+void __fastcall EntityLinkToMapGroup_42b560(ENTITY_41e7a0 *e, void *sub);
+void MRFreeMem_446e00(void *memory);
 
 extern PTR32(FORM_41e7a0) g_4984d8[];
 extern PTR32(u8) g_49702c;
@@ -259,13 +259,13 @@ extern PTR32(u8) g_48ac9c;
 extern LEVEL_INFO g_471100[];
 extern THEME_INFO g_471974[];
 extern PTR32(LEVEL_INFO) g_497020;
-extern u32 g_494768;
+extern u32 g_Game_map_494768;
 extern s32 g_49476c;
 extern u32 g_player_count_495180;
 extern PTR32(s32) g_map_base_497004;
-extern PTR32(s32) g_497014;
-extern PTR32(u8) g_light_496fd8;
-extern u32 g_event_index_495118;
+extern PTR32(s32) g_Map_graphical_header_497014;
+extern PTR32(u8) g_Map_general_header_496fd8;
+extern u32 g_Game_map_theme_g_495118;
 extern PTR32(u8) g_49700c;
 extern s16 g_496a08[3];
 extern u32 g_496a14;
@@ -282,20 +282,20 @@ extern MAP_ENTITY *volatile g_497024;
 extern u32 g_496fd4;
 extern PTR32(u8) g_497000;
 extern PTR32(u8) g_496fcc;
-extern s16 g_496908[3];
-extern s16 g_496988[3];
-extern PTR32(s16) g_496ff8;
+extern s16 g_Fade_bottom_right_pos_a_496908[3];
+extern s16 g_Fade_top_left_pos_496988[3];
+extern PTR32(s16) g_Map_vertices_496ff8;
 extern s32 g_497034;
 extern PTR32(PTR32(ENT2)) g_497028;
 extern s32 g_496ffc;
 extern PTR32(s32) g_496fd0;
-extern s32 g_496fc8;
-extern s32 g_497018;
+extern s32 g_Map_light_header_496fc8;
+extern s32 g_Map_lights_497018;
 extern s32 g_497010;
 extern PTR32(PTR32(ENT)) g_49701c;
 extern PTR32(void) g_478858[];
 extern TYPE_41DB20 g_476180[];
-extern PTR32(MODEL_41e7a0) g_48d030[];
+extern PTR32(MODEL_41e7a0) g_Map_mof_ptrs_48d030[];
 extern s16 g_496ff0[3];
 extern s16 g_496fe8[3];
 extern PTR32(GROUP_LIST) g_497008;
@@ -303,16 +303,16 @@ extern PTR32(GROUP) g_496fe0;
 extern WIBBLE_497A18 g_497a18;
 extern s32 g_497030;
 
-void Func_41db20(void);
-void Func_0041efb0(void);
-void Func_0041f470(void);
+void InitialiseMap_41db20(void);
+void MapCreateWibbleWater_41efb0(void);
+void MapCleanUpWibbleWater_41f470(void);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_41db20_0[1], pad_41db20_1[1], pad_41db20_2[1], pad_41db20_3[1], pad_41db20_4[1];
 
 /* Loads the current level's resources and relocates the map data. */
 /* FUNCTION 0x0041db20 */
-void Func_41db20(void)
+void InitialiseMap_41db20(void)
 {
     s32 base;
     u32 n;
@@ -321,18 +321,18 @@ void Func_41db20(void)
     MAP_ENTITY *e;
     u8 *c;
     s32 *h;
-    g_497020 = &g_471100[g_494768];
+    g_497020 = &g_471100[g_Game_map_494768];
     if (g_49476c == 1) {
-        Func_459120(g_497020->field_00[0]);
-        Func_4593a0(g_497020->field_00[0]);
+        MRLoadResource_459120(g_497020->field_00[0]);
+        MRProcessResource_4593a0(g_497020->field_00[0]);
     } else {
-        Func_459120(g_497020->field_00[1]);
-        Func_4593a0(g_497020->field_00[1]);
+        MRLoadResource_459120(g_497020->field_00[1]);
+        MRProcessResource_4593a0(g_497020->field_00[1]);
     }
     if (g_49476c == 1) {
-        g_map_base_497004 = (s32 *)Func_459500(g_497020->field_00[0]);
+        g_map_base_497004 = (s32 *)MRGetResourceAddr_459500(g_497020->field_00[0]);
     } else {
-        g_map_base_497004 = (s32 *)Func_459500(g_497020->field_00[1]);
+        g_map_base_497004 = (s32 *)MRGetResourceAddr_459500(g_497020->field_00[1]);
     }
     base = (s32)g_map_base_497004;
     Func_423920(g_497020->field_20, "");
@@ -342,45 +342,45 @@ void Func_41db20(void)
     g_map_base_497004[22] += base;
     g_map_base_497004[23] += base;
     g_map_base_497004[24] += base;
-    g_497014 = PTR_OF(s32 *, g_map_base_497004[20]);
-    g_497014[1] += base;
-    g_497014[2] += base;
-    g_497014[3] += base;
-    g_497014[4] += base;
-    g_497014[5] += base;
-    g_497014[6] += base;
-    g_light_496fd8 = PTR_OF(u8 *, g_map_base_497004[19]);
-    g_event_index_495118 = *(u16 *)(g_light_496fd8 + 10);
-    g_4984d8[0] = g_471974[g_event_index_495118].field_00;
+    g_Map_graphical_header_497014 = PTR_OF(s32 *, g_map_base_497004[20]);
+    g_Map_graphical_header_497014[1] += base;
+    g_Map_graphical_header_497014[2] += base;
+    g_Map_graphical_header_497014[3] += base;
+    g_Map_graphical_header_497014[4] += base;
+    g_Map_graphical_header_497014[5] += base;
+    g_Map_graphical_header_497014[6] += base;
+    g_Map_general_header_496fd8 = PTR_OF(u8 *, g_map_base_497004[19]);
+    g_Game_map_theme_g_495118 = *(u16 *)(g_Map_general_header_496fd8 + 10);
+    g_4984d8[0] = g_471974[g_Game_map_theme_g_495118].field_00;
     g_4984d8[1] = g_471974[0].field_00;
-    Func_40e590();
+    InitialiseVab_40e590();
     if (g_player_count_495180 <= 1) {
         if (g_49476c == 1) {
-            Func_459120(g_471974[g_event_index_495118].field_04);
-            Func_4593a0(g_471974[g_event_index_495118].field_04);
-            Func_459480(g_471974[g_event_index_495118].field_04);
+            MRLoadResource_459120(g_471974[g_Game_map_theme_g_495118].field_04);
+            MRProcessResource_4593a0(g_471974[g_Game_map_theme_g_495118].field_04);
+            MRUnloadResource_459480(g_471974[g_Game_map_theme_g_495118].field_04);
         } else {
-            Func_459120(g_471974[g_event_index_495118].field_18);
-            Func_4593a0(g_471974[g_event_index_495118].field_18);
-            Func_459480(g_471974[g_event_index_495118].field_18);
+            MRLoadResource_459120(g_471974[g_Game_map_theme_g_495118].field_18);
+            MRProcessResource_4593a0(g_471974[g_Game_map_theme_g_495118].field_18);
+            MRUnloadResource_459480(g_471974[g_Game_map_theme_g_495118].field_18);
         }
     } else if (g_49476c == 1) {
-        Func_459120(g_471974[g_event_index_495118].field_10);
-        Func_4593a0(g_471974[g_event_index_495118].field_10);
-        Func_459480(g_471974[g_event_index_495118].field_10);
+        MRLoadResource_459120(g_471974[g_Game_map_theme_g_495118].field_10);
+        MRProcessResource_4593a0(g_471974[g_Game_map_theme_g_495118].field_10);
+        MRUnloadResource_459480(g_471974[g_Game_map_theme_g_495118].field_10);
     } else {
-        Func_459120(g_471974[g_event_index_495118].field_20);
-        Func_4593a0(g_471974[g_event_index_495118].field_20);
-        Func_459480(g_471974[g_event_index_495118].field_20);
+        MRLoadResource_459120(g_471974[g_Game_map_theme_g_495118].field_20);
+        MRProcessResource_4593a0(g_471974[g_Game_map_theme_g_495118].field_20);
+        MRUnloadResource_459480(g_471974[g_Game_map_theme_g_495118].field_20);
     }
     if (g_49476c == 1) {
-        Func_459120(g_497020->field_18[0]);
-        Func_4593a0(g_497020->field_18[0]);
+        MRLoadResource_459120(g_497020->field_18[0]);
+        MRProcessResource_4593a0(g_497020->field_18[0]);
     } else {
-        Func_459120(g_497020->field_18[1]);
-        Func_4593a0(g_497020->field_18[1]);
+        MRLoadResource_459120(g_497020->field_18[1]);
+        MRProcessResource_4593a0(g_497020->field_18[1]);
     }
-    g_49700c = PTR_OF(u8 *, g_497014[2]);
+    g_49700c = PTR_OF(u8 *, g_Map_graphical_header_497014[2]);
     *(s32 *)g_496a08 = *(s32 *)(g_49700c + 4);
     g_496a08[2] = *(s16 *)(g_49700c + 8);
     g_496a14 = *(u16 *)(g_49700c + 0x10);
@@ -391,7 +391,7 @@ void Func_41db20(void)
     g_496fd4 = g_496d30 * g_496a10;
     e = g_497024;
     n = g_496fd4;
-    g_497000 = Alloc_446c60(n * 0x18, "ENTITY ROOT");
+    g_497000 = MRAllocMem_446c60(n * 0x18, "ENTITY ROOT");
     while (n--) {
         e->field_0c[0] += base;
         e->field_0c[1] += base;
@@ -415,7 +415,7 @@ void Func_41db20(void)
         *(s32 *)(g_497000 + n * 0x18 + 0x14) = 0;
         e++;
     }
-    g_496fcc = PTR_OF(u8 *, g_497014[5]);
+    g_496fcc = PTR_OF(u8 *, g_Map_graphical_header_497014[5]);
     g_48acb4 = *(u16 *)(g_496fcc + 4);
     g_48acb8 = *(u16 *)(g_496fcc + 6);
     g_48acac = *(u16 *)(g_496fcc + 8);
@@ -427,12 +427,12 @@ void Func_41db20(void)
     g_48acc0 = g_496fcc + 0xc;
     n = g_48acb8 * g_48acb4;
     g_48ac9c = g_48acc0 + n * 4;
-    g_496988[0] = -0x7fff;
-    g_496988[1] = 0;
-    g_496988[2] = 0x7fff;
-    g_496908[0] = 0x7fff;
-    g_496908[1] = 0;
-    g_496908[2] = -0x7fff;
+    g_Fade_top_left_pos_496988[0] = -0x7fff;
+    g_Fade_top_left_pos_496988[1] = 0;
+    g_Fade_top_left_pos_496988[2] = 0x7fff;
+    g_Fade_bottom_right_pos_a_496908[0] = 0x7fff;
+    g_Fade_bottom_right_pos_a_496908[1] = 0;
+    g_Fade_bottom_right_pos_a_496908[2] = -0x7fff;
     c = g_48acc0;
     max = 0;
     while (n--) {
@@ -445,11 +445,11 @@ void Func_41db20(void)
         *(s32 *)(c + 4) += base;
         c += 8;
     }
-    g_496ff8 = PTR_OF(s16 *, (g_497014[4] + 8));
-    Func_0041ec90();
+    g_Map_vertices_496ff8 = PTR_OF(s16 *, (g_Map_graphical_header_497014[4] + 8));
+    MapCalculateVertexLimits_41ec90();
     g_497034 = g_map_base_497004[21];
     g_497028 = PTR_OF(PTR32(ENT2) *, (g_497034 + 8));
-    Func_0041ec20();
+    ResolveMapForms_41ec20();
     g_496ffc = g_map_base_497004[23];
     g_496fd0 = PTR_OF(s32 *, (g_496ffc + 8));
     h = g_496fd0;
@@ -461,55 +461,55 @@ void Func_41db20(void)
         }
         h++;
     }
-    g_496fc8 = g_497014[1];
-    g_497018 = g_497014[1] + 8;
-    Func_0041eed0();
-    Func_0041e0f0();
-    Func_0041ed90();
+    g_Map_light_header_496fc8 = g_Map_graphical_header_497014[1];
+    g_Map_lights_497018 = g_Map_graphical_header_497014[1] + 8;
+    ResolveMapAnimMapPolys_41eed0();
+    ResolveMapPolys_41e0f0();
+    ResolveMapAnims_41ed90();
     g_497010 = g_map_base_497004[24];
     g_49701c = PTR_OF(PTR32(ENT) *, (g_497010 + 8));
-    Func_0041ebc0();
+    ResolveMapPaths_41ebc0();
     g_49702c = PTR_OF(u8 *, g_map_base_497004[22]);
     g_496fdc = (PTR32(ENTITY_41e7a0) *)(g_49702c + 0xc);
-    if (g_471100[g_494768].field_14 != 0) {
-        Func_44ec30(g_471100[g_494768].field_14);
+    if (g_471100[g_Game_map_494768].field_14 != 0) {
+        MRSetEnvMap_44ec30(g_471100[g_Game_map_494768].field_14);
     }
-    Func_0041e7a0();
+    ResolveMapEntities_41e7a0();
     Func_45a870();
 }
 
 /* FUNCTION 0x0041e0f0 */
-void Func_0041e0f0(void)
+void ResolveMapPolys_41e0f0(void)
 {
     TEX_41e0f0 *tex;
     u32 base = ADDR32(g_map_base_497004);
     u32 n;
     u8 *p;
     u16 *t;
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[0];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[0];
     if (n != 0) {
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[0] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[0];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[0] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[0];
         while (n--) {
             p[0xb] = 0x80;
             p += 0xc;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[1];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[1];
     if (n != 0) {
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[1] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[1];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[1] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[1];
         while (n--) {
             p[0xb] = 0x80;
             p += 0xc;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[4];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[4];
     if (n != 0) {
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[4] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[4];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[4] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[4];
         while (n--) {
             p[0xb] = 0x80;
             p[0xf] = 0x80;
@@ -517,11 +517,11 @@ void Func_0041e0f0(void)
             p += 0x14;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[5];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[5];
     if (n != 0) {
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[5] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[5];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[5] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[5];
         while (n--) {
             p[0xb] = 0x80;
             p[0xf] = 0x80;
@@ -530,22 +530,22 @@ void Func_0041e0f0(void)
             p += 0x18;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[8];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[8];
     if (n != 0) {
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[8] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[8];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[8] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[8];
         while (n--) {
             p[0x7] = 0x80;
             p += 0xc;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[2];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[2];
     if (n != 0) {
         u16 *t;
         TEX_41e0f0 *tex;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[2] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[2];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[2] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[2];
         while (n--) {
             p[0x1b] = 0x80;
             if (g_49476c == 1) {
@@ -574,11 +574,11 @@ void Func_0041e0f0(void)
             p += 0x1c;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[3];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[3];
     if (n != 0) {
         u16 *t;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[3] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[3];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[3] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[3];
         while (n--) {
             p[0x1b] = 0x80;
             if (g_49476c == 1) {
@@ -611,12 +611,12 @@ void Func_0041e0f0(void)
             p += 0x1c;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[6];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[6];
     if (n != 0) {
         TEX_41e0f0 *tex;
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[6] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[6];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[6] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[6];
         while (n--) {
             p[0x1b] = 0x80;
             p[0x1f] = 0x80;
@@ -647,12 +647,12 @@ void Func_0041e0f0(void)
             p += 0x24;
         }
     }
-    n = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->count[7];
+    n = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->count[7];
     if (n != 0) {
         TEX_41e0f0 *tex;
         u8 *p;
-        PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[7] += base;
-        p = PTR_OF(PRIMS_41e0f0 *, g_497014[3])->list[7];
+        PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[7] += base;
+        p = PTR_OF(PRIMS_41e0f0 *, g_Map_graphical_header_497014[3])->list[7];
         while (n--) {
             p[0x1b] = 0x80;
             p[0x1f] = 0x80;
@@ -691,7 +691,7 @@ void Func_0041e0f0(void)
 }
 
 /* FUNCTION 0x0041e7a0 */
-void Func_0041e7a0(void)
+void ResolveMapEntities_41e7a0(void)
 {
     SVEC4 *v;
     PTR32(ENTITY_41e7a0) *p;
@@ -718,7 +718,7 @@ void Func_0041e7a0(void)
         t = &g_476180[FORM_OF(e->form)->type];
         if (t->flags & 1) {
             PATH_INFO *info = (PATH_INFO *)&e->a;
-            e->inst = Func_41cc90(PTR_OF(void *, ((s32 *)g_49701c)[info->field_00]), info->segment, info->distance);
+            e->inst = CreatePathRunner_41cc90(PTR_OF(void *, ((s32 *)g_49701c)[info->field_00]), info->segment, info->distance);
             e->inst->field_2c = info->field_08;
             e->inst->flags |= info->runner_flags;
             if (e->flags & 4)
@@ -727,9 +727,9 @@ void Func_0041e7a0(void)
                 e->inst->flags |= 1;
         }
         if (t->flags & 2)
-            Func_42a350(e);
+            CreateLiveEntity_42a350(e);
         f = FORM_OF(e->form);
-        m = g_48d030[f->model];
+        m = g_Map_mof_ptrs_48d030[f->model];
         if (m != NULL) {
             if (f->flags & 0x20)
                 g_497028[e->map]->pad[0] = 0x7fff;
@@ -812,14 +812,14 @@ void Func_0041e7a0(void)
         e->field_10[0] = 0;
         e->field_10[1] = 0;
         if (t->flags & 8)
-            Func_42b560(e, e->field_2c);
+            EntityLinkToMapGroup_42b560(e, e->field_2c);
         p++;
     }
 }
 
 /* Makes pointers of the file offsets in the table at g_49701c: each entry, its first field and its list. */
 /* FUNCTION 0x0041ebc0 */
-void Func_0041ebc0(void)
+void ResolveMapPaths_41ebc0(void)
 {
     s32 base = ADDR32(g_map_base_497004);
     PTR32(ENT) *p = g_49701c;
@@ -844,7 +844,7 @@ void Func_0041ebc0(void)
 
 /* Makes pointers of the file offsets in the table at g_497028: each entry, its records, and b and c in each record. */
 /* FUNCTION 0x0041ec20 */
-void Func_0041ec20(void)
+void ResolveMapForms_41ec20(void)
 {
     PTR32(ENT2) *p;
     u32 n;
@@ -873,10 +873,10 @@ void Func_0041ec20(void)
 
 /* Finds the lowest (g_496ff0) and highest (g_496fe8) x, y and z of the map's vertices. */
 /* FUNCTION 0x0041ec90 */
-void Func_0041ec90(void)
+void MapCalculateVertexLimits_41ec90(void)
 {
-    s16 *v = g_496ff8;
-    u32 n = *PTR_OF(u16 *, (g_497014[4] + 4));
+    s16 *v = g_Map_vertices_496ff8;
+    u32 n = *PTR_OF(u16 *, (g_Map_graphical_header_497014[4] + 4));
     g_496ff0[0] = 0x7fff;
     g_496ff0[1] = 0x7fff;
     g_496ff0[2] = 0x7fff;
@@ -897,14 +897,14 @@ void Func_0041ec90(void)
 /* Replaces the texture numbers of each group with flag 2 by the level's texture ids, once for each list (bit 15 of
    the first one marks a list that is done), and copies eight bytes of every polygon to rest. */
 /* FUNCTION 0x0041ed90 */
-void Func_0041ed90(void)
+void ResolveMapAnims_41ed90(void)
 {
     s32 n;
     u32 k;
     s32 base;
     GROUP *g;
     POLY_REF *r;
-    g_497008 = PTR_OF(GROUP_LIST *, g_497014[6]);
+    g_497008 = PTR_OF(GROUP_LIST *, g_Map_graphical_header_497014[6]);
     base = ADDR32(g_map_base_497004);
     n = g_497008->count;
     if (n != 0) {
@@ -955,12 +955,12 @@ void Func_0041ed90(void)
 
 /* Makes pointers of the polygon groups' file offsets. The group's flags 1 and 2 set bits 3 and 4 of byte 8 in each polygon. */
 /* FUNCTION 0x0041eed0 */
-void Func_0041eed0(void)
+void ResolveMapAnimMapPolys_41eed0(void)
 {
     s32 base;
     s32 n;
     GROUP *g;
-    g_497008 = PTR_OF(GROUP_LIST *, g_497014[6]);
+    g_497008 = PTR_OF(GROUP_LIST *, g_Map_graphical_header_497014[6]);
     base = ADDR32(g_map_base_497004);
     n = g_497008->count;
     if (n != 0) {
@@ -998,7 +998,7 @@ typedef char pad_41efb0_0[1], pad_41efb0_1[1], pad_41efb0_2[1], pad_41efb0_3[1],
 /* Water wibble (one or two players): lists each vertex of the polygons with flag 4 once, and keeps those whose y is
    more than 50 above that of the first polygon with flag 2. Then clears the marks in the vertices. */
 /* FUNCTION 0x0041efb0 */
-void Func_0041efb0(void)
+void MapCreateWibbleWater_41efb0(void)
 {
     g_497a18.count = 0;
     g_497a18.vertices = NULL;
@@ -1020,39 +1020,39 @@ void Func_0041efb0(void)
         POLY4_41efb0 *f;
         __int64 *dp;
         s32 k;
-        if ((n = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4_count) != 0) {
-            f = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4;
+        if ((n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4_count) != 0) {
+            f = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4;
             while (n--) {
                 if (f->flags & 2) {
-                    g_497030 = g_496ff8[f->v[0] * 4 + 1];
+                    g_497030 = g_Map_vertices_496ff8[f->v[0] * 4 + 1];
                     break;
                 }
                 f++;
             }
         }
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4_count;
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4_count;
         if (n != 0) {
-            f = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4;
+            f = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4;
             while (n--) {
                 if (f->flags & 4)
                     g_497a18.count += 4;
                 f++;
             }
         }
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4_count;
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4_count;
         if (n != 0) {
-            g = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4;
+            g = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4;
             while (n--) {
                 if (g->flags & 4)
                     g_497a18.count += 4;
                 g++;
             }
         }
-        buf = (u32 *)Alloc_446c60(g_497a18.count << 2, "Water wibble vertices buffer");
+        buf = (u32 *)MRAllocMem_446c60(g_497a18.count << 2, "Water wibble vertices buffer");
         q = buf;
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4_count;
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4_count;
         if (n != 0) {
-            f = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4;
+            f = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4;
             while (n--) {
                 if (f->flags & 4) {
                     WIBBLE_ADD(f->v[0])
@@ -1063,9 +1063,9 @@ void Func_0041efb0(void)
                 f++;
             }
         }
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4_count;
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4_count;
         if (n != 0) {
-            g = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4;
+            g = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4;
             while (n--) {
                 if (g->flags & 4) {
                     WIBBLE_ADD(g->v[0])
@@ -1078,21 +1078,21 @@ void Func_0041efb0(void)
         }
         count = (ADDR32(q) - ADDR32(buf)) >> 2;
         if (count == 0) {
-            Release_446e00(q);
+            MRFreeMem_446e00(q);
             return;
         }
         {
             PTR32(s16) *vp;
 
-            verts = (PTR32(s16) *)Alloc_446c60(count * 4, "Water wibble vertices");
+            verts = (PTR32(s16) *)MRAllocMem_446c60(count * 4, "Water wibble vertices");
             vp = verts;
-            dist = (__int64 *)Alloc_446c60(count * 8, "Water wibble distances");
+            dist = (__int64 *)MRAllocMem_446c60(count * 8, "Water wibble distances");
             dp = dist;
             ip = buf;
             i = count;
             kept = 0;
             while (i--) {
-                v = &g_496ff8[*ip * 4];
+                v = &g_Map_vertices_496ff8[*ip * 4];
                 *vp = v;
                 if (v[1] > g_497030 + 50) {
                     *dp = ((__int64)v[2] << 16) + v[0];
@@ -1103,7 +1103,7 @@ void Func_0041efb0(void)
                 ip++;
             }
         }
-        g_497a18.vertices = Alloc_446c60(kept << 2, "Water wibble vertices");
+        g_497a18.vertices = MRAllocMem_446c60(kept << 2, "Water wibble vertices");
         {
             src = verts;
             dst = g_497a18.vertices;
@@ -1115,28 +1115,28 @@ void Func_0041efb0(void)
             }
         }
         g_497a18.count = kept;
-        Release_446e00(verts);
-        Release_446e00(buf);
-        Release_446e00(dist);
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4_count;
+        MRFreeMem_446e00(verts);
+        MRFreeMem_446e00(buf);
+        MRFreeMem_446e00(dist);
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4_count;
         if (n != 0) {
-            f = PTR_OF(POLYS_41efb0 *, g_497014[3])->f4;
+            f = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->f4;
             while (n--) {
-                g_496ff8[f->v[0] * 4 + 3] = 0;
-                g_496ff8[f->v[1] * 4 + 3] = 0;
-                g_496ff8[f->v[2] * 4 + 3] = 0;
-                g_496ff8[f->v[3] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[f->v[0] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[f->v[1] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[f->v[2] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[f->v[3] * 4 + 3] = 0;
                 f++;
             }
         }
-        n = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4_count;
+        n = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4_count;
         if (n != 0) {
-            g = PTR_OF(POLYS_41efb0 *, g_497014[3])->g4;
+            g = PTR_OF(POLYS_41efb0 *, g_Map_graphical_header_497014[3])->g4;
             while (n--) {
-                g_496ff8[g->v[0] * 4 + 3] = 0;
-                g_496ff8[g->v[1] * 4 + 3] = 0;
-                g_496ff8[g->v[2] * 4 + 3] = 0;
-                g_496ff8[g->v[3] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[g->v[0] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[g->v[1] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[g->v[2] * 4 + 3] = 0;
+                g_Map_vertices_496ff8[g->v[3] * 4 + 3] = 0;
                 g++;
             }
         }
@@ -1145,34 +1145,34 @@ void Func_0041efb0(void)
 
 /* Frees the list of water wibble vertices. */
 /* FUNCTION 0x0041f470 */
-void Func_0041f470(void)
+void MapCleanUpWibbleWater_41f470(void)
 {
     if (g_497a18.vertices != NULL) {
-        Release_446e00(g_497a18.vertices);
+        MRFreeMem_446e00(g_497a18.vertices);
         g_497a18.vertices = NULL;
     }
 }
 
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
-s32 g_496fc8;
+s32 g_Map_light_header_496fc8;
 PTR32(u8) g_496fcc;
 PTR32(s32) g_496fd0;
 u32 g_496fd4;
-PTR32(u8) g_light_496fd8;
+PTR32(u8) g_Map_general_header_496fd8;
 PTR32(PTR32(ENTITY_41e7a0)) g_496fdc;
 PTR32(GROUP) g_496fe0;
 s16 g_496fe8[3];
 s16 g_496ff0[3];
-PTR32(s16) g_496ff8;
+PTR32(s16) g_Map_vertices_496ff8;
 s32 g_496ffc;
 PTR32(u8) g_497000;
 PTR32(s32) g_map_base_497004;
 PTR32(GROUP_LIST) g_497008;
 PTR32(u8) g_49700c;
 s32 g_497010;
-PTR32(s32) g_497014;
-s32 g_497018;
+PTR32(s32) g_Map_graphical_header_497014;
+s32 g_Map_lights_497018;
 PTR32(PTR32(ENT)) g_49701c;
 PTR32(LEVEL_INFO) g_497020;
 MAP_ENTITY *volatile g_497024;

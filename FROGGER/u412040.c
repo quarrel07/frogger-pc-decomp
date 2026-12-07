@@ -92,7 +92,7 @@ typedef struct GOAL_SLOT {
     u8 field_1c[0x40];
 } GOAL_SLOT;
 
-extern s32 g_496d38;
+extern s32 g_Checkpoint_last_collected_496d38;
 extern u8 g_48e350[];
 extern u32 g_4745f8[]; /* holds pointers; the element type is a placeholder */
 extern PLAYER g_players_498650[4];
@@ -118,7 +118,7 @@ extern ITEM_413240 g_4733b0[];
 extern s32 g_497d30;
 extern ITEM_413240 g_4736c8[];
 extern ITEM_413240 g_4737d0[];
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 extern PLAYER_SLOT g_498620[4];
 extern s32 g_49519c;
 extern s32 g_498610;
@@ -126,9 +126,9 @@ extern PTR32(u8) g_hud_polys_497e00[4][2];
 extern u32 g_474678[]; /* holds pointers; the element type is a placeholder */
 extern ITEM_413240 g_4731a0[];
 extern u32 g_494790;
-extern u32 g_event_bits_496d68;
-extern u32 g_494774;
-extern s32 g_49aaa0;
+extern u32 g_Gold_frogs_496d68;
+extern u32 g_Game_flags_494774;
+extern s32 g_MRFrame_index_49aaa0;
 extern ITEM_413240 g_4734b8[];
 extern s32 g_49509c;
 extern s32 g_495098;
@@ -141,7 +141,7 @@ extern s32 g_497d40[4]; /* guess: only element 0 is used; g_497d30 could be the 
 extern PTR32(u8) g_484780[];
 extern s32 g_4950c0;
 extern PTR32(void) g_473f00[];
-extern u32 g_46f0b8[4][10];    /* rows of 10 button masks */
+extern u32 g_Frog_control_methods_46f0b8[4][10];    /* rows of 10 button masks */
 extern s32 g_48a99c;
 extern ROW84 g_47d070[4];
 extern PTR32(void) g_473f30[];
@@ -149,14 +149,14 @@ extern PTR32(u8) g_494780[4];
 extern PTR32(u8) g_hud_polys_497e20[4][2];
 extern u32 g_4746b8[]; /* holds pointers; the element type is a placeholder */
 extern u32 g_474638[]; /* holds pointers; the element type is a placeholder */
-extern GOAL_SLOT g_slots_496d70[5];
+extern GOAL_SLOT g_Checkpoint_data_496d70[5];
 extern s32 g_4950c8;
 extern s32 g_495198;
-extern s32 g_4951c8;
+extern s32 g_Game_display_width_a_4951c8;
 extern s32 g_flag_4950a4;
 extern s32 g_474728;
 extern PTR32(void) g_473b80[];
-extern s32 g_49512c;
+extern s32 g_Game_display_height_49512c;
 extern ITEM_413240 g_473b18[];
 extern u32 g_495124;
 extern s32 g_497d2c;
@@ -171,77 +171,77 @@ extern PTR32(u8) g_474318[];
 extern s32 g_47471c;
 extern PTR32(PTR32(void)) g_473d58[];
 
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct ITEM_413240;
-void Func_412460(struct ITEM_413240 *p, s32 i);
+void UpdateHUDScript_412460(struct ITEM_413240 *p, s32 i);
 #else
-void Func_412460(void *p, s32 i);
+void UpdateHUDScript_412460(void *p, s32 i);
 #endif
-s32 Func_41b2d0(void);
-void Func_459670(void *p);
-void *Func_413270(ITEM_413240 *items, u32 player);
+s32 MNIsNetGameRunning_41b2d0(void);
+void MRSetFontColourTable_459670(void *p);
+void *SetupHUDScript_413270(ITEM_413240 *items, u32 player);
 #ifndef FROGGER_PORT   /* declared by the system headers */
 void *memset(void *dst, int c, unsigned int n);
 #endif
-void Func_413240(ITEM_413240 *p);
-void Func_4142f0(ITEM_413240 *p);
-void Release_446e00(void *memory);
-void Func_4599e0(void *a, void *b, s32 c);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void Func_40e800(void);
-void Func_454160(void *o, void *data);
+void ResetHUDScript_413240(ITEM_413240 *p);
+void KillHUDScript_4142f0(ITEM_413240 *p);
+void MRFreeMem_446e00(void *memory);
+void MRBuildText_4599e0(void *a, void *b, s32 c);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void DampenMusicVolumeTemporarily_40e800(void);
+void MRChangeSprite_454160(void *o, void *data);
 void Func_44ce30(u8 *list, u8 *poly);
 #ifdef FROGGER_PORT   /* () declares no parameters in C++ */
-void Func_411fb0(SCORE_HOLDER *h, s32 add);
+void AddFrogPoints_411fb0(SCORE_HOLDER *h, s32 add);
 #else
-void Func_411fb0();
+void AddFrogPoints_411fb0();
 #endif
-void Func_414570(u32 value, s32 *a, s32 *b, s32 *c);
-void Func_45a7e0(void *o, s32 idx, u32 color);
-void Func_403250(void *, u32);
+void HUDGetDigits_414570(u32 value, s32 *a, s32 *b, s32 *c);
+void MRSetTextColour_45a7e0(void *o, s32 idx, u32 color);
+void SetupABRChangeFT3_403250(void *, u32);
 void *Func_40e410(s16, s16, void *, void *, void *);
-void Func_45a730(void *o, u16 idx, s16 on);
+void MRSetTextTranslucency_45a730(void *o, u16 idx, s16 on);
 void Func_40e3f0(void *o);
-u8 *Func_453f50(s16, s16, void *, u8 *, s32);
-void *Func_459680(s32, void *, void *, s32, s16, s16, s16, s32);
-void Func_454080(void *p);
-void Func_4599b0(void *p);
-void Func_4144e0(s32, s32, s32, s32);
+u8 *MRCreate2DSprite_453f50(s16, s16, void *, u8 *, s32);
+void *MRAllocateTextArea_459680(s32, void *, void *, s32, s16, s16, s16, s32);
+void MRKill2DSprite_454080(void *p);
+void MRFreeTextAreaPhysically_4599b0(void *p);
+void DisplayHUDHelp_4144e0(s32, s32, s32, s32);
 
 /* FUNCTION 0x00412040 */
-void Func_412040(void)
+void InitialiseHUD_412040(void)
 {
     u32 i;
 
     g_497e40 = 100;
     g_497d30 = 7;
-    Func_459670(g_4746f8);
+    MRSetFontColourTable_459670(g_4746f8);
     g_47471c = g_478560;
     g_474720 = g_478564;
     g_474724 = g_478568;
     g_474728 = g_47856c;
-    if (Func_41b2d0() != 0) {
+    if (MNIsNetGameRunning_41b2d0() != 0) {
         for (i = 0; g_player_count_495180 > i; i++) {
             if (g_498620[i].active == 1) {
-                Func_413240(g_473b18);
-                g_players_498650[i].field_130 = Func_413270(g_473b18, i);
+                ResetHUDScript_413240(g_473b18);
+                g_players_498650[i].field_130 = SetupHUDScript_413270(g_473b18, i);
                 break;
             }
             if (g_players_498650[i].field_130 != 0) {
-                Func_4142f0(g_players_498650[i].field_130);
+                KillHUDScript_4142f0(g_players_498650[i].field_130);
                 g_players_498650[i].field_130 = 0;
             }
         }
     } else {
         if (g_495124 & 1) {
-            g_hud_polys_497e20[0][0] = Alloc_446c60(g_part_list_count_494764 * 0x48, "HUD score background polys");
+            g_hud_polys_497e20[0][0] = MRAllocMem_446c60(g_part_list_count_494764 * 0x48, "HUD score background polys");
             g_hud_polys_497e20[0][1] = g_hud_polys_497e20[0][0] + 0x24;
             for (i = 1; i < g_part_list_count_494764; i++) {
                 g_hud_polys_497e20[i][0] = g_hud_polys_497e20[i - 1][1] + 0x24;
                 g_hud_polys_497e20[i][1] = g_hud_polys_497e20[i][0] + 0x24;
             }
-            g_hud_polys_497e00[0][0] = Alloc_446c60(g_part_list_count_494764 * 0x18, "HUD score background polys");
+            g_hud_polys_497e00[0][0] = MRAllocMem_446c60(g_part_list_count_494764 * 0x18, "HUD score background polys");
             g_hud_polys_497e00[0][1] = g_hud_polys_497e00[0][0] + 0xc;
             for (i = 1; i < g_part_list_count_494764; i++) {
                 g_hud_polys_497e00[i][0] = g_hud_polys_497e00[i - 1][1] + 0xc;
@@ -250,77 +250,77 @@ void Func_412040(void)
         }
         switch (g_part_list_count_494764) {
         case 1:
-            Func_413240(g_4731a0);
-            g_players_498650[0].field_130 = Func_413270(g_4731a0, 0);
+            ResetHUDScript_413240(g_4731a0);
+            g_players_498650[0].field_130 = SetupHUDScript_413270(g_4731a0, 0);
             break;
         case 2:
-            Func_413240(g_4732a8);
-            Func_413240(g_4733b0);
-            g_players_498650[0].field_130 = Func_413270(g_4732a8, 0);
-            g_players_498650[1].field_130 = Func_413270(g_4733b0, 1);
+            ResetHUDScript_413240(g_4732a8);
+            ResetHUDScript_413240(g_4733b0);
+            g_players_498650[0].field_130 = SetupHUDScript_413270(g_4732a8, 0);
+            g_players_498650[1].field_130 = SetupHUDScript_413270(g_4733b0, 1);
             break;
         case 4:
-            Func_413240(g_4737d0);
-            g_players_498650[3].field_130 = Func_413270(g_4737d0, 3);
+            ResetHUDScript_413240(g_4737d0);
+            g_players_498650[3].field_130 = SetupHUDScript_413270(g_4737d0, 3);
         case 3:
-            Func_413240(g_4734b8);
-            Func_413240(g_4735c0);
-            Func_413240(g_4736c8);
-            g_players_498650[0].field_130 = Func_413270(g_4734b8, 0);
-            g_players_498650[1].field_130 = Func_413270(g_4735c0, 1);
-            g_players_498650[2].field_130 = Func_413270(g_4736c8, 2);
+            ResetHUDScript_413240(g_4734b8);
+            ResetHUDScript_413240(g_4735c0);
+            ResetHUDScript_413240(g_4736c8);
+            g_players_498650[0].field_130 = SetupHUDScript_413270(g_4734b8, 0);
+            g_players_498650[1].field_130 = SetupHUDScript_413270(g_4735c0, 1);
+            g_players_498650[2].field_130 = SetupHUDScript_413270(g_4736c8, 2);
         }
     }
     memset(g_497d50, 0, 0xa8);
 }
 
 /* FUNCTION 0x004122f0 */
-void Func_4122f0(void)
+void DeinitialiseHUD_4122f0(void)
 {
-    if (Func_41b2d0() != 0) {
+    if (MNIsNetGameRunning_41b2d0() != 0) {
         if (g_players_498650[g_498610].field_130 != 0) {
-            Func_4142f0(g_players_498650[g_498610].field_130);
+            KillHUDScript_4142f0(g_players_498650[g_498610].field_130);
             g_players_498650[g_498610].field_130 = 0;
             return;
         }
     } else {
         switch (g_part_list_count_494764) {
         case 1:
-            Func_4142f0(g_players_498650[0].field_130);
+            KillHUDScript_4142f0(g_players_498650[0].field_130);
             g_players_498650[0].field_130 = 0;
             break;
         case 2:
-            Func_4142f0(g_players_498650[0].field_130);
-            Func_4142f0(g_players_498650[1].field_130);
+            KillHUDScript_4142f0(g_players_498650[0].field_130);
+            KillHUDScript_4142f0(g_players_498650[1].field_130);
             g_players_498650[0].field_130 = 0;
             g_players_498650[1].field_130 = 0;
             break;
         case 4:
-            Func_4142f0(g_players_498650[3].field_130);
+            KillHUDScript_4142f0(g_players_498650[3].field_130);
             g_players_498650[3].field_130 = 0;
         case 3:
-            Func_4142f0(g_players_498650[0].field_130);
-            Func_4142f0(g_players_498650[1].field_130);
-            Func_4142f0(g_players_498650[2].field_130);
+            KillHUDScript_4142f0(g_players_498650[0].field_130);
+            KillHUDScript_4142f0(g_players_498650[1].field_130);
+            KillHUDScript_4142f0(g_players_498650[2].field_130);
             g_players_498650[0].field_130 = 0;
             g_players_498650[1].field_130 = 0;
             g_players_498650[2].field_130 = 0;
         }
         if (g_495124 & 1) {
-            Release_446e00(g_hud_polys_497e20[0][0]);
-            Release_446e00(g_hud_polys_497e00[0][0]);
+            MRFreeMem_446e00(g_hud_polys_497e20[0][0]);
+            MRFreeMem_446e00(g_hud_polys_497e00[0][0]);
         }
     }
 }
 
 /* FUNCTION 0x00412420 */
-void Func_412420(void)
+void UpdateHUD_412420(void)
 {
     u32 i;
 
     for (i = 0; i < g_player_count_495180; i++) {
         if (g_players_498650[i].field_130 != 0)
-            Func_412460(g_players_498650[i].field_130, i);
+            UpdateHUDScript_412460(g_players_498650[i].field_130, i);
     }
 }
 #ifdef FROGGER_PORT   /* C++ allows one type per name: the same storage under the type used from here */
@@ -331,7 +331,7 @@ extern s32 g_495124;
 #endif
 
 /* FUNCTION 0x00412460 */
-void Func_412460(ITEM_413240 *p, s32 i)
+void UpdateHUDScript_412460(ITEM_413240 *p, s32 i)
 {
     s32 x;
     u16 fl;
@@ -362,30 +362,30 @@ void Func_412460(ITEM_413240 *p, s32 i)
 
             switch (p->id) {
             case 1:
-                if (g_494774 & 1) {
+                if (g_Game_flags_494774 & 1) {
                     if ((fl & 0x20) && g_49830c == 0) {
                         p->flags = fl & ~0x20;
                         g_497d40[0] = *(s32 *)&pl->field_134[0];
                         x = g_part_list_count_494764 > 1 ? g_498620[i].id + 9 : 0;
                         if (g_part_list_count_494764 > 1 && !(i & 1))
-                            Func_4599e0(p->field_24, g_473ba0, x);
+                            MRBuildText_4599e0(p->field_24, g_473ba0, x);
                         else
-                            Func_4599e0(p->field_24, g_473b80, x);
+                            MRBuildText_4599e0(p->field_24, g_473b80, x);
                     }
                     if (g_495124 & 1) {
                         Func_44ce30(*(PTR32(u8) *)(PTR_OF(u8 *, g_495094) + 0x64) + *(s32 *)(PTR_OF(u8 *, g_495094) + 0x50) * 4 - 4,
-                                    g_hud_polys_497e20[i][g_49aaa0]);
+                                    g_hud_polys_497e20[i][g_MRFrame_index_49aaa0]);
                         Func_44ce30(*(PTR32(u8) *)(PTR_OF(u8 *, g_495094) + 0x64) + *(s32 *)(PTR_OF(u8 *, g_495094) + 0x50) * 4 - 4,
-                                    g_hud_polys_497e00[i][g_49aaa0]);
+                                    g_hud_polys_497e00[i][g_MRFrame_index_49aaa0]);
                     }
                 }
                 break;
             case 2:
-                if (g_494774 & 2) {
+                if (g_Game_flags_494774 & 2) {
                     k = (g_4950c0 + 0x1d) / 0x1e;
                     if (k <= 10 && !(g_4950c8 & 1) && g_4950c8 != 0 && g_4950c8 != 4) {
-                        Func_454160(p->field_20, g_473f00[k / 10]);
-                        Func_454160(p->field_24, g_473f00[k % 10]);
+                        MRChangeSprite_454160(p->field_20, g_473f00[k / 10]);
+                        MRChangeSprite_454160(p->field_24, g_473f00[k % 10]);
                         ((HUD_OBJ_412460 *)p->field_20)->flags &= ~1;
                         ((HUD_OBJ_412460 *)p->field_24)->flags &= ~1;
                         x = g_4950c0 % 0x1e * 3;
@@ -393,15 +393,15 @@ void Func_412460(ITEM_413240 *p, s32 i)
                         *(s8 *)&((HUD_OBJ_412460 *)p->field_24)->field_10 = (s8)x;
                         if (g_flag_4950a4 == 0 && g_4950c0 <= 0x12c) {
                             if (g_4950c0 == 0x37) {
-                                Func_44c290(10, 0, 0, 0);
-                                Func_40e800();
+                                MRSNDPlaySound_44c290(10, 0, 0, 0);
+                                DampenMusicVolumeTemporarily_40e800();
                             }
                             t = g_4950c0 / 0xf;
                             if (t != g_494790) {
                                 if (t & 1)
-                                    Func_44c290(0x18, 0, 0, 0);
+                                    MRSNDPlaySound_44c290(0x18, 0, 0, 0);
                                 else if (t != 0)
-                                    Func_44c290(0x19, 0, 0, 0);
+                                    MRSNDPlaySound_44c290(0x19, 0, 0, 0);
                                 g_494790 = t;
                             }
                         }
@@ -409,7 +409,7 @@ void Func_412460(ITEM_413240 *p, s32 i)
                         ((HUD_OBJ_412460 *)p->field_20)->flags |= 1;
                         ((HUD_OBJ_412460 *)p->field_24)->flags |= 1;
                     }
-                    poly = ((PTR32(u8) *)&p->field_18)[g_49aaa0];
+                    poly = ((PTR32(u8) *)&p->field_18)[g_MRFrame_index_49aaa0];
                     q = poly + 0xc;
                     Func_44ce30(*(PTR32(u8) *)(PTR_OF(u8 *, g_495094) + 0x64) + 8, q);
                     Func_44ce30(*(PTR32(u8) *)(PTR_OF(u8 *, g_495094) + 0x64) + 8, poly);
@@ -428,13 +428,13 @@ void Func_412460(ITEM_413240 *p, s32 i)
                 }
                 break;
             case 3:
-                if (g_494774 & 4) {
+                if (g_Game_flags_494774 & 4) {
                     if (p->flags & 2) {
                         ((HUD_OBJ_412460 *)p->field_20)->field_10 = 1;
-                        Func_45a7e0(p->field_20, g_49aaa0, (0x10 - (u16)p->field_08) * 0x80808);
+                        MRSetTextColour_45a7e0(p->field_20, g_MRFrame_index_49aaa0, (0x10 - (u16)p->field_08) * 0x80808);
                         if (p->field_24) {
                             ((HUD_OBJ_412460 *)p->field_24)->field_10 = 1;
-                            Func_45a7e0(p->field_24, g_49aaa0, (0x10 - (u16)p->field_08) * 0x80808);
+                            MRSetTextColour_45a7e0(p->field_24, g_MRFrame_index_49aaa0, (0x10 - (u16)p->field_08) * 0x80808);
                         }
                         if (--p->field_08 == 0) {
                             p->flags &= ~2;
@@ -442,9 +442,9 @@ void Func_412460(ITEM_413240 *p, s32 i)
                             p->field_08 = 0x18;
                         }
                     } else if (p->flags & 8) {
-                        Func_45a7e0(p->field_20, g_49aaa0, (u16)p->field_08 * 0x80808);
+                        MRSetTextColour_45a7e0(p->field_20, g_MRFrame_index_49aaa0, (u16)p->field_08 * 0x80808);
                         if (p->field_24)
-                            Func_45a7e0(p->field_24, g_49aaa0, (u16)p->field_08 * 0x80808);
+                            MRSetTextColour_45a7e0(p->field_24, g_MRFrame_index_49aaa0, (u16)p->field_08 * 0x80808);
                         if (--p->field_08 == 0) {
                             p->flags &= ~8;
                             ((HUD_OBJ_412460 *)p->field_20)->field_10 = 0;
@@ -453,9 +453,9 @@ void Func_412460(ITEM_413240 *p, s32 i)
                         }
                     } else if (p->flags & 4) {
                         if ((u16)p->field_08 > 0x16) {
-                            Func_45a7e0(p->field_20, g_49aaa0, 0x808080);
+                            MRSetTextColour_45a7e0(p->field_20, g_MRFrame_index_49aaa0, 0x808080);
                             if (p->field_24)
-                                Func_45a7e0(p->field_24, g_49aaa0, 0x808080);
+                                MRSetTextColour_45a7e0(p->field_24, g_MRFrame_index_49aaa0, 0x808080);
                         }
                         if (--p->field_08 == 0) {
                             p->flags &= ~4;
@@ -470,8 +470,8 @@ void Func_412460(ITEM_413240 *p, s32 i)
                 }
                 break;
             case 4:
-                if (g_494774 & 8) {
-                    row = &g_slots_496d70[0].field_08;
+                if (g_Game_flags_494774 & 8) {
+                    row = &g_Checkpoint_data_496d70[0].field_08;
                     x = p->x;
                     for (n = 0; n < 5; row += 0x17, n++) {
                         list = (PTR32(HUD_OBJ_412460) *)p->field_20 + n;
@@ -489,7 +489,7 @@ void Func_412460(ITEM_413240 *p, s32 i)
                 }
                 break;
             case 5:
-                if ((g_494774 & 0x10) && (fl & 0x20)) {
+                if ((g_Game_flags_494774 & 0x10) && (fl & 0x20)) {
                     p->flags = fl & ~0x20;
                     list = p->field_20;
                     k = *(s32 *)&pl->field_134[0xc] - 1;
@@ -510,12 +510,12 @@ void Func_412460(ITEM_413240 *p, s32 i)
                         (*list)->flags &= ~1;
                         if (g_49509c == 1) {
                             if ((*list)->image != (u8 *)g_4746b8)
-                                Func_454160(*list, (u8 *)g_4746b8);
+                                MRChangeSprite_454160(*list, (u8 *)g_4746b8);
                             if (p->flags & 1)
                                 x -= 0x3c;
                         } else {
                             if ((*list)->image != (u8 *)g_474638)
-                                Func_454160(*list, (u8 *)g_474638);
+                                MRChangeSprite_454160(*list, (u8 *)g_474638);
                             if (p->flags & 1)
                                 x -= 0x1e;
                         }
@@ -536,12 +536,12 @@ void Func_412460(ITEM_413240 *p, s32 i)
                         (*list)->flags &= ~1;
                         if (g_49509c == 1) {
                             if ((*list)->image != (u8 *)g_474678)
-                                Func_454160(*list, (u8 *)g_474678);
+                                MRChangeSprite_454160(*list, (u8 *)g_474678);
                             if (p->flags & 1)
                                 x -= 0x30;
                         } else {
                             if ((*list)->image != (u8 *)g_4745f8)
-                                Func_454160(*list, (u8 *)g_4745f8);
+                                MRChangeSprite_454160(*list, (u8 *)g_4745f8);
                             if (p->flags & 1)
                                 x -= 0x18;
                         }
@@ -612,8 +612,8 @@ void Func_412460(ITEM_413240 *p, s32 i)
                 o->flags &= ~1;
                 k = g_47d070[0].field_44;
                 if (m->count != 0) {
-                    if (g_46f0b8[k][7] & g_slots_499fc0[k].flags) {
-                        g_slots_499fc0[k].flags &= ~g_46f0b8[k][7];
+                    if (g_Frog_control_methods_46f0b8[k][7] & g_slots_499fc0[k].flags) {
+                        g_slots_499fc0[k].flags &= ~g_Frog_control_methods_46f0b8[k][7];
                         while (m->count > 1) {
                             m->x += m->dx;
                             m->y += m->dy;
@@ -640,8 +640,8 @@ void Func_412460(ITEM_413240 *p, s32 i)
                 p[-4].flags |= 0x80;
                 k = g_47d070[0].field_44;
                 if (m->count != 0) {
-                    if (g_46f0b8[k][7] & g_slots_499fc0[k].flags) {
-                        g_slots_499fc0[k].flags &= ~g_46f0b8[k][7];
+                    if (g_Frog_control_methods_46f0b8[k][7] & g_slots_499fc0[k].flags) {
+                        g_slots_499fc0[k].flags &= ~g_Frog_control_methods_46f0b8[k][7];
                         while (m->count > 1) {
                             m->x += m->dx;
                             m->y += m->dy;
@@ -665,9 +665,9 @@ void Func_412460(ITEM_413240 *p, s32 i)
             case 0xc:
                 list = (PTR32(HUD_OBJ_412460) *)p->field_20 + 4;
                 k = g_47d070[0].field_44;
-                if (g_46f0b8[k][7] & g_slots_499fc0[k].flags) {
-                    g_slots_499fc0[k].flags &= ~g_46f0b8[k][7];
-                    Func_44c290(3, 0, 0, 0);
+                if (g_Frog_control_methods_46f0b8[k][7] & g_slots_499fc0[k].flags) {
+                    g_slots_499fc0[k].flags &= ~g_Frog_control_methods_46f0b8[k][7];
+                    MRSNDPlaySound_44c290(3, 0, 0, 0);
                     p->field_08 = 1;
                     while (g_4950c0 != 0) {
                         k = g_4950c0 - 0x1e;
@@ -678,9 +678,9 @@ void Func_412460(ITEM_413240 *p, s32 i)
                             g_497d2c += 100;
                         }
                     }
-                    Func_414570(g_497d2c, &d2, &d1, &d0);
+                    HUDGetDigits_414570(g_497d2c, &d2, &d1, &d0);
                     for (n = 0; n < 5; n++) {
-                        Func_454160(*list, g_473f30[g_497d20[9 - n]]);
+                        MRChangeSprite_454160(*list, g_473f30[g_497d20[9 - n]]);
                         (*list)->flags &= ~1;
                         list--;
                     }
@@ -690,15 +690,15 @@ void Func_412460(ITEM_413240 *p, s32 i)
                     if (g_4950c0 != 0) {
                         if (g_4950c0 % 0x1e == 0) {
                             g_497d2c += 100;
-                            Func_44c290(0x18, 0, 0, 0);
+                            MRSNDPlaySound_44c290(0x18, 0, 0, 0);
                         }
                         k = g_4950c0;
                         g_4950c0 = 0;
                         if (k - 10 >= 0)
                             g_4950c0 = k - 10;
-                        Func_414570(g_497d2c, &d2, &d1, &d0);
+                        HUDGetDigits_414570(g_497d2c, &d2, &d1, &d0);
                         for (n = 0; n < 5; n++) {
-                            Func_454160(*list, g_473f30[g_497d20[9 - n]]);
+                            MRChangeSprite_454160(*list, g_473f30[g_497d20[9 - n]]);
                             (*list)->flags &= ~1;
                             list--;
                         }
@@ -707,7 +707,7 @@ void Func_412460(ITEM_413240 *p, s32 i)
                     }
                     break;
                 case 1:
-                    Func_411fb0((SCORE_HOLDER *)g_players_498650, g_497d2c);
+                    AddFrogPoints_411fb0((SCORE_HOLDER *)g_players_498650, g_497d2c);
                     p->flags |= 0xc0;
                     p[1].flags &= 0xff7f;
                     p[-3].flags |= 0x80;
@@ -738,7 +738,7 @@ void Func_412460(ITEM_413240 *p, s32 i)
 }
 
 /* FUNCTION 0x00413240 */
-void Func_413240(ITEM_413240 *p)
+void ResetHUDScript_413240(ITEM_413240 *p)
 {
     while (p->id != 0) {
         p->field_20 = 0;
@@ -756,7 +756,7 @@ typedef char pad_413270_0[1], pad_413270_1[1], pad_413270_2[1], pad_413270_3[1],
     pad_413270_6[1], pad_413270_7[1], pad_413270_8[1];
 
 /* FUNCTION 0x00413270 */
-void *Func_413270(ITEM_413240 *p, u32 i)
+void *SetupHUDScript_413270(ITEM_413240 *p, u32 i)
 {
     HUD_MOVE_412460 *m;
     u8 *poly;
@@ -779,23 +779,23 @@ void *Func_413270(ITEM_413240 *p, u32 i)
     while (p->id != 0) {
         switch (p->id) {
         case 1:
-            if (g_494774 & 1) {
+            if (g_Game_flags_494774 & 1) {
                 p->flags |= 0x20;
                 if (g_player_count_495180 == 1) {
-                    p->field_20 = Func_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0x40, 8);
-                    p->field_24 = Func_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y + 8, 0x40, 8);
+                    p->field_20 = MRAllocateTextArea_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0x40, 8);
+                    p->field_24 = MRAllocateTextArea_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y + 8, 0x40, 8);
                 } else {
-                    p->field_20 = Func_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0x20, 8);
-                    p->field_24 = Func_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y + 8, 0x40, 8);
+                    p->field_20 = MRAllocateTextArea_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0x20, 8);
+                    p->field_24 = MRAllocateTextArea_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y + 8, 0x40, 8);
                 }
                 ((HUD_OBJ_412460 *)p->field_20)->field_10 = 1;
                 ((HUD_OBJ_412460 *)p->field_24)->field_10 = 1;
                 g_497d40[0] = i + 1;
                 off = g_part_list_count_494764 > 1 ? g_498620[i].id + 9 : 0;
                 if (g_part_list_count_494764 > 1 && !(i & 1))
-                    Func_4599e0(p->field_20, g_473b90, off);
+                    MRBuildText_4599e0(p->field_20, g_473b90, off);
                 else
-                    Func_4599e0(p->field_20, g_473b70, off);
+                    MRBuildText_4599e0(p->field_20, g_473b70, off);
                 if (g_495124 & 1) {
                     for (n = 0; n < 2; n++) {
                         *(u32 *)(g_hud_polys_497e20[i][n] + 4) = 1;
@@ -823,16 +823,16 @@ void *Func_413270(ITEM_413240 *p, u32 i)
                         *(s16 *)(g_hud_polys_497e20[i][n] + 0x14) = *(s16 *)(g_hud_polys_497e20[i][n] + 0xc);
                         *(s16 *)(g_hud_polys_497e20[i][n] + 0x18) = *(s16 *)(g_hud_polys_497e20[i][n] + 0x10);
                         *(s16 *)(g_hud_polys_497e20[i][n] + 0x1a) = *(s16 *)(g_hud_polys_497e20[i][n] + 0x16);
-                        Func_403250(g_hud_polys_497e00[i][n], 0);
+                        SetupABRChangeFT3_403250(g_hud_polys_497e00[i][n], 0);
                     }
                 }
             }
             break;
         case 2:
-            if (g_494774 & 2) {
-                o = (HUD_OBJ_412460 *)Func_453f50(p->x + (s16)(g_497e40 / 2) - 0x20, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
+            if (g_Game_flags_494774 & 2) {
+                o = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(p->x + (s16)(g_497e40 / 2) - 0x20, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
                 p->field_20 = o;
-                o = (HUD_OBJ_412460 *)Func_453f50(p->x + (s16)(g_497e40 / 2), p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
+                o = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(p->x + (s16)(g_497e40 / 2), p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
                 p->field_24 = o;
                 ((u8 *)p->field_20)[0x10] = 0;
                 ((u8 *)p->field_20)[0x11] = 0;
@@ -840,12 +840,12 @@ void *Func_413270(ITEM_413240 *p, u32 i)
                 ((u8 *)p->field_24)[0x10] = 0;
                 ((u8 *)p->field_24)[0x11] = 0;
                 ((u8 *)p->field_24)[0x12] = 0;
-                poly = (u8 *)Alloc_446c60(0xd8, "HUD TIMER BAR POLYS");
+                poly = (u8 *)MRAllocMem_446c60(0xd8, "HUD TIMER BAR POLYS");
                 p->field_18 = poly;
                 p->field_1c = (s32)ADDR32((poly + 0x6c));
                 poly = p->field_18;
                 for (n = 0; n < 2; n++) {
-                    Func_403250(poly, 0);
+                    SetupABRChangeFT3_403250(poly, 0);
                     poly += 0xc;
                     *(u32 *)(poly + 0x4) = 1;
                     *(u16 *)(poly + 0x1c) = 1;
@@ -866,7 +866,7 @@ void *Func_413270(ITEM_413240 *p, u32 i)
                     *(s16 *)(poly + 0x16) = p->y + (s16)g_497d30;
                     *(s16 *)(poly + 0x1a) = p->y + (s16)g_497d30;
                     poly += 0x24;
-                    Func_403250(poly, 1);
+                    SetupABRChangeFT3_403250(poly, 1);
                     poly += 0xc;
                     *(u32 *)(poly + 0x4) = 0x10005;
                     *(u16 *)(poly + 0x28) = 1;
@@ -902,63 +902,63 @@ void *Func_413270(ITEM_413240 *p, u32 i)
             }
             break;
         case 3:
-            if (g_494774 & 4) {
-                o = (HUD_OBJ_412460 *)Func_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0xa0, 0x18);
+            if (g_Game_flags_494774 & 4) {
+                o = (HUD_OBJ_412460 *)MRAllocateTextArea_459680(0, g_47869c, PTR_OF(void *, g_495094), 0x14, p->x, p->y, 0xa0, 0x18);
                 p->field_20 = o;
                 p->field_24 = 0;
                 ((HUD_OBJ_412460 *)p->field_20)->field_10 = 0;
-                Func_45a730(p->field_20, 0, 1);
-                Func_45a730(p->field_20, 1, 1);
+                MRSetTextTranslucency_45a730(p->field_20, 0, 1);
+                MRSetTextTranslucency_45a730(p->field_20, 1, 1);
             }
             break;
         case 4:
-            if (g_494774 & 8) {
-            p->field_20 = Alloc_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
+            if (g_Game_flags_494774 & 8) {
+            p->field_20 = MRAllocMem_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
             list = p->field_20;
                 for (n = 0; n < 5; n++) {
                     if (g_49830c == 0) {
                         if (g_49509c == 1)
-                            *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
+                            *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
                         else
-                            *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
+                            *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
                     } else {
                         if (g_49509c == 1)
-                            *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
+                            *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
                         else
-                            *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
+                            *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
                     }
                     list++;
                 }
             }
             break;
         case 5:
-            if (g_494774 & 0x10) {
-            p->field_20 = Alloc_446c60(0x14, "HUD LIVES 2DSPRITE PTRS");
+            if (g_Game_flags_494774 & 0x10) {
+            p->field_20 = MRAllocMem_446c60(0x14, "HUD LIVES 2DSPRITE PTRS");
             list = p->field_20;
                 for (n = 0; n < 5; n++) {
                     if (g_49509c == 1)
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_474678, 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_474678, 0);
                     else
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_4745f8, 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_4745f8, 0);
                     list++;
                 }
             }
             break;
         case 6:
-            p->field_20 = Alloc_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
+            p->field_20 = MRAllocMem_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
             list = p->field_20;
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
             for (n = 0; n < 5; n++) {
                 if (g_49830c == 0) {
                     if (g_49509c == 1)
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
                     else
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
                 } else {
                     if (g_49509c == 1)
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
                     else
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
                 }
                 o = *list;
                 o->x = m->x0 + n * 0x30 - 0x50;
@@ -972,56 +972,56 @@ void *Func_413270(ITEM_413240 *p, u32 i)
             }
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
             m->dx = (s32)(step * 0x10000 - (m->x & 0xffff0000)) / m->count;
-            m->dy = (s32)((g_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
+            m->dy = (s32)((g_Game_display_height_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
             m++;
             m->dx = (s32)(step * 0x20000 - (m->x & 0xffff0000)) / m->count;
-            m->dy = (s32)((g_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
+            m->dy = (s32)((g_Game_display_height_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
             m++;
             m->dx = (s32)(step * 0x30000 - (m->x & 0xffff0000)) / m->count;
-            m->dy = (s32)((g_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
+            m->dy = (s32)((g_Game_display_height_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
             m++;
             m->dx = (s32)(step * 0x40000 - (m->x & 0xffff0000)) / m->count;
-            m->dy = (s32)((g_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
+            m->dy = (s32)((g_Game_display_height_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
             m++;
             m->dx = (s32)(step * 0x50000 - (m->x & 0xffff0000)) / m->count;
-            m->dy = (s32)((g_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
+            m->dy = (s32)((g_Game_display_height_49512c - 0x2c) * 0x10000 - (m->y & 0xffff0000)) / m->count;
             p->flags &= ~0x40;
             p->flags &= ~0x80;
             break;
         case 7:
             p->flags &= ~0x40;
             p->flags |= 0x80;
-            p->field_20 = Func_453f50(p->x - 0x20, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
-            p->field_24 = Func_453f50(p->x, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
+            p->field_20 = MRCreate2DSprite_453f50(p->x - 0x20, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
+            p->field_24 = MRCreate2DSprite_453f50(p->x, p->y - 0x22, PTR_OF(void *, g_495094), g_490370, 0);
             img = (g_484780 + 325)[g_495098 * 0x172 + g_48a99c];
-            p->field_28 = Func_453f50(p->x + 0x20, p->y - 0x12, PTR_OF(void *, g_495094), img, 0);
+            p->field_28 = MRCreate2DSprite_453f50(p->x + 0x20, p->y - 0x12, PTR_OF(void *, g_495094), img, 0);
             Func_40e3f0(p->field_28);
             time = (g_4950c0 + 0x1d) / 0x1e;
-            Func_454160(p->field_20, g_473f00[time / 10]);
-            Func_454160(p->field_24, g_473f00[time % 10]);
+            MRChangeSprite_454160(p->field_20, g_473f00[time / 10]);
+            MRChangeSprite_454160(p->field_24, g_473f00[time % 10]);
             ((HUD_OBJ_412460 *)p->field_20)->flags |= 1;
             ((HUD_OBJ_412460 *)p->field_24)->flags |= 1;
             ((HUD_OBJ_412460 *)p->field_28)->flags |= 1;
             break;
         case 8:
-            p->field_20 = Alloc_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
+            p->field_20 = MRAllocMem_446c60(0x14, "HUD CHECKPOINT 2DSPRITE PTRS");
             list = p->field_20;
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
             for (n = 0; n < 5; n++) {
                 if (g_49830c == 0) {
                     if (g_49509c == 1)
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474330[n], 0);
                     else
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_474318[n], 0);
                 } else {
                     if (g_49509c == 1)
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745e0[n], 0);
                     else
-                        *list = (HUD_OBJ_412460 *)Func_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
+                        *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50(0, p->y, PTR_OF(void *, g_495094), g_4745c8[n], 0);
                 }
                 o = *list;
                 o->x = (s16)g_475944 * 0x10 + n * (s16)step;
-                o->y = (s16)g_49512c - 0x30;
+                o->y = (s16)g_Game_display_height_49512c - 0x30;
                 (*list)->flags |= 1;
                 m->timer = 0;
                 m->state = 0;
@@ -1036,28 +1036,28 @@ void *Func_413270(ITEM_413240 *p, u32 i)
         case 9:
             if (g_49830c == 0) {
                 if (g_49509c == 1)
-                    p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), g_474330[g_496d38], 0);
+                    p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), g_474330[g_Checkpoint_last_collected_496d38], 0);
                 else
-                    p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), g_474318[g_496d38], 0);
+                    p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), g_474318[g_Checkpoint_last_collected_496d38], 0);
             } else {
                 if (g_49509c == 1)
-                    p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), g_4745e0[g_496d38], 0);
+                    p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), g_4745e0[g_Checkpoint_last_collected_496d38], 0);
                 else
-                    p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), g_4745c8[g_496d38], 0);
+                    p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), g_4745c8[g_Checkpoint_last_collected_496d38], 0);
             }
             o = p->field_20;
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
-            m->x0 = (s16)(g_4951c8 >> 1) - (s16)g_475944 * 0x10 - 0x46;
+            m->x0 = (s16)(g_Game_display_width_a_4951c8 >> 1) - (s16)g_475944 * 0x10 - 0x46;
             m->y0 = -0x14;
             m->count = 0x1f;
             m->dx = 0;
-            m->dy = (((g_49512c >> 1) - m->y0) - g_475944 * 0x10 - 9) * 0x10000 / 0x1e;
+            m->dy = (((g_Game_display_height_49512c >> 1) - m->y0) - g_475944 * 0x10 - 9) * 0x10000 / 0x1e;
             m->x = m->x0 << 16;
             m->y = m->y0 << 16;
             m->timer = 0;
             m->state = 0;
-            if (g_49830c != 0 && g_slots_496d70[g_496d38].field_18 != 0
-                && (z = *(PTR32(u8) *)(g_slots_496d70[g_496d38].field_18 + 8)) != 0)
+            if (g_49830c != 0 && g_Checkpoint_data_496d70[g_Checkpoint_last_collected_496d38].field_18 != 0
+                && (z = *(PTR32(u8) *)(g_Checkpoint_data_496d70[g_Checkpoint_last_collected_496d38].field_18 + 8)) != 0)
                 (*(PTR32(u8) *)(z + 0x34))[10] |= 0x40;
             o->x = m->x0;
             o->y = m->y0;
@@ -1074,15 +1074,15 @@ void *Func_413270(ITEM_413240 *p, u32 i)
             }
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
             x = 0x10;
-            for (n = 0; n < g_496d38; n++) {
-                if (((s32 *)g_slots_496d70)[n * 0x17 + 2] == (s32)i)
+            for (n = 0; n < g_Checkpoint_last_collected_496d38; n++) {
+                if (((s32 *)g_Checkpoint_data_496d70)[n * 0x17 + 2] == (s32)i)
                     x += 0x10;
             }
-            m->x0 = (s16)(g_4951c8 >> 1) - 0x46;
-            m->y0 = (s16)(g_49512c >> 1) - 0x19;
+            m->x0 = (s16)(g_Game_display_width_a_4951c8 >> 1) - 0x46;
+            m->y0 = (s16)(g_Game_display_height_49512c >> 1) - 0x19;
             m->count = 0x1f;
             m->dx = (x - m->x0) * 0x10000 / 0x1e;
-            m->dy = ((g_49512c - m->y0) - 0x2c) * 0x10000 / 0x1e;
+            m->dy = ((g_Game_display_height_49512c - m->y0) - 0x2c) * 0x10000 / 0x1e;
             m->x = m->x0 << 16;
             m->y = m->y0 << 16;
             m->timer = 0;
@@ -1103,11 +1103,11 @@ void *Func_413270(ITEM_413240 *p, u32 i)
             p->flags &= ~0x40;
             p->flags |= 0x80;
             p->field_08 = 0;
-            p->field_20 = Alloc_446c60(0x14, "HUD BONUS POINTS 2DSPRITE PTRS");
+            p->field_20 = MRAllocMem_446c60(0x14, "HUD BONUS POINTS 2DSPRITE PTRS");
             list = p->field_20;
             left = p->x + (g_497e40 >> 1);
             for (n = 0; n < 5; n++) {
-                *list = (HUD_OBJ_412460 *)Func_453f50((s16)left, p->y, PTR_OF(void *, g_495094), g_490370, 0);
+                *list = (HUD_OBJ_412460 *)MRCreate2DSprite_453f50((s16)left, p->y, PTR_OF(void *, g_495094), g_490370, 0);
                 Func_40e3f0(*list);
                 (*list)->flags |= 1;
                 left += g_475944 * 0xd;
@@ -1117,12 +1117,12 @@ void *Func_413270(ITEM_413240 *p, u32 i)
         case 0xe:
             p->flags &= ~0x40;
             p->flags |= 0x80;
-            p->field_20 = Func_453f50(p->x + (s16)(g_497e40 / 2), p->y, PTR_OF(void *, g_495094), g_490370, 0);
+            p->field_20 = MRCreate2DSprite_453f50(p->x + (s16)(g_497e40 / 2), p->y, PTR_OF(void *, g_495094), g_490370, 0);
             Func_40e3f0(p->field_20);
-            p->field_24 = Func_453f50((s16)(g_497e40 / 2) + (s16)g_475944 * 0xd + p->x, p->y, PTR_OF(void *, g_495094), g_490370, 0);
+            p->field_24 = MRCreate2DSprite_453f50((s16)(g_497e40 / 2) + (s16)g_475944 * 0xd + p->x, p->y, PTR_OF(void *, g_495094), g_490370, 0);
             Func_40e3f0(p->field_24);
             img = (g_484780 + 330)[g_495098 * 0x172 + g_48a99c];
-            p->field_28 = Func_453f50((s16)(g_497e40 / 2) + (s16)g_475944 * 0x1c + p->x, p->y, PTR_OF(void *, g_495094),
+            p->field_28 = MRCreate2DSprite_453f50((s16)(g_497e40 / 2) + (s16)g_475944 * 0x1c + p->x, p->y, PTR_OF(void *, g_495094),
                                       img, 0);
             Func_40e3f0(p->field_28);
             while (g_49519c != 0 && g_49519c % 0x1e != 0)
@@ -1130,28 +1130,28 @@ void *Func_413270(ITEM_413240 *p, u32 i)
             secs = g_49519c / 0x1e;
             if (secs > 99)
                 secs = 99;
-            Func_454160(p->field_20, g_473f30[secs / 10]);
-            Func_454160(p->field_24, g_473f30[secs % 10]);
+            MRChangeSprite_454160(p->field_20, g_473f30[secs / 10]);
+            MRChangeSprite_454160(p->field_24, g_473f30[secs % 10]);
             ((HUD_OBJ_412460 *)p->field_20)->flags |= 1;
             ((HUD_OBJ_412460 *)p->field_24)->flags |= 1;
             ((HUD_OBJ_412460 *)p->field_28)->flags |= 1;
             break;
         case 0xf:
             if (g_49509c == 1)
-                p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_4742c8, 0);
+                p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_4742c8, 0);
             else
-                p->field_20 = Func_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_474278, 0);
+                p->field_20 = MRCreate2DSprite_453f50(0, 0, PTR_OF(void *, g_495094), (u8 *)g_474278, 0);
             o = p->field_20;
             m = PTR_OF(HUD_MOVE_412460 *, p->field_0c);
-            if (!(g_event_bits_496d68 & (1 << g_event_index_495118))) {
+            if (!(g_Gold_frogs_496d68 & (1 << g_Game_map_theme_g_495118))) {
                 m->x0 = (s16)step * 5 + 0x10;
                 m->y0 = -0x28;
                 m->count = 0x1e;
                 m->dx = 0;
-                m->dy = ((g_49512c - m->y0) - 0x2c) * 0x10000 / 0x1e;
+                m->dy = ((g_Game_display_height_49512c - m->y0) - 0x2c) * 0x10000 / 0x1e;
             } else {
                 m->x0 = (s16)step * 5 + 0x10;
-                m->y0 = (s16)g_49512c - 0x2c;
+                m->y0 = (s16)g_Game_display_height_49512c - 0x2c;
                 m->count = 0;
                 m->dx = 0;
                 m->dy = 0;
@@ -1169,7 +1169,7 @@ void *Func_413270(ITEM_413240 *p, u32 i)
 }
 
 /* FUNCTION 0x004142f0 */
-void Func_4142f0(ITEM_413240 *p)
+void KillHUDScript_4142f0(ITEM_413240 *p)
 {
     s32 n;
 
@@ -1178,69 +1178,69 @@ void Func_4142f0(ITEM_413240 *p)
             PTR32(void) *list;
 
         case 1:
-            if (g_494774 & 1) {
-                Func_4599b0(p->field_20);
-                Func_4599b0(p->field_24);
+            if (g_Game_flags_494774 & 1) {
+                MRFreeTextAreaPhysically_4599b0(p->field_20);
+                MRFreeTextAreaPhysically_4599b0(p->field_24);
             }
             break;
         case 2:
-            if (g_494774 & 2) {
-                Func_454080(p->field_20);
-                Func_454080(p->field_24);
-                Release_446e00(p->field_18);
+            if (g_Game_flags_494774 & 2) {
+                MRKill2DSprite_454080(p->field_20);
+                MRKill2DSprite_454080(p->field_24);
+                MRFreeMem_446e00(p->field_18);
             }
             break;
         case 3:
-            if (g_494774 & 4)
-                Func_4599b0(p->field_20);
+            if (g_Game_flags_494774 & 4)
+                MRFreeTextAreaPhysically_4599b0(p->field_20);
             break;
         case 4:
-            if (g_494774 & 8) {
+            if (g_Game_flags_494774 & 8) {
                 list = p->field_20;
                 for (n = 0; n < 5; n++, list++)
-                    Func_454080(*list);
-                Release_446e00(p->field_20);
+                    MRKill2DSprite_454080(*list);
+                MRFreeMem_446e00(p->field_20);
             }
             break;
         case 5:
-            if (g_494774 & 0x10) {
+            if (g_Game_flags_494774 & 0x10) {
                 list = p->field_20;
                 for (n = 0; n < 5; n++, list++)
-                    Func_454080(*list);
-                Release_446e00(p->field_20);
+                    MRKill2DSprite_454080(*list);
+                MRFreeMem_446e00(p->field_20);
             }
             break;
         case 6:
         case 8:
             list = p->field_20;
             for (n = 0; n < 5; n++)
-                Func_454080(list[n]);
-            Release_446e00(p->field_20);
+                MRKill2DSprite_454080(list[n]);
+            MRFreeMem_446e00(p->field_20);
             break;
         case 7:
-            Func_454080(p->field_20);
-            Func_454080(p->field_24);
-            Func_454080(p->field_28);
+            MRKill2DSprite_454080(p->field_20);
+            MRKill2DSprite_454080(p->field_24);
+            MRKill2DSprite_454080(p->field_28);
             break;
         case 0xc:
             list = p->field_20;
             for (n = 0; n < 5; n++)
-                Func_454080(list[n]);
-            Release_446e00(p->field_20);
+                MRKill2DSprite_454080(list[n]);
+            MRFreeMem_446e00(p->field_20);
             break;
         case 0xe:
-            Func_454080(p->field_20);
-            Func_454080(p->field_24);
-            Func_454080(p->field_28);
+            MRKill2DSprite_454080(p->field_20);
+            MRKill2DSprite_454080(p->field_24);
+            MRKill2DSprite_454080(p->field_28);
             break;
         case 9:
-            Func_454080(p->field_20);
+            MRKill2DSprite_454080(p->field_20);
             break;
         case 0xb:
-            Func_454080(p->field_20);
+            MRKill2DSprite_454080(p->field_20);
             break;
         case 0xf:
-            Func_454080(p->field_20);
+            MRKill2DSprite_454080(p->field_20);
             break;
         }
         p++;
@@ -1248,7 +1248,7 @@ void Func_4142f0(ITEM_413240 *p)
 }
 
 /* FUNCTION 0x004144e0 */
-void Func_4144e0(s32 player, s32 slot, s32 force, s32 value)
+void DisplayHUDHelp_4144e0(s32 player, s32 slot, s32 force, s32 value)
 {
     s16 *cell;
     u8 *p;
@@ -1256,12 +1256,12 @@ void Func_4144e0(s32 player, s32 slot, s32 force, s32 value)
 
     if (g_multiplayer_494760 == 0) {
         cell = &g_497d50[player][slot];
-        if (*cell == 0 && (g_494774 & 4)) {
+        if (*cell == 0 && (g_Game_flags_494774 & 4)) {
             p = g_players_498650[player].field_130;
             q = *(PTR32(u8) *)(p + 0x78);
             p += 0x58;
             if (*(s32 *)(q + 0x10) != 1 || force != 0) {
-                Func_4599e0(q, g_473d58[slot * 5 + g_48a99c], 0);
+                MRBuildText_4599e0(q, g_473d58[slot * 5 + g_48a99c], 0);
                 *(s16 *)(p + 8) = 0x10;
                 p[6] |= 2;
                 *cell = (s16)value;
@@ -1271,7 +1271,7 @@ void Func_4144e0(s32 player, s32 slot, s32 force, s32 value)
 }
 
 /* FUNCTION 0x00414570 */
-void Func_414570(u32 value, s32 *a, s32 *b, s32 *c)
+void HUDGetDigits_414570(u32 value, s32 *a, s32 *b, s32 *c)
 {
     u8 *d = &g_497d20[9];
     s32 n = 10;
@@ -1284,7 +1284,7 @@ void Func_414570(u32 value, s32 *a, s32 *b, s32 *c)
 }
 
 /* FUNCTION 0x004145b0 */
-void Func_4145b0(void)
+void InitialiseMultiplayerHUDbackgrounds_4145b0(void)
 {
     u8 *image = g_48e350;
 
@@ -1292,26 +1292,26 @@ void Func_4145b0(void)
         image = g_48fcd0;
     switch (g_part_list_count_494764) {
     case 2:
-        g_494780[0] = Func_453f50((s16)(g_4951c8 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c / 2) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[0] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c / 2) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         *(u16 *)(g_494780[0] + 0xc) |= 1;
-        g_494780[1] = Func_453f50((s16)(g_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c / 2) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[1] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c / 2) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         *(u16 *)(g_494780[1] + 0xc) |= 1;
         break;
     case 3:
     case 4:
-        g_494780[0] = Func_453f50((s16)(g_4951c8 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[0] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         *(u16 *)(g_494780[0] + 0xc) |= 1;
-        g_494780[1] = Func_453f50((s16)(g_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[1] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         *(u16 *)(g_494780[1] + 0xc) |= 1;
-        g_494780[2] = Func_453f50((s16)(g_4951c8 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c * 3 / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[2] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c * 3 / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         *(u16 *)(g_494780[2] + 0xc) |= 1;
-        g_494780[3] = Func_453f50((s16)(g_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
-                                  (s16)(g_49512c * 3 / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
+        g_494780[3] = MRCreate2DSprite_453f50((s16)(g_Game_display_width_a_4951c8 * 3 / 4) - (u16)(image[2] >> 1),
+                                  (s16)(g_Game_display_height_49512c * 3 / 4) - (u16)(image[3] >> 1), PTR_OF(void *, g_495094), image, 0);
         if (g_part_list_count_494764 == 4)
             *(u16 *)(g_494780[3] + 0xc) |= 1;
         break;
@@ -1319,19 +1319,19 @@ void Func_4145b0(void)
 }
 
 /* FUNCTION 0x00414800 */
-void Func_414800(void)
+void DeinitialiseMultiplayerHUDbackgrounds_414800(void)
 {
     PTR32(u8) *p;
 
     switch (g_part_list_count_494764) {
     case 2:
         for (p = g_494780; p < &g_494780[2]; p++)
-            Func_454080(*p);
+            MRKill2DSprite_454080(*p);
         return;
     case 3:
     case 4:
         for (p = g_494780; p < &g_494780[4]; p++)
-            Func_454080(*p);
+            MRKill2DSprite_454080(*p);
         break;
     }
 }

@@ -1,44 +1,44 @@
 /* FROGGER.EXE, functions 0x43cd10 to 0x43cdf0. */
 #include <stddef.h>
 #include "frogger.h"
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 
 /* FUNCTION 0x0043cd10 */
-void Func_43cd10(void)
+void ScriptCBSkyFrogHelicopter_43cd10(void)
 {
-    Func_44c290(0x8d, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x8d, 0, 0, 0);
 }
 
 /* FUNCTION 0x0043cd30 */
-void Func_43cd30(void)
+void ScriptCBSkyHomingBird_43cd30(void)
 {
-    Func_44c290(0x8b, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x8b, 0, 0, 0);
 }
 
 /* FUNCTION 0x0043cd50 */
-void Func_43cd50(void)
+void ScriptCBSkyBird1Call_43cd50(void)
 {
-    Func_44c290(0x80, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x80, 0, 0, 0);
 }
 
 /* FUNCTION 0x0043cd70 */
-void Func_43cd70(void)
+void ScriptCBSkyBird2Call_43cd70(void)
 {
-    Func_44c290(0x84, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x84, 0, 0, 0);
 }
 
 /* FUNCTION 0x0043cd90 */
-void Func_43cd90(void)
+void ScriptCBSkyBird3Call_43cd90(void)
 {
-    Func_44c290(0x86, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x86, 0, 0, 0);
 }
 
 /* FUNCTION 0x0043cdb0 */
-void Func_43cdb0(void)
+void ScriptCBSkyBird4Call_43cdb0(void)
 {
-    Func_44c290(0x93, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x93, 0, 0, 0);
 }
 
 typedef struct SUB_43CDD0 {
@@ -57,7 +57,7 @@ typedef struct OBJ_43CDD0 {
 extern s32 g_47c5bc;
 
 /* FUNCTION 0x0043cdd0 */
-void __fastcall Func_43cdd0(OBJ_43CDD0 *o)
+void __fastcall ScriptCBSkyHeliumBalloon_43cdd0(OBJ_43CDD0 *o)
 {
     o->field_50->field_38 = g_47c5bc;
     o->field_50->field_40 = 0;
@@ -65,9 +65,9 @@ void __fastcall Func_43cdd0(OBJ_43CDD0 *o)
 }
 
 /* FUNCTION 0x0043cdf0 */
-void Func_43cdf0(void)
+void ScriptCBSkyBalloon_43cdf0(void)
 {
-    Func_44c290(0x95, 0, 0, 0);
+    MRSNDPlaySound_44c290(0x95, 0, 0, 0);
 }
 /* ---- Variables ---- */
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */

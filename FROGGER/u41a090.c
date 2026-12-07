@@ -93,79 +93,79 @@ typedef struct PLAYER_2D4 {
 
 extern u32 g_multiplayer_494760;
 extern s32 g_498610;
-extern CAM_128 g_object_records_497120[];
+extern CAM_128 g_Cameras_497120[];
 extern PTR32(u8) g_495080[];
-extern MATRIX g_4ab6a0;
+extern MATRIX g_MRRot_matrix_X_e_4ab6a0;
 extern MATRIX g_4ab6c0;
 extern MATRIX g_4ab6e0;
 extern u32 g_part_list_count_494764;
-extern PTR32(LIGHT) g_light_496fd8;
+extern PTR32(LIGHT) g_Map_general_header_496fd8;
 extern PLAYER_2D4 g_players_498650[];
 extern PTR32(MATRIX) g_488720;
-extern VEC g_475768;
+extern VEC g_Null_vector_475768;
 extern s32 g_flag_4950a4;
 extern MATRIX g_4ab600;
-extern VEC g_46f158[];
+extern VEC g_Frog_fixed_vectors_46f158[];
 extern PTR32(s16) g_499280;
-extern u8 g_478580[];
+extern u8 g_Game_y_axis_pos_478580[];
 
-void Func_41a210(CAM_128 *block);
-void Func_41a190(CAM_128 *block, u8 *object);
-void Func_41a370(CAM_128 *c);
+void ResetCamera_41a210(CAM_128 *block);
+void InitialiseCamera_41a190(CAM_128 *block, u8 *object);
+void UpdateCamera_41a370(CAM_128 *c);
 void Func_447000(VEC *in, VEC *out);
 s32 Func_446f00(s32 angle);
 s32 Func_446ee0(s32 angle);
 void Func_447660(SVEC *in, VEC *out);
-void Func_41b000(CAM_128 *cam, VEC *pos);
-void Func_00427bc0(void *src, MATRIX *out);
+void CreateCameraMatrix_41b000(CAM_128 *cam, VEC *pos);
+void ProjectMatrixOntoWorldXZ_427bc0(void *src, MATRIX *out);
 void Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
-s32 Func_00427b70(MATRIX *m);
+s32 GetWorldYQuadrantFromMatrix_427b70(MATRIX *m);
 void Func_447ab0(MATRIX *a, MATRIX *b);
 void Func_447400(MATRIX *m, SVEC *in, VEC *out);
 void Func_4472c0(VEC *a, VEC *b, VEC *out);
-void __cdecl Func_4587d0(void *a, void *b, void *c);
+void __cdecl MRPointMatrixAtVector_4587d0(void *a, void *b, void *c);
 
 /* FUNCTION 0x0041a090 */
-void Func_41a090(void)
+void InitialiseCameras_41a090(void)
 {
     u32 i;
     if (g_multiplayer_494760 != 0) {
-        Func_41a190(&g_object_records_497120[g_498610], g_495080[0]);
+        InitialiseCamera_41a190(&g_Cameras_497120[g_498610], g_495080[0]);
         i = g_498610;
-        g_object_records_497120[i].player = i;
-        Func_41a210(&g_object_records_497120[i]);
+        g_Cameras_497120[i].player = i;
+        ResetCamera_41a210(&g_Cameras_497120[i]);
     } else {
         for (i = 0; i < g_part_list_count_494764; i++) {
-            Func_41a190(&g_object_records_497120[i], g_495080[i]);
-            g_object_records_497120[i].player = i;
-            Func_41a210(&g_object_records_497120[i]);
+            InitialiseCamera_41a190(&g_Cameras_497120[i], g_495080[i]);
+            g_Cameras_497120[i].player = i;
+            ResetCamera_41a210(&g_Cameras_497120[i]);
         }
     }
-    INIT_MATRIX(&g_4ab6a0);
+    INIT_MATRIX(&g_MRRot_matrix_X_e_4ab6a0);
     INIT_MATRIX(&g_4ab6e0);
     INIT_MATRIX(&g_4ab6c0);
 }
 /* FUNCTION 0x0041a190 */
-void Func_41a190(CAM_128 *block, u8 *object)
+void InitialiseCamera_41a190(CAM_128 *block, u8 *object)
 {
     block->matrix = PTR_OF(MATRIX *, (*(u32 *)(object + 0x68) + 0xc));
 }
 
 /* FUNCTION 0x0041a1b0 */
-void Func_41a1b0(void)
+void ResetCameras_41a1b0(void)
 {
     u32 i;
 
     if (g_multiplayer_494760 != 0) {
-        Func_41a210(&g_object_records_497120[g_498610]);
+        ResetCamera_41a210(&g_Cameras_497120[g_498610]);
     } else {
         for (i = 0; i < g_part_list_count_494764; i++)
-            Func_41a210(&g_object_records_497120[i]);
+            ResetCamera_41a210(&g_Cameras_497120[i]);
     }
 }
 
 /* FUNCTION 0x0041a210 */
-void Func_41a210(CAM_128 *block)
+void ResetCamera_41a210(CAM_128 *block)
 {
     block->off.x = 200;
     block->off.y = -400;
@@ -173,8 +173,8 @@ void Func_41a210(CAM_128 *block)
     block->look.x = 0;
     block->look.y = 100;
     block->look.z = 0;
-    COPY_SVEC(&block->off_to, &g_light_496fd8->field_18);
-    COPY_SVEC(&block->look_to, &g_light_496fd8->field_20);
+    COPY_SVEC(&block->off_to, &g_Map_general_header_496fd8->field_18);
+    COPY_SVEC(&block->look_to, &g_Map_general_header_496fd8->field_20);
     block->entity = NULL;
     block->turn = 0;
     block->pos.x = 0;
@@ -201,20 +201,20 @@ void Func_41a210(CAM_128 *block)
 }
 
 /* FUNCTION 0x0041a310 */
-void Func_41a310(void)
+void UpdateCameras_41a310(void)
 {
     u32 i;
 
     if (g_multiplayer_494760 != 0) {
-        Func_41a370(&g_object_records_497120[g_498610]);
+        UpdateCamera_41a370(&g_Cameras_497120[g_498610]);
     } else {
         for (i = 0; i < g_part_list_count_494764; i++)
-            Func_41a370(&g_object_records_497120[i]);
+            UpdateCamera_41a370(&g_Cameras_497120[i]);
     }
 }
 
 /* FUNCTION 0x0041a370 */
-void Func_41a370(CAM_128 *c)
+void UpdateCamera_41a370(CAM_128 *c)
 {
     VEC v1;
     s32 sn;
@@ -255,7 +255,7 @@ void Func_41a370(CAM_128 *c)
 
     case 0:
         if (pl->field_ec != NULL) {
-            Func_00427bc0(*(PTR32(u8) *)(*(PTR32(u8) *)(pl->field_ec + 8) + 0x10), &g_4ab600);
+            ProjectMatrixOntoWorldXZ_427bc0(*(PTR32(u8) *)(*(PTR32(u8) *)(pl->field_ec + 8) + 0x10), &g_4ab600);
             Func_447c70(&c->rot, &g_4ab600, &tmp2);
             rot = &tmp2;
         } else {
@@ -271,7 +271,7 @@ void Func_41a370(CAM_128 *c)
                 c->entity = e;
                 if (e != NULL && (*(u16 *)(e + 0x10) & 8))
                     c->pos.y = c->matrix->t[1];
-                dir = Func_00427b70(rot);
+                dir = GetWorldYQuadrantFromMatrix_427b70(rot);
                 if (*(s16 *)(c->entity + 0x12) >= 0) {
                     want = *(s16 *)(c->entity + 0x12);
                     if (((dir + 1) & 3) == want) {
@@ -285,7 +285,7 @@ void Func_41a370(CAM_128 *c)
                         c->turn_steps = 2;
                     }
                 } else {
-                    want = Func_00427b70(rot);
+                    want = GetWorldYQuadrantFromMatrix_427b70(rot);
                 }
                 e = c->entity + want * 0x10;
                 COPY_SVEC(&c->off_to, (SVEC *)(e + 0x14));
@@ -293,12 +293,12 @@ void Func_41a370(CAM_128 *c)
             } else {
                 if (e != NULL && (*(u16 *)(e + 0x10) & 8)) {
                     c->pos.y = c->target->y;
-                    COPY_SVEC(&c->off, &g_light_496fd8->field_18);
-                    COPY_SVEC(&c->look, &g_light_496fd8->field_20);
+                    COPY_SVEC(&c->off, &g_Map_general_header_496fd8->field_18);
+                    COPY_SVEC(&c->look, &g_Map_general_header_496fd8->field_20);
                 }
                 c->entity = pl->field_e4;
-                COPY_SVEC(&c->off_to, &g_light_496fd8->field_18);
-                COPY_SVEC(&c->look_to, &g_light_496fd8->field_20);
+                COPY_SVEC(&c->off_to, &g_Map_general_header_496fd8->field_18);
+                COPY_SVEC(&c->look_to, &g_Map_general_header_496fd8->field_20);
             }
         }
         n = c->count;
@@ -383,7 +383,7 @@ void Func_41a370(CAM_128 *c)
             rot = &tmp;
         }
         if (pl->field_ec != NULL) {
-            Func_00427bc0(*(PTR32(u8) *)(*(PTR32(u8) *)(pl->field_ec + 8) + 0x10), &g_4ab600);
+            ProjectMatrixOntoWorldXZ_427bc0(*(PTR32(u8) *)(*(PTR32(u8) *)(pl->field_ec + 8) + 0x10), &g_4ab600);
             Func_447c70(rot, &g_4ab600, &tmp);
             rot = &tmp;
         }
@@ -450,7 +450,7 @@ void Func_41a370(CAM_128 *c)
             look.y = c->look.y;
             look.z = c->pos.z + v1.z;
         }
-        Func_41b000(c, &look);
+        CreateCameraMatrix_41b000(c, &look);
 
         v.x = m->m[0][1];
         v.y = 0;
@@ -459,9 +459,9 @@ void Func_41a370(CAM_128 *c)
         c->field_94.x = v.x;
         c->field_94.y = v.y;
         c->field_94.z = v.z;
-        c->field_74.x = g_475768.x - v.x;
-        c->field_74.y = g_475768.y - v.y;
-        c->field_74.z = g_475768.z - v.z;
+        c->field_74.x = g_Null_vector_475768.x - v.x;
+        c->field_74.y = g_Null_vector_475768.y - v.y;
+        c->field_74.z = g_Null_vector_475768.z - v.z;
         v.x = m->m[0][0];
         v.y = 0;
         v.z = m->m[2][0];
@@ -469,9 +469,9 @@ void Func_41a370(CAM_128 *c)
         c->field_84.x = v.x;
         c->field_84.y = v.y;
         c->field_84.z = v.z;
-        c->field_a4.x = g_475768.x - v.x;
-        c->field_a4.y = g_475768.y - v.y;
-        c->field_a4.z = g_475768.z - v.z;
+        c->field_a4.x = g_Null_vector_475768.x - v.x;
+        c->field_a4.y = g_Null_vector_475768.y - v.y;
+        c->field_a4.z = g_Null_vector_475768.z - v.z;
         dx = c->field_74.x;
         dz = c->field_74.z;
         if (abs(dx) < abs(dz))
@@ -480,9 +480,9 @@ void Func_41a370(CAM_128 *c)
             dir = (dx > 0) ? 1 : 3;
         for (k = 0; k < 4; k++) {
             c->field_f4[k] = dir;
-            c->field_b4[k].x = g_46f158[dir].x;
-            c->field_b4[k].y = g_46f158[dir].y;
-            c->field_b4[k].z = g_46f158[dir].z;
+            c->field_b4[k].x = g_Frog_fixed_vectors_46f158[dir].x;
+            c->field_b4[k].y = g_Frog_fixed_vectors_46f158[dir].y;
+            c->field_b4[k].z = g_Frog_fixed_vectors_46f158[dir].z;
             dir = (dir + 1) & 3;
         }
         break;
@@ -510,8 +510,8 @@ void Func_41a370(CAM_128 *c)
                     COPY_SVEC(&c->off_to, (SVEC *)(e + 0x14));
                     COPY_SVEC(&c->look_to, (SVEC *)(e + 0x1c));
                 } else {
-                    COPY_SVEC(&c->off_to, &g_light_496fd8->field_18);
-                    COPY_SVEC(&c->look_to, &g_light_496fd8->field_20);
+                    COPY_SVEC(&c->off_to, &g_Map_general_header_496fd8->field_18);
+                    COPY_SVEC(&c->look_to, &g_Map_general_header_496fd8->field_20);
                 }
             }
         }
@@ -523,7 +523,7 @@ void Func_41a370(CAM_128 *c)
         look.x = c->look.x + row->x;
         look.y = c->look.y + row->y;
         look.z = c->look.z + row->z;
-        Func_41b000(c, &look);
+        CreateCameraMatrix_41b000(c, &look);
         break;
     }
 
@@ -545,7 +545,7 @@ void Func_41a370(CAM_128 *c)
 }
 
 /* FUNCTION 0x0041ae30 */
-void Func_41ae30(CAM_128 *m, s32 speed, s32 time, s32 delay)
+void ShakeCamera_41ae30(CAM_128 *m, s32 speed, s32 time, s32 delay)
 {
     s32 angle = (rand() & 0x1ff) - 0x100;
     m->field_114 = Func_446f00(angle) * speed >> 8;
@@ -558,7 +558,7 @@ void Func_41ae30(CAM_128 *m, s32 speed, s32 time, s32 delay)
 }
 
 /* FUNCTION 0x0041aec0 */
-void __cdecl Func_41aec0(CAM_128 *f)
+void __cdecl SetupCameraYRotation_41aec0(CAM_128 *f)
 {
     VEC v;
     s32 d;
@@ -587,11 +587,11 @@ void __cdecl Func_41aec0(CAM_128 *f)
     v.x = m->m[0][2];
     v.y = m->m[1][2];
     v.z = m->m[2][2];
-    d = (g_46f158[dir].y * v.y + g_46f158[dir].z * v.z + g_46f158[dir].x * v.x) >> 12;
+    d = (g_Frog_fixed_vectors_46f158[dir].y * v.y + g_Frog_fixed_vectors_46f158[dir].z * v.z + g_Frog_fixed_vectors_46f158[dir].x * v.x) >> 12;
     d = (d > -0x1000) ? d : -0x1000;
     d = (d < 0x1000) ? d : 0x1000;
     d = g_499280[d + 0x1000];
-    Func_4472c0(&g_46f158[dir], &v, &out);
+    Func_4472c0(&g_Frog_fixed_vectors_46f158[dir], &v, &out);
     if (out.y > 0) {
         f->field_10c = a;
         f->field_104 = -0x20;
@@ -606,11 +606,11 @@ void __cdecl Func_41aec0(CAM_128 *f)
 }
 
 /* FUNCTION 0x0041b000 */
-void Func_41b000(CAM_128 *cam, VEC *pos)
+void CreateCameraMatrix_41b000(CAM_128 *cam, VEC *pos)
 {
-    Func_4587d0(cam->matrix, pos, g_478580);
+    MRPointMatrixAtVector_4587d0(cam->matrix, pos, g_Game_y_axis_pos_478580);
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
-CAM_128 g_object_records_497120[4];
+CAM_128 g_Cameras_497120[4];
 #endif

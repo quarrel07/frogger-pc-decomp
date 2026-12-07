@@ -3,10 +3,10 @@
 #include "frogger.h"
 #pragma intrinsic(abs)
 
-void __fastcall Func_42a610(u8 *obj);
-void __fastcall Func_40e770(u8 *obj, s32 a, s32 b, s32 c);
-u8 *__cdecl Func_44fb80(void *def, void *pos, s32 a, void *b);
-void __cdecl Func_430ff0(u8 *o, void *p);
+void __fastcall ENTSTRCreateStationaryMOF_42a610(u8 *obj);
+void __fastcall PlayMovingSound_40e770(u8 *obj, s32 a, s32 b, s32 c);
+u8 *__cdecl MRCreatePgen_44fb80(void *def, void *pos, s32 a, void *b);
+void __cdecl GameAddObjectToViewportsStoreInstances_430ff0(u8 *o, void *p);
 extern u32 g_player_count_495180;
 
 extern s32 g_496990;
@@ -14,23 +14,23 @@ extern u8 g_475dc0[];
 extern u8 g_475df0[];
 
 /* FUNCTION 0x00429630 */
-void __fastcall Func_00429630(u8 *obj)
+void __fastcall ENTSTRForCreateHive_429630(u8 *obj)
 {
     u8 *s;
-    Func_42a610(obj);
+    ENTSTRCreateStationaryMOF_42a610(obj);
     s = *(PTR32(u8) *)(obj + 0x4c);
     *(u16 *)(s + 0x6c) = 0;
     *(PTR32(u8) *)(s + 4) = 0;
     if (*(s32 *)(obj + 0x54) == 0)
-        Func_40e770(obj, 0x40, 0x200, 0x400);
+        PlayMovingSound_40e770(obj, 0x40, 0x200, 0x400);
     g_496990 = 0;
     if (g_player_count_495180 > 1)
-        *(PTR32(u8) *)(s + 4) = Func_44fb80(g_475df0, s + 0x24, 0x80, 0);
+        *(PTR32(u8) *)(s + 4) = MRCreatePgen_44fb80(g_475df0, s + 0x24, 0x80, 0);
     else
-        *(PTR32(u8) *)(s + 4) = Func_44fb80(g_475dc0, s + 0x24, 0x80, 0);
+        *(PTR32(u8) *)(s + 4) = MRCreatePgen_44fb80(g_475dc0, s + 0x24, 0x80, 0);
     *(PTR32(u8) *)(*(PTR32(u8) *)(*(PTR32(u8) *)(s + 4) + 0x2c) + 0x38) = s;
     *(u16 *)(*(PTR32(u8) *)(s + 4) + 0xa) |= 0x40;
-    Func_430ff0(*(PTR32(u8) *)(s + 4), s + 8);
+    GameAddObjectToViewportsStoreInstances_430ff0(*(PTR32(u8) *)(s + 4), s + 8);
 }
 
 int __cdecl abs(int);
@@ -116,10 +116,10 @@ s32 __cdecl Func_446f00(s32 angle);
 
 void __cdecl Func_447000(VECTOR *in, VECTOR *out);
 
-extern s32 g_49aa98;
-void __cdecl Func_44c5d0(s32 id, s32 v);
+extern s32 g_MRFrame_number_l_49aa98;
+void __cdecl MRSNDPitchBend_44c5d0(s32 id, s32 v);
 
-void __fastcall Func_408c50(u32 *obj, s32 a, s32 b);
+void __fastcall FrogKill_408c50(u32 *obj, s32 a, s32 b);
 
 extern s32 g_48acb4;
 extern s32 g_48acb8;
@@ -139,14 +139,14 @@ extern s32 g_origin_x_48aca4;
 extern s32 g_origin_z_48aca0;
 extern PLAYER g_players_498650[];
 
-void __cdecl Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-MAP_CELL *__fastcall Func_43f080(s32 x, s32 z);
-s32 __fastcall Func_43f1c0(MAP_POLY *p);
+void __cdecl MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+MAP_CELL *__fastcall GetGridStack_43f080(s32 x, s32 z);
+s32 __fastcall GetGridSquareHeight_43f1c0(MAP_POLY *p);
 
 s32 __cdecl Func_446f60(s32 n);
-s32 __cdecl Func_40c290(void *a, VECTOR *v, void *b, void *c);
+s32 __cdecl VisibilityCollisionCheck_40c290(void *a, VECTOR *v, void *b, void *c);
 struct ENTITY;
-void __fastcall Func_42a2f0(struct ENTITY *a, struct ENTITY *b);
+void __fastcall ENTSTRHiveResetSwarm_42a2f0(struct ENTITY *a, struct ENTITY *b);
 extern u32 g_4770b0[]; /* holds pointers; the element type is a placeholder */
 typedef struct HIT {            /* as in u40ab30.c */
     PTR32(void) object;
@@ -161,7 +161,7 @@ typedef struct HIT {            /* as in u40ab30.c */
 extern HIT g_4969a0[3];         /* the query at 0x4770b0 allows 3 hits */
 
 /* FUNCTION 0x004296c0 */
-void __fastcall Func_004296c0(CHASER *obj)
+void __fastcall ENTSTRForUpdateHive_4296c0(CHASER *obj)
 {
     CHASE_DEF *g = (CHASE_DEF *)(obj->mapent + 0x18);
     s32 n;
@@ -236,8 +236,8 @@ void __fastcall Func_004296c0(CHASER *obj)
         x = (s->mat.t[0] - g_origin_x_48aca4) >> 8;
         z = (s->mat.t[2] - g_origin_z_48aca0) >> 8;
         if (x >= 0 && g_48acb4 > x && z >= 0 && g_48acb8 > z) {
-            cell = Func_43f080(x, z);
-            s->mat.t[1] = Func_43f1c0(&g_48ac9c[cell->poly + cell->count - 1]);
+            cell = GetGridStack_43f080(x, z);
+            s->mat.t[1] = GetGridSquareHeight_43f1c0(&g_48ac9c[cell->poly + cell->count - 1]);
         }
         for (j = 0; j < 3; j++) {
             s->pos[j].vx = (Func_446f00(s->ang[j]) >> 7) + s->mat.t[0];
@@ -253,14 +253,14 @@ void __fastcall Func_004296c0(CHASER *obj)
                 d.vy = p1->mat->t[1] - s->mat.t[1];
                 d.vz = p1->mat->t[2] - s->mat.t[2];
                 if (d.vx * d.vx + d.vy * d.vy + d.vz * d.vz <= 10000) {
-                    Func_408c50((u32 *)p1, 0xc, 0);
+                    FrogKill_408c50((u32 *)p1, 0xc, 0);
                     s->state = 3;
-                    Func_44c290(0x41, 0, 0, 0);
+                    MRSNDPlaySound_44c290(0x41, 0, 0, 0);
                 }
             }
             p1++;
         }
-        if (Func_40c290(&s->mat, &v, (u8 *)g_4770b0, g_4969a0) && g_4969a0[0].is_frog == 0) {
+        if (VisibilityCollisionCheck_40c290(&s->mat, &v, (u8 *)g_4770b0, g_4969a0) && g_4969a0[0].is_frog == 0) {
             s->state = 2;
             s->timer = 0;
         }
@@ -284,8 +284,8 @@ void __fastcall Func_004296c0(CHASER *obj)
         x = (s->mat.t[0] - g_origin_x_48aca4) >> 8;
         z = (s->mat.t[2] - g_origin_z_48aca0) >> 8;
         if (x >= 0 && g_48acb4 > x && z >= 0 && g_48acb8 > z) {
-            cell = Func_43f080(x, z);
-            s->mat.t[1] = Func_43f1c0(&g_48ac9c[cell->poly + cell->count - 1]);
+            cell = GetGridStack_43f080(x, z);
+            s->mat.t[1] = GetGridSquareHeight_43f1c0(&g_48ac9c[cell->poly + cell->count - 1]);
         }
         for (k = 0; k < 3; k++) {
             s->pos[k].vx = (Func_446f00(s->ang[k]) >> 7) + s->mat.t[0];
@@ -297,7 +297,7 @@ void __fastcall Func_004296c0(CHASER *obj)
         v.vx = (*PTR_OF(PTR32(MATRIX) *, pm))->t[0] - s->mat.t[0];
         v.vy = (*PTR_OF(PTR32(MATRIX) *, pm))->t[1] - s->mat.t[1];
         v.vz = (*PTR_OF(PTR32(MATRIX) *, pm))->t[2] - s->mat.t[2];
-        if (Func_40c290(&s->mat, &v, (u8 *)g_4770b0, g_4969a0)) {
+        if (VisibilityCollisionCheck_40c290(&s->mat, &v, (u8 *)g_4770b0, g_4969a0)) {
             if (g_4969a0[0].is_frog)
                 s->state = 1;
             else if (g_4969a0[0].first_step == 1)
@@ -325,38 +325,38 @@ void __fastcall Func_004296c0(CHASER *obj)
             s->ang[l] += 0x80;
         }
         if (abs(v.vx) < 0x80 && abs(v.vy) < 0x80 && abs(v.vz) < 0x80)
-            Func_42a2f0((struct ENTITY *)s, (struct ENTITY *)obj);
+            ENTSTRHiveResetSwarm_42a2f0((struct ENTITY *)s, (struct ENTITY *)obj);
         break;
     }
     if (obj->sound && (id = obj->sound->id) != -1) {
         vol = 0x48 - (rand() & 0xf);
         vol += g_496990 * 8;
-        vol -= Func_446ee0(g_49aa98 << 7) >> 9;
-        Func_44c5d0(id, vol);
+        vol -= Func_446ee0(g_MRFrame_number_l_49aa98 << 7) >> 9;
+        MRSNDPitchBend_44c5d0(id, vol);
     }
     /* needs a readable rewrite: pm, the address of pl->mat kept in a number */
 }
-void __fastcall Func_42a670(void *obj);
+void __fastcall ENTSTRKillStationaryMOF_42a670(void *obj);
 
 /* FUNCTION 0x00429e20 */
-void __fastcall Func_00429e20(u8 *obj)
+void __fastcall ENTSTRForKillHive_429e20(u8 *obj)
 {
     u8 *p = *(PTR32(u8) *)(obj + 0x4c);
     u8 *e = *(PTR32(u8) *)(p + 4);
     if (e != 0)
         *(u16 *)(e + 0xa) |= 0x100;
     *(PTR32(u8) *)(p + 4) = 0;
-    Func_42a670(obj);
+    ENTSTRKillStationaryMOF_42a670(obj);
 }
 
-void __fastcall Func_42a6b0(u8 *obj);
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(u8 *obj);
 
 /* FUNCTION 0x00429e40 */
-void __fastcall Func_00429e40(u8 *obj)
+void __fastcall ENTSTRForCreateBreakingBranch_429e40(u8 *obj)
 {
     u8 *e = *(PTR32(u8) *)(obj + 8);
     u8 *t;
-    Func_42a6b0(obj);
+    ENTSTRCreateDynamicMOF_42a6b0(obj);
     t = *(PTR32(u8) *)(obj + 0x4c);
     *(u16 *)t = *(u16 *)(e + 0x38);
     *(u16 *)(t + 2) = 0;
@@ -366,10 +366,10 @@ void __fastcall Func_00429e40(u8 *obj)
     *(u16 *)(*(PTR32(u8) *)(obj + 8) + 6) &= ~8;
 }
 
-void __fastcall Func_42bdd0(u8 *obj);
-void __fastcall Func_42be60(u8 *obj);
+void __fastcall LiveEntityInitPop_42bdd0(u8 *obj);
+void __fastcall LiveEntityStartPolyPiecePop_42be60(u8 *obj);
 
-void __fastcall Func_409970(u32 *obj);
+void __fastcall FROG_FALL_409970(u32 *obj);
 extern PTR32(MAP_CELL) g_48acc0;
 
 /* State block at +0x4c of the object handled at 0x429e80. */
@@ -384,14 +384,14 @@ void __cdecl Func_4478f0(MATRIX *dst, MATRIX *src);
 extern MATRIX g_4ab6c0;
 
 /* FUNCTION 0x00429e80 */
-void __fastcall Func_00429e80(u8 *obj)
+void __fastcall ENTSTRForUpdateBreakingBranch_429e80(u8 *obj)
 {
     RISE_STATE *s = *(PTR32(RISE_STATE) *)(obj + 0x4c);
     switch (s->state) {
     case 0:
         if (*(u32 *)(obj + 0xc) & 0x3c0) {
             s->state = 1;
-            Func_44c290(0x42, 0, 0, 0);
+            MRSNDPlaySound_44c290(0x42, 0, 0, 0);
         }
         return;
     case 1:
@@ -401,10 +401,10 @@ void __fastcall Func_00429e80(u8 *obj)
             s32 x;
             s32 z;
             s->state = 2;
-            Func_44c290(0x42, 0, 0, 0);
+            MRSNDPlaySound_44c290(0x42, 0, 0, 0);
             x = ((*(PTR32(MATRIX) *)(obj + 0x10))->t[0] - g_origin_x_48aca4) >> 8;
             z = ((*(PTR32(MATRIX) *)(obj + 0x10))->t[2] - g_origin_z_48aca0) >> 8;
-            s->top = Func_43f1c0(&g_48ac9c[Func_43f080(x, z)->poly]);
+            s->top = GetGridSquareHeight_43f1c0(&g_48ac9c[GetGridStack_43f080(x, z)->poly]);
             *(u16 *)(*(PTR32(u8) *)(obj + 8) + 6) |= 8;
             s->speed = 0;
             p = (u8 *)g_players_498650;
@@ -412,7 +412,7 @@ void __fastcall Func_00429e80(u8 *obj)
             while (n--) {
                 if (*(PTR32(u8) *)(p + 0xec) == *(PTR32(u8) *)(obj + 8)) {
                     MAP_CELL *cell;
-                    Func_409970((u32 *)p);
+                    FROG_FALL_409970((u32 *)p);
                     *(s32 *)(p + 0x20) = ((*(PTR32(MATRIX) *)(p + 0x88))->t[0] - g_origin_x_48aca4) >> 8;
                     *(s32 *)(p + 0x24) = ((*(PTR32(MATRIX) *)(p + 0x88))->t[2] - g_origin_z_48aca0) >> 8;
                     cell = &g_48acc0[g_48acb4 * *(s32 *)(p + 0x24) + *(s32 *)(p + 0x20)];
@@ -442,8 +442,8 @@ void __fastcall Func_00429e80(u8 *obj)
         } else {
             *y = s->top - 0x14;
             if (*(s32 *)(obj + 0x58) == 0) {
-                Func_42bdd0(obj);
-                Func_42be60(obj);
+                LiveEntityInitPop_42bdd0(obj);
+                LiveEntityStartPolyPiecePop_42be60(obj);
             }
         }
         return;
@@ -552,21 +552,21 @@ typedef struct ENTITY {
     u16 field_6c;
 } ENTITY;
 
-void __fastcall Func_42a780(ENTITY *e);
-void __fastcall Func_42bb20(ENTITY *e, s32 a);
-void __fastcall Func_42a0f0(ENTITY *e);
-void __fastcall Func_42a180(ENTITY *e);
-void __fastcall Func_42a1c0(ENTITY *e);
+void __fastcall ENTSTRCreateMovingMOF_42a780(ENTITY *e);
+void __fastcall LiveEntitySetAction_42bb20(ENTITY *e, s32 a);
+void __fastcall ENTSTRForUpdateSquirrel_42a0f0(ENTITY *e);
+void __fastcall ENTSTRForCreateHedgehog_42a180(ENTITY *e);
+void __fastcall ENTSTRForUpdateHedgehog_42a1c0(ENTITY *e);
 
 /* FUNCTION 0x0042a070 */
-void __fastcall Func_42a070(ENTITY *e)
+void __fastcall ENTSTRForCreateSquirrel_42a070(ENTITY *e)
 {
     ENT_DATA *m = ENT_DATA_OF(e->mapent);
     s16 *d;
     u16 n;
-    Func_42a780(e);
+    ENTSTRCreateMovingMOF_42a780(e);
     d = e->field_4c;
-    Func_42bb20(e, 0);
+    LiveEntitySetAction_42bb20(e, 0);
     d[0] = 0;
     d[1] = 0;
     if (e->flags & 0x1000)
@@ -580,26 +580,26 @@ void __fastcall Func_42a070(ENTITY *e)
     e->object->field_0e = 0;
 }
 
-void __fastcall Func_42a920(ENTITY *e);
-s32 __fastcall Func_42bb60(ENTITY *e);
+void __fastcall ENTSTRUpdateMovingMOF_42a920(ENTITY *e);
+s32 __fastcall LiveEntityCheckAnimationFinished_42bb60(ENTITY *e);
 
 /* FUNCTION 0x0042a0f0 */
-void __fastcall Func_42a0f0(ENTITY *e)
+void __fastcall ENTSTRForUpdateSquirrel_42a0f0(ENTITY *e)
 {
     s16 *d = e->field_4c;
-    Func_42a920(e);
+    ENTSTRUpdateMovingMOF_42a920(e);
     switch ((u16)d[1]) {
     case 0:
         if (e->mapent->form->flags & 0x10000 || e->mapent->form->flags & 0x20000) {
-            Func_42bb20(e, 1);
+            LiveEntitySetAction_42bb20(e, 1);
             d[1] = 1;
             e->mapent->form->flags &= ~1;
             return;
         }
         break;
     case 1:
-        if (Func_42bb60(e) != 0) {
-            Func_42bb20(e, 0);
+        if (LiveEntityCheckAnimationFinished_42bb60(e) != 0) {
+            LiveEntitySetAction_42bb20(e, 0);
             e->object->field_0e = 0;
             d[1] = 0;
             e->mapent->form->flags |= 1;
@@ -612,25 +612,25 @@ void __fastcall Func_42a0f0(ENTITY *e)
 typedef char pad_42a180_0[1], pad_42a180_1[1], pad_42a180_2[1], pad_42a180_3[1], pad_42a180_4[1], pad_42a180_5[1], pad_42a180_6[1], pad_42a180_7[1], pad_42a180_8[1];
 
 /* FUNCTION 0x0042a180 */
-void __fastcall Func_42a180(ENTITY *e)
+void __fastcall ENTSTRForCreateHedgehog_42a180(ENTITY *e)
 {
     GATE_DATA *m = (GATE_DATA *)((u8 *)(e->mapent) + 0x18);
     s16 *d;
-    Func_42a780(e);
+    ENTSTRCreateMovingMOF_42a780(e);
     d = e->field_4c;
-    Func_42bb20(e, 0);
+    LiveEntitySetAction_42bb20(e, 0);
     d[0] = 0;
     d[1] = m->field_0c;
     e->mapent->form->field_2c = m->field_10;
 }
 
 /* FUNCTION 0x0042a1c0 */
-void __fastcall Func_42a1c0(ENTITY *e)
+void __fastcall ENTSTRForUpdateHedgehog_42a1c0(ENTITY *e)
 {
     GATE_DATA *m = (GATE_DATA *)((u8 *)(e->mapent) + 0x18);
     u16 *d = e->field_4c;
     s16 *anim;
-    Func_42a920(e);
+    ENTSTRUpdateMovingMOF_42a920(e);
     switch (d[0]) {
     case 0:
         if (d[1]-- == 0) {
@@ -642,7 +642,7 @@ void __fastcall Func_42a1c0(ENTITY *e)
         if (d[1]-- == 0)
             d[0] = 3;
         if (e->mapent->form->flags & 0x40000 || e->mapent->form->flags & 0x80000) {
-            Func_42bb20(e, 0);
+            LiveEntitySetAction_42bb20(e, 0);
             d[0] = 0;
             d[1] = m->field_0c;
             e->mapent->form->field_2c = m->field_10;
@@ -652,7 +652,7 @@ void __fastcall Func_42a1c0(ENTITY *e)
     case 2:
         anim = e->object->field_20;
         if (anim[3] - 1 <= anim[6]) {
-            Func_42bb20(e, 1);
+            LiveEntitySetAction_42bb20(e, 1);
             d[0] = 1;
             d[1] = m->field_0e;
             e->mapent->form->field_2c = m->field_12;
@@ -662,7 +662,7 @@ void __fastcall Func_42a1c0(ENTITY *e)
     case 3:
         anim = e->object->field_20;
         if (anim[3] - 1 <= anim[6]) {
-            Func_42bb20(e, 0);
+            LiveEntitySetAction_42bb20(e, 0);
             d[0] = 0;
             d[1] = m->field_0c;
             e->mapent->form->field_2c = m->field_10;
@@ -672,7 +672,7 @@ void __fastcall Func_42a1c0(ENTITY *e)
 }
 
 /* FUNCTION 0x0042a2f0 */
-void __fastcall Func_42a2f0(ENTITY *a, ENTITY *b)
+void __fastcall ENTSTRHiveResetSwarm_42a2f0(ENTITY *a, ENTITY *b)
 {
     if (b->field_54 != 0)
         b->field_54->field_0c = b->mat->t;

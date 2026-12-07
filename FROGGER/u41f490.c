@@ -322,62 +322,62 @@ typedef struct OBJ_421330 {
     s32 field_0c;
 } OBJ_421330;
 
-extern REC_41F490 g_object_records_497120[];
+extern REC_41F490 g_Cameras_497120[];
 extern PTR32(POLY_F4) g_48ac9c;
 extern s32 g_48acb4;
 extern s32 g_origin_x_48aca4;
 extern s32 g_origin_z_48aca0;
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 extern PTR32(CELL_41fb80) g_48acc0;
 extern s32 g_475208[];
 extern s32 g_4751e0[];
-extern VEC4 g_46f158[];
+extern VEC4 g_Frog_fixed_vectors_46f158[];
 extern PTR32(PTR32(ENT2)) g_497028;
 extern INPUT_SLOT g_slots_499fc0[4];
 extern PTR32(u32) g_488720;
 extern s32 g_48acb8;
-extern u32 g_496d38;
-extern GOAL_SLOT g_slots_496d70[5];
+extern u32 g_Checkpoint_last_collected_496d38;
+extern GOAL_SLOT g_Checkpoint_data_496d70[5];
 
-void Func_405980(void *obj, u32 a, s32 b, s32 c, s32 d);
-void __fastcall Func_00429160(void *, s32, s32, s32);
-void __fastcall Func_43f210(void *model, VEC4 *out);
-CELL_41fb80 *__fastcall Func_43f080(s32 x, s32 z);
-s32 __fastcall Func_43f1c0(void *model);
-void *AttachModel_404860(void *object, s32 kind, void *position);
-void __fastcall Func_409910(void *obj, s32 a);
+void JumpFrog_405980(void *obj, u32 a, s32 b, s32 c, s32 d);
+void __fastcall FrogRequestAnimation_429160(void *, s32, s32, s32);
+void __fastcall GetGridSquareAverageNormal_43f210(void *model, VEC4 *out);
+CELL_41fb80 *__fastcall GetGridStack_43f080(s32 x, s32 z);
+s32 __fastcall GetGridSquareHeight_43f1c0(void *model);
+void *CreateParticleEffect_404860(void *object, s32 kind, void *position);
+void __fastcall FrogPlayLoopingSound_409910(void *obj, s32 a);
 int abs(int);
 void Func_447400(void *m, SVEC4 *in, VEC4 *out);
-void __fastcall Func_4066c0(void *obj);
-void __fastcall Func_409940(void *obj);
+void __fastcall FrogModeControlStationary_4066c0(void *obj);
+void __fastcall FrogKillLoopingSound_409940(void *obj);
 void Func_447000(VEC4 *in, VEC4 *out);
 void Func_4472c0(VEC4 *a, VEC4 *b, VEC4 *out);
-void __fastcall Func_407930(void *obj);
-s32 __fastcall Func_407e60(void *obj);
-void Func_4036d0(void *a, void *b);
-void Func_4144e0(u32, s32, s32, s32);
-void Func_44c290(s32, s16 *, s32, s32);
+void __fastcall FrogLandedOnLand_407930(void *obj);
+s32 __fastcall FrogGetNearestTongueTarget_407e60(void *obj);
+void StartTongue_4036d0(void *a, void *b);
+void DisplayHUDHelp_4144e0(u32, s32, s32, s32);
+void MRSNDPlaySound_44c290(s32, s16 *, s32, s32);
 void Func_447660(SVEC4 *in, VEC4 *out);
-void __fastcall Func_408c50(void *obj, s32 a, u32 *b);
-void __fastcall Func_43f550(s32, s32, GROUND_4207c0 *);
-void __fastcall SetState_405960(void *obj, s32 a);
-void __fastcall Func_409970(void *obj);
+void __fastcall FrogKill_408c50(void *obj, s32 a, u32 *b);
+void __fastcall GetGridInfoFromWorldXZ_43f550(s32, s32, GROUND_4207c0 *);
+void __fastcall SetFrogUserMode_405960(void *obj, s32 a);
+void __fastcall FROG_FALL_409970(void *obj);
 
 /* FUNCTION 0x0041f490 */
-void __fastcall Func_0041f490(OBJ_41f490 *o)
+void __fastcall FroguserThrowSetup_41f490(OBJ_41f490 *o)
 {
-    REC_41F490 *r = &g_object_records_497120[o->field_8];
-    Func_405980(o, o->field_c - r->field_f4[0], 0, 2, 10);
+    REC_41F490 *r = &g_Cameras_497120[o->field_8];
+    JumpFrog_405980(o, o->field_c - r->field_f4[0], 0, 2, 10);
 }
 
 /* FUNCTION 0x0041f4c0 */
-void __fastcall Func_0041f4c0(OBJ_41f490 *o)
+void __fastcall FroguserThermalSetup_41f4c0(OBJ_41f490 *o)
 {
     o->field_68 = 60;
 }
 
 /* FUNCTION 0x0041f4d0 */
-void __fastcall Func_0041f4d0(OBJ_41f4d0 *o)
+void __fastcall FroguserSlippingLandGridSetup_41f4d0(OBJ_41f4d0 *o)
 {
     POLY_F4 *old_link;
     s32 sz;
@@ -413,7 +413,7 @@ void __fastcall Func_0041f4d0(OBJ_41f4d0 *o)
             if (e->flags & 1) {
                 s32 h;
 
-                h = Func_43f1c0(e);
+                h = GetGridSquareHeight_43f1c0(e);
                 if (abs(o->field_88->y - h) <= 0x1c0) {
                     o->field_28 = e;
                     break;
@@ -427,7 +427,7 @@ void __fastcall Func_0041f4d0(OBJ_41f4d0 *o)
         o->field_24 = old_z;
         o->field_28 = old_link;
     }
-    Func_43f210(o->field_28, &w);
+    GetGridSquareAverageNormal_43f210(o->field_28, &w);
     sx = w.vx > 0x100 ? 1 : (w.vx < -0x100 ? -1 : 0);
     sz = w.vz > 0x100 ? 1 : (w.vz < -0x100 ? -1 : 0);
     w.vy = -w.vy;
@@ -531,7 +531,7 @@ void __fastcall Func_0041f4d0(OBJ_41f4d0 *o)
     }
     x = sx + o->field_20;
     z = o->field_24 + sz;
-    c = Func_43f080(x, z);
+    c = GetGridStack_43f080(x, z);
     n = c->count;
     if (n != 0) {
         e = &g_48ac9c[c->first];
@@ -540,7 +540,7 @@ void __fastcall Func_0041f4d0(OBJ_41f4d0 *o)
                 s32 h;
                 s32 y;
 
-                h = Func_43f1c0(e);
+                h = GetGridSquareHeight_43f1c0(e);
                 y = o->field_88->y;
                 if (y >= h && y - h <= 0x1f0)
                     goto found;
@@ -567,25 +567,25 @@ found:
     o->field_28 = e;
     o->field_c = dir;
     o->field_80 = (x << 8) + g_origin_x_48aca4 + 0x80;
-    o->field_82 = Func_43f1c0(e);
+    o->field_82 = GetGridSquareHeight_43f1c0(e);
     o->field_84 = (o->field_24 << 8) + g_origin_z_48aca0 + 0x80;
     o->field_68 = steps;
     o->dx = ((o->field_80 << 16) - o->x) / steps;
     o->dy = ((o->field_82 << 16) - o->y) / steps;
     o->dz = ((o->field_84 << 16) - o->z) / steps;
-    Func_00429160(o, 0x16, 0, 0);
-    if (g_event_index_495118 == 7)
-        Func_409910(o, 0x74);
+    FrogRequestAnimation_429160(o, 0x16, 0, 0);
+    if (g_Game_map_theme_g_495118 == 7)
+        FrogPlayLoopingSound_409910(o, 0x74);
     if (o->field_15c == NULL)
-        o->field_15c = AttachModel_404860(o, 0, NULL);
+        o->field_15c = CreateParticleEffect_404860(o, 0, NULL);
 }
 /* FUNCTION 0x0041f9f0 */
-void __fastcall Func_0041f9f0(void *o)
+void __fastcall FroguserSlippingLandGridControl_41f9f0(void *o)
 {
-    Func_4066c0(o);
+    FrogModeControlStationary_4066c0(o);
 }
 /* FUNCTION 0x0041fa00 */
-s32 __fastcall Func_0041fa00(OBJ_41fa00 *o, s32 unused, u32 *out)
+s32 __fastcall FroguserSlippingLandGridMovement_41fa00(OBJ_41fa00 *o, s32 unused, u32 *out)
 {
     VEC4 a;
     VEC4 b;
@@ -597,8 +597,8 @@ s32 __fastcall Func_0041fa00(OBJ_41fa00 *o, s32 unused, u32 *out)
         o->z = o->field_84 << 16;
         o->field_4c = o->field_2c = o->y >> 16;
         o->field_4 = 0;
-        Func_409940(o);
-        Func_00429160(o, 14, 0, 0);
+        FrogKillLoopingSound_409940(o);
+        FrogRequestAnimation_429160(o, 14, 0, 0);
         *out = *o->model;
         ret = 7;
     } else {
@@ -608,9 +608,9 @@ s32 __fastcall Func_0041fa00(OBJ_41fa00 *o, s32 unused, u32 *out)
         o->field_68--;
         ret = 1;
     }
-    Func_43f210(o->model, &b);
+    GetGridSquareAverageNormal_43f210(o->model, &b);
     {
-        VEC4 *r = &g_46f158[o->field_c];
+        VEC4 *r = &g_Frog_fixed_vectors_46f158[o->field_c];
         Func_4472c0(r, &b, &a);
     }
     Func_447000(&a, &a);
@@ -628,14 +628,14 @@ s32 __fastcall Func_0041fa00(OBJ_41fa00 *o, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x0041fb80 */
-void __fastcall Func_0041fb80(OBJ_41fb80 *o)
+void __fastcall FroguserSlippingEntitySetup_41fb80(OBJ_41fb80 *o)
 {
     s32 x;
     REC_41F490 *rec;
     s32 dir;
     s32 dz;
 
-    rec = &g_object_records_497120[o->field_8];
+    rec = &g_Cameras_497120[o->field_8];
     if (o->field_0 & 4) {
         s32 z;
         POLY_F4 *e;
@@ -722,7 +722,7 @@ void __fastcall Func_0041fb80(OBJ_41fb80 *o)
         }
         x = o->field_20 + dx;
         z = o->field_24 + dz;
-            c = Func_43f080(x, z);
+            c = GetGridStack_43f080(x, z);
             n = c->count;
             if (n != 0) {
                 e = &g_48ac9c[c->first];
@@ -751,13 +751,13 @@ void __fastcall Func_0041fb80(OBJ_41fb80 *o)
 
 /* Missing from the function list (entry in the table at 0x47517c); bytes are a single jmp. */
 /* FUNCTION 0x0041fea0 */
-void __fastcall Func_0041fea0(void *o)
+void __fastcall FroguserSlippingEntityControl_41fea0(void *o)
 {
-    Func_4066c0(o);
+    FrogModeControlStationary_4066c0(o);
 }
 
 /* FUNCTION 0x0041feb0 */
-s32 __fastcall Func_0041feb0(OBJ_41fa00 *o, s32 unused, u32 *out)
+s32 __fastcall FroguserSlippingEntityMovement_41feb0(OBJ_41fa00 *o, s32 unused, u32 *out)
 {
     VEC4 a;
     VEC4 b;
@@ -786,7 +786,7 @@ s32 __fastcall Func_0041feb0(OBJ_41fa00 *o, s32 unused, u32 *out)
     a.vz = -o->field_88[7];
     Func_447000(&a, &a);
     {
-        VEC4 *r = &g_46f158[o->field_c];
+        VEC4 *r = &g_Frog_fixed_vectors_46f158[o->field_c];
         Func_4472c0(r, &a, &b);
     }
     Func_447000(&b, &b);
@@ -803,13 +803,13 @@ s32 __fastcall Func_0041feb0(OBJ_41fa00 *o, s32 unused, u32 *out)
     return ret;
 }
 /* FUNCTION 0x00420060 */
-void __fastcall Func_00420060(OBJ_420080 *o)
+void __fastcall FroguserCobwebSetup_420060(OBJ_420080 *o)
 {
     if (o->field_4 != 0x104)
         o->field_180 = 0;
 }
 /* FUNCTION 0x00420080 */
-void __fastcall Func_00420080(OBJ_420080 *o)
+void __fastcall FroguserCobwebControl_420080(OBJ_420080 *o)
 {
     __int64 f = g_slots_499fc0[o->field_10].flags;
     if (f & 4)
@@ -824,7 +824,7 @@ void __fastcall Func_00420080(OBJ_420080 *o)
         o->field_180--;
     if (o->field_180 > 50) {
         u32 dir = 0;
-        s32 d = o->field_c - g_object_records_497120[o->field_8].field_f4[0];
+        s32 d = o->field_c - g_Cameras_497120[o->field_8].field_f4[0];
         switch (d) {
         case 0:
             dir = 2;
@@ -836,18 +836,18 @@ void __fastcall Func_00420080(OBJ_420080 *o)
             dir = 1;
             break;
         }
-        Func_405980(o, dir, 0, 2, 15);
+        JumpFrog_405980(o, dir, 0, 2, 15);
         o->field_4 = 0;
     }
 }
 
 /* FUNCTION 0x004201b0 */
-s32 __fastcall Func_004201b0(void *o, s32 unused, u32 *out)
+s32 __fastcall FroguserCobwebMovement_4201b0(void *o, s32 unused, u32 *out)
 {
     return 0;
 }
 /* FUNCTION 0x004201c0 */
-void __fastcall Func_004201c0(OBJ_4201c0 *o)
+void __fastcall FroguserBouncyCobwebSetup_4201c0(OBJ_4201c0 *o)
 {
     s32 x = (o->field_184 << 8) + g_origin_x_48aca4 + 0x80;
     s32 z = (o->field_188 << 8) + g_origin_z_48aca0 + 0x80;
@@ -855,28 +855,28 @@ void __fastcall Func_004201c0(OBJ_4201c0 *o)
     o->field_80 = (o->field_20 << 8) + g_origin_x_48aca4 + 0x80;
     o->field_84 = (o->field_24 << 8) + g_origin_z_48aca0 + 0x80;
     o->field_68 = 6;
-    o->field_2c = Func_43f1c0(o->model);
+    o->field_2c = GetGridSquareHeight_43f1c0(o->model);
     n = o->field_68;
     o->dx = ((x << 16) - o->x) / n;
     o->dy = ((o->field_2c - o->field_4c) << 16) / (n + 1) - (((n + 1) << 20) >> 1);
     o->dz = ((z << 16) - o->z) / n;
-    Func_00429160(o, 16, 0, 0);
+    FrogRequestAnimation_429160(o, 16, 0, 0);
 }
 
 /* Missing from the function list (entry in the table at 0x475184); bytes are a single ret. */
 /* FUNCTION 0x00420290 */
-void __fastcall Func_00420290(void *o)
+void __fastcall FroguserBouncyCobwebControl_420290(void *o)
 {
 }
 /* FUNCTION 0x004202a0 */
-s32 __fastcall Func_004202a0(OBJ_41fa00 *o, s32 unused, u32 *out)
+s32 __fastcall FroguserBouncyCobwebMovement_4202a0(OBJ_41fa00 *o, s32 unused, u32 *out)
 {
     s32 ret = 0;
     if (o->field_68 != 0) {
         if (--o->field_68 == 0) {
             o->x = o->field_80 << 16;
             o->z = o->field_84 << 16;
-            Func_407930(o);
+            FrogLandedOnLand_407930(o);
             *out = *o->model;
             ret = 7;
         } else {
@@ -894,20 +894,20 @@ s32 __fastcall Func_004202a0(OBJ_41fa00 *o, s32 unused, u32 *out)
     return ret | 8;
 }
 /* FUNCTION 0x00420340 */
-void __fastcall Func_00420340(OBJ_420340 *o)
+void __fastcall FroguserSlippingLandNonGridSetup_420340(OBJ_420340 *o)
 {
-    Func_43f1c0(o->model);
+    GetGridSquareHeight_43f1c0(o->model);
     o->dy = 0;
     o->dx = o->x - o->field_50;
     o->dz = o->z - o->field_58;
     if (o->field_150 != NULL)
         o->field_150[8] |= 4;
     if (o->field_15c == NULL)
-        o->field_15c = AttachModel_404860(o, 0, NULL);
+        o->field_15c = CreateParticleEffect_404860(o, 0, NULL);
 }
 
 /* FUNCTION 0x004203a0 */
-void __fastcall Func_004203a0(OBJ_4203a0 *o)
+void __fastcall FroguserSlippingLandNonGridControl_4203a0(OBJ_4203a0 *o)
 {
     s32 c;
     u32 dir;
@@ -918,7 +918,7 @@ void __fastcall Func_004203a0(OBJ_4203a0 *o)
     VEC4 w;
     __int64 f;
 
-    rec = &g_object_records_497120[o->field_8];
+    rec = &g_Cameras_497120[o->field_8];
     dir = 0x80;
     f = g_slots_499fc0[o->field_10].field_48;
     p = o->field_14;
@@ -934,13 +934,13 @@ void __fastcall Func_004203a0(OBJ_4203a0 *o)
         void *r;
 
         o->field_c0 = 0;
-        r = PTR_OF(void *, Func_407e60(o));
+        r = PTR_OF(void *, FrogGetNearestTongueTarget_407e60(o));
         if (r != NULL)
-            Func_4036d0(o->field_154, r);
+            StartTongue_4036d0(o->field_154, r);
         else
-            Func_4036d0(o->field_154, NULL);
-        Func_4144e0(o->field_8, 1, 0, 1);
-        Func_44c290(0x14, NULL, 0, 0);
+            StartTongue_4036d0(o->field_154, NULL);
+        DisplayHUDHelp_4144e0(o->field_8, 1, 0, 1);
+        MRSNDPlaySound_44c290(0x14, NULL, 0, 0);
     }
     if (dir != 0x80) {
         c = (rec->field_f4[dir & 3] - o->field_c) & 3;
@@ -955,7 +955,7 @@ void __fastcall Func_004203a0(OBJ_4203a0 *o)
             s.vy = 0;
             s.vz = 10;
             Func_447660(&s, &v);
-            Func_43f210(o->model, &w);
+            GetGridSquareAverageNormal_43f210(o->model, &w);
             if ((v.vx > 0 && w.vx < 0) || (v.vx < 0 && w.vx > 0))
                 v.vx = 0;
             if ((v.vz > 0 && w.vz < 0) || (v.vz < 0 && w.vz > 0))
@@ -971,9 +971,9 @@ void __fastcall Func_004203a0(OBJ_4203a0 *o)
             o->dx += v.vx << 14;
             o->dz += v.vz << 14;
             if (o->field_ac->cur->id != 0x18) {
-                Func_00429160(o, 0x18, 0, 0);
-                if (g_event_index_495118 == 7)
-                    Func_409910(o, 0x74);
+                FrogRequestAnimation_429160(o, 0x18, 0, 0);
+                if (g_Game_map_theme_g_495118 == 7)
+                    FrogPlayLoopingSound_409910(o, 0x74);
             }
             return;
         case 2:
@@ -1012,9 +1012,9 @@ void __fastcall Func_004203a0(OBJ_4203a0 *o)
             o->dx += v.vx << 14;
             o->dz += v.vz << 14;
             if (o->field_ac->cur->id != 0x19) {
-                Func_00429160(o, 0x19, 0, 0);
-                if (g_event_index_495118 == 7)
-                    Func_409910(o, 0x74);
+                FrogRequestAnimation_429160(o, 0x19, 0, 0);
+                if (g_Game_map_theme_g_495118 == 7)
+                    FrogPlayLoopingSound_409910(o, 0x74);
             }
             return;
         }
@@ -1056,7 +1056,7 @@ typedef struct OBJ_4207c0 {
 typedef char pad_4207c0_0[1], pad_4207c0_1[1], pad_4207c0_2[1];
 
 /* FUNCTION 0x004207c0 */
-s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
+s32 __fastcall FroguserSlippingLandNonGridMovement_4207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
 {
     s32 ret = 3;
     CELL_41fb80 *c;
@@ -1070,7 +1070,7 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
     GROUND_4207c0 g;
     VEC4 e3;
     if (o->field_20 < 0 || g_48acb4 <= o->field_20 || o->field_24 < 0 || g_48acb8 <= o->field_24) {
-        Func_408c50(o, 2, NULL);
+        FrogKill_408c50(o, 2, NULL);
         return 3;
     }
     cx = (o->field_88->t[0] - g_origin_x_48aca4) >> 8;
@@ -1089,8 +1089,8 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
         o->field_4 = 1;
         return 3;
     }
-    Func_43f210(o->field_28, &a);
-    Func_43f550(o->field_88->t[0], o->field_88->t[2], &g);
+    GetGridSquareAverageNormal_43f210(o->field_28, &a);
+    GetGridInfoFromWorldXZ_43f550(o->field_88->t[0], o->field_88->t[2], &g);
     Func_4472c0(&g.a, &g.b, &d);
     if (o->dx > 0) {
         if (g.a.vy < -0xdac)
@@ -1116,7 +1116,7 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
     a.vz = -o->field_88->m[7];
     Func_447000(&a, &a);
     {
-        VEC4 *r = &g_46f158[o->field_c];
+        VEC4 *r = &g_Frog_fixed_vectors_46f158[o->field_c];
         Func_4472c0(r, &a, &b);
     }
     Func_447000(&b, &b);
@@ -1161,13 +1161,13 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
         e = &g_48ac9c[c->first];
         while (k--) {
             if (e->flags & 1) {
-                s32 h = Func_43f1c0(e);
+                s32 h = GetGridSquareHeight_43f1c0(e);
                 u32 f = e->flags;
                 if (f & 0x1000 && abs(o->field_88->t[1] - h) < 0xc4) {
                     o->x = o->field_50;
                     o->y = o->field_54;
                     o->z = o->field_58;
-                    Func_408c50(o, 2, NULL);
+                    FrogKill_408c50(o, 2, NULL);
                     return ret;
                 }
                 if (f & 4) {
@@ -1176,14 +1176,14 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
                             o->x = o->field_50;
                             o->y = o->field_54;
                             o->z = o->field_58;
-                            Func_408c50(o, 2, NULL);
+                            FrogKill_408c50(o, 2, NULL);
                             return ret;
                         }
                     } else if (abs(o->field_88->t[1] - h) < 0x80) {
                         o->x = o->field_50;
                         o->y = o->field_54;
                         o->z = o->field_58;
-                        Func_408c50(o, 2, NULL);
+                        FrogKill_408c50(o, 2, NULL);
                         return ret;
                     }
                 }
@@ -1192,7 +1192,7 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
                         o->field_15c[0xb] |= 1;
                         o->field_15c = NULL;
                     }
-                    SetState_405960(o, 0x10d);
+                    SetFrogUserMode_405960(o, 0x10d);
                     return ret;
                 }
                 if (o->field_88->t[1] - h < 0x200) {
@@ -1214,7 +1214,7 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
                     return ret;
                 }
                 if (f & 0x80) {
-                    Func_408c50(o, 2, NULL);
+                    FrogKill_408c50(o, 2, NULL);
                     return ret;
                 }
             }
@@ -1236,18 +1236,18 @@ s32 __fastcall Func_004207c0(OBJ_4207c0 *o, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x00420da0 */
-s32 __fastcall Func_00420da0(void *o, s32 unused, u32 *out)
+s32 __fastcall FroguserMoveFroggerToTargetAndBackMovement_420da0(void *o, s32 unused, u32 *out)
 {
     return 0;
 }
 /* FUNCTION 0x00420db0 */
-void __fastcall Func_00420db0(OBJ_420db0 *o)
+void __fastcall FroguserCheckpointCollectedSetup_420db0(OBJ_420db0 *o)
 {
     TARGET_420db0 *t;
     s32 dy;
     NODE_420db0 *n;
-    g_object_records_497120[o->field_8].field_c |= 2;
-    t = g_slots_496d70[g_496d38].target;
+    g_Cameras_497120[o->field_8].field_c |= 2;
+    t = g_Checkpoint_data_496d70[g_Checkpoint_last_collected_496d38].target;
     o->field_1b4 = 0;
     o->field_184 = t;
     n = t->node;
@@ -1258,7 +1258,7 @@ void __fastcall Func_00420db0(OBJ_420db0 *o)
     o->field_19c = (o->z - (n->pos->z << 16)) / 6;
 }
 /* FUNCTION 0x00420e70 */
-s32 __fastcall Func_00420e70(OBJ_420db0 *o, s32 unused, u32 *out)
+s32 __fastcall FroguserCheckpointCollectedMovement_420e70(OBJ_420db0 *o, s32 unused, u32 *out)
 {
     NODE_420db0 *n = o->field_184->node;
     o->field_180 = 0;
@@ -1281,14 +1281,14 @@ s32 __fastcall Func_00420e70(OBJ_420db0 *o, s32 unused, u32 *out)
         break;
     case 2:
         if (!o->field_1bc--) {
-            Func_00429160(o, 1, 0, 0);
+            FrogRequestAnimation_429160(o, 1, 0, 0);
             o->field_1b4 = 3;
         }
         break;
     case 3: {
         s32 *y = &o->field_88->y;
         s32 v = *y;
-        if (g_object_records_497120[0].pos->y - 100 < v) {
+        if (g_Cameras_497120[0].pos->y - 100 < v) {
             *y = v - 100;
             if (n != NULL)
                 n->pos->y -= 100;
@@ -1310,7 +1310,7 @@ s32 __fastcall Func_00420e70(OBJ_420db0 *o, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x00421030 */
-void __fastcall Func_421030(MOVER *m)
+void __fastcall FroguserLevelStartBounceSetup_421030(MOVER *m)
 {
     m->dx = 0;
     m->dy = 0;
@@ -1318,14 +1318,14 @@ void __fastcall Func_421030(MOVER *m)
 }
 
 /* FUNCTION 0x00421040 */
-s32 __fastcall Func_421040(MOVER *m, s32 unused, u32 *out)
+s32 __fastcall FroguserLevelStartBounceMovement_421040(MOVER *m, s32 unused, u32 *out)
 {
     if ((*(s32 *)(m->field_88 + 0x18) << 16) > m->field_e0) {
         m->dy = m->dy * 2 / -3;
         m->field_00 |= 0x8000;
         if (m->dy > -0x100000) {
             m->dy = 0;
-            SetState_405960(m, 0x10a);
+            SetFrogUserMode_405960(m, 0x10a);
             return 9;
         }
     }
@@ -1337,7 +1337,7 @@ s32 __fastcall Func_421040(MOVER *m, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x004210d0 */
-void __fastcall Func_4210d0(MOVER *m)
+void __fastcall FroguserLevelStartComeToRestSetup_4210d0(MOVER *m)
 {
     m->dx = 0;
     m->dy = 0;
@@ -1345,7 +1345,7 @@ void __fastcall Func_4210d0(MOVER *m)
 }
 
 /* FUNCTION 0x004210e0 */
-s32 __fastcall Func_4210e0(MOVER *m, s32 unused, u32 *out)
+s32 __fastcall FroguserLevelStartComeToRestMovement_4210e0(MOVER *m, s32 unused, u32 *out)
 {
     if ((*(s32 *)(m->field_88 + 0x18) << 16) >= m->field_e0) {
         m->y = m->field_e0;
@@ -1362,7 +1362,7 @@ s32 __fastcall Func_4210e0(MOVER *m, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x00421150 */
-void __fastcall Func_421150(MOVER *m)
+void __fastcall FroguserSlippingSimpleLandGridSetup_421150(MOVER *m)
 {
     s32 dir;
     s32 dx;
@@ -1398,7 +1398,7 @@ void __fastcall Func_421150(MOVER *m)
     }
     x = dx + m->field_20;
     z = m->field_24 + dz;
-    cell = Func_43f080(x, z);
+    cell = GetGridStack_43f080(x, z);
     n = cell->count;
     if (n != 0) {
         p = g_48ac9c + cell->first;
@@ -1407,7 +1407,7 @@ void __fastcall Func_421150(MOVER *m)
                 s32 y;
                 s32 h;
 
-                h = Func_43f1c0(p);
+                h = GetGridSquareHeight_43f1c0(p);
                 y = *(s32 *)(m->field_88 + 0x18);
                 if (y >= h && y - h <= 0x1c0) {
                     goto found;
@@ -1432,32 +1432,32 @@ found:
     m->field_28 = p;
     m->field_0c = dir;
     m->field_80 = (x << 8) + (s16)g_origin_x_48aca4 + 0x80;
-    m->field_82 = Func_43f1c0(p);
+    m->field_82 = GetGridSquareHeight_43f1c0(p);
     m->field_84 = (m->field_24 << 8) + (s16)g_origin_z_48aca0 + 0x80;
     m->steps = 10;
     m->dx = ((m->field_80 << 16) - m->x) / 10;
     m->dy = ((m->field_82 << 16) - m->y) / 10;
     m->dz = ((m->field_84 << 16) - m->z) / 10;
-    Func_00429160(m, 0x16, 0, 0);
-    if (g_event_index_495118 == 7) {
-        Func_409910(m, 0x74);
+    FrogRequestAnimation_429160(m, 0x16, 0, 0);
+    if (g_Game_map_theme_g_495118 == 7) {
+        FrogPlayLoopingSound_409910(m, 0x74);
     }
 }
 
 /* FUNCTION 0x00421330 */
-void __fastcall Func_421330(OBJ_421330 *o)
+void __fastcall FroguserBounceSetup_421330(OBJ_421330 *o)
 {
-    REC_41F490 *r = &g_object_records_497120[o->index];
-    Func_405980(o, o->field_0c - r->field_f4[0], 2, 2, 0xf);
+    REC_41F490 *r = &g_Cameras_497120[o->index];
+    JumpFrog_405980(o, o->field_0c - r->field_f4[0], 2, 2, 0xf);
 }
 
 /* FUNCTION 0x00421360 */
-void Func_421360(void)
+void FroguserBounceControl_421360(void)
 {
 }
 
 /* FUNCTION 0x00421370 */
-s32 __fastcall Func_421370(MOVER *m, s32 unused, u32 *out)
+s32 __fastcall FroguserBounceMovement_421370(MOVER *m, s32 unused, u32 *out)
 {
     if (m->steps == 0) {
         m->x = m->field_80 << 16;
@@ -1465,7 +1465,7 @@ s32 __fastcall Func_421370(MOVER *m, s32 unused, u32 *out)
         m->z = m->field_84 << 16;
         m->field_4c = m->field_2c = m->y >> 16;
         m->field_04 = 0;
-        Func_00429160(m, 0xe, 0, 0);
+        FrogRequestAnimation_429160(m, 0xe, 0, 0);
         *out = m->field_28->flags;
         return 7;
     }
@@ -1477,7 +1477,7 @@ s32 __fastcall Func_421370(MOVER *m, s32 unused, u32 *out)
 }
 
 /* FUNCTION 0x00421410 */
-void __fastcall Func_421410(MOVER *m)
+void __fastcall FroguserCliffRollSetup_421410(MOVER *m)
 {
     VEC4 v;
     s32 dx, dz;
@@ -1486,7 +1486,7 @@ void __fastcall Func_421410(MOVER *m)
     POLY_F4 *p;
     u32 n;
 
-    Func_43f210(m->field_28, &v);
+    GetGridSquareAverageNormal_43f210(m->field_28, &v);
     if (abs(v.vz) < abs(v.vx)) {
         if (v.vx > 0x100) {
             dx = 1;
@@ -1513,12 +1513,12 @@ void __fastcall Func_421410(MOVER *m)
         dx = 0;
     }
     if (dx + dz == 0) {
-        Func_408c50(m, 2, NULL);
+        FrogKill_408c50(m, 2, NULL);
         return;
     }
     x = m->field_20 + dx;
     z = m->field_24 + dz;
-    cell = Func_43f080(x, z);
+    cell = GetGridStack_43f080(x, z);
     n = cell->count;
     if (n != 0) {
         p = g_48ac9c + cell->first;
@@ -1530,14 +1530,14 @@ void __fastcall Func_421410(MOVER *m)
                     m->field_28 = NULL;
                     return;
                 }
-                h = Func_43f1c0(p);
+                h = GetGridSquareHeight_43f1c0(p);
                 if (*(s32 *)(m->field_88 + 0x18) < h) {
                     goto found;
                 }
             }
             p++;
         }
-        Func_408c50(m, 2, NULL);
+        FrogKill_408c50(m, 2, NULL);
         return;
 found:
         m->field_00 &= ~0x42;
@@ -1545,7 +1545,7 @@ found:
         m->field_24 = z;
         m->field_28 = p;
         m->field_80 = (x << 8) + (s16)g_origin_x_48aca4 + 0x80;
-        m->field_82 = Func_43f1c0(p);
+        m->field_82 = GetGridSquareHeight_43f1c0(p);
         m->field_84 = (m->field_24 << 8) + (s16)g_origin_z_48aca0 + 0x80;
         m->field_00 &= ~8;
         m->field_04 = 0x10d;
@@ -1553,14 +1553,14 @@ found:
         m->dx = ((m->field_80 << 16) - m->x) / 0x14;
         m->dy = ((m->field_82 << 16) - m->y) / 0x14;
         m->dz = ((m->field_84 << 16) - m->z) / 0x14;
-        Func_00429160(m, 0x22, 0, 0);
+        FrogRequestAnimation_429160(m, 0x22, 0, 0);
         return;
     }
     m->field_28 = NULL;
 }
 
 /* FUNCTION 0x00421630 */
-s32 __fastcall Func_421630(MOVER *m, s32 unused, u32 *out)
+s32 __fastcall FroguserCliffRollMovement_421630(MOVER *m, s32 unused, u32 *out)
 {
     VEC4 v;
     VEC4 a;
@@ -1574,9 +1574,9 @@ s32 __fastcall Func_421630(MOVER *m, s32 unused, u32 *out)
     VEC4 *dir;
 
     if (m->field_28 == NULL) {
-        Func_409970(m);
+        FROG_FALL_409970(m);
         m->field_00 |= 0x80;
-        Func_00429160(m, 6, 0, 0);
+        FrogRequestAnimation_429160(m, 6, 0, 0);
         return 0;
     }
     if (m->steps == 0) {
@@ -1585,10 +1585,10 @@ s32 __fastcall Func_421630(MOVER *m, s32 unused, u32 *out)
         m->z = m->field_84 << 16;
         m->field_4c = m->field_2c = m->y >> 16;
         if (!(m->field_28->flags & 0x800)) {
-            Func_408c50(m, 2, NULL);
+            FrogKill_408c50(m, 2, NULL);
             return 0;
         }
-        Func_43f210(m->field_28, &v);
+        GetGridSquareAverageNormal_43f210(m->field_28, &v);
         if (abs(v.vz) < abs(v.vx)) {
             if (v.vx > 0x100) {
                 dx = 1;
@@ -1615,18 +1615,18 @@ s32 __fastcall Func_421630(MOVER *m, s32 unused, u32 *out)
             dx = 0;
         }
         if (dx + dz == 0) {
-            Func_408c50(m, 2, NULL);
+            FrogKill_408c50(m, 2, NULL);
             return 0;
         }
         x = m->field_20 + dx;
         z = m->field_24 + dz;
-        cell = Func_43f080(x, z);
+        cell = GetGridStack_43f080(x, z);
         n = cell->count;
         if (n != 0) {
             p = g_48ac9c + cell->first;
             while (n--) {
                 if (p->flags & 1) {
-                    s32 h = Func_43f1c0(p);
+                    s32 h = GetGridSquareHeight_43f1c0(p);
 
                     if (*(s32 *)(m->field_88 + 0x18) - h < 0) {
                         goto found;
@@ -1635,7 +1635,7 @@ s32 __fastcall Func_421630(MOVER *m, s32 unused, u32 *out)
                 }
             }
         }
-        Func_408c50(m, 2, NULL);
+        FrogKill_408c50(m, 2, NULL);
         return 0;
 found:
         m->field_00 &= ~0x42;
@@ -1643,7 +1643,7 @@ found:
         m->field_24 = z;
         m->field_28 = p;
         m->field_80 = (x << 8) + (s16)g_origin_x_48aca4 + 0x80;
-        m->field_82 = Func_43f1c0(p);
+        m->field_82 = GetGridSquareHeight_43f1c0(p);
         m->field_84 = (m->field_24 << 8) + (s16)g_origin_z_48aca0 + 0x80;
         m->steps = 0x14;
         m->dx = ((m->field_80 << 16) - m->x) / 0x14;
@@ -1655,8 +1655,8 @@ found:
     m->y += m->dy;
     m->z += m->dz;
     m->steps--;
-    Func_43f210(m->field_28, &v);
-    dir = &g_46f158[m->field_0c];
+    GetGridSquareAverageNormal_43f210(m->field_28, &v);
+    dir = &g_Frog_fixed_vectors_46f158[m->field_0c];
     Func_4472c0(dir, &v, &a);
     Func_447000(&a, &a);
     Func_4472c0(&v, &a, &c);
@@ -1669,7 +1669,7 @@ found:
     ((s16 *)m->field_88)[2] = (s16)c.vx;
     ((s16 *)m->field_88)[5] = (s16)c.vy;
     ((s16 *)m->field_88)[8] = (s16)c.vz;
-    Func_43f550(*(s32 *)(m->field_88 + 0x14), *(s32 *)(m->field_88 + 0x1c), &g);
+    GetGridInfoFromWorldXZ_43f550(*(s32 *)(m->field_88 + 0x14), *(s32 *)(m->field_88 + 0x1c), &g);
     *(s32 *)(m->field_88 + 0x18) = g.height - 0x1e;
     return 1;
 }

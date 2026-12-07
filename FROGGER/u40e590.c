@@ -2,8 +2,8 @@
 #include <stddef.h>
 #include "frogger.h"
 
-s32 Func_459120(s32 a);
-void Func_459480(s32 a);
+s32 MRLoadResource_459120(s32 a);
+void MRUnloadResource_459480(s32 a);
 
 typedef struct SOUND_SET {
     s32 field_00;
@@ -12,19 +12,19 @@ typedef struct SOUND_SET {
 } SOUND_SET;
 
 extern SOUND_SET g_46f890[];
-extern s32 g_event_index_495118;
-void Func_4593a0(s32 a);
-void Func_44c010(s32 a, s32 b);
+extern s32 g_Game_map_theme_g_495118;
+void MRProcessResource_4593a0(s32 a);
+void MRSNDOpenVab_44c010(s32 a, s32 b);
 
 /* FUNCTION 0x0040e590 */
-void Func_40e590(void)
+void InitialiseVab_40e590(void)
 {
-    Func_459120(g_46f890[g_event_index_495118].field_00);
-    Func_4593a0(g_46f890[g_event_index_495118].field_00);
-    Func_459120(g_46f890[g_event_index_495118].field_04);
-    Func_4593a0(g_46f890[g_event_index_495118].field_04);
-    Func_44c010(g_event_index_495118, 1);
-    Func_459480(g_46f890[g_event_index_495118].field_04);
+    MRLoadResource_459120(g_46f890[g_Game_map_theme_g_495118].field_00);
+    MRProcessResource_4593a0(g_46f890[g_Game_map_theme_g_495118].field_00);
+    MRLoadResource_459120(g_46f890[g_Game_map_theme_g_495118].field_04);
+    MRProcessResource_4593a0(g_46f890[g_Game_map_theme_g_495118].field_04);
+    MRSNDOpenVab_44c010(g_Game_map_theme_g_495118, 1);
+    MRUnloadResource_459480(g_46f890[g_Game_map_theme_g_495118].field_04);
 }
 
 typedef struct SOUND_OWNER {
@@ -36,7 +36,7 @@ typedef struct SOUND_OWNER {
 
 /* Unused name: it keeps the next functions identical. */
 typedef char pad_pl_40e590_0_0[1];
-extern s32 g_48545c;
+extern s32 g_Game_over_no_new_sound_48545c;
 
 typedef struct PLAYER {
     u32 flags;
@@ -66,7 +66,7 @@ typedef struct POSED {
 
 void Func_447480(void *m, SVEC *in, SVEC *out);
 s32 Func_446f60(u32 v);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 
 extern u32 g_player_count_495180;
 
@@ -74,7 +74,7 @@ extern u32 g_player_count_495180;
 typedef char pad_40e620_0[1], pad_40e620_1[1];
 
 /* FUNCTION 0x0040e620 */
-void __fastcall Func_40e620(SOUND_OWNER *owner, u32 id, s32 range)
+void __fastcall PlaySoundDistance_40e620(SOUND_OWNER *owner, u32 id, s32 range)
 {
     u16 i = 0;
     s32 best = 9999999;
@@ -84,7 +84,7 @@ void __fastcall Func_40e620(SOUND_OWNER *owner, u32 id, s32 range)
     s16 dy, dx, dz;
     u32 d2;
 
-    if ((g_player_count_495180 > 1 || (g_players_498650[0].state != 4 && g_players_498650[0].state != 0x108)) && g_48545c == 0) {
+    if ((g_player_count_495180 > 1 || (g_players_498650[0].state != 4 && g_players_498650[0].state != 0x108)) && g_Game_over_no_new_sound_48545c == 0) {
         do {
             pp = &g_players_498650[i++];
             if (pp->flags & 1) {
@@ -106,20 +106,20 @@ void __fastcall Func_40e620(SOUND_OWNER *owner, u32 id, s32 range)
         } while (i < 4);
         Func_446f60(best);
         if (Func_446f60(best) < range)
-            Func_44c290(id, 0, 0, 0);
+            MRSNDPlaySound_44c290(id, 0, 0, 0);
     }
 }
-s16 *Func_44c7a0(void *a, void *b, s16 c, PTR32(s16) *slot);
+s16 *MRSNDCreateMovingSound_44c7a0(void *a, void *b, s16 c, PTR32(s16) *slot);
 
 /* FUNCTION 0x0040e770 */
-void __fastcall Func_40e770(SOUND_OWNER *owner, s16 b, s32 c, s32 d)
+void __fastcall PlayMovingSound_40e770(SOUND_OWNER *owner, s16 b, s32 c, s32 d)
 {
     PTR32(s16) *slot;
     s16 *p;
 
     if ((g_player_count_495180 > 1 || (g_players_498650[0].state != 4 && g_players_498650[0].state != 0x108)) &&
-        g_48545c == 0 && *(slot = &owner->field_54) == 0) {
-        p = *slot = Func_44c7a0(PTR_OF(void *, owner->field_10 + 0x14), PTR_OF(void *, owner->field_10 + 0x14), b, slot);
+        g_Game_over_no_new_sound_48545c == 0 && *(slot = &owner->field_54) == 0) {
+        p = *slot = MRSNDCreateMovingSound_44c7a0(PTR_OF(void *, owner->field_10 + 0x14), PTR_OF(void *, owner->field_10 + 0x14), b, slot);
         if (p != 0) {
             if (c != -1)
                 p[0x1d] = (s16)c;
@@ -128,37 +128,37 @@ void __fastcall Func_40e770(SOUND_OWNER *owner, s16 b, s32 c, s32 d)
         }
     }
 }
-void Func_44c860(s16 *p);
+void MRSNDKillMovingSound_44c860(s16 *p);
 
 /* FUNCTION 0x0040e7e0 */
-void __fastcall Func_40e7e0(SOUND_OWNER *owner)
+void __fastcall KillMovingSound_40e7e0(SOUND_OWNER *owner)
 {
     if (owner->field_54 != 0)
-        Func_44c860(owner->field_54);
+        MRSNDKillMovingSound_44c860(owner->field_54);
 }
 extern u8 g_4853d8;
-void Func_44cd40(s32 a, s32 b);
+void MRSNDSetVolumeLevel_44cd40(s32 a, s32 b);
 
 /* FUNCTION 0x0040e800 */
-void Func_40e800(void)
+void DampenMusicVolumeTemporarily_40e800(void)
 {
     if (g_4853d8 > 1)
-        Func_44cd40(3, (g_4853d8 >> 1) * 0x7f / 8);
+        MRSNDSetVolumeLevel_44cd40(3, (g_4853d8 >> 1) * 0x7f / 8);
 }
 
 /* FUNCTION 0x0040e830 */
-void __fastcall Func_40e830(u8 v)
+void __fastcall SetTemporaryMusicVolume_40e830(u8 v)
 {
-    Func_44cd40(3, v * 0x7f / 8);
+    MRSNDSetVolumeLevel_44cd40(3, v * 0x7f / 8);
 }
 
 /* FUNCTION 0x0040e850 */
-void Func_40e850(void)
+void PlayLoadingSfxLoop_40e850(void)
 {
 }
 
 /* FUNCTION 0x0040e860 */
-void Func_40e860(void)
+void StopLoadingSfxLoop_40e860(void)
 {
 }
 /* ---- Variables ---- */
@@ -179,7 +179,7 @@ u32 g_table_470f20[120] = {
 u32 g_471100[4] = {
 #include "471100.h"
 };
-u32 g_471110[536] = {
+u32 g_Map_library_471110[536] = {
 #include "471110.h"
 };
 s32 g_471970 = {

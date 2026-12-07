@@ -21,8 +21,8 @@ typedef struct ENTITY {
     u32 field_54;
 } ENTITY;
 
-void __fastcall Func_42a6b0(ENTITY *e);
-void __fastcall Func_40e770(ENTITY *e, s32 b, s32 c, s32 d);
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(ENTITY *e);
+void __fastcall PlayMovingSound_40e770(ENTITY *e, s32 b, s32 c, s32 d);
 
 /* A vector of words. As a union, its members stay in memory with VC 4.2: 0x4226d0 needs
    that. Nothing else shows that the original had a union. */
@@ -82,14 +82,14 @@ typedef struct STATE_9F0 {
     u8 dir;
 } STATE_9F0;
 
-FORM_INST *__fastcall Func_42ae50(s16 id);
+FORM_INST *__fastcall GetNextEntityWithUniqueId_42ae50(s16 id);
 s32 Func_446f60(s32 a);
 extern PTR32(PTR32(u8)) g_497028;
 extern SVEC3 g_475230;
 extern SVEC3 g_475240;
 void Func_447400(MATRIX32 *m, SVEC3 *in, VECTOR *out);
 void Func_447ab0(MATRIX32 *a, MATRIX32 *b);
-extern u8 g_event_index_495118;
+extern u8 g_Game_map_theme_g_495118;
 
 typedef struct STATE_BF0 {
     u32 field_00;
@@ -106,16 +106,16 @@ typedef struct STATE_BF0 {
     PTR32(void) field_b4;
 } STATE_BF0;
 
-extern u32 g_event_bits_496d68;
+extern u32 g_Gold_frogs_496d68;
 extern s32 g_49476c;
 extern u32 g_495124;
 extern u8 g_476130[];
 extern u8 g_473ac0[];
-u8 *Func_44fb80(void *a, u8 *b, s32 c, SVEC3 *d);
-void Func_430fb0(u8 *a);
-void *Func_413270(void *a, s32 b);
+u8 *MRCreatePgen_44fb80(void *a, u8 *b, s32 c, SVEC3 *d);
+void GameAddObjectToViewports_430fb0(u8 *a);
+void *SetupHUDScript_413270(void *a, s32 b);
 
-s32 Func_411ba0(void *object, s32 a, void *b);
+s32 AddFrogScore_411ba0(void *object, s32 a, void *b);
 
 /* 0x2d4-byte player record. */
 typedef struct PLAYER_6D0 {
@@ -176,19 +176,19 @@ typedef struct OBJ_D20 {
     OBJ_D20_18 field_18;
 } OBJ_D20;
 
-void __fastcall Func_42bb20(ENTITY *e, s32 a);
+void __fastcall LiveEntitySetAction_42bb20(ENTITY *e, s32 a);
 void Func_447c70(void *a, void *b, void *out);
-void __fastcall TriggerEventOnce_4086b0(void *players, u8 *obj);
-void __fastcall Func_42bdd0(ENTITY *e);
-void __fastcall Func_42be60(ENTITY *e);
-void Func_412460(void *p, u32 i);
+void __fastcall FrogCollectGoldFrog_4086b0(void *players, u8 *obj);
+void __fastcall LiveEntityInitPop_42bdd0(ENTITY *e);
+void __fastcall LiveEntityStartPolyPiecePop_42be60(ENTITY *e);
+void UpdateHUDScript_412460(void *p, u32 i);
 extern u8 g_475eb0[];
 extern u32 g_475fa0;
 
-void Func_4142f0(void *p);
-void __fastcall Func_42a740(ENTITY *e);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void __fastcall Func_42a780(ENTITY *e);
+void KillHUDScript_4142f0(void *p);
+void __fastcall ENTSTRKillDynamicMOF_42a740(ENTITY *e);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void __fastcall ENTSTRCreateMovingMOF_42a780(ENTITY *e);
 
 typedef struct STATE_4C {
     u32 field_00;
@@ -228,10 +228,10 @@ typedef struct MOVER {
     u32 field_8c[21];
     s32 field_e0;
 } MOVER;
-void __fastcall Func_408c50(MOVER *m, s32 state, s32 c);
+void __fastcall FrogKill_408c50(MOVER *m, s32 state, s32 c);
 
-void __fastcall Func_42af80(ENTITY *e, s32 b, s32 c, s32 d);
-void __fastcall Func_42b110(ENTITY *e, s32 b, s32 c, s32 d);
+void __fastcall SetLiveEntityScaleColours_42af80(ENTITY *e, s32 b, s32 c, s32 d);
+void __fastcall SetLiveEntityCustomAmbient_42b110(ENTITY *e, s32 b, s32 c, s32 d);
 
 typedef struct STATE_6D0 {
     PTR32(FORM_INST) target;
@@ -240,9 +240,9 @@ typedef struct STATE_6D0 {
     u16 count;
     u16 lift;
 } STATE_6D0;
-void __fastcall Func_42a920(ENTITY *e);
-void __fastcall Func_41d3f0(u8 *obj);
-void Func_453e00(void *p, s32 frame);
+void __fastcall ENTSTRUpdateMovingMOF_42a920(ENTITY *e);
+void __fastcall ResetPathRunner_41d3f0(u8 *obj);
+void MRAnimEnvSingleSetAction_453e00(void *p, s32 frame);
 
 /* Five-entry slot table. */
 typedef struct SLOT {
@@ -261,8 +261,8 @@ typedef struct SLOT_POS {
     u16 field_04;
 } SLOT_POS;
 
-extern u32 g_496d64;
-extern SLOT g_slots_496d70[5];
+extern u32 g_Checkpoints_496d64;
+extern SLOT g_Checkpoint_data_496d70[5];
 
 typedef struct STATE3 {
     s32 field_00;
@@ -276,11 +276,11 @@ typedef struct MATRIX16 {
     s32 t[3];
 } MATRIX16;
 
-extern MATRIX16 g_4ab6a0;
+extern MATRIX16 g_MRRot_matrix_X_e_4ab6a0;
 extern u32 g_475250[]; /* holds pointers; the element type is a placeholder */
 void Func_4478f0(MATRIX32 *dst, MATRIX16 *src);
-u8 *Func_4540a0(MATRIX32 *m, s32 flags, void *data);
-void Func_430ff0(u8 *o, void *out);
+u8 *MRCreate3DSprite_4540a0(MATRIX32 *m, s32 flags, void *data);
+void GameAddObjectToViewportsStoreInstances_430ff0(u8 *o, void *out);
 
 typedef struct STATE_E10 {
     s32 timer;
@@ -291,36 +291,36 @@ typedef struct STATE_E10 {
 
 extern s32 g_multiplayer_494760;
 
-void __fastcall Func_4219d0(ENTITY *e);
-void __fastcall Func_4219f0(ENTITY *e);
-void __fastcall Func_421bf0(ENTITY *e);
-void __fastcall Func_421d20(ENTITY *e);
-void __fastcall Func_422560(ENTITY *e);
-void Func_422590(void);
-void Func_4225b0(void);
-void Func_4225d0(void);
-void __fastcall Func_422600(ENTITY *e);
-FORM_INST *__fastcall Func_422620(ENTITY *e, PTR32(s16) *list);
-void __fastcall Func_4226d0(ENTITY *e);
-s32 __fastcall Func_422a20(ENTITY *e, s32 *index, SLOT_POS *pos);
-void __fastcall Func_422a90(ENTITY *e);
-void __fastcall Func_422b80(ENTITY *e);
-void __fastcall Func_422d20(ENTITY *e);
-void __fastcall Func_422d50(ENTITY *e);
-void __fastcall Func_422da0(ENTITY *e, u8 *obj, STATE3 *s);
-void __fastcall Func_422e10(ENTITY *e);
-void __fastcall Func_423180(ENTITY *e);
-s32 __fastcall Func_4231d0(ENTITY *e, s32 unused, s32 arg);
+void __fastcall ENTSTROrgCreateLogSnake_4219d0(ENTITY *e);
+void __fastcall ENTSTROrgUpdateLogSnake_4219f0(ENTITY *e);
+void __fastcall ENTSTROrgCreateBabyFrog_421bf0(ENTITY *e);
+void __fastcall ENTSTROrgUpdateBabyFrog_421d20(ENTITY *e);
+void __fastcall ENTSTROrgKillBabyFrog_422560(ENTITY *e);
+void ScriptCBFrogTrafficSplat_422590(void);
+void ScriptCBLogSplash_4225b0(void);
+void ScriptCBHitTurtle_4225d0(void);
+void __fastcall ENTSTROrgCreateBeaver_422600(ENTITY *e);
+FORM_INST *__fastcall OrgCollideEntityWithPathEntities_422620(ENTITY *e, PTR32(s16) *list);
+void __fastcall ENTSTROrgUpdateBeaver_4226d0(ENTITY *e);
+s32 __fastcall ENTSTROrgChooseRandomCheckPoint_422a20(ENTITY *e, s32 *index, SLOT_POS *pos);
+void __fastcall ENTSTROrgCreateBonusFly_422a90(ENTITY *e);
+void __fastcall ENTSTROrgUpdateBonusFly_422b80(ENTITY *e);
+void __fastcall ENTSTROrgKillBonusFly_422d20(ENTITY *e);
+void __fastcall ENTSTROrgCreateCrocHead_422d50(ENTITY *e);
+void __fastcall ENTSTROrgResetCrocHead_422da0(ENTITY *e, u8 *obj, STATE3 *s);
+void __fastcall ENTSTROrgUpdateCrocHead_422e10(ENTITY *e);
+void __fastcall ENTSTROrgKillCrocHead_423180(ENTITY *e);
+s32 __fastcall OrgFlyCallBack_4231d0(ENTITY *e, s32 unused, s32 arg);
 
 /* FUNCTION 0x004219d0 */
-void __fastcall Func_4219d0(ENTITY *e)
+void __fastcall ENTSTROrgCreateLogSnake_4219d0(ENTITY *e)
 {
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     *(u32 *)e->field_4c = 0;
 }
 
 /* FUNCTION 0x004219f0 */
-void __fastcall Func_4219f0(ENTITY *e)
+void __fastcall ENTSTROrgUpdateLogSnake_4219f0(ENTITY *e)
 {
     u8 *obj = e->field_08;
     STATE_9F0 *s = (STATE_9F0 *)e->field_4c;
@@ -331,7 +331,7 @@ void __fastcall Func_4219f0(ENTITY *e)
     MATRIX32 *m;
 
     if (s->target == NULL) {
-        s->target = Func_42ae50(d->field_20);
+        s->target = GetNextEntityWithUniqueId_42ae50(d->field_20);
         s->dir = 1;
         ((MATRIX32 *)e->field_10)->t[0] = *(s32 *)(s->target->field_0c + 0x30);
         ((MATRIX32 *)e->field_10)->t[1] = *(s32 *)(s->target->field_0c + 0x34);
@@ -373,21 +373,21 @@ void __fastcall Func_4219f0(ENTITY *e)
         *(u16 *)(**(PTR32(PTR32(u8)) *)(e->field_34 + 0x20) + 0xa) |= 0x40;
     }
     if (e->field_54 == 0) {
-        Func_40e770(e, 0x65, 0x200, 0x400);
+        PlayMovingSound_40e770(e, 0x65, 0x200, 0x400);
     }
 }
 
 /* FUNCTION 0x00421bf0 */
-void __fastcall Func_421bf0(ENTITY *e)
+void __fastcall ENTSTROrgCreateBabyFrog_421bf0(ENTITY *e)
 {
     STATE_BF0 *s = (STATE_BF0 *)e->field_4c;
     u8 *obj = e->field_08;
     SVEC3 v;
 
-    if (*(s16 *)(obj + 4) == 0x18 && (g_event_bits_496d68 & (1 << g_event_index_495118))) {
+    if (*(s16 *)(obj + 4) == 0x18 && (g_Gold_frogs_496d68 & (1 << g_Game_map_theme_g_495118))) {
         *(u16 *)(obj + 6) |= 2;
     }
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     s->field_00 = 0;
     s->field_04 = 0;
     s->field_ae = 0;
@@ -405,8 +405,8 @@ void __fastcall Func_421bf0(ENTITY *e)
                 v.x = 0;
                 v.y = -0x4b;
                 v.z = 0x1e;
-                s->field_b0 = Func_44fb80(g_476130, e->field_10, 0x80, &v);
-                Func_430fb0(s->field_b0);
+                s->field_b0 = MRCreatePgen_44fb80(g_476130, e->field_10, 0x80, &v);
+                GameAddObjectToViewports_430fb0(s->field_b0);
                 if (s->field_b0 != NULL) {
                     *(u16 *)(*(PTR32(u8) *)(s->field_b0 + 0x2c) + 2) |= 4;
                 }
@@ -419,12 +419,12 @@ void __fastcall Func_421bf0(ENTITY *e)
         }
     }
     if (*(s16 *)(obj + 4) == 0x18) {
-        s->field_b4 = Func_413270(g_473ac0, 0);
+        s->field_b4 = SetupHUDScript_413270(g_473ac0, 0);
     }
 }
 
 /* FUNCTION 0x00421d20 */
-void __fastcall Func_421d20(ENTITY *e)
+void __fastcall ENTSTROrgUpdateBabyFrog_421d20(ENTITY *e)
 {
     s32 dx;
     s32 dz;
@@ -453,7 +453,7 @@ void __fastcall Func_421d20(ENTITY *e)
     }
     switch (s->field_ae) {
     case 0:
-        if (s->field_00 == NULL && (f = Func_42ae50(sub->field_20))->field_08 != 0) {
+        if (s->field_00 == NULL && (f = GetNextEntityWithUniqueId_42ae50(sub->field_20))->field_08 != 0) {
             if (++s->field_af >= 2) {
                 s->field_af = 0;
                 s->field_00 = (u8 *)f;
@@ -466,7 +466,7 @@ void __fastcall Func_421d20(ENTITY *e)
                 s->field_58 = 0;
                 s->field_5c = 0;
                 if (obj->field_04 != 0x18) {
-                    Func_42bb20(e, 1);
+                    LiveEntitySetAction_42bb20(e, 1);
                 }
                 form = (s32)g_497028[*(u16 *)s->field_00];
                 h0 = *(s16 *)(*PTR_OF(PTR32(u8) *, (form + 0xc)) + 2);
@@ -571,13 +571,13 @@ void __fastcall Func_421d20(ENTITY *e)
             s->field_5c = ((s->field_4c << 16) - s->field_10) / s->field_aa;
             s->field_ae = 2;
             if (obj->field_04 != 0x18) {
-                Func_42bb20(e, 0);
+                LiveEntitySetAction_42bb20(e, 0);
             } else {
-                Func_42bb20(e, 0);
+                LiveEntitySetAction_42bb20(e, 0);
                 *(u16 *)(e->field_34 + 8) |= 0x500;
             }
             if (*(u32 *)((u8 *)e + 0x54) == 0) {
-                Func_40e770(e, 0x1b, 0x300, 0x600);
+                PlayMovingSound_40e770(e, 0x1b, 0x300, 0x600);
             }
         }
         break;
@@ -593,7 +593,7 @@ void __fastcall Func_421d20(ENTITY *e)
             s->field_ae = 1;
             s->field_a8 = 0x1e;
             if (obj->field_04 != 0x18) {
-                Func_42bb20(e, 1);
+                LiveEntitySetAction_42bb20(e, 1);
             }
         } else {
             s->field_08 += s->field_54;
@@ -613,22 +613,22 @@ void __fastcall Func_421d20(ENTITY *e)
             }
             s->field_a4 |= 2;
             if (g_495124 & 1) {
-                u8 *fx = Func_44fb80(g_475eb0, e->field_10, 0x80, NULL);
+                u8 *fx = MRCreatePgen_44fb80(g_475eb0, e->field_10, 0x80, NULL);
 
                 *(u32 *)(*(PTR32(u8) *)(fx + 0x2c) + 0x30) = g_475fa0;
-                Func_430fb0(fx);
+                GameAddObjectToViewports_430fb0(fx);
             }
             s->field_ae = 4;
         }
         if (*(s32 *)(frog + 4) == 4 && !(s->field_a4 & 1)) {
-            Func_411ba0(frog, 9, e->field_10);
+            AddFrogScore_411ba0(frog, 9, e->field_10);
             s->field_ae = 4;
             s->field_a4 |= 1;
             return;
         }
         if (*(s32 *)(frog + 4) == 1 && s->field_a0 == 0) {
             if (obj->field_04 != 0x18) {
-                Func_42bb20(e, 0);
+                LiveEntitySetAction_42bb20(e, 0);
             }
             s->field_a0 = 6;
         }
@@ -639,7 +639,7 @@ void __fastcall Func_421d20(ENTITY *e)
         }
         goto done;
     case 5:
-        if (s->field_00 == NULL && Func_42ae50(sub->field_20)->field_08 == 0) {
+        if (s->field_00 == NULL && GetNextEntityWithUniqueId_42ae50(sub->field_20)->field_08 == 0) {
             s->field_ae = 0;
         }
         if (e->field_34 != NULL) {
@@ -653,9 +653,9 @@ void __fastcall Func_421d20(ENTITY *e)
     if (obj->field_04 == 0x18) {
         if (s->field_ae != 3 && (e->field_0c & 0x3c0)) {
             s->field_ae = 4;
-            TriggerEventOnce_4086b0(g_players_498650, (u8 *)obj);
-            Func_42bdd0(e);
-            Func_42be60(e);
+            FrogCollectGoldFrog_4086b0(g_players_498650, (u8 *)obj);
+            LiveEntityInitPop_42bdd0(e);
+            LiveEntityStartPolyPiecePop_42be60(e);
             if (s->field_b0 != NULL) {
                 *(u16 *)(s->field_b0 + 0xa) |= 0x100;
                 s->field_b0 = NULL;
@@ -676,7 +676,7 @@ void __fastcall Func_421d20(ENTITY *e)
         }
         s->field_ae = 3;
         if (obj->field_04 != 0x18) {
-            Func_42bb20(e, 0);
+            LiveEntitySetAction_42bb20(e, 0);
         }
         *(u32 *)(e->field_10 + 0) = 0x1000;
         *(u32 *)(e->field_10 + 4) = 0;
@@ -710,16 +710,16 @@ void __fastcall Func_421d20(ENTITY *e)
     }
 done:
     if (s->field_b4 != NULL) {
-        if (g_event_bits_496d68 & (1 << g_event_index_495118)) {
+        if (g_Gold_frogs_496d68 & (1 << g_Game_map_theme_g_495118)) {
             *(u16 *)(s->field_b4 + 6) &= ~0x80;
         }
-        Func_412460(s->field_b4, 0);
+        UpdateHUDScript_412460(s->field_b4, 0);
     }
     /* needs a readable rewrite: field_ae = 1 is stored twice in cases 0 and 2; which two stores the original repeats is not known */
 }
 
 /* FUNCTION 0x00422560 */
-void __fastcall Func_422560(ENTITY *e)
+void __fastcall ENTSTROrgKillBabyFrog_422560(ENTITY *e)
 {
     STATE_BF0 *s = (STATE_BF0 *)e->field_4c;
 
@@ -727,42 +727,42 @@ void __fastcall Func_422560(ENTITY *e)
         *(u16 *)(s->field_b0 + 0xa) |= 0x100;
     }
     if (s->field_b4 != NULL) {
-        Func_4142f0(s->field_b4);
+        KillHUDScript_4142f0(s->field_b4);
     }
-    Func_42a740(e);
+    ENTSTRKillDynamicMOF_42a740(e);
 }
 
 /* FUNCTION 0x00422590 */
-void Func_422590(void)
+void ScriptCBFrogTrafficSplat_422590(void)
 {
-    Func_44c290(0xd, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0xd, NULL, 0, 0);
 }
 
 /* FUNCTION 0x004225b0 */
-void Func_4225b0(void)
+void ScriptCBLogSplash_4225b0(void)
 {
-    Func_44c290(0x13, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x13, NULL, 0, 0);
 }
 
 /* FUNCTION 0x004225d0 */
-void Func_4225d0(void)
+void ScriptCBHitTurtle_4225d0(void)
 {
-    Func_44c290(0xe, NULL, 0, 0);
-    Func_44c290(0xf, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0xe, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0xf, NULL, 0, 0);
 }
 
 /* FUNCTION 0x00422600 */
-void __fastcall Func_422600(ENTITY *e)
+void __fastcall ENTSTROrgCreateBeaver_422600(ENTITY *e)
 {
     STATE_4C *s;
 
-    Func_42a780(e);
+    ENTSTRCreateMovingMOF_42a780(e);
     s = (STATE_4C *)e->field_4c;
     s->field_00 = 0;
     s->field_06 = 1;
 }
 /* FUNCTION 0x00422620 */
-FORM_INST *__fastcall Func_422620(ENTITY *e, PTR32(s16) *list)
+FORM_INST *__fastcall OrgCollideEntityWithPathEntities_422620(ENTITY *e, PTR32(s16) *list)
 {
     s16 dy;
     u8 *m;
@@ -790,7 +790,7 @@ FORM_INST *__fastcall Func_422620(ENTITY *e, PTR32(s16) *list)
     return 0;
 }
 /* FUNCTION 0x004226d0 */
-void __fastcall Func_4226d0(ENTITY *e)
+void __fastcall ENTSTROrgUpdateBeaver_4226d0(ENTITY *e)
 {
     u8 *obj = e->field_08;
     STATE_6D0 *s = (STATE_6D0 *)e->field_4c;
@@ -803,10 +803,10 @@ void __fastcall Func_4226d0(ENTITY *e)
 
     switch (s->state) {
     case 0:
-        Func_42a920(e);
+        ENTSTRUpdateMovingMOF_42a920(e);
         *(u16 *)(e->field_34 + 8) |= 0x1000;
         if (s->target->field_08 != 0) {
-            f = Func_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
+            f = OrgCollideEntityWithPathEntities_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
             if (f != NULL && s->target == f) {
                 s->state = 5;
                 s->timer = 0x1e;
@@ -816,9 +816,9 @@ void __fastcall Func_4226d0(ENTITY *e)
                         v.y = *(s32 *)(p->field_88 + 0x18) - ((MATRIX32 *)e->field_10)->t[1];
                         v.z = *(s32 *)(p->field_88 + 0x1c) - ((MATRIX32 *)e->field_10)->t[2];
                         if (Func_446f60(v.x * v.x + v.y * v.y + v.z * v.z) < 0x106) {
-                            Func_453e00(e->field_34, 1);
+                            MRAnimEnvSingleSetAction_453e00(e->field_34, 1);
                             *(u16 *)(e->field_34 + 8) |= 0x100;
-                            Func_408c50((MOVER *)p, 10, 0);
+                            FrogKill_408c50((MOVER *)p, 10, 0);
                             s->count = 0x14;
                             s->state = 4;
                             break;
@@ -833,14 +833,14 @@ void __fastcall Func_4226d0(ENTITY *e)
             }
         } else {
             s->state = 1;
-            Func_41d3f0(obj);
-            Func_42a920(e);
+            ResetPathRunner_41d3f0(obj);
+            ENTSTRUpdateMovingMOF_42a920(e);
         }
         return;
     case 1:
         *(u32 *)(def + 8) &= ~1;
         *(u16 *)(e->field_34 + 8) &= 0xefff;
-        f = Func_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
+        f = OrgCollideEntityWithPathEntities_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
         if (f == NULL) {
             return;
         }
@@ -848,7 +848,7 @@ void __fastcall Func_4226d0(ENTITY *e)
         s->state = 2;
         return;
     case 2:
-        if (Func_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54)) != NULL) {
+        if (OrgCollideEntityWithPathEntities_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54)) != NULL) {
             return;
         }
         s->timer = *(u16 *)(d + 0xc);
@@ -856,7 +856,7 @@ void __fastcall Func_4226d0(ENTITY *e)
         return;
     case 3:
         if (s->timer-- != 0) {
-            f = Func_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
+            f = OrgCollideEntityWithPathEntities_422620(e, *(PTR32(PTR32(s16)) *)(def + 0x54));
             if (f == NULL || s->target == f) {
                 return;
             }
@@ -865,26 +865,26 @@ void __fastcall Func_4226d0(ENTITY *e)
         }
         s->state = 0;
         *(u16 *)(e->field_34 + 8) &= 0xfeff;
-        Func_453e00(e->field_34, 0);
+        MRAnimEnvSingleSetAction_453e00(e->field_34, 0);
         *(u32 *)(def + 8) |= 1;
         if (e->field_54 == 0) {
-            Func_40e770(e, 0x13, 0x400, 0x800);
+            PlayMovingSound_40e770(e, 0x13, 0x400, 0x800);
         }
         return;
     case 4:
-        Func_42a920(e);
+        ENTSTRUpdateMovingMOF_42a920(e);
         if (--s->count == 0) {
             s->state = 1;
-            Func_41d3f0(obj);
-            Func_42a920(e);
+            ResetPathRunner_41d3f0(obj);
+            ENTSTRUpdateMovingMOF_42a920(e);
         }
         return;
     case 5:
-        Func_42a920(e);
+        ENTSTRUpdateMovingMOF_42a920(e);
         if (s->timer-- == 0) {
             s->state = 1;
-            Func_41d3f0(obj);
-            Func_42a920(e);
+            ResetPathRunner_41d3f0(obj);
+            ENTSTRUpdateMovingMOF_42a920(e);
             e->field_0c &= ~0x10000;
             return;
         }
@@ -904,20 +904,20 @@ void __fastcall Func_4226d0(ENTITY *e)
             b = 0;
         }
         e->field_0c |= 0x10000;
-        Func_42af80(e, r, g, b);
-        Func_42b110(e, 0x40, 0x40, 0xc0);
+        SetLiveEntityScaleColours_42af80(e, r, g, b);
+        SetLiveEntityCustomAmbient_42b110(e, 0x40, 0x40, 0xc0);
         return;
     }
 }
 
 /* FUNCTION 0x00422a20 */
-s32 __fastcall Func_422a20(ENTITY *e, s32 *index, SLOT_POS *pos)
+s32 __fastcall ENTSTROrgChooseRandomCheckPoint_422a20(ENTITY *e, s32 *index, SLOT_POS *pos)
 {
     s32 i = rand() % 5;
 
-    if ((g_496d64 & (1 << i)) == 0 && (g_slots_496d70[i].flags & 1) == 0) {
-        pos->field_00 = g_slots_496d70[i].field_0c;
-        pos->field_04 = g_slots_496d70[i].field_10;
+    if ((g_Checkpoints_496d64 & (1 << i)) == 0 && (g_Checkpoint_data_496d70[i].flags & 1) == 0) {
+        pos->field_00 = g_Checkpoint_data_496d70[i].field_0c;
+        pos->field_04 = g_Checkpoint_data_496d70[i].field_10;
         *index = i;
         return 1;
     }
@@ -925,7 +925,7 @@ s32 __fastcall Func_422a20(ENTITY *e, s32 *index, SLOT_POS *pos)
 }
 
 /* FUNCTION 0x00422a90 */
-void __fastcall Func_422a90(ENTITY *e)
+void __fastcall ENTSTROrgCreateBonusFly_422a90(ENTITY *e)
 {
     MOVE_DATA *d = (MOVE_DATA *)(e->field_08 + 0x18);
     STATE3 *s = (STATE3 *)e->field_4c;
@@ -936,19 +936,19 @@ void __fastcall Func_422a90(ENTITY *e)
     ((MATRIX32 *)e->field_10)->m2 = 0x1000;
     ((MATRIX32 *)e->field_10)->m3 = 0;
     ((MATRIX32 *)e->field_10)->m4 = 0x1000;
-    g_4ab6a0.m[7] = -0x1000;
-    g_4ab6a0.m[4] = 0;
-    g_4ab6a0.m[5] = 0x1000;
-    g_4ab6a0.m[8] = 0;
-    Func_4478f0((MATRIX32 *)e->field_10, &g_4ab6a0);
+    g_MRRot_matrix_X_e_4ab6a0.m[7] = -0x1000;
+    g_MRRot_matrix_X_e_4ab6a0.m[4] = 0;
+    g_MRRot_matrix_X_e_4ab6a0.m[5] = 0x1000;
+    g_MRRot_matrix_X_e_4ab6a0.m[8] = 0;
+    Func_4478f0((MATRIX32 *)e->field_10, &g_MRRot_matrix_X_e_4ab6a0);
     ((MATRIX32 *)e->field_10)->t[0] = d->matrix.t[0];
     ((MATRIX32 *)e->field_10)->t[1] = d->matrix.t[1];
     ((MATRIX32 *)e->field_10)->t[2] = d->matrix.t[2];
-    e->field_34 = Func_4540a0((MATRIX32 *)e->field_10, 0x80, (u8 *)g_475250);
+    e->field_34 = MRCreate3DSprite_4540a0((MATRIX32 *)e->field_10, 0x80, (u8 *)g_475250);
     *(u16 *)(*(PTR32(u8) *)(e->field_34 + 0x2c) + 0xe) = 0;
     *(u16 *)(e->field_34 + 0xa) &= 0xfff8;
     *(u16 *)(e->field_34 + 0xa) |= 0x40;
-    Func_430ff0(e->field_34, &e->field_38[1]);
+    GameAddObjectToViewportsStoreInstances_430ff0(e->field_34, &e->field_38[1]);
     *(u16 *)(e->field_08 + 6) |= 1;
     *(u16 *)(e->field_08 + 6) |= 8;
     s->field_04 = 0;
@@ -958,7 +958,7 @@ void __fastcall Func_422a90(ENTITY *e)
 }
 
 /* FUNCTION 0x00422b80 */
-void __fastcall Func_422b80(ENTITY *e)
+void __fastcall ENTSTROrgUpdateBonusFly_422b80(ENTITY *e)
 {
     STATE3 *s = (STATE3 *)e->field_4c;
     SVEC3 v;
@@ -967,13 +967,13 @@ void __fastcall Func_422b80(ENTITY *e)
     case 0:
         *(u16 *)(e->field_34 + 0xa) |= 0x40;
         if (s->field_00-- == 0) {
-            if (Func_422a20(e, &s->field_08, (SLOT_POS *)&v)) {
+            if (ENTSTROrgChooseRandomCheckPoint_422a20(e, &s->field_08, (SLOT_POS *)&v)) {
                 v.y -= 0x100;
                 v.z -= 0x32;
                 ((MATRIX32 *)e->field_10)->t[0] = v.x;
                 ((MATRIX32 *)e->field_10)->t[1] = v.y;
                 ((MATRIX32 *)e->field_10)->t[2] = v.z;
-                g_slots_496d70[s->field_08].flags |= 1;
+                g_Checkpoint_data_496d70[s->field_08].flags |= 1;
                 *(u16 *)(e->field_08 + 6) &= 0xfffe;
                 *(u16 *)(e->field_08 + 6) &= 0xfff7;
                 *(u16 *)(e->field_34 + 0xa) &= 0xffbf;
@@ -989,14 +989,14 @@ void __fastcall Func_422b80(ENTITY *e)
     case 1:
         if (s->field_00-- != 0) {
             if (*(u16 *)(e->field_08 + 6) & 1) {
-                Func_44c290(5, NULL, 0, 0);
+                MRSNDPlaySound_44c290(5, NULL, 0, 0);
                 e->field_0c &= ~0x400;
                 *(u16 *)(e->field_08 + 6) |= 1;
                 *(u16 *)(e->field_08 + 6) |= 8;
                 s->field_04 = 0;
                 s->field_00 = 0x3c;
                 if (s->field_08 != -1) {
-                    g_slots_496d70[s->field_08].flags &= ~1;
+                    g_Checkpoint_data_496d70[s->field_08].flags &= ~1;
                     s->field_08 = -1;
                 }
                 e->field_0c &= ~0x400;
@@ -1007,7 +1007,7 @@ void __fastcall Func_422b80(ENTITY *e)
             s->field_04 = 0;
             s->field_00 = 0x3c;
             if (s->field_08 != -1) {
-                g_slots_496d70[s->field_08].flags &= ~1;
+                g_Checkpoint_data_496d70[s->field_08].flags &= ~1;
                 s->field_08 = -1;
             }
             e->field_0c &= ~0x400;
@@ -1017,23 +1017,23 @@ void __fastcall Func_422b80(ENTITY *e)
 }
 
 /* FUNCTION 0x00422d20 */
-void __fastcall Func_422d20(ENTITY *e)
+void __fastcall ENTSTROrgKillBonusFly_422d20(ENTITY *e)
 {
     STATE3 *s = (STATE3 *)e->field_4c;
 
     if (s->field_08 != -1) {
-        g_slots_496d70[s->field_08].flags &= ~1;
+        g_Checkpoint_data_496d70[s->field_08].flags &= ~1;
     }
     *(u16 *)(e->field_34 + 0xa) |= 0x100;
 }
 
 /* FUNCTION 0x00422d50 */
-void __fastcall Func_422d50(ENTITY *e)
+void __fastcall ENTSTROrgCreateCrocHead_422d50(ENTITY *e)
 {
     u8 *obj;
     STATE3 *s;
 
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     obj = e->field_08;
     s = (STATE3 *)e->field_4c;
     *(u16 *)(obj + 6) |= 1;
@@ -1046,22 +1046,22 @@ void __fastcall Func_422d50(ENTITY *e)
 }
 
 /* FUNCTION 0x00422da0 */
-void __fastcall Func_422da0(ENTITY *e, u8 *obj, STATE3 *s)
+void __fastcall ENTSTROrgResetCrocHead_422da0(ENTITY *e, u8 *obj, STATE3 *s)
 {
     *(u16 *)(obj + 6) |= 1;
     *(u16 *)(obj + 6) |= 8;
     s->field_04 = 0;
     s->field_00 = 0x3c;
     *(u16 *)(e->field_34 + 8) &= 0xefff;
-    g_slots_496d70[s->field_08].flags &= ~1;
-    if (g_slots_496d70[s->field_08].field_18 != NULL) {
-        *(u16 *)(g_slots_496d70[s->field_08].field_18 + 6) &= 0xfff7;
+    g_Checkpoint_data_496d70[s->field_08].flags &= ~1;
+    if (g_Checkpoint_data_496d70[s->field_08].field_18 != NULL) {
+        *(u16 *)(g_Checkpoint_data_496d70[s->field_08].field_18 + 6) &= 0xfff7;
         s->field_08 = -1;
     }
 }
 
 /* FUNCTION 0x00422e10 */
-void __fastcall Func_422e10(ENTITY *e)
+void __fastcall ENTSTROrgUpdateCrocHead_422e10(ENTITY *e)
 {
     u8 *obj = e->field_08;
     STATE_E10 *s = (STATE_E10 *)e->field_4c;
@@ -1075,16 +1075,16 @@ void __fastcall Func_422e10(ENTITY *e)
         if (g_multiplayer_494760 == 0) {
             *(u16 *)(obj + 6) |= 8;
             if (s->timer-- == 0) {
-                if (Func_422a20(e, &s->slot, (SLOT_POS *)&pos) != 0) {
+                if (ENTSTROrgChooseRandomCheckPoint_422a20(e, &s->slot, (SLOT_POS *)&pos) != 0) {
                     pos.z += 0x32;
                     pos.y -= 100;
                     ((MATRIX32 *)e->field_10)->t[0] = pos.x;
                     ((MATRIX32 *)e->field_10)->t[1] = pos.y;
                     ((MATRIX32 *)e->field_10)->t[2] = pos.z;
-                    g_slots_496d70[s->slot].flags |= 1;
+                    g_Checkpoint_data_496d70[s->slot].flags |= 1;
                     *(u16 *)(obj + 6) &= 0xfffe;
                     *(u16 *)(e->field_34 + 8) |= 0x1000;
-                    Func_453e00(e->field_34, 0);
+                    MRAnimEnvSingleSetAction_453e00(e->field_34, 0);
                     s->state = 1;
                     s->timer = 0x3c;
                     s->count = 0x14;
@@ -1116,7 +1116,7 @@ void __fastcall Func_422e10(ENTITY *e)
             s->timer--;
             for (q = g_players_498650; q < &g_players_498650[4]; q++) {
                 if (q->field_00[1] == 4 && (q->field_00[0] & 1) != 0) {
-                    Func_422da0(e, obj, (STATE3 *)s);
+                    ENTSTROrgResetCrocHead_422da0(e, obj, (STATE3 *)s);
                     break;
                 }
             }
@@ -1127,8 +1127,8 @@ void __fastcall Func_422e10(ENTITY *e)
                 Func_447170(&r, e->field_10);
                 ((MATRIX32 *)e->field_10)->t[2] -= 100;
                 *(u16 *)(obj + 6) &= 0xfff7;
-                if (g_slots_496d70[s->slot].field_18 != NULL) {
-                    *(u16 *)(g_slots_496d70[s->slot].field_18 + 6) |= 8;
+                if (g_Checkpoint_data_496d70[s->slot].field_18 != NULL) {
+                    *(u16 *)(g_Checkpoint_data_496d70[s->slot].field_18 + 6) |= 8;
                 }
                 s->state = 2;
                 s->timer = 0x78;
@@ -1141,14 +1141,14 @@ void __fastcall Func_422e10(ENTITY *e)
             if (--s->count == 0) {
                 s->count = 0x14;
                 if (e->field_54 == 0) {
-                    Func_40e770(e, 0x62, 0x200, 0x600);
+                    PlayMovingSound_40e770(e, 0x62, 0x200, 0x600);
                 }
             }
             if ((e->field_0c & 0x3c0) != 0) {
                 for (i = 0, p = g_players_498650; p < &g_players_498650[4]; p++, i++) {
                     if ((e->field_0c & (0x40 << i)) != 0) {
-                        Func_408c50((MOVER *)p, 10, 0);
-                        Func_44c290(99, NULL, 0, 0);
+                        FrogKill_408c50((MOVER *)p, 10, 0);
+                        MRSNDPlaySound_44c290(99, NULL, 0, 0);
                         break;
                     }
                 }
@@ -1158,34 +1158,34 @@ void __fastcall Func_422e10(ENTITY *e)
             }
             return;
         }
-        Func_422da0(e, obj, (STATE3 *)s);
+        ENTSTROrgResetCrocHead_422da0(e, obj, (STATE3 *)s);
         return;
     case 3:
         if (--s->timer == 0) {
-            Func_422da0(e, obj, (STATE3 *)s);
+            ENTSTROrgResetCrocHead_422da0(e, obj, (STATE3 *)s);
         }
         return;
     }
 }
 
 /* FUNCTION 0x00423180 */
-void __fastcall Func_423180(ENTITY *e)
+void __fastcall ENTSTROrgKillCrocHead_423180(ENTITY *e)
 {
     STATE3 *s = (STATE3 *)e->field_4c;
 
     if (s->field_08 != -1) {
-        g_slots_496d70[s->field_08].flags &= ~1;
-        if (g_slots_496d70[s->field_08].field_18 != NULL) {
-            *(u16 *)(g_slots_496d70[s->field_08].field_18 + 6) &= 0xfff7;
+        g_Checkpoint_data_496d70[s->field_08].flags &= ~1;
+        if (g_Checkpoint_data_496d70[s->field_08].field_18 != NULL) {
+            *(u16 *)(g_Checkpoint_data_496d70[s->field_08].field_18 + 6) &= 0xfff7;
         }
     }
-    Func_42a740(e);
+    ENTSTRKillDynamicMOF_42a740(e);
 }
 
 /* FUNCTION 0x004231d0 */
-s32 __fastcall Func_4231d0(ENTITY *e, s32 unused, s32 arg)
+s32 __fastcall OrgFlyCallBack_4231d0(ENTITY *e, s32 unused, s32 arg)
 {
-    return Func_411ba0(e, 8, 0);
+    return AddFrogScore_411ba0(e, 8, 0);
 }
 
 /* ---- Variables ---- */

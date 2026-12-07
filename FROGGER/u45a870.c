@@ -56,15 +56,15 @@ typedef struct TGHEAD {
     s32 offset;
 } TGHEAD;
 
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 void Func_45a870(void);
 void Func_45a880(s32 a);
-s32 Func_45a8c0(s32 id, TGHEAD *h);
+s32 MRProcessVLO_45a8c0(s32 id, TGHEAD *h);
 void Func_45ab10(u16 *p, s32 b);
 void Func_45ab40(u32 a, u16 *p, s32 b, u32 c);
 void Func_45adf0(u8 *p, u8 *rgb, s32 r);
 
-extern PTR32(APP) g_app_488980;
+extern PTR32(APP) g_MRDisplay_ptr_488980;
 extern PTR32(DRIVER) g_488984;
 extern s32 g_488f90;
 extern s32 g_499284;
@@ -74,7 +74,7 @@ extern s32 g_499290;
 extern s32 g_499294;
 extern PTR32(TBLOCK) g_499298;
 extern TBLOCK g_4992a0;
-extern PTR32(PTR32(u8)) g_49a838;
+extern PTR32(PTR32(u8)) g_MRTexture_list_ptr_49a838;
 
 /* FUNCTION 0x0045a870 */
 void Func_45a870(void)
@@ -87,7 +87,7 @@ void Func_45a880(s32 a)
 {
     s32 i;
 
-    if (g_app_488980->field_48 & 0x60) {
+    if (g_MRDisplay_ptr_488980->field_48 & 0x60) {
         g_488984->field_24(a);
         for (i = 0; i < 14; i++)
             *g_488984->field_00[i] |= 1;
@@ -96,7 +96,7 @@ void Func_45a880(s32 a)
 
 /* Registers the textures of a texture group file under an owner id. */
 /* FUNCTION 0x0045a8c0 */
-s32 Func_45a8c0(s32 id, TGHEAD *h)
+s32 MRProcessVLO_45a8c0(s32 id, TGHEAD *h)
 {
     PTR32(u8) *slot;
     TGENTRY *e;
@@ -135,7 +135,7 @@ s32 Func_45a8c0(s32 id, TGHEAD *h)
             if (b->id == id)
                 return 0;
         }
-        b = (TBLOCK *)Alloc_446c60(k * 0x14 + 0x18, "MR_TBLOCK");
+        b = (TBLOCK *)MRAllocMem_446c60(k * 0x14 + 0x18, "MR_TBLOCK");
         b->next = g_499298->next;
         if (b->next)
             ((TBLOCK *)g_499298->next)->prev = b;
@@ -151,8 +151,8 @@ s32 Func_45a8c0(s32 id, TGHEAD *h)
         e = (TGENTRY *)((u8 *)h + h->offset);
         while (n--) {
             if (!(e->flags & 0x10)) {
-                *slot++ = (u8 *)&g_49a838[e->id];
-                g_49a838[e->id] = tex;
+                *slot++ = (u8 *)&g_MRTexture_list_ptr_49a838[e->id];
+                g_MRTexture_list_ptr_49a838[e->id] = tex;
                 tex += 0x10;
             }
             e++;
@@ -166,7 +166,7 @@ s32 Func_45a8c0(s32 id, TGHEAD *h)
         f8 = (p->flags & 8) ? 1 : 0;
         u = p->u == 0 ? 0x100 : p->u;
         v = p->v == 0 ? 0x100 : p->v;
-        t = g_49a838[p->id];
+        t = g_MRTexture_list_ptr_49a838[p->id];
         *(u16 *)t = p->flags;
         t[2] = (u8)(u - f4);
         t[3] = (u8)(v - f8);
@@ -220,7 +220,7 @@ void Func_45ab40(u32 a, u16 *p, s32 b, u32 c)
     src = PTR_OF(u8 *, b);
     row = (u16 *)((u8 *)surf + 8) + (y0 * 0x100 + x0);
     h = (s16)p[3];
-    fmt = &g_app_488980->field_24;
+    fmt = &g_MRDisplay_ptr_488980->field_24;
     if (c & 2) {
         for (; h != 0; h--) {
             s = src;
@@ -314,7 +314,7 @@ void Func_45adf0(u8 *p, u8 *rgb, s32 r)
     w = p[2] + r * 2;
     d = (u16 *)((u8 *)surf + 8) + (p[5] * 0x100 + p[4] - r * 0x101);
     skip = 0x100 - w;
-    fmt = &g_app_488980->field_24;
+    fmt = &g_MRDisplay_ptr_488980->field_24;
     for (h = p[3] + r * 2; h != 0; h--) {
         for (x = w; x != 0; x--) {
             m = fmt->field_08;

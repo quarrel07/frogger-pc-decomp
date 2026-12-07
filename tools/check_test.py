@@ -143,9 +143,9 @@ fault('a wrong field offset', 0x45d3f0, [(B, edit(0x45d3f0, '(p + 2)', '(p + 6)'
 # faults in the masked bytes
 fault('a wrong offset from a table (masked)', 0x444d70, [(home(0x444d70), edit(0x444d70, 'g_4853e8[g_48a99c]', 'g_4853e8[g_48a99c + 1]'))],
       'points at 0x4853e4, expected 0x4853e8', 19, proof='_g_4853e8 has more than one address')
-fault('a call to another game function', 0x40d3c0, [(A, edit(0x40d3c0, 'Func_445a90();', 'Func_445a70();'))],
-      'points at 0x445a90, expected 0x445a70', 19, proof='_Func_445a70 is 0x445a70, the original goes to 0x445a90')
-fault('another global', 0x444d60, [(home(0x444d60), edit(0x444d60, 'g_498500 = 8', 'g_48a99c = 8'))],
+fault('a call to another game function', 0x40d3c0, [(A, edit(0x40d3c0, 'UnloadOptionsResources_445a90();', 'LoadOptionsResources_445a70();'))],
+      'points at 0x445a90, expected 0x445a70', 19, proof='_LoadOptionsResources_445a70 is 0x445a70, the original goes to 0x445a90')
+fault('another global', 0x444d60, [(home(0x444d60), edit(0x444d60, 'g_Option_page_request_g_498500 = 8', 'g_48a99c = 8'))],
       'points at 0x498500, expected 0x48a99c', 19, proof='_g_48a99c has more than one address')
 fault('another import, through its slot', 0x446540, [(CD, edit(0x446540, 'PostMessageA(', 'DefWindowProcA('))],
       'points at import PostMessageA, expected DefWindowProcA', 19, proof='__imp__DefWindowProcA@16 is not the import USER32.dll!PostMessageA')
@@ -153,8 +153,8 @@ fault('another import, through its stub', 0x43dbe0, [(home(0x43dbe0), edit(0x43d
       'calls import Player_ShutDownVideoSystem', 19, proof='_Player_ShutDownSoundSystem is not the import winplay.dll!Player_ShutDownVideoSystem')
 fault('another C runtime function', 0x41b840, [(home(0x41b840), edit(0x41b840, 'free(g_474d48)', 'malloc(g_474d48)'))],
       'points at 0x465f80, expected 0x465fd0', 19, proof="LIBC.LIB's _malloc is not the code at 0x465f80")
-fault('another function passed as a callback', 0x45d3f0, [(B, edit(0x45d3f0, ', Func_45d430, p', ', Func_45b840, p'))],
-      'points at 0x45d430, expected 0x45b840', 19, proof='_Func_45b840 is 0x45b840, the original goes to 0x45d430')
+fault('another function passed as a callback', 0x45d3f0, [(B, edit(0x45d3f0, ', Func_45d430, p', ', MRPrintf_45b840, p'))],
+      'points at 0x45d430, expected 0x45b840', 19, proof='_MRPrintf_45b840 is 0x45b840, the original goes to 0x45d430')
 fault('another string of the same length', 0x4534e0, [(home(0x4534e0), edit(0x4534e0, '"IM_TRANS"', '"IM_TRANX"'))],
       'bytes differ at', 19, proof='differ')
 fault('a switch entry that goes to another case', 0x42ba00, [(home(0x42ba00), edit(0x42ba00, '    case 2:\n', '')),
@@ -165,22 +165,22 @@ fault('an address written as a number', 0x43dbe0, [(home(0x43dbe0), edit(0x43dbe
 fault('a number written as an address', 0x446540, [(CD, edit(0x446540, '0x400', '(u32)g_000400')), (CD, before(0x446540, 'extern u8 g_000400[];\n\n'))],
       'an address in ours, a plain number in the original', 18, proof='our object has a relocation (_g_000400, type 0x6) where the original has no address')
 # names that prove nothing
-fault('a made-up function name that ends in the right address', 0x40d3c0, [(A, edit(0x40d3c0, 'Func_445a90();', 'Planted_445a90();'))],
+fault('a made-up function name that ends in the right address', 0x40d3c0, [(A, edit(0x40d3c0, 'UnloadOptionsResources_445a90();', 'Planted_445a90();'))],
       'the linker would find no function of this name', 20, proof='the linker would not find _Planted_445a90')
-fault('a made-up data name whose address is not in the data', 0x444d60, [(home(0x444d60), edit(0x444d60, 'g_498500 = 8', '*(s32 *)g_401000 = 8')),
+fault('a made-up data name whose address is not in the data', 0x444d60, [(home(0x444d60), edit(0x444d60, 'g_Option_page_request_g_498500 = 8', '*(s32 *)g_401000 = 8')),
                                                                           (home(0x444d60), edit(0, '/* FUNCTION 0x00444D60 */', 'extern u8 g_401000[];\n/* FUNCTION 0x00444D60 */'))],
       'only looks like an address', 20)
 fault('a data name with no address', 0x446540, [(CD, edit(0x446540, 'g_4991c8', 'planted_name')),
                                                 (CD, before(0x446540, 'extern void *volatile planted_name;\n\n'))],
       'UNCHECKED', 21)
 fault('a caller with another calling convention (seen by the proof only)', None,
-      [(A, edit(0, 'void Func_445a90(void);', 'void __stdcall Func_445a90(void);'))], None,
-      proof='the linker would not find _Func_445a90@0: our function at 0x445a90 is _Func_445a90 (' + home(0x445a90)[:-2] + ')')
+      [(A, edit(0, 'void UnloadOptionsResources_445a90(void);', 'void __stdcall UnloadOptionsResources_445a90(void);'))], None,
+      proof='the linker would not find _UnloadOptionsResources_445a90@0: our function at 0x445a90 is _UnloadOptionsResources_445a90 (' + home(0x445a90)[:-2] + ')')
 fault('a full check.py run fails on it', None,
-      [(A, edit(0, 'void Func_445a90(void);', 'void __stdcall Func_445a90(void);'))],
-      'the linker would not find _Func_445a90@0', full=True)
-fault('a second definition in another file', None, [(CD, lambda t: t + '\nvoid Func_445a90(void)\n{\n}\n')],
-      None, proof='_Func_445a90 is defined in more than one file')
+      [(A, edit(0, 'void UnloadOptionsResources_445a90(void);', 'void __stdcall UnloadOptionsResources_445a90(void);'))],
+      'the linker would not find _UnloadOptionsResources_445a90@0', full=True)
+fault('a second definition in another file', None, [(CD, lambda t: t + '\nvoid UnloadOptionsResources_445a90(void)\n{\n}\n')],
+      None, proof='_UnloadOptionsResources_445a90 is defined in more than one file')
 # markers
 fault('the same marker twice in a file', 0x446560, [(CD, edit(0x446580, 'FUNCTION 0x00446580', 'FUNCTION 0x00446560'))],
       '0x00446560 is marked in', 12)
@@ -191,17 +191,17 @@ fault('a marker the pattern cannot read (an empty line)', None, [(CD, edit(0, 'F
 fault('a marker the pattern cannot read (7 digits)', None, [(CD, edit(0, 'FUNCTION 0x00446540 */', 'FUNCTION 0x0446540 */'))], 'MARKER', 11)
 fault('a marker the pattern cannot read (spelling)', None, [(CD, edit(0, 'FUNCTION 0x00446540 */', 'Function: 0x00446540 */'))], 'MARKER', 11)
 fault('a marker for an address that is not a function', None, [(CD, edit(0, 'FUNCTION 0x00446540', 'FUNCTION 0x00446544'))],
-      f'0x00446544 Func_446540 (FROGGER/{CD}): no game function starts there', 13)
+      f'0x00446544 MCPlayTrack_446540 (FROGGER/{CD}): no game function starts there', 13)
 fault('a marker for an import stub', None, [(CD, edit(0, 'FUNCTION 0x00446540', 'FUNCTION 0x00446490'))],
-      f'0x00446490 Func_446540 (FROGGER/{CD}): no game function starts there', 13)
+      f'0x00446490 MCPlayTrack_446540 (FROGGER/{CD}): no game function starts there', 13)
 fault('a game function with no marker', None, [(CD, edit(0, '/* FUNCTION 0x00446540 */\n', ''))],
       '0x00446540: a game function with no FUNCTION marker', 14, full=True)
-fault('a marker on a declaration only', 0x446540, [(CD, edit(0x446540, 'void Func_446540(u32 wp)\n{\n    PostMessageA(g_4991c8, 0x400, wp, 0);\n}', 'void Func_446540(u32 wp);'))],
+fault('a marker on a declaration only', 0x446540, [(CD, edit(0x446540, 'void MCPlayTrack_446540(u32 wp)\n{\n    PostMessageA(g_4991c8, 0x400, wp, 0);\n}', 'void MCPlayTrack_446540(u32 wp);'))],
       'the object has no function of this name', 15)
 fault('a file that does not compile', None, [(CD, edit(0x446540, 'wp, 0);', 'wp, 0;'))], 'does not compile: its 8 functions', 10)
 # sizes: both have the original's bytes as far as they go (naked, so that only the end differs)
-NAKED = '__declspec(naked) void Func_444d60(void)\n{\n    __asm mov g_498500, 8\n%s}\n'
-BODY = 'void Func_444d60(void)\n{\n    g_498500 = 8;\n}\n'
+NAKED = '__declspec(naked) void LanguageSelectionUpdate_444d60(void)\n{\n    __asm mov g_Option_page_request_g_498500, 8\n%s}\n'
+BODY = 'void LanguageSelectionUpdate_444d60(void)\n{\n    g_Option_page_request_g_498500 = 8;\n}\n'
 fault('a function that stops early', 0x444d60, [(home(0x444d60), edit(0x444d60, BODY, NAKED % ''))], 'but it has 11', 17)
 fault('a function with one more byte (int3, like the filler)', 0x444d60,
       [(home(0x444d60), edit(0x444d60, BODY, NAKED % '    __asm ret\n    __asm int 3\n'))], 'but it has 11', 17)
@@ -298,7 +298,7 @@ GUID_DEF = 'typedef struct { unsigned long a; unsigned short b, c; unsigned char
 fault('library data: another name of the library at the right address', 0x41c150, [(G, guid('IID_IUnknown'))],
       'the library data is not proven: UUID.LIB(unknwn_i.obj)', 20, proof='the library data is not proven: UUID.LIB(unknwn_i.obj)')
 fault('library data: the right name at another address', 0x444d60,
-      [(home(0x444d60), edit(0x444d60, 'g_498500 = 8', '*(s32 *)GUID_NULL = 8')),
+      [(home(0x444d60), edit(0x444d60, 'g_Option_page_request_g_498500 = 8', '*(s32 *)GUID_NULL = 8')),
        (home(0x444d60), edit(0, '/* FUNCTION 0x00444D60 */', 'extern u8 GUID_NULL[];\n/* FUNCTION 0x00444D60 */'))],
       'points at 0x498500, expected 0x46e5a0', 19, proof='_GUID_NULL is 0x46e5a0 (UUID.LIB(cguid_i.obj)+0x0), the original uses 0x498500')
 fault('library data: a name at another offset in the right member', 0x41c150, [(G, guid('IID_IRpcChannel'))],
@@ -373,10 +373,10 @@ def look(change_exe=None, change_lib=None):
     libdata._all.clear()
     try:
         c = match.Coff('guid.obj')
-        c.function('Func_41c150')
+        c.function('MNFindSessions_41c150')
         _, bad, unk = relocs.check(c, exe, 0x41c150)
         one = [w for _, n, w in bad + unk if n == '_GUID_NULL']
-        problems = [x for x in callproof.run('guid_objs', {0x41c150})[0] if 'Func_41c150' in x]
+        problems = [x for x in callproof.run('guid_objs', {0x41c150})[0] if 'MNFindSessions_41c150' in x]
     finally:
         relocs.Exe, libdata.LibData = real_exe, real_lib
         libdata._all.clear()

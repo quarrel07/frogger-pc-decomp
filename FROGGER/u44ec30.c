@@ -17,73 +17,73 @@ typedef struct PRIMS_44EC {
     PTR32(u16) field_10;
 } PRIMS_44EC;
 
-extern u32 g_49a840;
+extern u32 g_MREnv_strip_d_49a840;
 /* Table of pointers to per-object flag bytes. */
-extern u32 g_49a838;
+extern u32 g_MRTexture_list_ptr_49a838;
 extern u16 g_4889e8[];
 extern u16 g_488a08[];
 
-void Func_451580(MODEL_44EC *m);
-void Func_45bdf0(MODEL_44EC *m);
-void Func_452900(MODEL_44EC *m);
-void Func_45c020(MODEL_44EC *m);
-void Func_451770(MODEL_44EC *m, s32 a);
-void Func_45c6c0(MODEL_44EC *m, s32 a);
-void Func_44ec30(u32 value);
-void Func_44ec40(void *value);
-void Func_44ec50(MODEL_44EC *m);
-void Func_44ec70(MODEL_44EC *m);
-void Func_44ec90(MODEL_44EC *m, s32 a);
-s32 Func_44ecc0(PRIMS_44EC *p);
-void Func_44ed10(PRIMS_44EC *p, s32 flag);
+void MRAnimResolveMOF_451580(MODEL_44EC *m);
+void MRStaticResolveMOF_45bdf0(MODEL_44EC *m);
+void MRAnimResolveMOFTextures_452900(MODEL_44EC *m);
+void MRStaticResolveMOFTextures_45c020(MODEL_44EC *m);
+void MRAnimPatchMOFTranslucency_451770(MODEL_44EC *m, s32 a);
+void MRStaticPatchMOFTranslucency_45c6c0(MODEL_44EC *m, s32 a);
+void MRSetEnvMap_44ec30(u32 value);
+void MRSetTextureList_44ec40(void *value);
+void MRResolveMOF_44ec50(MODEL_44EC *m);
+void MRResolveMOFTextures_44ec70(MODEL_44EC *m);
+void MRPatchMOFTranslucency_44ec90(MODEL_44EC *m, s32 a);
+s32 MRCalculatePartPrimSize_44ecc0(PRIMS_44EC *p);
+void MRWritePartPrimCodes_44ed10(PRIMS_44EC *p, s32 flag);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_44ec30_0[1], pad_44ec30_1[1], pad_44ec30_2[1];
 
 /* FUNCTION 0x0044ec30 */
-void Func_44ec30(u32 value)
+void MRSetEnvMap_44ec30(u32 value)
 {
-    g_49a840 = value;
+    g_MREnv_strip_d_49a840 = value;
 }
 
 /* FUNCTION 0x0044ec40 */
-void Func_44ec40(void *value)
+void MRSetTextureList_44ec40(void *value)
 {
-    g_49a838 = ADDR32(value);
+    g_MRTexture_list_ptr_49a838 = ADDR32(value);
 }
 
 /* FUNCTION 0x0044ec50 */
-void Func_44ec50(MODEL_44EC *m)
+void MRResolveMOF_44ec50(MODEL_44EC *m)
 {
     if (m->field_08 & 8) {
-        Func_451580(m);
+        MRAnimResolveMOF_451580(m);
         return;
     }
-    Func_45bdf0(m);
+    MRStaticResolveMOF_45bdf0(m);
 }
 
 /* FUNCTION 0x0044ec70 */
-void Func_44ec70(MODEL_44EC *m)
+void MRResolveMOFTextures_44ec70(MODEL_44EC *m)
 {
     if (m->field_08 & 8) {
-        Func_452900(m);
+        MRAnimResolveMOFTextures_452900(m);
         return;
     }
-    Func_45c020(m);
+    MRStaticResolveMOFTextures_45c020(m);
 }
 
 /* FUNCTION 0x0044ec90 */
-void Func_44ec90(MODEL_44EC *m, s32 a)
+void MRPatchMOFTranslucency_44ec90(MODEL_44EC *m, s32 a)
 {
     if (m->field_08 & 8) {
-        Func_451770(m, a);
+        MRAnimPatchMOFTranslucency_451770(m, a);
         return;
     }
-    Func_45c6c0(m, a);
+    MRStaticPatchMOFTranslucency_45c6c0(m, a);
 }
 
 /* FUNCTION 0x0044ecc0 */
-s32 Func_44ecc0(PRIMS_44EC *p)
+s32 MRCalculatePartPrimSize_44ecc0(PRIMS_44EC *p)
 {
     s32 total;
     u32 left;
@@ -102,7 +102,7 @@ s32 Func_44ecc0(PRIMS_44EC *p)
 }
 
 /* FUNCTION 0x0044ed10 */
-void Func_44ed10(PRIMS_44EC *p, s32 flag)
+void MRWritePartPrimCodes_44ed10(PRIMS_44EC *p, s32 flag)
 {
     u32 left;
     u16 *run;
@@ -133,25 +133,25 @@ void Func_44ed10(PRIMS_44EC *p, s32 flag)
                 ((u8 *)run)[-1] = 0;
                 break;
             case 2:
-                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_49a838)[run[-3]] & 1))
+                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_MRTexture_list_ptr_49a838)[run[-3]] & 1))
                     ((u8 *)run)[-1] = 1;
                 else
                     ((u8 *)run)[-1] = 0;
                 break;
             case 3:
-                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_49a838)[run[-9]] & 1))
+                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_MRTexture_list_ptr_49a838)[run[-9]] & 1))
                     ((u8 *)run)[-1] = 1;
                 else
                     ((u8 *)run)[-1] = 0;
                 break;
             case 6:
-                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_49a838)[run[-3]] & 1))
+                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_MRTexture_list_ptr_49a838)[run[-3]] & 1))
                     ((u8 *)run)[-1] = 1;
                 else
                     ((u8 *)run)[-1] = 0;
                 break;
             case 7:
-                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_49a838)[run[-4]] & 1))
+                if (flag != 0 && (*PTR_OF(PTR32(u8) *, g_MRTexture_list_ptr_49a838)[run[-4]] & 1))
                     ((u8 *)run)[-1] = 1;
                 else
                     ((u8 *)run)[-1] = 0;
@@ -162,7 +162,7 @@ void Func_44ed10(PRIMS_44EC *p, s32 flag)
     }
 }
 
-u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg);
+u32 MRPresetPartPrims_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg);
 
 typedef struct STATE_44E {
     u16 field_00[5];
@@ -183,7 +183,7 @@ typedef struct STATE_44E {
 typedef char pad_44ee30_0[1], pad_44ee30_1[1], pad_44ee30_2[1], pad_44ee30_3[1], pad_44ee30_4[1], pad_44ee30_5[1], pad_44ee30_6[1], pad_44ee30_7[1], pad_44ee30_8[1], pad_44ee30_9[1], pad_44ee30_10[1], pad_44ee30_11[1], pad_44ee30_12[1], pad_44ee30_13[1], pad_44ee30_14[1], pad_44ee30_15[1];
 
 /* FUNCTION 0x0044ee30 */
-u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
+u32 MRPresetPartPrims_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
 {
     u16 *d;
     u32 count;
@@ -325,7 +325,7 @@ u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
                 P16(0x1e) = 1;
                 P16(0x26) = 1;
                 SET_FLAGS(4);
-                P32(8) = (PTR_OF(STATE_44E *, g_49a840))->field_0a;
+                P32(8) = (PTR_OF(STATE_44E *, g_MREnv_strip_d_49a840))->field_0a;
                 p += 0x28;
                 d += 10;
                 count--;
@@ -339,7 +339,7 @@ u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
                 P16(0x26) = 1;
                 P16(0x2e) = 1;
                 SET_FLAGS(4);
-                P32(8) = (PTR_OF(STATE_44E *, g_49a840))->field_0a;
+                P32(8) = (PTR_OF(STATE_44E *, g_MREnv_strip_d_49a840))->field_0a;
                 p += 0x30;
                 d += 12;
                 count--;
@@ -407,7 +407,7 @@ u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
                 P16(0x22) = 1;
                 P16(0x2e) = 1;
                 SET_FLAGS(4);
-                P32(8) = (PTR_OF(STATE_44E *, g_49a840))->field_0a;
+                P32(8) = (PTR_OF(STATE_44E *, g_MREnv_strip_d_49a840))->field_0a;
                 p += 0x30;
                 d += 12;
                 count--;
@@ -421,7 +421,7 @@ u32 Func_44ee30(PRIMS_44EC *part, u8 *p, s32 mode, s16 arg)
                 P16(0x2e) = 1;
                 P16(0x3a) = 1;
                 SET_FLAGS(4);
-                P32(8) = (PTR_OF(STATE_44E *, g_49a840))->field_0a;
+                P32(8) = (PTR_OF(STATE_44E *, g_MREnv_strip_d_49a840))->field_0a;
                 p += 0x3c;
                 d += 14;
                 count--;
@@ -451,7 +451,7 @@ typedef struct PART_REC {
     u32 field_0c;
 } PART_REC;
 
-/* A part record walked by Func_44fb50 (0x2c bytes, flags first). */
+/* A part record walked by MRCalculateMOFAnimatedPolys_44fb50 (0x2c bytes, flags first). */
 typedef struct PART {
     u16 flags;
     u16 field_02;
@@ -477,7 +477,7 @@ void Func_447480(void *matrix, SVECTOR *src, SVECTOR *dst);
 typedef char pad_44f600_0[1], pad_44f600_1[1];
 
 /* FUNCTION 0x0044f600 */
-void Func_44f600(PART_SET *set, void *matrix)
+void MRRotateMOF_44f600(PART_SET *set, void *matrix)
 {
     u16 j;
     u16 i = 0;
@@ -530,7 +530,7 @@ typedef struct SXY_ {
 
 /* Projects eight corners and returns 0 (none on screen), 1 (some) or 2 (all). */
 /* FUNCTION 0x0044f710 */
-s32 Func_44f710(SVECTOR *v, u32 *z)
+s32 MRCheckBoundingBoxOnScreen_44f710(SVECTOR *v, u32 *z)
 {
     u32 flags;
     s32 n;
@@ -600,7 +600,7 @@ typedef char pad_44f8a0_0[1], pad_44f8a0_1[1], pad_44f8a0_2[1];
 
 /* Counts how many of eight projected corners are inside each screen edge: 0 (none), 1 (some) or 2 (all). */
 /* FUNCTION 0x0044f8a0 */
-s32 Func_44f8a0(SVECTOR *v, u32 *z)
+s32 MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(SVECTOR *v, u32 *z)
 {
     s32 n = 2;
     u32 *p;
@@ -685,7 +685,7 @@ typedef struct ANIM_BLOCK {
 } ANIM_BLOCK;
 
 /* FUNCTION 0x0044fa50 */
-u32 *Func_44fa50(PART_SET *set, u16 part, u16 index)
+u32 *MRPartGetPrim_44fa50(PART_SET *set, u16 part, u16 index)
 {
     ANIM_BLOCK *blk = set->parts[part].field_10;
     u32 *data;
@@ -706,7 +706,7 @@ u32 *Func_44fa50(PART_SET *set, u16 part, u16 index)
 }
 
 /* FUNCTION 0x0044fad0 */
-s32 Func_44fad0(PART_SET *set, u16 part, u16 index)
+s32 MRPartGetPrimOffset_44fad0(PART_SET *set, u16 part, u16 index)
 {
     ANIM_BLOCK *blk = set->parts[part].field_10;
     u32 type;
@@ -728,7 +728,7 @@ s32 Func_44fad0(PART_SET *set, u16 part, u16 index)
 }
 
 /* FUNCTION 0x0044fb50 */
-s32 Func_44fb50(PART_SET *set)
+s32 MRCalculateMOFAnimatedPolys_44fb50(PART_SET *set)
 {
     PART *part = set->parts;
     s32 total = 0;
@@ -743,9 +743,9 @@ s32 Func_44fb50(PART_SET *set)
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
-u32 g_49a838;
+u32 g_MRTexture_list_ptr_49a838;
 s32 g_49a83c;
-u32 g_49a840;
+u32 g_MREnv_strip_d_49a840;
 #endif
 
 #ifdef GAME_DATA    /* the values come from your own exe: tools/gen_data.py */

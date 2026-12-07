@@ -197,7 +197,7 @@ typedef struct NAME_LIST {
     PTR32(NAME_ITEM) items[1];
 } NAME_LIST;
 
-/* List returned by Func_41b490: count then 12-byte entries. */
+/* List returned by MNGetServiceProviderList_41b490: count then 12-byte entries. */
 typedef struct ENTRY12 {
     s32 field_00;
     s32 field_04;
@@ -317,12 +317,12 @@ extern s32 g_48cfa0[4];
 extern s32 g_478694;
 extern s32 g_multiplayer_494760;
 extern PLAYER_436AD0 g_players_498650[4];
-extern PTR32(APP_437210) g_app_488980;
+extern PTR32(APP_437210) g_MRDisplay_ptr_488980;
 extern s32 g_48cf9c;
 extern PTR32(PLAYER_435590) g_current_object_4991a0;
 extern volatile u16 g_475928;
-extern u32 g_494774;
-extern s32 g_498500;
+extern u32 g_Game_flags_494774;
+extern s32 g_Option_page_request_g_498500;
 extern volatile u32 g_475920;
 extern u32 g_player_count_495180;
 extern PTR32(TASK_437260) g_47cef8;
@@ -330,7 +330,7 @@ extern s32 g_474dc4;
 extern s32 g_47ceec;
 extern u32 g_48a5c0;
 extern s32 g_496f90[];
-extern LEVEL_437260 g_4728f0[];
+extern LEVEL_437260 g_Sel_race_levels_4728f0[];
 extern s32 g_47cf00;
 extern u8 g_485478[], g_485488[], g_485498[], g_4854a8[];
 extern PTR32(void) g_48cfc0;
@@ -338,16 +338,16 @@ extern s32 g_49709c;
 extern char g_48aae0[], g_48aa60[], g_48aaa0[], g_48aa20[];
 extern s32 g_47cef0;
 extern PTR32(LEVEL_437260) g_497f10;
-extern u32 g_496d64;
+extern u32 g_Checkpoints_496d64;
 extern BLOB15_437260 g_48cfb0;
 extern volatile s32 g_timer_ticks_475918;
 extern u32 g_498610;
-extern SLOT g_slots_496d70[5];
+extern SLOT g_Checkpoint_data_496d70[5];
 extern PTR32(SENDSLOT) g_47cefc;
 extern s32 g_48d000[4];
 extern void *g_48ac30, *g_48ac24, *g_48ac28, *g_48ac2c;
 extern s32 g_48cfe0;
-extern u32 g_496d38;
+extern u32 g_Checkpoint_last_collected_496d38;
 extern PTR32(u8) g_497f24;
 extern s32 g_48cfd0[4];
 extern s32 g_496fa0[];
@@ -362,86 +362,86 @@ extern s32 g_48ab28;
 extern u8 g_48cdf0[0x100];
 extern char g_46e590[];
 
-void Func_430560(s32 a);
+void GameEnd_430560(s32 a);
 void Func_40d2f0(void);
 __declspec(dllimport) int __stdcall MessageBoxA(void *hwnd, const char *text, const char *caption, unsigned type);
-void Func_445cc0(void);
-s32 Func_41b300(void);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void Func_451510(void *a, s32 b);
+void OptionsCameraMoveToMain_445cc0(void);
+s32 MNHost_41b300(void);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void MRAnimEnvFlipbookSetAction_451510(void *a, s32 b);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-s32 __fastcall Func_43f1c0(void *p);
+s32 __fastcall GetGridSquareHeight_43f1c0(void *p);
 #else
-s32 __fastcall Func_43f1c0(ENTRY_436F50 *p);
+s32 __fastcall GetGridSquareHeight_43f1c0(ENTRY_436F50 *p);
 #endif
-s32 Func_41b2f0(void);
-void Func_41b2e0(void);
-void Func_41b1b0(void (*f)(void));
-void Func_41b1e0(void);
+s32 MNGetPlayerNumber_41b2f0(void);
+void MNStopPoll_41b2e0(void);
+void MNSetGameMessageHandlerCallback_41b1b0(void (*f)(void));
+void MNIssuePlayerNumbers_41b1e0(void);
 #ifdef FROGGER_PORT   /* () declares no parameters in C++ */
-s32 Func_437260(u8 *m);
+s32 GameMessageHandlerCallBack_437260(u8 *m);
 #else
-s32 Func_437260();
+s32 GameMessageHandlerCallBack_437260();
 #endif
-s32 Func_41b5c0(void);
-void Func_438940(void);
-void Func_438970(void);
+s32 MNClose_41b5c0(void);
+void SendSync_438940(void);
+void InitialiseSync_438970(void);
 void Func_434ad0(void);
-void Func_41b190(void);
+void MNSignalGameStart_41b190(void);
 void Func_43a190(struct OBJ_43A190 *o, struct SRC_43A190 *src);
-void __fastcall UpdateFramePosition_4058d0(NP_437260 *p);
-void __fastcall SavePosition_405930(NP_437260 *p);
-void Func_45b5d0(void *key, POS_437260 *out);
+void __fastcall UpdateFrogPositionalInfo_4058d0(NP_437260 *p);
+void __fastcall UpdateFrogOldPositionalInfo_405930(NP_437260 *p);
+void MRQuaternionBToMatrix_45b5d0(void *key, POS_437260 *out);
 void Func_439ee0(u8 *msg);
-void Func_451560(void *a, u16 b);
+void MRAnimEnvFlipbookSetCel_451560(void *a, u16 b);
 void __fastcall Func_409a00(NP_437260 *p, u32 reason);
 void __fastcall Func_409c90(NP_437260 *p);
 void Func_4391f0(u8 a, u8 b);
 void Func_439390(u8 a, u8 b);
 void Func_439300(u8 a, u8 b);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-s32 __fastcall Func_43f1c0(void *p);
-void __fastcall Func_43f0a0(void *p, s16 *out);
+s32 __fastcall GetGridSquareHeight_43f1c0(void *p);
+void __fastcall GetGridSquareCentre_43f0a0(void *p, s16 *out);
 #else
-s32 __fastcall Func_43f1c0(s32 p);
-void __fastcall Func_43f0a0(s32 p, s16 *out);
+s32 __fastcall GetGridSquareHeight_43f1c0(s32 p);
+void __fastcall GetGridSquareCentre_43f0a0(s32 p, s16 *out);
 #endif
 void Func_447860(void *in, MATRIX *out);
-void Func_40c850(u8 *a, u8 *b, MATRIX *m);
+void SnapFrogToOtherFrog_40c850(u8 *a, u8 *b, MATRIX *m);
 void Func_439770(u8 *a, u8 *b);
 void Func_43a360(s8 id);
 void Func_439930(u8 *a, u8 *b);
 void Func_4328b0(u8 a, u8 b, u8 c);
 void Func_432660(void);
-void Func_41bab0(u8 *buf, s32 len);
-void __fastcall Func_4095d0(NP_437260 *p, s32 reason);
+void MNSendHostGuaranteed_41bab0(u8 *buf, s32 len);
+void __fastcall JumpFrogOnSpot_4095d0(NP_437260 *p, s32 reason);
 void __fastcall Func_41d600(s32 a, s32 b);
 void __fastcall Func_41da00(s32 a, s32 b, u32 c, u8 d, u8 e);
-void Func_4599e0(void *a, void *b, s32 c);
-void Func_434c40(s32 mode);
+void MRBuildText_4599e0(void *a, void *b, s32 c);
+void SetGameMainloopMode_434c40(s32 mode);
 void Func_435590(u8 team, u8 player);
-void Func_438a50(u32 a);
-void Func_41bae0(u8 *buf, s32 len);
-void Func_41bb00(u8 *buf, s32 len);
-void Func_45b6d0(void *a, u8 *out);
+void SendGenericMessage_438a50(u32 a);
+void MNBroadcastGuaranteed_41bae0(u8 *buf, s32 len);
+void MNBroadcast_41bb00(u8 *buf, s32 len);
+void MRMatrixToQuaternionB_45b6d0(void *a, u8 *out);
 __declspec(dllimport) u32 __stdcall GetUserDefaultLCID(void);
 __declspec(dllimport) int __stdcall LoadStringA(void *inst, unsigned id, char *buf, int len);
 __declspec(dllimport) int __stdcall SetDlgItemTextA(void *dlg, int id, const char *text);
 __declspec(dllimport) int __stdcall SetWindowTextA(void *wnd, const char *text);
-s32 Func_41b2d0(void);
-s32 *Func_41b4a0(void);
+s32 MNIsNetGameRunning_41b2d0(void);
+s32 *MNGetPlayerList_41b4a0(void);
 void Func_439c10(s32);
 s32 Func_439c50(void);
-void Func_41c9a0(void);
+void MNReceiveMessages_41c9a0(void);
 void Func_457930(s32 a);
-s32 Func_41b520(char *name);
-void Func_41b310(void *wnd);
-void Func_41b790(void);
-s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam);
+s32 MNInitialise_41b520(char *name);
+void MNRegisterWindow_41b310(void *wnd);
+void MNFindServiceProviders_41b790(void);
+s32 __stdcall SessionDialogProc_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) int __stdcall DialogBoxParamA(void *inst, const char *name, void *parent, void *proc, s32 param);
 __declspec(dllimport) s32 __stdcall SendMessageA(void *wnd, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) void *__stdcall GetDlgItem(void *dlg, int id);
-NAME_LIST *Func_41bc10(void);
+NAME_LIST *MNFindCurrentGamePlayers_41bc10(void);
 __declspec(dllimport) int __stdcall PostMessageA(void *wnd, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) s32 __stdcall SendDlgItemMessageA(void *dlg, int id, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) s32 __stdcall EndDialog(void *dlg, s32 result);
@@ -449,31 +449,31 @@ __declspec(dllimport) u32 __stdcall timeKillEvent(u32 id);
 __declspec(dllimport) u32 __stdcall timeSetEvent(u32 delay, u32 resolution, void *proc, u32 user, u32 flags);
 __declspec(dllimport) int __stdcall GetDlgItemTextA(void *dlg, int id, char *buf, int len);
 void Func_439050(void *dlg);
-void Func_4390a0(void *dlg);
-void Func_41b8c0(s32 i);
-void Func_41b400(char *name);
-void Func_41bb50(void);
-s32 Func_41c350(s32 i);
-s32 Func_41c400(void);
-void Func_41c290(void);
-void Func_41c300(void);
-void Func_41c380(char *name, s32 len);
+void GetSessions_4390a0(void *dlg);
+void MNCreateConnection_41b8c0(s32 i);
+void MNSetLocalPlayerName_41b400(char *name);
+void MNRemoveAllRemotePlayers_41bb50(void);
+s32 MNJoinGame_41c350(s32 i);
+s32 MNCreatePlayer_41c400(void);
+void MNGetSessionDescription_41c290(void);
+void MNCloseSession_41c300(void);
+void MNNewGame_41c380(char *name, s32 len);
 void Func_439e20(void *dlg, s32 err);
-LIST12 *Func_41b490(void);
-s32 *Func_41c200(void);
+LIST12 *MNGetServiceProviderList_41b490(void);
+s32 *MNFindActiveSessions_41c200(void);
 s32 Func_41bd90(void);
-void Func_41ba80(u8 *buf, s32 len);
+void MNSendHost_41ba80(u8 *buf, s32 len);
 void Func_41cc50(u8 *buf, s32 to, s32 len);
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 void Func_439ac0(void);
-void Release_446e00(void *memory);
-MAPENT_43A190 *__fastcall Func_42ae50(s16 id);
+void MRFreeMem_446e00(void *memory);
+MAPENT_43A190 *__fastcall GetNextEntityWithUniqueId_42ae50(s16 id);
 void Func_447400(MATRIX *m, SVEC_43A190 *in, VEC_43A190 *out);
 
 void Func_438380(u16 a);
 void Func_438430(u32 a, u32 b, u32 c);
 void Func_438480(PLAYER_438480 *pl, u16 flags, s32 c, s32 d);
-void Func_4388e0(u32 a, u32 b, u32 c);
+void SendOptionsStartGame_4388e0(u32 a, u32 b, u32 c);
 s32 __stdcall Func_438ba0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void Func_4395b0(void);
 void Func_439b00(void);
@@ -489,12 +489,12 @@ typedef char pad_437210_0[1], pad_437210_1[1], pad_437210_2[1], pad_437210_3[1],
 /* FUNCTION 0x00437210 */
 void Func_437210(void)
 {
-    MessageBoxA(g_app_488980->hwnd, "FATAL ERROR: Lost contact with the network and other players", "Frogger", 0);
+    MessageBoxA(g_MRDisplay_ptr_488980->hwnd, "FATAL ERROR: Lost contact with the network and other players", "Frogger", 0);
     Func_40d2f0();
     g_478694 = 0;
-    Func_430560(0);
-    g_498500 = 8;
-    Func_445cc0();
+    GameEnd_430560(0);
+    g_Option_page_request_g_498500 = 8;
+    OptionsCameraMoveToMain_445cc0();
 }
 /* Takes a player out of its chain (the players before and after it). */
 static __inline void UnlinkPlayer(NP_437260 *p)
@@ -511,31 +511,31 @@ static __inline void UnlinkPlayer(NP_437260 *p)
 
 /* Handles one received network message. */
 /* FUNCTION 0x00437260 */
-s32 Func_437260(u8 *m)
+s32 GameMessageHandlerCallBack_437260(u8 *m)
 {
     switch (*(s32 *)(m + 1)) {
     case 0x47c:
-        if (Func_41b300())
-            Func_41b1e0();
+        if (MNHost_41b300())
+            MNIssuePlayerNumbers_41b1e0();
         break;
     case 0x47d:
-        if (Func_41b300())
-            Func_41b1e0();
+        if (MNHost_41b300())
+            MNIssuePlayerNumbers_41b1e0();
         break;
     case 0x47e:
-        if (Func_41b300()) {
-            g_498500 = 8;
-            Func_445cc0();
+        if (MNHost_41b300()) {
+            g_Option_page_request_g_498500 = 8;
+            OptionsCameraMoveToMain_445cc0();
         }
         break;
     case 0x486:
         if (g_48cf9c == 1) {
-            if (Func_41b2f0() != m[5]) {
+            if (MNGetPlayerNumber_41b2f0() != m[5]) {
                 s32 *f = &g_48cfd0[m[5]];
                 if (*f == 0) {
                     *f = 1;
                     g_48cfe0++;
-                    Func_438940();
+                    SendSync_438940();
                 }
             }
         }
@@ -545,23 +545,23 @@ s32 Func_437260(u8 *m)
             g_48cf9c = 2;
         break;
     case 0x488:
-        if (Func_41b2f0() != m[5]) {
+        if (MNGetPlayerNumber_41b2f0() != m[5]) {
             if (g_4950c8 == 0xd) {
                 Func_434ad0();
                 Func_40d2f0();
                 g_478694 = 1;
-                Func_430560(0);
+                GameEnd_430560(0);
             }
-            g_498500 = 0x10;
+            g_Option_page_request_g_498500 = 0x10;
         }
         break;
     case 0x489:
-        if (Func_41b300() == 0) {
+        if (MNHost_41b300() == 0) {
             LEVEL_437260 *lv;
-            for (lv = g_4728f0; lv->id != -1; lv++) {
+            for (lv = g_Sel_race_levels_4728f0; lv->id != -1; lv++) {
                 if (lv->id == *(s32 *)(m + 7)) {
                     g_497f10 = lv;
-                    g_498500 = 0x1a;
+                    g_Option_page_request_g_498500 = 0x1a;
                     g_475928 = *(u16 *)(m + 0xf);
                     return PORT_ZERO;
                 }
@@ -569,63 +569,63 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x48b:
-        if (Func_41b2f0() != m[5]) {
-            while (Func_41b2f0() == -1)
+        if (MNGetPlayerNumber_41b2f0() != m[5]) {
+            while (MNGetPlayerNumber_41b2f0() == -1)
                 ;
-            Func_41b2e0();
-            Func_41b1b0((void (*)())Func_437260);
-            Func_41b190();
-            g_498500 = 0xf;
+            MNStopPoll_41b2e0();
+            MNSetGameMessageHandlerCallback_41b1b0((void (*)())GameMessageHandlerCallBack_437260);
+            MNSignalGameStart_41b190();
+            g_Option_page_request_g_498500 = 0xf;
         }
         break;
     case 0x48c:
-        if (Func_41b300() == 0) {
-            g_498500 = 0x1a;
+        if (MNHost_41b300() == 0) {
+            g_Option_page_request_g_498500 = 0x1a;
             g_475928 = *(u16 *)(m + 0xf);
             if (g_4950c8 == 0xd) {
                 Func_434ad0();
                 Func_40d2f0();
                 g_478694 = 1;
-                Func_430560(0);
+                GameEnd_430560(0);
             }
         }
         break;
     case 0x48d:
-        if (Func_41b300() == 0) {
-            g_498500 = 8;
-            Func_41b5c0();
+        if (MNHost_41b300() == 0) {
+            g_Option_page_request_g_498500 = 8;
+            MNClose_41b5c0();
             g_478694 = 0;
             g_multiplayer_494760 = 0;
-            Func_445cc0();
+            OptionsCameraMoveToMain_445cc0();
         }
         break;
     case 0x48e:
-        if (Func_41b300() == 0) {
+        if (MNHost_41b300() == 0) {
             if (g_4950c8 == 0xd) {
                 Func_434ad0();
                 Func_40d2f0();
                 g_478694 = 0;
-                Func_430560(0);
+                GameEnd_430560(0);
                 if (g_474dc4 != 0)
-                    g_498500 = -1;
+                    g_Option_page_request_g_498500 = -1;
                 else
-                    g_498500 = 8;
+                    g_Option_page_request_g_498500 = 8;
             } else {
                 g_478694 = 0;
                 if (g_474dc4 != 0) {
-                    g_498500 = -1;
+                    g_Option_page_request_g_498500 = -1;
                 } else {
-                    g_498500 = 0x12;
+                    g_Option_page_request_g_498500 = 0x12;
                     g_48ab28 = 2;
                 }
             }
-            Func_445cc0();
+            OptionsCameraMoveToMain_445cc0();
         }
         break;
     case 0x490: {
         s32 n = m[5];
         NP_437260 *p = &((NP_437260 *)g_players_498650)[n];
-        if (Func_41b2f0() != n) {
+        if (MNGetPlayerNumber_41b2f0() != n) {
             Func_43a190((struct OBJ_43A190 *)p, (struct SRC_43A190 *)m);
             if (m[0xd] & 1) {
                 if (p->field_ec == NULL || p->field_ec[3] == 0) {
@@ -637,21 +637,21 @@ s32 Func_437260(u8 *m)
                     p->field_f4 = *(s16 *)(m + 0x1a) << 16;
                     p->field_f8 = *(s16 *)(m + 0x1c) << 16;
                 }
-                UpdateFramePosition_4058d0(p);
+                UpdateFrogPositionalInfo_4058d0(p);
                 p->field_2c = p->field_88->y;
-                SavePosition_405930(p);
-                Func_45b5d0(m + 0x1e, p->field_88);
+                UpdateFrogOldPositionalInfo_405930(p);
+                MRQuaternionBToMatrix_45b5d0(m + 0x1e, p->field_88);
             }
             if (*(u16 *)(m + 0xb) == g_475928 && g_496f90[m[5]] < *(s32 *)(m + 7)) {
                 g_496fa0[m[5]] = *(s32 *)(m + 7);
                 g_496f90[m[5]] = *(s32 *)(m + 7);
             }
-            if (Func_41b300() == 0 && (m[0xd] & 8))
+            if (MNHost_41b300() == 0 && (m[0xd] & 8))
                 Func_439ee0(m);
             if (p->field_ac != NULL) {
-                ((void (*)(void *, u16))Func_451510)(p->field_ac, m[0x14]);
+                ((void (*)(void *, u16))MRAnimEnvFlipbookSetAction_451510)(p->field_ac, m[0x14]);
                 if (m[0x15] != 0xff)
-                    Func_451560(p->field_ac, m[0x15]);
+                    MRAnimEnvFlipbookSetCel_451560(p->field_ac, m[0x15]);
             }
             p->field_2bc = m[0xe];
         }
@@ -662,7 +662,7 @@ s32 Func_437260(u8 *m)
     case 0x491: {
         s32 n = m[5];
         NP_437260 *p = &((NP_437260 *)g_players_498650)[n];
-        if (Func_41b2f0() != n) {
+        if (MNGetPlayerNumber_41b2f0() != n) {
             if (m[7] & 2)
                 Func_409a00(p, m[8]);
             if (m[7] & 4)
@@ -671,17 +671,17 @@ s32 Func_437260(u8 *m)
         break;
     }
     case 0x492:
-        if (Func_41b2f0() != m[5]) {
-            Func_438970();
-            g_494774 |= 0x1000;
-            Func_438940();
+        if (MNGetPlayerNumber_41b2f0() != m[5]) {
+            InitialiseSync_438970();
+            g_Game_flags_494774 |= 0x1000;
+            SendSync_438940();
         }
         break;
     case 0x494:
-        if (Func_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
             if (g_4950c8 != 9) {
                 if (((s8 *)m)[9] < 5) {
-                    if (g_slots_496d70[((s8 *)m)[9]].field_08 == -1) {
+                    if (g_Checkpoint_data_496d70[((s8 *)m)[9]].field_08 == -1) {
                         Func_435590(((s8 *)m)[9], ((s8 *)m)[10]);
                         Func_4391f0(((s8 *)m)[9], ((s8 *)m)[10]);
                     } else if (((NP_437260 *)g_current_object_4991a0)->field_08 == ((s8 *)m)[10]) {
@@ -694,12 +694,12 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x495:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928)
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928)
             Func_439390(((s8 *)m)[9], ((s8 *)m)[10]);
         break;
     case 0x496:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928)
-            g_slots_496d70[((s8 *)m)[9]].field_48[((s8 *)m)[10]] = 4;
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928)
+            g_Checkpoint_data_496d70[((s8 *)m)[9]].field_48[((s8 *)m)[10]] = 4;
         break;
     case 0x497:
         if (*(u16 *)(m + 7) == g_475928) {
@@ -708,11 +708,11 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x498:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928)
-            g_slots_496d70[((s8 *)m)[9]].field_48[((s8 *)m)[10]] = 4;
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928)
+            g_Checkpoint_data_496d70[((s8 *)m)[9]].field_48[((s8 *)m)[10]] = 4;
         break;
     case 0x499:
-        if (Func_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
             if (((s8 *)m)[9] >= 0 && ((s8 *)m)[9] < 4 && ((s8 *)m)[10] >= 0 && ((s8 *)m)[10] < 4) {
                 NP_437260 *pa = &((NP_437260 *)g_players_498650)[((s8 *)m)[9]];
                 NP_437260 *pb = &((NP_437260 *)g_players_498650)[((s8 *)m)[10]];
@@ -739,8 +739,8 @@ s32 Func_437260(u8 *m)
                         pb->field_20 = pb->field_40;
                         pb->field_20 = pb->field_40;
                         pb->field_28 = pb->field_48;
-                        Func_43f1c0(PORT_PTR_OF(void *, pb->field_28));
-                        Func_43f0a0(PORT_PTR_OF(void *, pb->field_28), pos);
+                        GetGridSquareHeight_43f1c0(PORT_PTR_OF(void *, pb->field_28));
+                        GetGridSquareCentre_43f0a0(PORT_PTR_OF(void *, pb->field_28), pos);
                         pb->field_30 = pos[0] << 16;
                         pb->field_34 = pos[1] << 16;
                         pb->field_38 = pos[2] << 16;
@@ -753,12 +753,12 @@ s32 Func_437260(u8 *m)
                     pb->field_04 = 0;
                 }
                 Func_447860(pb->field_88, &mat);
-                Func_40c850((u8 *)pa, (u8 *)pb, &mat);
+                SnapFrogToOtherFrog_40c850((u8 *)pa, (u8 *)pb, &mat);
             }
         }
         break;
     case 0x49a:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928) {
             if (((s8 *)m)[9] >= 0 && ((s8 *)m)[9] < 4 && ((s8 *)m)[10] >= 0 && ((s8 *)m)[10] < 4) {
                 NP_437260 *pa = &((NP_437260 *)g_players_498650)[((s8 *)m)[9]];
                 NP_437260 *pb = &((NP_437260 *)g_players_498650)[((s8 *)m)[10]];
@@ -779,7 +779,7 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x49b:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928) {
             s32 i;
             TASK_437260 *t;
             t = g_47cef8;
@@ -793,7 +793,7 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x49c:
-        if (Func_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
             if (((s8 *)m)[9] >= 0 && ((s8 *)m)[9] < 4 && ((s8 *)m)[10] >= 0 && ((s8 *)m)[10] < 4) {
                 NP_437260 *pa = &((NP_437260 *)g_players_498650)[((s8 *)m)[9]];
                 UnlinkPlayer(pa);
@@ -802,7 +802,7 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x49d:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928) {
             s8 a = ((s8 *)m)[9];
             if (a >= 0 && a < 4 && ((s8 *)m)[10] >= 0 && ((s8 *)m)[10] < 4) {
                 NP_437260 *pa = &((NP_437260 *)g_players_498650)[a];
@@ -813,7 +813,7 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x49e:
-        if (Func_41b300() && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() && *(u16 *)(m + 7) == g_475928) {
             TASK_437260 *t = g_47cef8;
             s32 i = 0x13;
             while (t->owner != m[5] || ((s8 *)m)[9] != t->a || ((s8 *)m)[10] != t->b || t->state != 3) {
@@ -825,103 +825,103 @@ s32 Func_437260(u8 *m)
         }
         break;
     case 0x49f:
-        if (Func_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
             g_48d010 = *(BLOB19_437260 *)m;
-            Func_434c40(9);
+            SetGameMainloopMode_434c40(9);
         }
         break;
     case 0x4a0:
-        if (Func_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
+        if (MNHost_41b300() == 0 && *(u16 *)(m + 7) == g_475928) {
             Func_4328b0(m[9], m[10], m[0xb]);
             Func_432660();
         }
         break;
     case 0x4a1:
-        if (Func_41b300() == 0) {
+        if (MNHost_41b300() == 0) {
             g_48cfb0 = *(BLOB15_437260 *)m;
-            Func_434c40(0xd);
+            SetGameMainloopMode_434c40(0xd);
             Func_432660();
         }
         break;
     case 0x4a2:
-        if (Func_41b300()) {
-            Func_438a50(0x48e);
+        if (MNHost_41b300()) {
+            SendGenericMessage_438a50(0x48e);
             Func_40d2f0();
             g_478694 = 0;
-            Func_430560(0);
-            g_498500 = 8;
-            Func_445cc0();
+            GameEnd_430560(0);
+            g_Option_page_request_g_498500 = 8;
+            OptionsCameraMoveToMain_445cc0();
         }
         break;
     case 0x4a3:
-        if (Func_41b300() && m[7] == g_48cfc4)
+        if (MNHost_41b300() && m[7] == g_48cfc4)
             g_48d000[m[5]] = 4;
         break;
     case 0x4a4:
-        if (Func_41b300() == 0 && m[7] == g_4984e4) {
+        if (MNHost_41b300() == 0 && m[7] == g_4984e4) {
             u8 buf[8];
             if (m[7] == 0x1a) {
                 if (g_47cef0 == 1) {
                     buf[0] = 0xb;
                     *(s32 *)(buf + 1) = 0x4a3;
-                    buf[5] = (u8)Func_41b2f0();
+                    buf[5] = (u8)MNGetPlayerNumber_41b2f0();
                     buf[6] = 8;
                     buf[7] = (u8)g_4984e4;
-                    Func_41bab0(buf, 8);
+                    MNSendHostGuaranteed_41bab0(buf, 8);
                 }
             } else {
                 buf[0] = 0xb;
                 *(s32 *)(buf + 1) = 0x4a3;
-                buf[5] = (u8)Func_41b2f0();
+                buf[5] = (u8)MNGetPlayerNumber_41b2f0();
                 buf[6] = 8;
                 buf[7] = (u8)g_4984e4;
-                Func_41bab0(buf, 8);
+                MNSendHostGuaranteed_41bab0(buf, 8);
             }
         }
         break;
     case 0x4a5:
-        if (Func_41b300() == 0)
+        if (MNHost_41b300() == 0)
             g_47ceec = 1;
         break;
     case 0x4a6:
-        if (Func_41b2f0() == (s8)m[0xc] && ((NP_437260 *)g_current_object_4991a0)->field_04 == 0) {
-            Func_4095d0((NP_437260 *)g_current_object_4991a0, 0xc);
-            Func_44c290(0x1f, 0, 0, 0);
+        if (MNGetPlayerNumber_41b2f0() == (s8)m[0xc] && ((NP_437260 *)g_current_object_4991a0)->field_04 == 0) {
+            JumpFrogOnSpot_4095d0((NP_437260 *)g_current_object_4991a0, 0xc);
+            MRSNDPlaySound_44c290(0x1f, 0, 0, 0);
         }
         break;
     case 0x4a7:
-        if (Func_41b2f0() != m[5] && g_4984e4 == 0x10)
+        if (MNGetPlayerNumber_41b2f0() != m[5] && g_4984e4 == 0x10)
         {
             *(u32 *)(g_497f24 + 0x24) = *(u32 *)(m + 7);
             return *(s32 *)(m + 0xb);
         }
         break;
     case 0x4a8:
-        if (Func_41b2f0() != m[5] && *(u16 *)(m + 7) == g_475928)
+        if (MNGetPlayerNumber_41b2f0() != m[5] && *(u16 *)(m + 7) == g_475928)
             Func_41d600(*(u16 *)(m + 9), m[5]);
         break;
     case 0x4a9:
-        if (Func_41b2f0() != m[5] && *(u16 *)(m + 7) == g_475928)
+        if (MNGetPlayerNumber_41b2f0() != m[5] && *(u16 *)(m + 7) == g_475928)
             Func_41da00(*(u16 *)(m + 9), m[5], *(u32 *)(m + 0xb), m[0xf], m[0x10]);
         break;
     case 0x4aa:
-        if (Func_41b2f0() != m[5]) {
+        if (MNGetPlayerNumber_41b2f0() != m[5]) {
             switch (m[5]) {
             case 0:
                 strcpy(g_48aae0, (char *)m + 7);
-                Func_4599e0(g_48ac30, g_485478, 1);
+                MRBuildText_4599e0(g_48ac30, g_485478, 1);
                 break;
             case 1:
                 strcpy(g_48aa60, (char *)m + 7);
-                Func_4599e0(g_48ac24, g_485488, 1);
+                MRBuildText_4599e0(g_48ac24, g_485488, 1);
                 break;
             case 2:
                 strcpy(g_48aaa0, (char *)m + 7);
-                Func_4599e0(g_48ac28, g_485498, 1);
+                MRBuildText_4599e0(g_48ac28, g_485498, 1);
                 break;
             case 3:
                 strcpy(g_48aa20, (char *)m + 7);
-                Func_4599e0(g_48ac2c, g_4854a8, 1);
+                MRBuildText_4599e0(g_48ac2c, g_4854a8, 1);
                 break;
             }
         }
@@ -936,11 +936,11 @@ void Func_438380(u16 a)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a8;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 0x11;
     *(u16 *)&buf[7] = g_475928;
     *(u16 *)&buf[9] = a;
-    Func_41bae0(buf, 0x11);
+    MNBroadcastGuaranteed_41bae0(buf, 0x11);
 }
 
 /* FUNCTION 0x004383d0 */
@@ -950,14 +950,14 @@ void Func_4383d0(u16 a, u32 b, u8 c, u8 d)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a9;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 0x11;
     *(u16 *)&buf[7] = g_475928;
     *(u16 *)&buf[9] = a;
     *(u32 *)&buf[11] = b;
     buf[15] = c;
     buf[16] = d;
-    Func_41bb00(buf, 0x11);
+    MNBroadcast_41bb00(buf, 0x11);
 }
 
 /* FUNCTION 0x00438430 */
@@ -967,12 +967,12 @@ void Func_438430(u32 a, u32 b, u32 c)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a7;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 0x13;
     *(u32 *)&buf[7] = a;
     *(u32 *)&buf[11] = b;
     *(u32 *)&buf[15] = c;
-    Func_41bb00(buf, 0x13);
+    MNBroadcast_41bb00(buf, 0x13);
 }
 /* Builds and sends a player state message (0x490). */
 /* FUNCTION 0x00438480 */
@@ -987,7 +987,7 @@ void Func_438480(PLAYER_438480 *pl, u16 flags, s32 c, s32 d)
 
     mp->kind = 0xb;
     mp->id = 0x490;
-    mp->from = Func_41b2f0();
+    mp->from = MNGetPlayerNumber_41b2f0();
     m.field_07 = g_475920;
     mp->field_0b = g_475928;
     mp->flags = flags;
@@ -1007,7 +1007,7 @@ void Func_438480(PLAYER_438480 *pl, u16 flags, s32 c, s32 d)
             mp->pos[1] = pl->pos[1] >> 16;
             mp->pos[2] = pl->pos[2] >> 16;
         }
-        Func_45b6d0(pl->field_88, mp->field_1e);
+        MRMatrixToQuaternionB_45b6d0(pl->field_88, mp->field_1e);
         o = pl->field_ac->field_20;
         mp->field_14 = o->field_0e;
         mp->field_15 = o->field_0c;
@@ -1061,8 +1061,8 @@ void Func_438480(PLAYER_438480 *pl, u16 flags, s32 c, s32 d)
             }
         }
     }
-    Func_41bb00((u8 *)mp, mp->size);
-    if (Func_41b300()) {
+    MNBroadcast_41bb00((u8 *)mp, mp->size);
+    if (MNHost_41b300()) {
         if (pl->field_04 == 0)
             g_48cfa0[pl->field_08] = g_475920;
         pl->field_2bc = pl->field_04;
@@ -1076,11 +1076,11 @@ void Func_438740(u32 a, u8 b, u8 c)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x491;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 9;
     buf[7] = b;
     buf[8] = c;
-    Func_41bb00(buf, 9);
+    MNBroadcast_41bb00(buf, 9);
 }
 
 /* FUNCTION 0x00438780 */
@@ -1102,7 +1102,7 @@ void Func_438780(void *dlg, s32 item, unsigned id)
         id += 2;
         break;
     }
-    LoadStringA(g_app_488980->inst, id, buf, 0x100);
+    LoadStringA(g_MRDisplay_ptr_488980->inst, id, buf, 0x100);
     SetDlgItemTextA(dlg, item, buf);
 }
 
@@ -1128,55 +1128,55 @@ void Func_438840(void *wnd)
         id = 3;
         break;
     }
-    LoadStringA(g_app_488980->inst, id, buf, 0x100);
+    LoadStringA(g_MRDisplay_ptr_488980->inst, id, buf, 0x100);
     SetWindowTextA(wnd, buf);
 }
 
 /* FUNCTION 0x004388e0 */
-void Func_4388e0(u32 a, u32 b, u32 c)
+void SendOptionsStartGame_4388e0(u32 a, u32 b, u32 c)
 {
     u8 buf[17];
 
     g_475928++;
-    if (Func_41b2d0()) {
+    if (MNIsNetGameRunning_41b2d0()) {
         buf[0] = 0xb;
         *(u32 *)&buf[1] = a;
-        buf[5] = Func_41b2f0();
+        buf[5] = MNGetPlayerNumber_41b2f0();
         buf[6] = 0x11;
         *(u32 *)&buf[7] = b;
         *(u32 *)&buf[11] = c;
         *(u16 *)&buf[15] = g_475928;
-        Func_41bae0(buf, 0x11);
+        MNBroadcastGuaranteed_41bae0(buf, 0x11);
     }
 }
 
 /* FUNCTION 0x00438940 */
-void Func_438940(void)
+void SendSync_438940(void)
 {
     u8 buf[11];
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x486;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 0xb;
-    Func_41bae0(buf, 0xb);
+    MNBroadcastGuaranteed_41bae0(buf, 0xb);
 }
 
 /* FUNCTION 0x00438970 */
-void Func_438970(void)
+void InitialiseSync_438970(void)
 {
     g_48cf9c = 1;
     g_48cfe0 = 1;
     memset(g_48cfd0, 0, sizeof(g_48cfd0));
-    g_48cfd0[Func_41b2f0()] = 1;
+    g_48cfd0[MNGetPlayerNumber_41b2f0()] = 1;
 }
 
 /* FUNCTION 0x004389b0 */
-s32 Func_4389b0(void)
+s32 CheckForNetworkSync_4389b0(void)
 {
     if ((g_48cdf0[0x38] & 1) && (g_48cdf0[0x3e] & 2))
-        g_498500 = -1;
-    return *Func_41b4a0() == g_48cfe0;
+        g_Option_page_request_g_498500 = -1;
+    return *MNGetPlayerList_41b4a0() == g_48cfe0;
 }
 
 /* FUNCTION 0x004389f0 */
@@ -1189,7 +1189,7 @@ void Func_4389f0(s32 a)
     while (!Func_439c50()) {
         t += 0x78;
         while (t > g_timer_ticks_475918) {
-            Func_41c9a0();
+            MNReceiveMessages_41c9a0();
             Func_457930(0);
         }
         t = g_timer_ticks_475918;
@@ -1197,36 +1197,36 @@ void Func_4389f0(s32 a)
 }
 
 /* FUNCTION 0x00438a50 */
-void Func_438a50(u32 a)
+void SendGenericMessage_438a50(u32 a)
 {
     u8 buf[7];
 
-    if (Func_41b2d0()) {
+    if (MNIsNetGameRunning_41b2d0()) {
         buf[0] = 0xb;
         *(u32 *)&buf[1] = a;
-        buf[5] = Func_41b2f0();
+        buf[5] = MNGetPlayerNumber_41b2f0();
         buf[6] = 7;
-        Func_41bae0(buf, 7);
+        MNBroadcastGuaranteed_41bae0(buf, 7);
     }
 }
 
 /* FUNCTION 0x00438a90 */
 s32 Func_438a90(void)
 {
-    if (Func_41b520(g_46e590)) {
-        g_498500 = 8;
-        Func_445cc0();
+    if (MNInitialise_41b520(g_46e590)) {
+        g_Option_page_request_g_498500 = 8;
+        OptionsCameraMoveToMain_445cc0();
         return 0;
     }
-    Func_41b310(g_app_488980->hwnd);
-    Func_41b790();
-    if (!DialogBoxParamA(g_app_488980->inst, (const char *)0x76, g_app_488980->hwnd, (void *)Func_438bc0, 0))
+    MNRegisterWindow_41b310(g_MRDisplay_ptr_488980->hwnd);
+    MNFindServiceProviders_41b790();
+    if (!DialogBoxParamA(g_MRDisplay_ptr_488980->inst, (const char *)0x76, g_MRDisplay_ptr_488980->hwnd, (void *)SessionDialogProc_438bc0, 0))
         return 0;
-    Func_41b2e0();
-    Func_41b1b0((void (*)())Func_437260);
-    Func_41b1e0();
-    Func_438a50(0x47c);
-    g_498500 = 0xf;
+    MNStopPoll_41b2e0();
+    MNSetGameMessageHandlerCallback_41b1b0((void (*)())GameMessageHandlerCallBack_437260);
+    MNIssuePlayerNumbers_41b1e0();
+    SendGenericMessage_438a50(0x47c);
+    g_Option_page_request_g_498500 = 0xf;
     return 1;
 }
 
@@ -1234,9 +1234,9 @@ s32 Func_438a90(void)
 typedef char pad_438b30_0[1];
 
 /* FUNCTION 0x00438b30 */
-void Func_438b30(void *dlg)
+void GetPlayers_438b30(void *dlg)
 {
-    NAME_LIST *list = Func_41bc10();
+    NAME_LIST *list = MNFindCurrentGamePlayers_41bc10();
     u32 n;
 
     if (list != NULL) {
@@ -1257,7 +1257,7 @@ s32 __stdcall Func_438ba0(s32 a, s32 b, s32 c, s32 d, s32 e)
 
 /* Launcher dialog procedure: player list, name field and start buttons. */
 /* FUNCTION 0x00438bc0 */
-s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
+s32 __stdcall SessionDialogProc_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
 {
     char name[256];
     s32 sel;
@@ -1271,12 +1271,12 @@ s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
         Func_439050(dlg);
         if (SendDlgItemMessageA(dlg, 0x400, 0x146, 0, 0) > 0) {
             SendDlgItemMessageA(dlg, 0x400, 0x14e, 0, 0);
-            Func_41b8c0(0);
+            MNCreateConnection_41b8c0(0);
         }
         SetDlgItemTextA(dlg, 0x3ff, "Frogger");
         g_48cfc0 = dlg;
-        Func_41b310(dlg);
-        Func_4390a0(dlg);
+        MNRegisterWindow_41b310(dlg);
+        GetSessions_4390a0(dlg);
         g_48a5c0 = timeSetEvent(1000, 1, (void *)Func_438ba0, 0, 1);
         Func_438780(dlg, 0x407, 6);
         Func_438780(dlg, 0x405, 0xb);
@@ -1287,31 +1287,31 @@ s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
         Func_438780(dlg, 0x406, 0x15);
         Func_438780(dlg, 2, 0x2e);
         Func_438840(dlg);
-        Func_41b310(dlg);
+        MNRegisterWindow_41b310(dlg);
         return 1;
     case 0x111:
         switch ((s32)(wparam & 0xffff)) {
         case 1:
             return 1;
         case 2:
-            Func_41bb50();
-            Func_41c300();
+            MNRemoveAllRemotePlayers_41bb50();
+            MNCloseSession_41c300();
             timeKillEvent(g_48a5c0);
             EndDialog(dlg, 0);
             return 1;
         case 0x3ed:
             sel = SendDlgItemMessageA(dlg, 0x402, 0x147, 0, 0);
             if (sel != -1) {
-                if (Func_41c350(sel) == 1) {
-                    if (Func_41c400() == 1) {
-                        Func_41c290();
+                if (MNJoinGame_41c350(sel) == 1) {
+                    if (MNCreatePlayer_41c400() == 1) {
+                        MNGetSessionDescription_41c290();
                         GetDlgItemTextA(dlg, 0x3ff, name, 0x100);
-                        Func_41b400(name);
+                        MNSetLocalPlayerName_41b400(name);
                         timeKillEvent(g_48a5c0);
                         EndDialog(dlg, 1);
                         return 1;
                     }
-                    Func_41c300();
+                    MNCloseSession_41c300();
                     Func_439e20(dlg, g_49709c);
                     return 1;
                 }
@@ -1321,39 +1321,39 @@ s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
         case 0x3ee:
             if (g_47cf00 == 1) {
                 g_47cf00 = 0;
-                Func_4390a0(dlg);
+                GetSessions_4390a0(dlg);
                 g_47cf00 = 1;
             }
             return 1;
         case 0x3fe:
             sel = SendDlgItemMessageA(dlg, 0x400, 0x147, 0, 0);
             if (sel != -1) {
-                Func_41b8c0(sel);
+                MNCreateConnection_41b8c0(sel);
                 GetDlgItemTextA(dlg, 0x3ff, name, 0x100);
-                Func_41c380(name, 0x32);
-                Func_41c400();
-                Func_41c290();
+                MNNewGame_41c380(name, 0x32);
+                MNCreatePlayer_41c400();
+                MNGetSessionDescription_41c290();
                 timeKillEvent(g_48a5c0);
                 EndDialog(dlg, 1);
             }
             return 1;
         case 0x400:
             if ((s16)(wparam >> 16) == 1) {
-                Func_41b5c0();
+                MNClose_41b5c0();
                 g_47cf00 = 0;
-                if (Func_41b520(g_46e590)) {
-                    g_498500 = 8;
-                    Func_445cc0();
+                if (MNInitialise_41b520(g_46e590)) {
+                    g_Option_page_request_g_498500 = 8;
+                    OptionsCameraMoveToMain_445cc0();
                     g_47cf00 = 1;
                     EndDialog(dlg, 0);
                     return 1;
                 }
-                Func_41b310(g_app_488980->hwnd);
-                Func_41b790();
+                MNRegisterWindow_41b310(g_MRDisplay_ptr_488980->hwnd);
+                MNFindServiceProviders_41b790();
                 sel = SendDlgItemMessageA(dlg, 0x400, 0x147, 0, 0);
                 if (sel != -1)
-                    Func_41b8c0(sel);
-                Func_4390a0(dlg);
+                    MNCreateConnection_41b8c0(sel);
+                GetSessions_4390a0(dlg);
                 if (g_49709c == 0x88770118) {
                     g_47cf00 = 0;
                     return 1;
@@ -1365,7 +1365,7 @@ s32 __stdcall Func_438bc0(void *dlg, unsigned msg, unsigned wparam, s32 lparam)
         break;
     case 0x47c:
     case 0x47d:
-        Func_438b30(dlg);
+        GetPlayers_438b30(dlg);
         return 1;
     }
     return 0;
@@ -1377,7 +1377,7 @@ typedef char pad_439050_0[1], pad_439050_1[1], pad_439050_2[1], pad_439050_3[1],
 /* FUNCTION 0x00439050 */
 void Func_439050(void *hwnd)
 {
-    LIST12 *l = Func_41b490();
+    LIST12 *l = MNGetServiceProviderList_41b490();
     u32 n;
 
     if (l != NULL && (n = l->count) != 0) {
@@ -1389,11 +1389,11 @@ void Func_439050(void *hwnd)
 }
 
 /* FUNCTION 0x004390a0 */
-void Func_4390a0(void *hwnd)
+void GetSessions_4390a0(void *hwnd)
 {
     s32 n;
     s32 i;
-    s32 *l = Func_41c200();
+    s32 *l = MNFindActiveSessions_41c200();
     void *box = GetDlgItem(hwnd, 0x402);
 
     if (l != NULL && Func_41bd90() == 0) {
@@ -1415,18 +1415,18 @@ void Func_439150(u8 a, u8 b)
     MSG11 m;
     u32 i;
 
-    if (Func_41b300() != 0) {
+    if (MNHost_41b300() != 0) {
         m.type = 0xb;
         m.id = 0x494;
-        m.from = Func_41b2f0();
+        m.from = MNGetPlayerNumber_41b2f0();
         m.seq = g_475928;
         m.a = a;
         m.b = b;
         m.size = 0xb;
-        Func_41bb00((u8 *)&m, 0xb);
+        MNBroadcast_41bb00((u8 *)&m, 0xb);
         for (i = 0; i < g_player_count_495180; i++)
-            g_slots_496d70[a].field_48[i] = 0;
-        g_slots_496d70[a].field_48[g_498610] = 4;
+            g_Checkpoint_data_496d70[a].field_48[i] = 0;
+        g_Checkpoint_data_496d70[a].field_48[g_498610] = 4;
     }
 }
 
@@ -1439,12 +1439,12 @@ void Func_4391f0(u8 a, u8 b)
 
     m.type = 0xb;
     m.id = 0x496;
-    m.from = Func_41b2f0();
+    m.from = MNGetPlayerNumber_41b2f0();
     m.seq = g_475928;
     m.a = a;
     m.b = b;
     m.size = 0xb;
-    Func_41ba80((u8 *)&m, 0xb);
+    MNSendHost_41ba80((u8 *)&m, 0xb);
     s = g_47cefc;
     n = 10;
     while (n--) {
@@ -1457,18 +1457,18 @@ void Func_4391f0(u8 a, u8 b)
 /* FUNCTION 0x00439280 */
 void Func_439280(u8 a, u8 b)
 {
-    u32 *l = (u32 *)Func_41b4a0();
+    u32 *l = (u32 *)MNGetPlayerList_41b4a0();
     u8 buf[11];
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x497;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     *(u16 *)&buf[7] = g_475928;
     buf[9] = a;
     buf[6] = 0xb;
     buf[10] = b;
     Func_41cc50(buf, **(PTR32(s32) *)&l[b + 1], 0xb);
-    g_slots_496d70[a].field_48[b] = 1;
+    g_Checkpoint_data_496d70[a].field_48[b] = 1;
 }
 
 /* FUNCTION 0x00439300 */
@@ -1480,12 +1480,12 @@ void Func_439300(u8 a, u8 b)
 
     m.type = 0xb;
     m.id = 0x498;
-    m.from = Func_41b2f0();
+    m.from = MNGetPlayerNumber_41b2f0();
     m.seq = g_475928;
     m.a = a;
     m.b = b;
     m.size = 0xb;
-    Func_41ba80((u8 *)&m, 0xb);
+    MNSendHost_41ba80((u8 *)&m, 0xb);
     s = g_47cefc;
     n = 10;
     while (n--) {
@@ -1499,15 +1499,15 @@ void Func_439300(u8 a, u8 b)
 void Func_439390(u8 a, u8 b)
 {
     if (a < 5) {
-        if (g_slots_496d70[a].field_08 == -1) {
-            g_slots_496d70[a].field_08 = b;
-            g_496d64 |= 1 << a;
-            g_496d38 = a;
+        if (g_Checkpoint_data_496d70[a].field_08 == -1) {
+            g_Checkpoint_data_496d70[a].field_08 = b;
+            g_Checkpoints_496d64 |= 1 << a;
+            g_Checkpoint_last_collected_496d38 = a;
             Func_439150(a, b);
             Func_435590(a, b);
             return;
         }
-        if (b != g_slots_496d70[a].field_08)
+        if (b != g_Checkpoint_data_496d70[a].field_08)
             Func_439280(a, b);
     }
 }
@@ -1521,15 +1521,15 @@ s32 Func_439420(u8 a, u8 b)
     s32 n;
 
     if (a < 5) {
-        if (g_slots_496d70[a].field_08 != -1)
+        if (g_Checkpoint_data_496d70[a].field_08 != -1)
             return 0;
-        if (Func_41b300() != 0) {
-            g_slots_496d70[a].field_08 = b;
-            g_496d64 |= 1 << a;
+        if (MNHost_41b300() != 0) {
+            g_Checkpoint_data_496d70[a].field_08 = b;
+            g_Checkpoints_496d64 |= 1 << a;
             c = a;
             if (c < 0)
                 c = 0;
-            g_496d38 = a;
+            g_Checkpoint_last_collected_496d38 = a;
             Func_439150(a, b);
             Func_435590(a, b);
             return 1;
@@ -1556,12 +1556,12 @@ s32 Func_439420(u8 a, u8 b)
                 *(u32 *)&s->field_04[7] = 2;
                 m.type = 0xb;
                 m.id = 0x495;
-                m.from = Func_41b2f0();
+                m.from = MNGetPlayerNumber_41b2f0();
                 m.seq = g_475928;
                 m.a = a;
                 m.size = 0xb;
                 m.b = c;
-                Func_41ba80((u8 *)&m, 0xb);
+                MNSendHost_41ba80((u8 *)&m, 0xb);
                 break;
             }
             s++;
@@ -1576,7 +1576,7 @@ s32 Func_439420(u8 a, u8 b)
 /* FUNCTION 0x004395b0 */
 void Func_4395b0(void)
 {
-    u32 *l = (u32 *)Func_41b4a0();
+    u32 *l = (u32 *)MNGetPlayerList_41b4a0();
     MSG11 m;
     MSG11 m2;
     SLOT *s;
@@ -1584,8 +1584,8 @@ void Func_4395b0(void)
     SENDSLOT *t;
     s32 i;
 
-    if (Func_41b300() != 0) {
-        s = g_slots_496d70;
+    if (MNHost_41b300() != 0) {
+        s = g_Checkpoint_data_496d70;
         n = 5;
         while (n--) {
             if (s->field_08 != -1) {
@@ -1598,7 +1598,7 @@ void Func_4395b0(void)
                         m.id = 0x497;
                     } else
                         continue;
-                    m.from = Func_41b2f0();
+                    m.from = MNGetPlayerNumber_41b2f0();
                     m.size = 0xb;
                     m.seq = g_475928;
                     m.a = s->field_04;
@@ -1609,7 +1609,7 @@ void Func_4395b0(void)
             s++;
         }
     }
-    if (Func_41b300() == 0) {
+    if (MNHost_41b300() == 0) {
         t = g_47cefc;
         n = 10;
         while (n--) {
@@ -1619,22 +1619,22 @@ void Func_4395b0(void)
                     case 0x495:
                         m.type = 0xb;
                         m.id = 0x495;
-                        m.from = Func_41b2f0();
+                        m.from = MNGetPlayerNumber_41b2f0();
                         m.size = 0xb;
                         m.seq = g_475928;
                         m.a = t->field_0f;
                         m.b = t->field_10;
-                        Func_41ba80((u8 *)&m, 0xb);
+                        MNSendHost_41ba80((u8 *)&m, 0xb);
                         break;
                     case 0x49a:
                         m2.id = 0x49a;
                         m2.type = 0xb;
-                        m2.from = Func_41b2f0();
+                        m2.from = MNGetPlayerNumber_41b2f0();
                         m2.size = 0xb;
                         m2.seq = g_475928;
                         m2.a = t->field_0f;
                         m2.b = t->field_10;
-                        Func_41ba80((u8 *)&m2, 0xb);
+                        MNSendHost_41ba80((u8 *)&m2, 0xb);
                         break;
                     }
                 } else
@@ -1671,22 +1671,22 @@ void Func_439770(u8 *a, u8 *b)
         if (p == a)
             return;
     }
-    if (Func_41b300() != 0) {
+    if (MNHost_41b300() != 0) {
         if (*(PTR32(u8) *)(b + 0x288) != NULL)
             return;
         if (*(PTR32(u8) *)(a + 0x28c) != NULL)
             Func_439930(a, *(PTR32(u8) *)(a + 0x28c));
         Func_447860(*(PTR32(void) *)(b + 0x88), &mat);
-        Func_40c850(a, b, &mat);
+        SnapFrogToOtherFrog_40c850(a, b, &mat);
         mp = &m;
         m.type = 0xb;
         m.id = 0x499;
-        m.from = Func_41b2f0();
+        m.from = MNGetPlayerNumber_41b2f0();
         m.seq = g_475928;
         mp->size = 0xb;
         mp->a = a[8];
         m.b = b[8];
-        Func_41bb00((u8 *)&m, 0xb);
+        MNBroadcast_41bb00((u8 *)&m, 0xb);
         return;
     }
     s = g_47cefc;
@@ -1715,12 +1715,12 @@ void Func_439770(u8 *a, u8 *b)
     mp = &m;
     m.type = 0xb;
     m.id = 0x49a;
-    m.from = Func_41b2f0();
+    m.from = MNGetPlayerNumber_41b2f0();
     m.size = 0xb;
     mp->seq = g_475928;
     mp->a = a[8];
     m.b = b[8];
-    Func_41ba80((u8 *)&m, 0xb);
+    MNSendHost_41ba80((u8 *)&m, 0xb);
 }
 
 /* FUNCTION 0x00439930 */
@@ -1729,7 +1729,7 @@ void Func_439930(u8 *a, u8 *b)
     MSG11 m;
     MSG11 *mp = &m;
 
-    if (Func_41b300() != 0) {
+    if (MNHost_41b300() != 0) {
         if (*(PTR32(u8) *)(a + 0x288) != NULL) {
             *(u32 *)(*(PTR32(u8) *)(a + 0x288) + 0x28c) = 0;
             *(u32 *)(a + 0x288) = 0;
@@ -1740,22 +1740,22 @@ void Func_439930(u8 *a, u8 *b)
         }
         mp->type = 0xb;
         mp->id = 0x49c;
-        mp->from = Func_41b2f0();
+        mp->from = MNGetPlayerNumber_41b2f0();
         mp->size = 0xb;
         mp->seq = g_475928;
         mp->a = a[8];
         mp->b = b[8];
-        Func_41bb00((u8 *)mp, 0xb);
+        MNBroadcast_41bb00((u8 *)mp, 0xb);
         return;
     }
     mp->type = 0xb;
     mp->id = 0x49d;
-    mp->from = Func_41b2f0();
+    mp->from = MNGetPlayerNumber_41b2f0();
     mp->size = 0xb;
     mp->seq = g_475928;
     mp->a = a[8];
     mp->b = b[8];
-    Func_41ba80((u8 *)mp, 0xb);
+    MNSendHost_41ba80((u8 *)mp, 0xb);
     Func_43a360((s8)*(s32 *)(a + 8));
 }
 
@@ -1768,14 +1768,14 @@ void Func_439a30(void)
 
     if (g_47cefc != NULL || g_47cef8 != NULL)
         Func_439ac0();
-    g_47cefc = Alloc_446c60(0xaa, "sendhost data");
+    g_47cefc = MRAllocMem_446c60(0xaa, "sendhost data");
     s = g_47cefc;
     n = 10;
     while (n--) {
         s->state = 0;
         s++;
     }
-    g_47cef8 = Alloc_446c60(400, "Net confirmation data");
+    g_47cef8 = MRAllocMem_446c60(400, "Net confirmation data");
     c = g_47cef8;
     n = 20;
     while (n--) {
@@ -1790,11 +1790,11 @@ void Func_439a30(void)
 void Func_439ac0(void)
 {
     if (g_47cef8 != NULL) {
-        Release_446e00(g_47cef8);
+        MRFreeMem_446e00(g_47cef8);
         g_47cef8 = NULL;
     }
     if (g_47cefc != NULL) {
-        Release_446e00(g_47cefc);
+        MRFreeMem_446e00(g_47cefc);
         g_47cefc = NULL;
     }
 }
@@ -1807,13 +1807,13 @@ void Func_439b00(void)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a1;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 0xf;
     for (i = 0; i < g_player_count_495180; i++) {
         buf[7 + i] = ((u8 *)&g_players_498650[i])[0x148];
         buf[11 + i] = ((u8 *)&g_players_498650[i])[0x14c];
     }
-    Func_41bae0(buf, buf[6]);
+    MNBroadcastGuaranteed_41bae0(buf, buf[6]);
 }
 
 /* FUNCTION 0x00439b70 */
@@ -1823,13 +1823,13 @@ void Func_439b70(u8 a, u8 b, u8 c)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a0;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     *(u16 *)&buf[7] = g_475928;
     buf[9] = a;
     buf[10] = b;
     buf[11] = c;
     buf[6] = 0xc;
-    Func_41bae0(buf, 0xc);
+    MNBroadcastGuaranteed_41bae0(buf, 0xc);
 }
 
 /* FUNCTION 0x00439bd0 */
@@ -1837,10 +1837,10 @@ void Func_439bd0(void)
 {
     g_48d010.b[0] = 0xb;
     *(u32 *)&g_48d010.b[1] = 0x49f;
-    g_48d010.b[5] = Func_41b2f0();
+    g_48d010.b[5] = MNGetPlayerNumber_41b2f0();
     g_48d010.b[6] = 0x13;
     *(u16 *)&g_48d010.b[7] = g_475928;
-    Func_41bae0(g_48d010.b, 0x13);
+    MNBroadcastGuaranteed_41bae0(g_48d010.b, 0x13);
 }
 
 /* FUNCTION 0x00439c10 */
@@ -1848,11 +1848,11 @@ void Func_439c10(s32 a)
 {
     s32 i;
 
-    if (Func_41b300() != 0) {
+    if (MNHost_41b300() != 0) {
         g_48cfc4 = a;
         for (i = 0; i < 4; i++)
             g_48d000[i] = 5;
-        g_48d000[Func_41b2f0()] = 4;
+        g_48d000[MNGetPlayerNumber_41b2f0()] = 4;
     }
 }
 
@@ -1864,19 +1864,19 @@ s32 Func_439c50(void)
     u32 *l;
     u8 buf[8];
 
-    if (Func_41b300() != 0) {
-        Func_41bc10();
-        l = (u32 *)Func_41b4a0();
+    if (MNHost_41b300() != 0) {
+        MNFindCurrentGamePlayers_41bc10();
+        l = (u32 *)MNGetPlayerList_41b4a0();
         if (l != NULL) {
             for (i = 0; i < *l; i++) {
                 if (g_48d000[i] == 5) {
                     buf[0] = 0xb;
                     *(u32 *)&buf[1] = 0x4a4;
                     r = 0;
-                    buf[5] = Func_41b2f0();
+                    buf[5] = MNGetPlayerNumber_41b2f0();
                     buf[6] = 8;
                     buf[7] = g_48cfc4;
-                    Func_41bae0(buf, 8);
+                    MNBroadcastGuaranteed_41bae0(buf, 8);
                 }
             }
         }
@@ -1891,10 +1891,10 @@ void Func_439cd0(u8 a)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a3;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[6] = 8;
     buf[7] = a;
-    Func_41bab0(buf, 8);
+    MNSendHostGuaranteed_41bab0(buf, 8);
 }
 
 /* FUNCTION 0x00439d10 */
@@ -1903,8 +1903,8 @@ void Func_439d10(void)
     g_47592c = 0;
     g_multiplayer_494760 = 0;
     Func_439ac0();
-    if (Func_41b2d0() != 0)
-        Func_41b5c0();
+    if (MNIsNetGameRunning_41b2d0() != 0)
+        MNClose_41b5c0();
 }
 
 /* FUNCTION 0x00439d30 */
@@ -1914,11 +1914,11 @@ void Func_439d30(u8 a, u8 b)
 
     buf[0] = 0xb;
     *(u32 *)&buf[1] = 0x4a6;
-    buf[5] = Func_41b2f0();
+    buf[5] = MNGetPlayerNumber_41b2f0();
     buf[11] = a;
     buf[12] = b;
     buf[6] = 0xd;
-    Func_41bb00(buf, 0xd);
+    MNBroadcast_41bb00(buf, 0xd);
 }
 
 /* Send a chat line. */
@@ -1932,7 +1932,7 @@ void Func_439d70(char *s)
 
     m.type = 0xb;
     m.id = 0x4aa;
-    m.from = Func_41b2f0();
+    m.from = MNGetPlayerNumber_41b2f0();
     p = s;
     n = 0;
     m.size = 0x87;
@@ -1950,7 +1950,7 @@ void Func_439d70(char *s)
         }
     }
     strcpy(m.text, s);
-    Func_41bb00((u8 *)&m, m.size);
+    MNBroadcast_41bb00((u8 *)&m, m.size);
 }
 
 /* FUNCTION 0x00439e20 */
@@ -2013,13 +2013,13 @@ void Func_439ee0(u8 *msg)
             if (p->prev == NULL) {
                 if (g_498610 != c) {
                     Func_447860(p->field_88, &mat);
-                    Func_40c850((u8 *)q, (u8 *)p, &mat);
+                    SnapFrogToOtherFrog_40c850((u8 *)q, (u8 *)p, &mat);
                 }
             } else if (p->prev->id != c && g_498610 != c) {
                 p->prev->next = NULL;
                 p->prev = NULL;
                 Func_447860(p->field_88, &mat);
-                Func_40c850((u8 *)q, (u8 *)p, &mat);
+                SnapFrogToOtherFrog_40c850((u8 *)q, (u8 *)p, &mat);
             }
         } else if (p->prev != NULL) {
             p->prev->next = NULL;
@@ -2034,21 +2034,21 @@ void Func_439ee0(u8 *msg)
                 if (p->id == g_498610) {
                     m.type = 0xb;
                     m.id = 0x49d;
-                    m.from = Func_41b2f0();
+                    m.from = MNGetPlayerNumber_41b2f0();
                     m.size = 0xb;
                     m.seq = g_475928;
                     m.a = p->id;
                     m.b = q->id;
-                    Func_41ba80((u8 *)&m, 0xb);
+                    MNSendHost_41ba80((u8 *)&m, 0xb);
                 } else {
                     Func_447860(q->field_88, &mat);
-                    Func_40c850((u8 *)p, (u8 *)q, &mat);
+                    SnapFrogToOtherFrog_40c850((u8 *)p, (u8 *)q, &mat);
                 }
             } else if (p->next->id != c) {
                 p->next->prev = NULL;
                 p->next = NULL;
                 Func_447860(q->field_88, &mat);
-                Func_40c850((u8 *)p, (u8 *)q, &mat);
+                SnapFrogToOtherFrog_40c850((u8 *)p, (u8 *)q, &mat);
             }
         } else if (p->next != NULL) {
             p->next->prev = NULL;
@@ -2086,7 +2086,7 @@ void Func_43a190(OBJ_43A190 *o, SRC_43A190 *src)
     id = src->id;
     if (id != 0xea60) {
         if (o->ent == NULL || o->ent->id != id)
-            p->ent = Func_42ae50(id);
+            p->ent = GetNextEntityWithUniqueId_42ae50(id);
         if (p->ent != NULL && (hd = p->ent->field_08) != NULL) {
             v.vx = src->field_18;
             v.vy = src->field_1a;

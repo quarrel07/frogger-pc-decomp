@@ -2,15 +2,15 @@
 #include <stddef.h>
 #include "frogger.h"
 
-void *Func_4581e0(u16 type, void *a, u16 b, s16 *c);
+void *MRCreateObject_4581e0(u16 type, void *a, u16 b, s16 *c);
 
-void Func_457ca0(u32 *obj, u8 *model);
+void MRCreateMeshAnimatedPolys_457ca0(u32 *obj, u8 *model);
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct NODE;
-void Func_458390(struct NODE *n);
+void MRKillObject_458390(struct NODE *n);
 #else
-void Func_458390(void *obj);
+void MRKillObject_458390(void *obj);
 #endif
 
 typedef struct NODE {
@@ -29,9 +29,9 @@ typedef struct NODE {
     PTR32(void) field_2c;
 } NODE;
 
-extern PTR32(PTR32(NODE)) g_499d40;
+extern PTR32(PTR32(NODE)) g_MRObject_root_ptr_499d40;
 
-void Func_457d60(u32 *obj);
+void MRUpdateMeshAnimatedPolys_457d60(u32 *obj);
 
 typedef struct ANIMSTATE {
     u16 flags;
@@ -49,22 +49,22 @@ typedef struct ANIM {
     u16 tick;
 } ANIM;
 
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 
-extern PTR32(PTR32(u8)) g_49a838;
+extern PTR32(PTR32(u8)) g_MRTexture_list_ptr_49a838;
 
-void *Func_457be0(u8 *model, void *a, u16 b, u16 flags);
-void Func_457c90(void *obj);
-void __stdcall Func_457d10(void);
-void Func_457e90(u8 *obj);
-void Func_458190(u8 *obj, s32 i, s32 v);
-void Func_4581b0(u8 *obj, s16 v);
+void *MRCreateMesh_457be0(u8 *model, void *a, u16 b, u16 flags);
+void MRKillMesh_457c90(void *obj);
+void __stdcall MRUpdateMeshesAnimatedPolys_457d10(void);
+void MRUpdateViewportMeshInstancesAnimatedPolys_457e90(u8 *obj);
+void MRMeshAnimatedPolySetCel_458190(u8 *obj, s32 i, s32 v);
+void MRMeshAnimatedPolysSetCels_4581b0(u8 *obj, s16 v);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_457be0_0[1], pad_457be0_1[1], pad_457be0_2[1], pad_457be0_3[1], pad_457be0_4[1], pad_457be0_5[1], pad_457be0_6[1];
 
 /* FUNCTION 0x00457be0 */
-void *Func_457be0(u8 *model, void *a, u16 b, u16 flags)
+void *MRCreateMesh_457be0(u8 *model, void *a, u16 b, u16 flags)
 {
     u8 *n;
     u32 *obj;
@@ -73,9 +73,9 @@ void *Func_457be0(u8 *model, void *a, u16 b, u16 flags)
     u16 i;
 
     if (flags & 1)
-        n = (u8 *)(Func_4581e0(1, a, b, (s16 *)model));
+        n = (u8 *)(MRCreateObject_4581e0(1, a, b, (s16 *)model));
     else
-        n = (u8 *)(Func_4581e0(0, a, b, (s16 *)model));
+        n = (u8 *)(MRCreateObject_4581e0(0, a, b, (s16 *)model));
 
     *(s32 *)(n + 0x1c) = 0;
     *(s32 *)(n + 0x20) = 0;
@@ -84,7 +84,7 @@ void *Func_457be0(u8 *model, void *a, u16 b, u16 flags)
     obj[0] = flags;
     *(u16 *)(obj + 2) = 0x7fff;
     if (*(u32 *)(model + 8) & 0x10)
-        Func_457ca0(obj, model);
+        MRCreateMeshAnimatedPolys_457ca0(obj, model);
     if (flags & 1) {
         p2 = PTR_OF(s32 *, obj[1]);
         p2[0] = 0;
@@ -101,13 +101,13 @@ void *Func_457be0(u8 *model, void *a, u16 b, u16 flags)
 }
 
 /* FUNCTION 0x00457c90 */
-void Func_457c90(void *obj)
+void MRKillMesh_457c90(void *obj)
 {
-    Func_458390(PORT_CAST(struct NODE *)obj);
+    MRKillObject_458390(PORT_CAST(struct NODE *)obj);
 }
 
 /* FUNCTION 0x00457ca0 */
-void Func_457ca0(u32 *obj, u8 *model)
+void MRCreateMeshAnimatedPolys_457ca0(u32 *obj, u8 *model)
 {
     s16 *p = PTR_OF(s16 *, obj[3]);
     u32 i;
@@ -132,22 +132,22 @@ void Func_457ca0(u32 *obj, u8 *model)
 }
 
 /* FUNCTION 0x00457d10 */
-void __stdcall Func_457d10(void)
+void __stdcall MRUpdateMeshesAnimatedPolys_457d10(void)
 {
     NODE *n;
     u32 f;
 
-    for (n = *g_499d40; n; n = n->next) {
+    for (n = *g_MRObject_root_ptr_499d40; n; n = n->next) {
         if (!(n->flags & 0x100) && (n->type == 0 || n->type == 1)) {
             f = *(u32 *)n->field_2c;
             if ((f & 0x20) && !(f & 0x40))
-                Func_457d60(n->field_2c);
+                MRUpdateMeshAnimatedPolys_457d60(n->field_2c);
         }
     }
 }
 
 /* FUNCTION 0x00457d60 */
-void Func_457d60(u32 *obj)
+void MRUpdateMeshAnimatedPolys_457d60(u32 *obj)
 {
     ANIM *a = (ANIM *)obj;
     u8 *m;
@@ -202,7 +202,7 @@ void Func_457d60(u32 *obj)
 /* Refreshes texture coordinates of animated polygons in each mesh
  * instance of the object's list. */
 /* FUNCTION 0x00457e90 */
-void Func_457e90(u8 *obj)
+void MRUpdateViewportMeshInstancesAnimatedPolys_457e90(u8 *obj)
 {
     s32 left;   /* nothing reads it, but the exe counts it down too */
     u8 *part;
@@ -256,8 +256,8 @@ void Func_457e90(u8 *obj)
                 k = *q;
                 q++;
                 while (k--) {
-                    tex = g_49a838[*PTR_OF(u16 *, (q[3] + idx[1] * 4 + 4))];
-                    dst = PTR_OF(u8 *, (*(s32 *)(ent + 0x18) * g_49aaa0 + *(s32 *)(*(PTR32(u8) *)(n + 0x18) + off) + q[2]));
+                    tex = g_MRTexture_list_ptr_49a838[*PTR_OF(u16 *, (q[3] + idx[1] * 4 + 4))];
+                    dst = PTR_OF(u8 *, (*(s32 *)(ent + 0x18) * g_MRFrame_index_49aaa0 + *(s32 *)(*(PTR32(u8) *)(n + 0x18) + off) + q[2]));
                     src = PTR_OF(u8 *, q[1]);
                     switch (q[0]) {
                     case 2:
@@ -314,13 +314,13 @@ void Func_457e90(u8 *obj)
 }
 
 /* FUNCTION 0x00458190 */
-void Func_458190(u8 *obj, s32 i, s32 v)
+void MRMeshAnimatedPolySetCel_458190(u8 *obj, s32 i, s32 v)
 {
     *(s16 *)(*(PTR32(u8) *)(obj + 0xc) + i * 8 + 2) = v;
 }
 
 /* FUNCTION 0x004581b0 */
-void Func_4581b0(u8 *obj, s16 v)
+void MRMeshAnimatedPolysSetCels_4581b0(u8 *obj, s16 v)
 {
     u32 n = *(u16 *)(obj + 0xa);
     u8 *p = *(PTR32(u8) *)(obj + 0xc);

@@ -18,7 +18,7 @@ extern PTR32(void) g_495490;
 extern PTR32(void) g_495494;
 extern s32 g_4773e4;
 extern PTR32(void) g_4782d8;
-void Func_44d4f0(s32 a, s32 b, s32 c);
+void MRSetDisplayClearColour_44d4f0(s32 a, s32 b, s32 c);
 extern PTR32(u8) g_484780[];
 extern s32 g_495098;
 extern s32 g_48a99c;
@@ -38,7 +38,7 @@ typedef struct CAMERA {
     s16 look[4];            /* +0x24 */
     u8 field_2c[0xfc];
 } CAMERA;
-extern CAMERA g_object_records_497120[];
+extern CAMERA g_Cameras_497120[];
 
 extern s32 g_497ecc;
 extern s32 g_4985bc;
@@ -46,44 +46,44 @@ extern s32 g_49549c;
 extern s32 g_495588;
 extern s32 g_498494;
 extern s32 g_497f10;
-extern s32 g_49512c;
-extern s32 g_4951c8;
+extern s32 g_Game_display_height_49512c;
+extern s32 g_Game_display_width_a_4951c8;
 extern u8 g_491290[];
-void Func_445a70(void);
+void LoadOptionsResources_445a70(void);
 void Func_43ecd0(s32 a);
-void Func_446450(void);
-void Func_42dd20(void);
+void PlayOptionsMusic_446450(void);
+void HSInitialiseScrollyHighScore_42dd20(void);
 void *Func_40e410(s16 x, s32 a, void *b, u8 *rec, s32 c);
-void *Func_40ebb0(s32 id);
-void Func_40ec10(void);
-void *Func_453f50(s16 x, s16 y, void *a, void *b, s32 c);
+void *SelectGetLevelPointer_40ebb0(s32 id);
+void SelectLevelStartup_40ec10(void);
+void *MRCreate2DSprite_453f50(s16 x, s16 y, void *a, void *b, s32 c);
 void Func_40d320(void);
 
-void Func_42d8c0(void);
-void Func_42dce0(void);
+void HSUpdateWater_42d8c0(void);
+void HSDeinitialiseWater_42dce0(void);
 
-void Func_42d5a0(u8 *tex, u8 *bed);
+void HSInitialiseWater_42d5a0(u8 *tex, u8 *bed);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_42c050_0[1], pad_42c050_1[1], pad_42c050_2[1];
 
 /* FUNCTION 0x0042c050 */
-void Func_42c050(void)
+void HSViewStartup_42c050(void)
 {
     u8 *rec;
-    Func_445a70();
+    LoadOptionsResources_445a70();
     Func_43ecd0(0);
-    Func_446450();
+    PlayOptionsMusic_446450();
     switch (g_4773e4) {
     case 0:
-        Func_42dd20();
+        HSInitialiseScrollyHighScore_42dd20();
         if (g_4773e8 == 0) {
-            g_object_records_497120[0].off[1] = -0xc80;
-            g_object_records_497120[0].off[2] = -200;
-            g_object_records_497120[0].look[1] = 0x400;
-            g_object_records_497120[0].look[2] = 0x32;
-            g_object_records_497120[0].off[0] = 0;
-            g_object_records_497120[0].look[0] = 0;
+            g_Cameras_497120[0].off[1] = -0xc80;
+            g_Cameras_497120[0].off[2] = -200;
+            g_Cameras_497120[0].look[1] = 0x400;
+            g_Cameras_497120[0].look[2] = 0x32;
+            g_Cameras_497120[0].off[0] = 0;
+            g_Cameras_497120[0].look[0] = 0;
         }
         if (g_48abe0 == 1) {
             rec = (g_484780 + 65)[g_495098 * 0x172 + g_48a99c];
@@ -92,21 +92,21 @@ void Func_42c050(void)
             rec = (g_484780 + 300)[g_495098 * 0x172 + g_48a99c];
             g_4782d8 = Func_40e410((s16)g_498498 - (s16)g_475944 * 0x30 + (s16)g_4983d0, g_497ecc, PTR_OF(void *, g_4985bc), rec, 0);
         }
-        Func_44d4f0(0, 0, 0);
+        MRSetDisplayClearColour_44d4f0(0, 0, 0);
         g_49549c = 0;
         break;
     case 1:
-        g_498494 = (s32)ADDR32(Func_40ebb0(0x18));
-        g_497f10 = (s32)ADDR32(Func_40ebb0(0x1d));
+        g_498494 = (s32)ADDR32(SelectGetLevelPointer_40ebb0(0x18));
+        g_497f10 = (s32)ADDR32(SelectGetLevelPointer_40ebb0(0x1d));
         g_495588 = 0;
-        Func_40ec10();
+        SelectLevelStartup_40ec10();
         break;
     }
     if (g_48abe0 == 1) {
-        g_495490 = Func_453f50(0x20, (g_49512c >> 1) - 0x10, PTR_OF(void *, g_4985bc), g_491290, 0);
+        g_495490 = MRCreate2DSprite_453f50(0x20, (g_Game_display_height_49512c >> 1) - 0x10, PTR_OF(void *, g_4985bc), g_491290, 0);
         Func_40e3f0(g_495490);
         ((OBJECT *)g_495490)->field_0c |= 0x4000;
-        g_495494 = Func_453f50(g_4951c8 - 0x40, (g_49512c >> 1) - 0x10, PTR_OF(void *, g_4985bc), g_491290, 0);
+        g_495494 = MRCreate2DSprite_453f50(g_Game_display_width_a_4951c8 - 0x40, (g_Game_display_height_49512c >> 1) - 0x10, PTR_OF(void *, g_4985bc), g_491290, 0);
         Func_40e3f0(g_495494);
         if (g_4773e4 == 0)
             ((OBJECT *)g_495490)->field_0c |= 1;
@@ -119,36 +119,36 @@ void Func_42c050(void)
 extern s32 g_4773e0;
 extern s32 g_4773f8;
 extern s32 g_485460;
-extern s32 g_498500;
+extern s32 g_Option_page_request_g_498500;
 void Func_40d2f0(void);
-void Func_40d6a0(void);
-void Func_40f260(void);
-void Func_454080(void *p);
-void Func_42e500(void);
+void OptionKill3DSprites_40d6a0(void);
+void SelectLevelShutdown_40f260(void);
+void MRKill2DSprite_454080(void *p);
+void HSDeinitialiseScrollyHighScore_42e500(void);
 
 /* FUNCTION 0x0042c260 */
-void Func_42c260(void)
+void HSViewShutdown_42c260(void)
 {
     Func_40d2f0();
     if (g_48abe0 == 1) {
-        Func_454080(g_495490);
-        Func_454080(g_495494);
+        MRKill2DSprite_454080(g_495490);
+        MRKill2DSprite_454080(g_495494);
     }
     switch (g_4773e4) {
     case 0:
-        Func_44d4f0(0, 0, 0);
+        MRSetDisplayClearColour_44d4f0(0, 0, 0);
         if (g_4782d8 != 0) {
-            Func_454080(g_4782d8);
+            MRKill2DSprite_454080(g_4782d8);
             g_4782d8 = 0;
         }
-        Func_42e500();
+        HSDeinitialiseScrollyHighScore_42e500();
         break;
     case 1:
-        Func_40f260();
+        SelectLevelShutdown_40f260();
         break;
     }
-    Func_40d6a0();
-    if (g_498500 == 9)
+    OptionKill3DSprites_40d6a0();
+    if (g_Option_page_request_g_498500 == 9)
         g_485460 = 0;
     g_4773e4 = g_4773e0;
     g_4773f8 = 0;
@@ -156,13 +156,13 @@ void Func_42c260(void)
 extern s32 g_497e98;
 extern PTR32(OBJECT) g_4983d4;
 extern s32 g_49830c;
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 void Func_42e740(void);
 
 extern s32 g_496858;
-extern s32 g_498500;
-void Func_42e5a0(void);
-void Func_42c860(void);
+extern s32 g_Option_page_request_g_498500;
+void HSUpdateScrollyHighScores_42e5a0(void);
+void HSViewUpdate_MODE_SHOW_LEVEL_INFO_automatic_42c860(void);
 
 /* Input slot (0x190 bytes; SLOT_499FC0 in u44fd00.c) with 64-bit button flags at +0x40. */
 typedef struct PAD {
@@ -173,78 +173,78 @@ typedef struct PAD {
 typedef char check_pad_size[sizeof(PAD) == 0x190 ? 1 : -1];
 extern PAD g_slots_499fc0[4];
 extern u32 g_47d070;
-extern s32 g_46f198;
+extern s32 g_Frog_input_ports_46f198;
 extern u8 g_48cdf0[0x100];
 extern s32 g_4983e4;
 extern s32 g_496858;
 void Func_43ab80(void);
-void Func_445d00(void);
-void Func_445da0(void);
-void Func_410850(void);
-void Func_411670(void);
-void Func_42cb00(void);
-void Func_42d050(void);
-void Func_42c5b0(void);
+void OptionsCameraSnapToMain_445d00(void);
+void OptionsCameraSnapToOptions_445da0(void);
+void SelectUpdateLevelSlide_410850(void);
+void SelectLevelUpdateBG_411670(void);
+void HSViewUpdate_MODE_SELECTING_manual_42cb00(void);
+void HSViewUpdate_MODE_SHOW_LEVEL_INFO_manual_42d050(void);
+void HSViewUpdate_MODE_SELECTING_automatic_42c5b0(void);
 
 /* FUNCTION 0x0042c300 */
-void Func_42c300(void)
+void HSViewUpdate_42c300(void)
 {
     Func_43ab80();
     if (g_48abe0 == 0) {
-        if ((g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 0x1010)) || (g_48cdf0[0x1c] & 2)) {
-            g_498500 = 8;
-            Func_445d00();
+        if ((g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 0x1010)) || (g_48cdf0[0x1c] & 2)) {
+            g_Option_page_request_g_498500 = 8;
+            OptionsCameraSnapToMain_445d00();
             g_4983d4->field_0c |= 1;
         }
     }
     switch (g_4773e4) {
     case 0:
-        Func_42e5a0();
+        HSUpdateScrollyHighScores_42e5a0();
         Func_42e740();
         if (g_48abe0 == 1) {
-            if ((g_48cdf0[0xcd] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 2))) {
-                Func_44c290(6, 0, 0, 0);
+            if ((g_48cdf0[0xcd] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 2))) {
+                MRSNDPlaySound_44c290(6, 0, 0, 0);
                 g_49830c = 0;
-                g_498500 = 0x16;
+                g_Option_page_request_g_498500 = 0x16;
                 g_4773e0 = 1;
                 ((OBJECT *)g_495490)->field_0c |= 1;
                 ((OBJECT *)g_495494)->field_0c |= 1;
-            } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 0x80))) {
-                Func_44c290(3, 0, 0, 0);
+            } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 0x80))) {
+                MRSNDPlaySound_44c290(3, 0, 0, 0);
                 g_4983e4 = 0;
-                g_498500 = 9;
-                Func_445da0();
+                g_Option_page_request_g_498500 = 9;
+                OptionsCameraSnapToOptions_445da0();
                 ((OBJECT *)g_495490)->field_0c |= 1;
                 ((OBJECT *)g_495494)->field_0c |= 1;
             }
         } else if (g_4968dc-- == 0) {
             g_4983e4 = 0;
             g_496858 = 0;
-            g_498500 = 8;
-            Func_445d00();
+            g_Option_page_request_g_498500 = 8;
+            OptionsCameraSnapToMain_445d00();
         }
         break;
     case 1:
         if (g_4773f8 == 0) {
-            Func_410850();
-            Func_411670();
+            SelectUpdateLevelSlide_410850();
+            SelectLevelUpdateBG_411670();
             switch (g_497e98) {
             case 0:
-                Func_42cb00();
+                HSViewUpdate_MODE_SELECTING_manual_42cb00();
                 break;
             case 1:
-                Func_42d050();
+                HSViewUpdate_MODE_SHOW_LEVEL_INFO_manual_42d050();
                 break;
             }
         } else {
-            Func_410850();
-            Func_411670();
+            SelectUpdateLevelSlide_410850();
+            SelectLevelUpdateBG_411670();
             switch (g_497e98) {
             case 0:
-                Func_42c5b0();
+                HSViewUpdate_MODE_SELECTING_automatic_42c5b0();
                 break;
             case 1:
-                Func_42c860();
+                HSViewUpdate_MODE_SHOW_LEVEL_INFO_automatic_42c860();
                 break;
             }
         }
@@ -267,8 +267,8 @@ typedef struct PANEL {
 } PANEL;
 extern PTR32(s32) g_497ec0;
 extern PTR32(PANEL) g_497e9c;
-void Func_454160(void *o, void *data);
-void Func_42c730(void);
+void MRChangeSprite_454160(void *o, void *data);
+void HSViewUpdate_MODE_SELECTING_automatic_reached_level_42c730(void);
 
 extern u8 g_497ce0[];
 extern u8 g_497d1c;
@@ -279,35 +279,35 @@ extern s32 g_497ec8;
 extern s32 g_498304;
 extern s32 g_4782dc;
 extern PTR32(u8) g_497f24;
-s32 Func_4108f0(s32 forward);
-void Func_42c730(void);
+s32 SelectFindTarget_4108f0(s32 forward);
+void HSViewUpdate_MODE_SELECTING_automatic_reached_level_42c730(void);
 
 /* FUNCTION 0x0042c5b0 */
-void Func_42c5b0(void)
+void HSViewUpdate_MODE_SELECTING_automatic_42c5b0(void)
 {
     u8 *rec = (g_484780 + 300)[g_495098 * 0x172 + g_48a99c];
     u32 next;
     s32 ok;
-    Func_454160(g_497e9c, rec);
+    MRChangeSprite_454160(g_497e9c, rec);
     Func_40e3f0(g_497e9c);
     g_497e9c->field_94 = (s16)g_498498 - (u16)rec[2] * (s16)g_475944 + (s16)g_4983d0;
     if (g_497ce0[0x18] == 1 || g_497ce0[0x1d] == 1) {
         g_497ce0[0x18] = 0;
         g_497ce0[0x1d] = 0;
-        Func_42c730();
+        HSViewUpdate_MODE_SELECTING_automatic_reached_level_42c730();
     } else if (g_495588 == 0) {
         next = 8;
         do {
-            if (!Func_4108f0(1)) {
+            if (!SelectFindTarget_4108f0(1)) {
                 g_4983d4->field_0c |= 1;
                 if (g_497d1c == 1) {
                     g_4773e0 = 0;
-                    g_498500 = 0x16;
+                    g_Option_page_request_g_498500 = 0x16;
                     g_4773e8 = 0;
                     return;
                 }
                 g_4983e4 = 0;
-                g_498500 = next;
+                g_Option_page_request_g_498500 = next;
                 return;
             }
             ok = 0;
@@ -322,7 +322,7 @@ void Func_42c5b0(void)
         g_498304 += 0x14;
         *(s32 *)(g_497f24 + 0x24) = g_498304;
     } else if (++g_4782dc == 10) {
-        Func_42c730();
+        HSViewUpdate_MODE_SELECTING_automatic_reached_level_42c730();
         g_495588 = 0;
         g_4782dc = 0;
     }
@@ -336,34 +336,34 @@ extern TEXT_LINE g_471b88[];
 extern PTR32(void) g_4984c0;
 extern PTR32(void) g_4984c4;
 extern PTR32(void) g_4984c8;
-void Func_410d90(s32 *p);
-void Func_42d3d0(s32 id, s32 a);
-void Func_42d560(s32 id, s32 a);
-void Func_4599e0(void *o, TEXT_LINE *l, s32 a);
+void SelectEnableSpinMOF_410d90(s32 *p);
+void HighScoreBuildArcadeTimeTable_42d3d0(s32 id, s32 a);
+void HighScoreBuildRaceScoreTable_42d560(s32 id, s32 a);
+void MRBuildText_4599e0(void *o, TEXT_LINE *l, s32 a);
 
 /* FUNCTION 0x0042c730 */
-void Func_42c730(void)
+void HSViewUpdate_MODE_SELECTING_automatic_reached_level_42c730(void)
 {
     s32 *p;
     u8 *rec;
-    Func_44c290(3, 0, 0, 0);
+    MRSNDPlaySound_44c290(3, 0, 0, 0);
     p = g_497ec0;
     p[0x14] = -0x1e0;
     g_497e98 = 1;
-    Func_410d90(p);
-    Func_454160(g_4983d4, PTR_OF(void *, p[10]));
+    SelectEnableSpinMOF_410d90(p);
+    MRChangeSprite_454160(g_4983d4, PTR_OF(void *, p[10]));
     g_4983d4->field_0c &= ~1;
     rec = (g_484780 + 300)[g_495098 * 0x172 + g_48a99c];
-    Func_454160(g_497e9c, rec);
+    MRChangeSprite_454160(g_497e9c, rec);
     Func_40e3f0(g_497e9c);
     g_497e9c->field_94 = (s16)g_498498 - (u16)rec[2] * (s16)g_475944 + (s16)g_4983d0;
     if (g_49830c == 0)
-        Func_42d3d0(*p, 3);
+        HighScoreBuildArcadeTimeTable_42d3d0(*p, 3);
     else
-        Func_42d560(*p, 3);
-    Func_4599e0(g_4984c0, &g_471b88[0], 0);
-    Func_4599e0(g_4984c4, &g_471b88[1], 0);
-    Func_4599e0(g_4984c8, &g_471b88[2], 0);
+        HighScoreBuildRaceScoreTable_42d560(*p, 3);
+    MRBuildText_4599e0(g_4984c0, &g_471b88[0], 0);
+    MRBuildText_4599e0(g_4984c4, &g_471b88[1], 0);
+    MRBuildText_4599e0(g_4984c8, &g_471b88[2], 0);
     g_4968dc = 0x5a;
 }
 
@@ -393,18 +393,18 @@ extern s32 g_497eb0[4];
 extern s32 g_4984b0[4];
 extern s32 g_497f00[4];
 extern s32 g_497f30;
-void Func_4111e0(void);
-void Func_4111c0(void);
+void SelectUpdateInterpolation_4111e0(void);
+void SelectDisableSpinMOF_4111c0(void);
 
 /* FUNCTION 0x0042c860 */
-void Func_42c860(void)
+void HSViewUpdate_MODE_SHOW_LEVEL_INFO_automatic_42c860(void)
 {
     s32 a[4];
     s32 b[4];
     s32 c[4];
     u8 *rec;
     if (g_498490 == 1 || g_498490 == 2) {
-        Func_4111e0();
+        SelectUpdateInterpolation_4111e0();
         if (g_498490 == 1) {
             if (g_498470 < ++g_497ea8) {
                 g_498490 = 4;
@@ -412,10 +412,10 @@ void Func_42c860(void)
             }
         } else if (--g_497ea8 < 0) {
             g_497e98 = 0;
-            Func_4111c0();
+            SelectDisableSpinMOF_4111c0();
             g_4983d4->field_0c |= 1;
             rec = (g_484780 + 300)[g_495098 * 0x172 + g_48a99c];
-            Func_454160(g_497e9c, rec);
+            MRChangeSprite_454160(g_497e9c, rec);
             Func_40e3f0(g_497e9c);
             g_497e9c->field_94 = (s16)g_498498 - (u16)rec[2] * (s16)g_475944 + (s16)g_4983d0;
         }
@@ -445,7 +445,7 @@ void Func_42c860(void)
         *(s16 *)((u8 *)g_4984c4 + 0x18) = g_497f30;
         *(s16 *)((u8 *)g_4984c8 + 0x18) = g_497f30;
     } else if (g_4968dc-- == 0) {
-        Func_44c290(3, 0, 0, 0);
+        MRSNDPlaySound_44c290(3, 0, 0, 0);
         g_498490 = 2;
     }
 }
@@ -455,7 +455,7 @@ extern s32 g_497ea0;
 extern s32 g_498308;
 
 /* FUNCTION 0x0042cb00 */
-void Func_42cb00(void)
+void HSViewUpdate_MODE_SELECTING_manual_42cb00(void)
 {
     s32 *p;
     u8 *rec;
@@ -477,65 +477,65 @@ void Func_42cb00(void)
         done = 1;
     *(s32 *)(g_497f24 + 0x24) = g_498304;
     if (g_471b80 & 4) {
-        if ((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_46f198].field_48 & 8))) {
-            Func_44c290(6, 0, 0, 0);
-            if (Func_4108f0(1) == 1) {
+        if ((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_Frog_input_ports_46f198].field_48 & 8))) {
+            MRSNDPlaySound_44c290(6, 0, 0, 0);
+            if (SelectFindTarget_4108f0(1) == 1) {
                 g_471b80 = 2;
                 g_498308 = 4;
                 done = 0;
             } else
-                Func_44c290(3, 0, 0, 0);
-        } else if ((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_46f198].field_48 & 4))) {
-            Func_44c290(6, 0, 0, 0);
-            if (Func_4108f0(0) == 1) {
+                MRSNDPlaySound_44c290(3, 0, 0, 0);
+        } else if ((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_Frog_input_ports_46f198].field_48 & 4))) {
+            MRSNDPlaySound_44c290(6, 0, 0, 0);
+            if (SelectFindTarget_4108f0(0) == 1) {
                 g_471b80 = 1;
                 g_498308 = -4;
                 done = 0;
             } else
-                Func_44c290(3, 0, 0, 0);
-        } else if ((g_48cdf0[0xcb] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 1))) {
+                MRSNDPlaySound_44c290(3, 0, 0, 0);
+        } else if ((g_48cdf0[0xcb] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 1))) {
             if (g_49830c == 0) {
-                Func_44c290(6, 0, 0, 0);
+                MRSNDPlaySound_44c290(6, 0, 0, 0);
                 g_4773e0 = 0;
-                g_498500 = 0x16;
+                g_Option_page_request_g_498500 = 0x16;
                 ((OBJECT *)g_495490)->field_0c |= 1;
                 ((OBJECT *)g_495494)->field_0c |= 1;
             }
-        } else if ((g_48cdf0[0x1c] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 0x10))) {
+        } else if ((g_48cdf0[0x1c] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 0x10))) {
             p = g_497ec0;
             if (p[0x14] == -0x1e0) {
-                Func_44c290(3, 0, 0, 0);
+                MRSNDPlaySound_44c290(3, 0, 0, 0);
                 g_497e98 = 1;
-                Func_410d90(p);
-                Func_454160(g_4983d4, PTR_OF(void *, p[10]));
+                SelectEnableSpinMOF_410d90(p);
+                MRChangeSprite_454160(g_4983d4, PTR_OF(void *, p[10]));
                 Func_40e3f0(g_4983d4);
                 g_4983d4->field_0c &= ~1;
                 rec = (g_484780 + 65)[g_495098 * 0x172 + g_48a99c];
-                Func_454160(g_497e9c, rec);
+                MRChangeSprite_454160(g_497e9c, rec);
                 Func_40e3f0(g_497e9c);
                 g_497e9c->field_94 = (s16)g_498498 - (u16)rec[2] * (s16)g_475944 + (s16)g_4983d0;
                 if (g_49830c == 0)
-                    Func_42d3d0(*p, 3);
+                    HighScoreBuildArcadeTimeTable_42d3d0(*p, 3);
                 else
-                    Func_42d560(*p, 3);
-                Func_4599e0(g_4984c0, &g_471b88[0], 0);
-                Func_4599e0(g_4984c4, &g_471b88[1], 0);
-                Func_4599e0(g_4984c8, &g_471b88[2], 0);
+                    HighScoreBuildRaceScoreTable_42d560(*p, 3);
+                MRBuildText_4599e0(g_4984c0, &g_471b88[0], 0);
+                MRBuildText_4599e0(g_4984c4, &g_471b88[1], 0);
+                MRBuildText_4599e0(g_4984c8, &g_471b88[2], 0);
                 return;
             }
-        } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 0x80))) {
-            Func_44c290(3, 0, 0, 0);
+        } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 0x80))) {
+            MRSNDPlaySound_44c290(3, 0, 0, 0);
             g_4983e4 = 0;
-            g_498500 = 9;
-            Func_445da0();
+            g_Option_page_request_g_498500 = 9;
+            OptionsCameraSnapToOptions_445da0();
             ((OBJECT *)g_495490)->field_0c |= 1;
             ((OBJECT *)g_495494)->field_0c |= 1;
         }
     }
     if (g_471b80 == 2) {
-        if ((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_46f198].field_48 & 8))) {
+        if ((g_48cdf0[0xd0] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_Frog_input_ports_46f198].field_48 & 8))) {
             if (done == 1) {
-                if (Func_4108f0(1))
+                if (SelectFindTarget_4108f0(1))
                     done = 0;
                 else
                     g_471b80 |= 8;
@@ -544,9 +544,9 @@ void Func_42cb00(void)
             g_471b80 |= 8;
     }
     if (g_471b80 == 1) {
-        if ((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_46f198].field_48 & 4))) {
+        if ((g_48cdf0[0xc8] & 1) || (g_47d070 > 1 && (*(__int64 *)g_slots_499fc0[g_Frog_input_ports_46f198].field_48 & 4))) {
             if (done == 1) {
-                if (Func_4108f0(0))
+                if (SelectFindTarget_4108f0(0))
                     done = 0;
                 else
                     g_471b80 |= 8;
@@ -564,14 +564,14 @@ void Func_42cb00(void)
 }
 
 /* FUNCTION 0x0042d050 */
-void Func_42d050(void)
+void HSViewUpdate_MODE_SHOW_LEVEL_INFO_manual_42d050(void)
 {
     s32 a[4];
     s32 b[4];
     s32 c[4];
     u8 *rec;
     if (g_498490 == 1 || g_498490 == 2) {
-        Func_4111e0();
+        SelectUpdateInterpolation_4111e0();
         if (g_498490 == 1) {
             if (g_498470 < ++g_497ea8) {
                 g_498490 = 4;
@@ -580,9 +580,9 @@ void Func_42d050(void)
         } else if (--g_497ea8 < 0) {
             g_4983d4->field_0c |= 1;
             g_497e98 = 0;
-            Func_4111c0();
+            SelectDisableSpinMOF_4111c0();
             rec = (g_484780 + 55)[g_495098 * 0x172 + g_48a99c];
-            Func_454160(g_497e9c, rec);
+            MRChangeSprite_454160(g_497e9c, rec);
             g_497e9c->field_94 = (s16)g_498498 - (u16)rec[2] * (s16)g_475944 + (s16)g_4983d0;
             Func_40e3f0(g_497e9c);
             if (g_49509c == 1)
@@ -613,13 +613,13 @@ void Func_42d050(void)
         *(s16 *)((u8 *)g_4984c0 + 0x18) = g_497f30;
         *(s16 *)((u8 *)g_4984c4 + 0x18) = g_497f30;
         *(s16 *)((u8 *)g_4984c8 + 0x18) = g_497f30;
-    } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 0x80))) {
-        Func_44c290(3, 0, 0, 0);
+    } else if ((g_48cdf0[0x01] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 0x80))) {
+        MRSNDPlaySound_44c290(3, 0, 0, 0);
         g_498490 = 2;
-    } else if (((g_48cdf0[0xcb] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_46f198].flags & 1))) && g_49830c == 0) {
-        Func_44c290(6, 0, 0, 0);
+    } else if (((g_48cdf0[0xcb] & 2) || (g_47d070 > 1 && (g_slots_499fc0[g_Frog_input_ports_46f198].flags & 1))) && g_49830c == 0) {
+        MRSNDPlaySound_44c290(6, 0, 0, 0);
         g_4773e0 = 0;
-        g_498500 = 0x16;
+        g_Option_page_request_g_498500 = 0x16;
         ((OBJECT *)g_495490)->field_0c |= 1;
         ((OBJECT *)g_495494)->field_0c |= 1;
         g_4983d4->field_0c |= 1;
@@ -635,10 +635,10 @@ typedef struct SCORE {
     u16 time[5];
     u16 pad;
 } SCORE;
-extern SCORE g_level_hiscores_4774c8[];
+extern SCORE g_Level_high_scores_4774c8[];
 
 /* FUNCTION 0x0042d3d0 */
-void Func_42d3d0(s32 a, s32 n)
+void HighScoreBuildArcadeTimeTable_42d3d0(s32 a, s32 n)
 {
     TEXT_LINE *l;
     u32 sec;
@@ -653,7 +653,7 @@ void Func_42d3d0(s32 a, s32 n)
     if (a == 0x13)
         a = 0x12;
     i = 0;
-    e = &g_level_hiscores_4774c8[a * 3];
+    e = &g_Level_high_scores_4774c8[a * 3];
     if (n != 0) {
         l = g_471b88;
         do {
@@ -697,7 +697,7 @@ void Func_42d3d0(s32 a, s32 n)
 }
 
 /* FUNCTION 0x0042d560 */
-void Func_42d560(s32 a, s32 n)
+void HighScoreBuildRaceScoreTable_42d560(s32 a, s32 n)
 {
     TEXT_LINE *l;
     char *s;
@@ -712,11 +712,11 @@ void Func_42d560(s32 a, s32 n)
 }
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void *Alloc_446c60(u32 size, char *name);
+void *MRAllocMem_446c60(u32 size, char *name);
 #else
-void *Alloc_446c60(u32 size, const char *name);
+void *MRAllocMem_446c60(u32 size, const char *name);
 #endif
-void *Alloc_446c60(u32 size, char *name);
+void *MRAllocMem_446c60(u32 size, char *name);
 extern PTR32(s16) g_496854;
 
 extern PTR32(void) g_495550[2];
@@ -730,7 +730,7 @@ extern u32 g_4773f4;
 extern PTR32(void) g_49537c;
 
 /* FUNCTION 0x0042d5a0 */
-void Func_42d5a0(u8 *tex, u8 *bed)
+void HSInitialiseWater_42d5a0(u8 *tex, u8 *bed)
 {
     s32 r;
     u8 *p;
@@ -746,10 +746,10 @@ void Func_42d5a0(u8 *tex, u8 *bed)
     s32 i2;
     s32 c2;
     s32 k2;
-    Func_44d4f0(0, 0, 0);
-    g_496854 = Alloc_446c60(0x7f8, "HS water points");
-    g_4952c8 = Alloc_446c60(0x7f8, "HS riverbed points");
-    g_495550[0] = Alloc_446c60(0x5400, "HS water prims");
+    MRSetDisplayClearColour_44d4f0(0, 0, 0);
+    g_496854 = MRAllocMem_446c60(0x7f8, "HS water points");
+    g_4952c8 = MRAllocMem_446c60(0x7f8, "HS riverbed points");
+    g_495550[0] = MRAllocMem_446c60(0x5400, "HS water prims");
     g_495550[1] = (u8 *)g_495550[0] + 0x2a00;
     p = g_495550[0];
     if (g_495124 & 1)
@@ -787,7 +787,7 @@ void Func_42d5a0(u8 *tex, u8 *bed)
             v += 4;
         }
     }
-    g_495378 = Alloc_446c60(0x5400, "HS riverbed prims");
+    g_495378 = MRAllocMem_446c60(0x5400, "HS riverbed prims");
     g_49537c = (u8 *)g_495378 + 0x2a00;
     p2 = g_495378;
     for (k2 = 0; k2 < 2; k2++) {
@@ -831,16 +831,16 @@ typedef struct BANK_INFO {
     u16 field_08;
     u16 field_0a;
 } BANK_INFO;
-extern PTR32(BANK_INFO) g_4984e0;
+extern PTR32(BANK_INFO) g_Option_viewport_ptr_b_4984e0;
 s32 Func_446ee0(s32 angle);
 
 /* FUNCTION 0x0042d8c0 */
-void Func_42d8c0(void)
+void HSUpdateWater_42d8c0(void)
 {
     s16 *p = g_496854;
     s32 bj;
     s32 i;
-    u32 base = g_4984e0->field_0a;
+    u32 base = g_Option_viewport_ptr_b_4984e0->field_0a;
     s32 j;
     s32 b;
     s32 a;
@@ -899,8 +899,8 @@ typedef struct GTE_REGS {
 } GTE_REGS;
 extern PTR32(GTE_REGS) g_48871c;
 extern PTR32(MATRIX) g_4ab700;
-extern s32 g_49aaa0;
-void Func_44ea80(void *camera);
+extern s32 g_MRFrame_index_49aaa0;
+void MRSetActiveViewport_44ea80(void *camera);
 void Func_448860(void);
 void Func_448600(void);
 void Func_44ce30(u8 *list, GRID_POLY *poly);
@@ -913,15 +913,15 @@ void Func_42d970(void)
     s32 col;
     u32 *p[4];
     SVECTOR r;
-    Func_44ea80(g_4984e0);
-    r.x = -((GRID_OWNER *)g_4984e0)->field_a0;
-    r.y = -((GRID_OWNER *)g_4984e0)->field_a4;
-    r.z = -((GRID_OWNER *)g_4984e0)->field_a8;
-    ((u32 *)g_488720)[0] = ((GRID_OWNER *)g_4984e0)->matrix[0];
-    ((u32 *)g_488720)[1] = ((GRID_OWNER *)g_4984e0)->matrix[1];
-    ((u32 *)g_488720)[2] = ((GRID_OWNER *)g_4984e0)->matrix[2];
-    ((u32 *)g_488720)[3] = ((GRID_OWNER *)g_4984e0)->matrix[3];
-    ((u32 *)g_488720)[4] = ((GRID_OWNER *)g_4984e0)->matrix[4];
+    MRSetActiveViewport_44ea80(g_Option_viewport_ptr_b_4984e0);
+    r.x = -((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_a0;
+    r.y = -((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_a4;
+    r.z = -((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_a8;
+    ((u32 *)g_488720)[0] = ((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->matrix[0];
+    ((u32 *)g_488720)[1] = ((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->matrix[1];
+    ((u32 *)g_488720)[2] = ((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->matrix[2];
+    ((u32 *)g_488720)[3] = ((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->matrix[3];
+    ((u32 *)g_488720)[4] = ((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->matrix[4];
     Func_447660(&r, (VECTOR *)g_4ab700->t);
     g_488720->t[0] = g_4ab700->t[0];
     g_488720->t[1] = g_4ab700->t[1];
@@ -931,7 +931,7 @@ void Func_42d970(void)
         p[1] = p[0] + 2;
         p[2] = p[0] + 0x1e;
         p[3] = p[0] + 0x20;
-        poly = ((PTR32(GRID_POLY) *)&g_495378)[g_49aaa0];
+        poly = ((PTR32(GRID_POLY) *)&g_495378)[g_MRFrame_index_49aaa0];
         for (row = 0; row < 16; row++) {
             for (col = 0; col < 14; col++) {
                 g_48871c->v0[0] = p[0][0];
@@ -951,7 +951,7 @@ void Func_42d970(void)
                 p[2] += 2;
                 Func_448600();
                 poly->xy[6] = g_48871c->sxy2;
-                Func_44ce30(((GRID_OWNER *)g_4984e0)->field_64 + (((GRID_OWNER *)g_4984e0)->field_50 - 1) * 4, poly);
+                Func_44ce30(((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_64 + (((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_50 - 1) * 4, poly);
                 poly++;
                 p[3] += 2;
             }
@@ -965,7 +965,7 @@ void Func_42d970(void)
     p[1] = p[0] + 2;
     p[2] = p[0] + 0x1e;
     p[3] = p[0] + 0x20;
-    poly = ((PTR32(GRID_POLY) *)&g_495550[0])[g_49aaa0];
+    poly = ((PTR32(GRID_POLY) *)&g_495550[0])[g_MRFrame_index_49aaa0];
     for (row = 0; row < 16; row++) {
         for (col = 0; col < 14; col++) {
             g_48871c->v0[0] = p[0][0];
@@ -985,7 +985,7 @@ void Func_42d970(void)
             p[2] += 2;
             Func_448600();
             poly->xy[6] = g_48871c->sxy2;
-            Func_44ce30(((GRID_OWNER *)g_4984e0)->field_64 + (((GRID_OWNER *)g_4984e0)->field_50 - 3) * 4, poly);
+            Func_44ce30(((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_64 + (((GRID_OWNER *)g_Option_viewport_ptr_b_4984e0)->field_50 - 3) * 4, poly);
             poly++;
             p[3] += 2;
         }
@@ -996,19 +996,19 @@ void Func_42d970(void)
     }
 }
 
-void Release_446e00(void *memory);
-void Func_40d380(void *object);
+void MRFreeMem_446e00(void *memory);
+void InitialisePrimFree_40d380(void *object);
 
 /* FUNCTION 0x0042dce0 */
-void Func_42dce0(void)
+void HSDeinitialiseWater_42dce0(void)
 {
-    Func_40d380(g_495550[0]);
-    Func_40d380(g_495378);
-    Release_446e00(g_496854);
-    Release_446e00(g_4952c8);
+    InitialisePrimFree_40d380(g_495550[0]);
+    InitialisePrimFree_40d380(g_495378);
+    MRFreeMem_446e00(g_496854);
+    MRFreeMem_446e00(g_4952c8);
 }
-void Func_451510(OBJECT *o, s32 a);
-void Func_453e00(OBJECT *o, s32 a);
+void MRAnimEnvFlipbookSetAction_451510(OBJECT *o, s32 a);
+void MRAnimEnvSingleSetAction_453e00(OBJECT *o, s32 a);
 
 /* Model header: piece count at +0x18. */
 typedef struct MODEL {
@@ -1016,9 +1016,9 @@ typedef struct MODEL {
     u16 count;
 } MODEL;
 
-OBJECT *Func_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
-OBJECT *Func_4514d0(MODEL *model, s32 n, MATRIX *m);
-OBJECT *Func_457be0(MODEL *model, MATRIX *m, s32 n, s32 kind);
+OBJECT *MRAnimEnvSingleCreateWhole_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
+OBJECT *MRAnimEnvFlipbookCreateWhole_4514d0(MODEL *model, s32 n, MATRIX *m);
+OBJECT *MRCreateMesh_457be0(MODEL *model, MATRIX *m, s32 n, s32 kind);
 
 typedef struct SHADOW {
     u32 field_00[2];
@@ -1063,16 +1063,16 @@ extern PTR32(OBJECT) g_4953f0[30];
 extern PTR32(OBJECT) g_495560[10];
 extern PTR32(OBJECT) g_4952b0[5];
 extern PTR32(OBJECT) g_495548;
-void Func_42e790(void);
+void HSUpdateScrollyCamera_42e790(void);
 
-extern s32 g_4952c4;
+extern s32 g_High_score_view_flyon_counter_4952c4;
 extern PTR32(MATRIX) g_4954a0[];
 extern PTR32(MATRIX) g_495380[];
 extern PTR32(MATRIX) g_495260[];
 extern PTR32(MATRIX) g_4952d0[];
-extern PTR32(void) g_46f248[];
-extern PTR32(void) g_46f260[];
-void *Func_44de00(void *obj, void *light, s32 c);
+extern PTR32(void) g_Frog_jump_shadow_offsets_46f248[];
+extern PTR32(void) g_Frog_jump_shadow_textures_46f260[];
+void *MRAddObjectToViewport_44de00(void *obj, void *light, s32 c);
 
 #define SET_IDENTITY_42dd20(x) \
     (((u32 *)(x))[0] = 0x1000, ((u32 *)(x))[1] = 0, ((u32 *)(x))[2] = 0x1000, \
@@ -1097,25 +1097,25 @@ extern PTR32(MODEL) g_4953b0[10];
 extern PTR32(void) g_495280[10];
 extern u16 g_477378[];
 extern s32 g_4950cc;
-MODEL *Func_459500(s32 id);
-void *Func_452e20(void *a, void *b, s32 c);
-void Func_458190(u8 *obj, s32 i, s32 v);
-OBJECT *Func_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
-void Func_4534b0(OBJECT *o);
-u8 Func_4533b0(OBJECT *o, s32 a, s32 b);
-void Func_4534e0(OBJECT *o, s32 a, s32 *v);
-u8 Func_453430(OBJECT *o, s32 a, s32 b);
+MODEL *MRGetResourceAddr_459500(s32 id);
+void *MRAnimAddEnvToViewport_452e20(void *a, void *b, s32 c);
+void MRMeshAnimatedPolySetCel_458190(u8 *obj, s32 i, s32 v);
+OBJECT *MRAnimEnvSingleCreateWhole_452f40(MODEL *model, s32 a, s32 n, MATRIX *m);
+void MRAnimEnvSingleCreateLWTransforms_4534b0(OBJECT *o);
+u8 MRAnimEnvSingleSetPartFlags_4533b0(OBJECT *o, s32 a, s32 b);
+void MRAnimEnvSingleSetImportedTransform_4534e0(OBJECT *o, s32 a, s32 *v);
+u8 MRAnimEnvSingleClearPartFlags_453430(OBJECT *o, s32 a, s32 b);
 SHADOW *CreateShadow_4010d0(void *a, MATRIX *b, void *c);
-void Func_457e90(void *p);
-void Func_458590(void);
-void Func_44e9c0(void);
-s32 Func_44d4d0(void);
+void MRUpdateViewportMeshInstancesAnimatedPolys_457e90(void *p);
+void MRUpdateFrames_458590(void);
+void MRUpdateViewportRenderMatrices_44e9c0(void);
+s32 MRDisableDisplayClear_44d4d0(void);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_42dd20_0[1], pad_42dd20_1[1], pad_42dd20_2[1], pad_42dd20_3[1], pad_42dd20_4[1];
 
 /* FUNCTION 0x0042dd20 */
-void Func_42dd20(void)
+void HSInitialiseScrollyHighScore_42dd20(void)
 {
     PLAYER *pl = g_players_498650;
     u32 v;
@@ -1126,7 +1126,7 @@ void Func_42dd20(void)
     s32 started;
     u8 c;
 
-    g_4952f8 = Alloc_446c60(0x700, "HS matrices 4");
+    g_4952f8 = MRAllocMem_446c60(0x700, "HS matrices 4");
     g_4968d8 = (MATRIX *)g_4952f8;
     for (i = 0; i < 10; i++)
         g_495380[i] = (MATRIX *)g_4952f8 + i + 1;
@@ -1143,11 +1143,11 @@ void Func_42dd20(void)
         g_495260[i]->t[1] = -0x640;
         g_495260[i]->t[2] = g_4773b8[i].z;
         if (g_49476c == 1) {
-            g_4952b0[i] = Func_457be0(Func_459500(g_477388[i]), g_495260[i], 0x80, 0);
-            Func_44de00(g_4952b0[i], g_4984e0, 0);
+            g_4952b0[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_477388[i]), g_495260[i], 0x80, 0);
+            MRAddObjectToViewport_44de00(g_4952b0[i], g_Option_viewport_ptr_b_4984e0, 0);
         } else {
-            g_4952b0[i] = Func_457be0(Func_459500(g_4773a0[i]), g_495260[i], 0x80, 0);
-            Func_44de00(g_4952b0[i], g_4984e0, 0);
+            g_4952b0[i] = MRCreateMesh_457be0(MRGetResourceAddr_459500(g_4773a0[i]), g_495260[i], 0x80, 0);
+            MRAddObjectToViewport_44de00(g_4952b0[i], g_Option_viewport_ptr_b_4984e0, 0);
         }
     }
 
@@ -1158,36 +1158,36 @@ void Func_42dd20(void)
         g_495380[i]->t[1] = -0x640;
         g_495380[i]->t[2] = i * 0x100 - 0x480;
         if (g_49476c == 1)
-            g_495520[i] = Func_4514d0(Func_459500(0x93), 0x80, g_495380[i]);
+            g_495520[i] = MRAnimEnvFlipbookCreateWhole_4514d0(MRGetResourceAddr_459500(0x93), 0x80, g_495380[i]);
         else
-            g_495520[i] = Func_4514d0(Func_459500(0x6a), 0x80, g_495380[i]);
-        Func_451510(g_495520[i], 0);
-        Func_452e20(g_495520[i], g_4984e0, 0);
+            g_495520[i] = MRAnimEnvFlipbookCreateWhole_4514d0(MRGetResourceAddr_459500(0x6a), 0x80, g_495380[i]);
+        MRAnimEnvFlipbookSetAction_451510(g_495520[i], 0);
+        MRAnimAddEnvToViewport_452e20(g_495520[i], g_Option_viewport_ptr_b_4984e0, 0);
         flags = *(PTR32(u32) *)(*(PTR32(u8) *)g_495520[i]->field_20 + 0x2c);
         *flags |= 0x40;
         for (j = 0; j < 12; j++)
-            Func_458190((u8 *)flags, j, 9 - i);
+            MRMeshAnimatedPolySetCel_458190((u8 *)flags, j, 9 - i);
     }
 
     if (g_49476c == 1)
-        g_495498 = Func_459500(0xd6);
+        g_495498 = MRGetResourceAddr_459500(0xd6);
     else
-        g_495498 = Func_459500(0xc0);
+        g_495498 = MRGetResourceAddr_459500(0xc0);
     SET_IDENTITY_42dd20(g_4968d8);
-    g_495548 = Func_452f40(g_495498, 0, 0x80, g_4968d8);
+    g_495548 = MRAnimEnvSingleCreateWhole_452f40(g_495498, 0, 0x80, g_4968d8);
     g_495548->field_08 |= 0x100;
-    Func_453e00(g_495548, 0x15);
+    MRAnimEnvSingleSetAction_453e00(g_495548, 0x15);
     g_495548->field_0e = 2;
-    Func_4534b0(g_495548);
-    Func_4533b0(g_495548, 0xf, 2);
-    Func_4534e0(g_495548, 0xf, (s32 *)&g_495470);
+    MRAnimEnvSingleCreateLWTransforms_4534b0(g_495548);
+    MRAnimEnvSingleSetPartFlags_4533b0(g_495548, 0xf, 2);
+    MRAnimEnvSingleSetImportedTransform_4534e0(g_495548, 0xf, (s32 *)&g_495470);
     SET_IDENTITY_42dd20(&g_495470);
     g_495470.m[0][0] = 0x200;
     g_495470.m[1][1] = 0x200;
     g_495470.m[2][2] = 0x200;
     g_495548->flags |= 1;
-    Func_453430(g_495548, 0xf, 1);
-    Func_452e20(g_495548, g_4984e0, 0);
+    MRAnimEnvSingleClearPartFlags_453430(g_495548, 0xf, 1);
+    MRAnimAddEnvToViewport_452e20(g_495548, g_Option_viewport_ptr_b_4984e0, 0);
     pl->mat = g_4968d8;
     pl->row = 0;
     pl->state = 0;
@@ -1196,7 +1196,7 @@ void Func_42dd20(void)
     pl->y = g_495380[0]->t[1] << 16;
     pl->z = g_495380[0]->t[2] << 16;
     pl->dir = 0;
-    pl->shadow = CreateShadow_4010d0(g_46f260[0], pl->mat, g_46f248[0]);
+    pl->shadow = CreateShadow_4010d0(g_Frog_jump_shadow_textures_46f260[0], pl->mat, g_Frog_jump_shadow_offsets_46f248[0]);
     pl->shadow->flags |= 1;
     pl->shadow->flags &= ~0x10;
 
@@ -1216,27 +1216,27 @@ void Func_42dd20(void)
             id = g_474a40[c - 'A'];
         else
             id = g_474ab8[c - 'A'];
-        g_495300[i] = Func_459500(id);
+        g_495300[i] = MRGetResourceAddr_459500(id);
         SET_IDENTITY_42dd20(g_4954a0[i]);
         g_4954a0[i]->t[0] = (i % 3 - 3) * 0x100;
         g_4954a0[i]->t[1] = -0x640;
         g_4954a0[i]->t[2] = i / -3 * 0x100 + 0x480;
-        g_4953f0[i] = Func_457be0(g_495300[i], g_4954a0[i], 0x80, 0);
-        g_496860[i] = Func_44de00(g_4953f0[i], g_4984e0, 0);
+        g_4953f0[i] = MRCreateMesh_457be0(g_495300[i], g_4954a0[i], 0x80, 0);
+        g_496860[i] = MRAddObjectToViewport_44de00(g_4953f0[i], g_Option_viewport_ptr_b_4984e0, 0);
     }
 
     for (i = 0; i < 10; i++) {
         if (g_49476c == 1)
-            g_4953b0[i] = Func_459500(0x90);
+            g_4953b0[i] = MRGetResourceAddr_459500(0x90);
         else
-            g_4953b0[i] = Func_459500(0x67);
+            g_4953b0[i] = MRGetResourceAddr_459500(0x67);
         SET_IDENTITY_42dd20(g_4954a0[i]);
         g_4952d0[i]->t[0] = 0x280;
         g_4952d0[i]->t[1] = -0x640;
         g_4952d0[i]->t[2] = 0x480 - i * 0x100;
-        g_495560[i] = Func_457be0(g_4953b0[i], g_4952d0[i], 0x80, 0);
+        g_495560[i] = MRCreateMesh_457be0(g_4953b0[i], g_4952d0[i], 0x80, 0);
         **(PTR32(u32) *)((u8 *)g_495560[i] + 0x2c) |= 0x40;
-        g_495280[i] = Func_44de00(g_495560[i], g_4984e0, 0);
+        g_495280[i] = MRAddObjectToViewport_44de00(g_495560[i], g_Option_viewport_ptr_b_4984e0, 0);
         v = g_hiscores_477400[i].score;
         started = 0;
         for (j = 0; j < 8; j++) {
@@ -1253,62 +1253,62 @@ void Func_42dd20(void)
             else
                 started = 1;
             for (n = 0; n < 8; n++)
-                Func_458190(*(PTR32(u8) *)((u8 *)g_495560[i] + 0x2c), g_477378[j] + n, digit);
+                MRMeshAnimatedPolySetCel_458190(*(PTR32(u8) *)((u8 *)g_495560[i] + 0x2c), g_477378[j] + n, digit);
         }
     }
 
-    g_49aaa0 ^= 1;
-    Func_457e90(g_4984e0);
-    g_49aaa0 ^= 1;
-    Func_457e90(g_4984e0);
+    g_MRFrame_index_49aaa0 ^= 1;
+    MRUpdateViewportMeshInstancesAnimatedPolys_457e90(g_Option_viewport_ptr_b_4984e0);
+    g_MRFrame_index_49aaa0 ^= 1;
+    MRUpdateViewportMeshInstancesAnimatedPolys_457e90(g_Option_viewport_ptr_b_4984e0);
     for (i = 0; i < 10; i++) {
         **(PTR32(u32) *)((u8 *)g_495560[i] + 0x2c) &= ~0x20;
         **(PTR32(u32) *)(*(PTR32(u8) *)g_495520[i]->field_20 + 0x2c) &= ~0x20;
     }
-    g_4952c4 = 10;
+    g_High_score_view_flyon_counter_4952c4 = 10;
     g_496858 = 0;
-    Func_42e790();
-    Func_458590();
-    Func_44e9c0();
+    HSUpdateScrollyCamera_42e790();
+    MRUpdateFrames_458590();
+    MRUpdateViewportRenderMatrices_44e9c0();
     if (g_4950cc != 1)
-        Func_44d4d0();
+        MRDisableDisplayClear_44d4d0();
 }
 
-void Func_453d80(OBJECT *o);
-s32 Func_44d4b0(void);
+void MRAnimEnvDestroyByDisplay_453d80(OBJECT *o);
+s32 MREnableDisplayClear_44d4b0(void);
 
 /* FUNCTION 0x0042e500 */
-void Func_42e500(void)
+void HSDeinitialiseScrollyHighScore_42e500(void)
 {
     s32 i;
-    Release_446e00(g_4952f8);
+    MRFreeMem_446e00(g_4952f8);
     for (i = 0; i < 10; i++)
-        Func_453d80(g_495520[i]);
+        MRAnimEnvDestroyByDisplay_453d80(g_495520[i]);
     for (i = 0; i < 30; i++)
         g_4953f0[i]->flags |= 0x100;
     for (i = 0; i < 10; i++)
         g_495560[i]->flags |= 0x100;
     for (i = 0; i < 5; i++)
         g_4952b0[i]->flags |= 0x100;
-    Func_453d80(g_495548);
+    MRAnimEnvDestroyByDisplay_453d80(g_495548);
     if (g_players_498650[0].shadow != 0)
         g_players_498650[0].shadow->field_0b = 2;
-    Func_44d4b0();
+    MREnableDisplayClear_44d4b0();
 }
 void Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
 void UpdateEffects_401290(void);
-s32 Func_42e7c0(s32 x, s32 z, u32 *a, u32 *b);
-extern s32 g_496850;
-void Func_42e920(MATRIX *m, s32 n, MATRIX *parent);
-void Func_42ee70(void);
+s32 HSGetWaterSurfaceInfoFromXZ_42e7c0(s32 x, s32 z, u32 *a, u32 *b);
+extern s32 g_High_score_view_flyoff_counter_bz_496850;
+void HSProjectMatricesOntoWaterSurface_42e920(MATRIX *m, s32 n, MATRIX *parent);
+void HSUpdateFlying_42ee70(void);
 
 extern MATRIX g_4ab630;
-extern MATRIX g_4ab6a0;
+extern MATRIX g_MRRot_matrix_X_e_4ab6a0;
 s32 Func_446f00(s32 angle);
-void Func_42ea30(void);
+void HSUpdateFrog_42ea30(void);
 
 /* FUNCTION 0x0042e5a0 */
-void Func_42e5a0(void)
+void HSUpdateScrollyHighScores_42e5a0(void)
 {
     MATRIX m;
     s32 c;
@@ -1316,37 +1316,37 @@ void Func_42e5a0(void)
     s32 i;
     s16 *p;
     s32 *t;
-    if (g_4773e8 == 1 && g_496850 == 0 && g_4952c4 == 0) {
+    if (g_4773e8 == 1 && g_High_score_view_flyoff_counter_bz_496850 == 0 && g_High_score_view_flyon_counter_4952c4 == 0) {
         t = &g_players_498650[0].mat->t[2];
-        g_object_records_497120[0].off[2] = *t - 0x80;
-        g_object_records_497120[0].look[2] = *t + 0x160;
+        g_Cameras_497120[0].off[2] = *t - 0x80;
+        g_Cameras_497120[0].look[2] = *t + 0x160;
     }
-    Func_42e790();
-    Func_42d8c0();
-    Func_42ee70();
+    HSUpdateScrollyCamera_42e790();
+    HSUpdateWater_42d8c0();
+    HSUpdateFlying_42ee70();
     g_4ab630.m[0][0] = 0x1300;
     g_4ab630.m[1][1] = 0x1300;
     g_4ab630.m[2][2] = 0x1300;
-    Func_42e920(g_4954a0[0], 0x1e, &g_4ab630);
-    Func_42e920(g_495380[0], 10, &g_4ab630);
-    Func_42e920(g_495260[0], 5, &g_4ab630);
+    HSProjectMatricesOntoWaterSurface_42e920(g_4954a0[0], 0x1e, &g_4ab630);
+    HSProjectMatricesOntoWaterSurface_42e920(g_495380[0], 10, &g_4ab630);
+    HSProjectMatricesOntoWaterSurface_42e920(g_495260[0], 5, &g_4ab630);
     c = Func_446f00(0x500);
     s = Func_446ee0(0x500);
     g_4ab630.m[0][0] = 0x1200;
-    g_4ab6a0.m[1][1] = c;
-    g_4ab6a0.m[1][2] = -s;
-    g_4ab6a0.m[2][1] = s;
-    g_4ab6a0.m[2][2] = c;
-    Func_447c70(&g_4ab630, &g_4ab6a0, &m);
-    Func_42e920(g_4952d0[0], 10, &m);
+    g_MRRot_matrix_X_e_4ab6a0.m[1][1] = c;
+    g_MRRot_matrix_X_e_4ab6a0.m[1][2] = -s;
+    g_MRRot_matrix_X_e_4ab6a0.m[2][1] = s;
+    g_MRRot_matrix_X_e_4ab6a0.m[2][2] = c;
+    Func_447c70(&g_4ab630, &g_MRRot_matrix_X_e_4ab6a0, &m);
+    HSProjectMatricesOntoWaterSurface_42e920(g_4952d0[0], 10, &m);
     if (g_4773e8 == 1) {
-        Func_42ea30();
+        HSUpdateFrog_42ea30();
         UpdateEffects_401290();
         if (g_players_498650[0].shadow != 0) {
             p = (s16 *)(g_players_498650[0].shadow->image + 0x30a);
             i = 4;
             do {
-                *p = Func_42e7c0(p[-1], p[1], 0, 0);
+                *p = HSGetWaterSurfaceInfoFromXZ_42e7c0(p[-1], p[1], 0, 0);
                 p += 4;
             } while (--i != 0);
         }
@@ -1369,26 +1369,26 @@ void Func_42e740(void)
             p = (s16 *)(g_players_498650[0].shadow->image + 0x30a);
             i = 4;
             do {
-                *p = Func_42e7c0(p[-1], p[1], 0, 0);
+                *p = HSGetWaterSurfaceInfoFromXZ_42e7c0(p[-1], p[1], 0, 0);
                 p += 4;
             } while (--i != 0);
         }
     }
 }
 
-void Func_41a370(void *p);
+void UpdateCamera_41a370(void *p);
 
 /* FUNCTION 0x0042e790 */
-void Func_42e790(void)
+void HSUpdateScrollyCamera_42e790(void)
 {
-    g_object_records_497120[0].mode = 2;
-    g_object_records_497120[0].count = (g_object_records_497120[0].count <= 1) ? 1 : g_object_records_497120[0].count;
-    Func_41a370(g_object_records_497120);
+    g_Cameras_497120[0].mode = 2;
+    g_Cameras_497120[0].count = (g_Cameras_497120[0].count <= 1) ? 1 : g_Cameras_497120[0].count;
+    UpdateCamera_41a370(g_Cameras_497120);
 }
 
 /* Ground height at x/z from the wave tables, with optional slope normals. */
 /* FUNCTION 0x0042e7c0 */
-s32 Func_42e7c0(s32 x, s32 y, u32 *a, u32 *b)
+s32 HSGetWaterSurfaceInfoFromXZ_42e7c0(s32 x, s32 y, u32 *a, u32 *b)
 {
     s32 dx;
     s32 h;
@@ -1402,9 +1402,9 @@ s32 Func_42e7c0(s32 x, s32 y, u32 *a, u32 *b)
 
     dx = x - g_496854[0];
     dy = g_496854[2] - y;
-    bx = g_4984e0->field_0a * 0x60;
+    bx = g_Option_viewport_ptr_b_4984e0->field_0a * 0x60;
     ax = (dx * 0x2000) / 0x1f80 + bx;
-    by = g_4984e0->field_0a * 0x80;
+    by = g_Option_viewport_ptr_b_4984e0->field_0a * 0x80;
     ay = (dy * 0x2000) / 0x2400 + by;
     h = (Func_446ee0(ax) * 0x40 + Func_446ee0(ay) * 0x50) >> 12;
     if (a != 0) {
@@ -1424,39 +1424,39 @@ s32 Func_42e7c0(s32 x, s32 y, u32 *a, u32 *b)
     }
     return h;
 }
-void Func_00427b20(s16 *m, s32 *a, s32 *b, s32 *c);
-void Func_00427b20(s16 *m, s32 *a, s32 *b, s32 *c);
+void WriteAxesAsMatrix_427b20(s16 *m, s32 *a, s32 *b, s32 *c);
+void WriteAxesAsMatrix_427b20(s16 *m, s32 *a, s32 *b, s32 *c);
 void Func_447ab0(MATRIX *parent, MATRIX *m);
 
 /* FUNCTION 0x0042e920 */
-void Func_42e920(MATRIX *m, s32 n, MATRIX *parent)
+void HSProjectMatricesOntoWaterSurface_42e920(MATRIX *m, s32 n, MATRIX *parent)
 {
     s32 y;
     s32 a[4];
     s32 b[4];
     s32 c[4];
     while (n--) {
-        y = Func_42e7c0(m->t[0], m->t[2], (u32 *)c, (u32 *)b);
-        if (g_4952c4 != 0 && (m->t[1] += 0xa0) >= y)
+        y = HSGetWaterSurfaceInfoFromXZ_42e7c0(m->t[0], m->t[2], (u32 *)c, (u32 *)b);
+        if (g_High_score_view_flyon_counter_4952c4 != 0 && (m->t[1] += 0xa0) >= y)
             m->t[1] = y;
-        if (g_496850 != 0) {
+        if (g_High_score_view_flyoff_counter_bz_496850 != 0) {
             if (m->t[0] < 0)
                 m->t[0] -= 0x100;
             else
                 m->t[0] += 0x100;
         }
-        if (g_4952c4 == 0)
+        if (g_High_score_view_flyon_counter_4952c4 == 0)
             m->t[1] = y;
         Func_4472c0(b, c, a);
         Func_447000(a, a);
         Func_4472c0(c, a, b);
-        Func_00427b20(&m->m[0][0], c, a, b);
+        WriteAxesAsMatrix_427b20(&m->m[0][0], c, a, b);
         if (parent != 0)
             Func_447ab0(parent, m);
         m++;
     }
 }
-OBJECT *Func_4540a0(MATRIX *mat, s32 flags, void *data);
+OBJECT *MRCreate3DSprite_4540a0(MATRIX *mat, s32 flags, void *data);
 
 /* Model data an object points at (flags and offsets). */
 typedef struct OBJ_MODEL {
@@ -1473,7 +1473,7 @@ typedef struct OBJ_2C {
 extern u32 g_477310[]; /* holds pointers; the element type is a placeholder */
 
 /* FUNCTION 0x0042ea30 */
-void Func_42ea30(void)
+void HSUpdateFrog_42ea30(void)
 {
     MATRIX flip;
     OBJ_2C *obj;
@@ -1503,8 +1503,8 @@ void Func_42ea30(void)
             pl->start_y = pl->y;
             pl->step_x = (pl->to_x * 0x10000 - pl->x) / pl->timer;
             pl->step_z = (pl->to_z * 0x10000 - pl->z) / pl->timer;
-            Func_453e00(g_495548, 0x10);
-            Func_44c290(6, 0, 0, 0);
+            MRAnimEnvSingleSetAction_453e00(g_495548, 0x10);
+            MRSNDPlaySound_44c290(6, 0, 0, 0);
         }
         *(u32 *)&pl->mat->m[0][0] = *(u32 *)&g_495380[pl->row]->m[0][0];
         *(u32 *)&pl->mat->m[0][2] = *(u32 *)&g_495380[pl->row]->m[0][2];
@@ -1538,17 +1538,17 @@ void Func_42ea30(void)
             pl->z = pl->to_z << 16;
             pl->state = 0;
             pl->timer = 0x12;
-            Func_453e00(g_495548, 3);
-            obj = (OBJ_2C *)Func_4540a0(g_495380[pl->row], 0x80, (u8 *)g_477310);
-            Func_44de00(obj, g_4984e0, 0);
+            MRAnimEnvSingleSetAction_453e00(g_495548, 3);
+            obj = (OBJ_2C *)MRCreate3DSprite_4540a0(g_495380[pl->row], 0x80, (u8 *)g_477310);
+            MRAddObjectToViewport_44de00(obj, g_Option_viewport_ptr_b_4984e0, 0);
             obj->field_2c->flags |= 0x1000;
             obj->field_2c->field_0e = -8;
             obj->field_2c->field_14 = 0xa0000;
-            Func_44c290(0xf, 0, 0, 0);
+            MRSNDPlaySound_44c290(0xf, 0, 0, 0);
         }
         break;
     }
-    if (g_496850 != 0) {
+    if (g_High_score_view_flyoff_counter_bz_496850 != 0) {
         pl->x -= 0x1000000;
         pl->to_x -= 0x100;
     }
@@ -1558,7 +1558,7 @@ void Func_42ea30(void)
     *(s16 *)((u8 *)g_495548->field_20 + 0xc) = -1;
     lv = pl->shadow;
     if (lv != 0) {
-        if (g_4952c4 != 0) {
+        if (g_High_score_view_flyon_counter_4952c4 != 0) {
             lv->flags |= 6;
             return;
         }
@@ -1571,25 +1571,25 @@ void Func_42ea30(void)
         } else {
             k = 0;
         }
-        q[1] = g_46f248[k];
-        q[0] = g_46f260[k];
+        q[1] = g_Frog_jump_shadow_offsets_46f248[k];
+        q[0] = g_Frog_jump_shadow_textures_46f260[k];
     }
 }
 
 /* FUNCTION 0x0042ee70 */
-void Func_42ee70(void)
+void HSUpdateFlying_42ee70(void)
 {
-    if (g_4952c4 != 0)
-        g_4952c4--;
-    if (g_496850 != 0 && --g_496850 == 0)
-        g_498500 = g_496858;
+    if (g_High_score_view_flyon_counter_4952c4 != 0)
+        g_High_score_view_flyon_counter_4952c4--;
+    if (g_High_score_view_flyoff_counter_bz_496850 != 0 && --g_High_score_view_flyoff_counter_bz_496850 == 0)
+        g_Option_page_request_g_498500 = g_496858;
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
 PTR32(MATRIX) g_495260[8];
 PTR32(void) g_495280[10];
 PTR32(OBJECT) g_4952b0[5];
-s32 g_4952c4;
+s32 g_High_score_view_flyon_counter_4952c4;
 PTR32(void) g_4952c8;
 PTR32(MATRIX) g_4952d0[10];
 PTR32(void) g_4952f8;
@@ -1611,8 +1611,8 @@ PTR32(OBJECT) g_495548;
 PTR32(void) g_495550[2];
 PTR32(OBJECT) g_495560[10];
 s32 g_495588;
-s32 g_level_scores_495590[0x3c][20];
-s32 g_496850;
+s32 g_Frog_score_data_495590[0x3c][20];
+s32 g_High_score_view_flyoff_counter_bz_496850;
 PTR32(s16) g_496854;
 s32 g_496858;
 PTR32(void) g_496860[30];
@@ -1661,7 +1661,7 @@ s32 g_4773f8 = {
 SCORE g_hiscores_477400[10] = {
 #include "477400.h"
 };
-SCORE g_level_hiscores_4774c8[180] = {
+SCORE g_Level_high_scores_4774c8[180] = {
 #include "4774c8.h"
 };
 PTR32(void) g_4782d8 = {

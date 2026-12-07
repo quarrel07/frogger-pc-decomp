@@ -21,7 +21,7 @@ typedef struct ENTITY {
     u32 field_54;
 } ENTITY;
 
-void __fastcall Func_42a6b0(ENTITY *e);
+void __fastcall ENTSTRCreateDynamicMOF_42a6b0(ENTITY *e);
 
 typedef struct MATRIX32 {
     u32 m0;
@@ -57,12 +57,12 @@ typedef struct STATE_D30 {
 } STATE_D30;
 
 /* FUNCTION 0x00423d30 */
-void __fastcall Func_423d30(ENTITY *e)
+void __fastcall ENTSTRSwpCreateSquirt_423d30(ENTITY *e)
 {
     MOVE_DATA *d = (MOVE_DATA *)(e->field_08 + 0x18);
     STATE_D30 *s;
 
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     s = (STATE_D30 *)e->field_4c;
     s->field_20 = d->field_20;
     s->field_22 = 0;
@@ -81,12 +81,12 @@ void __fastcall Func_423d30(ENTITY *e)
     ((MATRIX32 *)e->field_10)->t[1] = d->matrix.t[1];
     ((MATRIX32 *)e->field_10)->t[2] = d->matrix.t[2];
 }
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
 
-s32 __fastcall Func_42b860(ENTITY *e, s32 b, s32 c);
+s32 __fastcall DistanceToFrogger_42b860(ENTITY *e, s32 b, s32 c);
 
 /* FUNCTION 0x00423db0 */
-void __fastcall Func_423db0(ENTITY *e)
+void __fastcall ENTSTRSwpUpdateSquirt_423db0(ENTITY *e)
 {
     STATE_D30 *s = (STATE_D30 *)e->field_4c;
     MOVE_DATA *d = (MOVE_DATA *)(e->field_08 + 0x18);
@@ -111,8 +111,8 @@ void __fastcall Func_423db0(ENTITY *e)
         s->field_08 /= d->frames;
         s->field_20 = d->frames;
         s->field_22 = 2;
-        if (Func_42b860(e, 0, 0) < 0x600) {
-            Func_44c290(0x72, NULL, 0, 0);
+        if (DistanceToFrogger_42b860(e, 0, 0) < 0x600) {
+            MRSNDPlaySound_44c290(0x72, NULL, 0, 0);
         }
         return;
     case 2:
@@ -133,7 +133,7 @@ void __fastcall Func_423db0(ENTITY *e)
         return;
     }
 }
-void __fastcall Func_40e770(ENTITY *e, s32 b, s32 c, s32 d);
+void __fastcall PlayMovingSound_40e770(ENTITY *e, s32 b, s32 c, s32 d);
 
 typedef struct STATE_ANIM {
     u16 field_00;
@@ -143,7 +143,7 @@ typedef struct STATE_ANIM {
 } STATE_ANIM;
 
 /* FUNCTION 0x00423f40 */
-void __fastcall Func_423f40(ENTITY *e)
+void __fastcall ENTSTRSwpCreateCrusher_423f40(ENTITY *e)
 {
     STATE_ANIM *s;
     u8 *obj;
@@ -151,12 +151,12 @@ void __fastcall Func_423f40(ENTITY *e)
     s = (STATE_ANIM *)e->field_4c;
     obj = e->field_08;
 
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     s->field_00 = 0;
     s->field_02 = *(u16 *)(obj + 0x3e);
     s->field_04 = 4;
     s->field_06 = 0;
-    Func_40e770(e, 0x79, 0x300, 0x500);
+    PlayMovingSound_40e770(e, 0x79, 0x300, 0x500);
 }
 
 /* Back and forth movement data at offset 0x18 of the map object. */
@@ -171,7 +171,7 @@ typedef struct SLIDE_DATA {
 } SLIDE_DATA;
 
 /* FUNCTION 0x00423f90 */
-void __fastcall Func_423f90(ENTITY *e)
+void __fastcall ENTSTRSwpUpdateCrusher_423f90(ENTITY *e)
 {
     STATE_ANIM *s = (STATE_ANIM *)e->field_4c;
     SLIDE_DATA *d = (SLIDE_DATA *)(e->field_08 + 0x18);
@@ -271,7 +271,7 @@ typedef struct MOVER {
     u32 field_8c[21];
     s32 field_e0;
 } MOVER;
-extern u8 g_event_index_495118;
+extern u8 g_Game_map_theme_g_495118;
 
 typedef struct MAP_CELL {
     u8 count;
@@ -287,8 +287,8 @@ typedef struct POLY_F4 {
 extern PTR32(POLY_F4) g_48ac9c;
 extern s32 g_origin_x_48aca4;
 extern s32 g_origin_z_48aca0;
-MAP_CELL *__fastcall Func_43f080(s32 x, s32 z);
-s32 __fastcall Func_43f1c0(POLY_F4 *poly);
+MAP_CELL *__fastcall GetGridStack_43f080(s32 x, s32 z);
+s32 __fastcall GetGridSquareHeight_43f1c0(POLY_F4 *poly);
 
 typedef struct VECTOR {
     s32 x;
@@ -296,7 +296,7 @@ typedef struct VECTOR {
     s32 z;
     s32 pad;
 } VECTOR;
-void __fastcall Func_408c50(MOVER *m, s32 state, s32 c);
+void __fastcall FrogKill_408c50(MOVER *m, s32 state, s32 c);
 
 typedef struct SVEC3 {
     s16 x;
@@ -309,7 +309,7 @@ void Func_447400(MATRIX32 *m, SVEC3 *in, VECTOR *out);
 void Func_447860(MATRIX32 *m, MATRIX32 *out);
 
 /* FUNCTION 0x004241c0 */
-void __fastcall Func_4241c0(void *player, void *entity, s32 unused)
+void __fastcall SwpCrusherCallback_4241c0(void *player, void *entity, s32 unused)
 {
     MOVER *m = PORT_CAST(MOVER *) player;
     ENTITY *e = PORT_CAST(ENTITY *) entity;
@@ -338,7 +338,7 @@ void __fastcall Func_4241c0(void *player, void *entity, s32 unused)
     s32 xl;
     s32 zl;
 
-    if (*(s32 *)&g_event_index_495118 == 7) {
+    if (*(s32 *)&g_Game_map_theme_g_495118 == 7) {
         if (*(s16 *)(st + 6) != 0) {
             return;
         }
@@ -404,20 +404,20 @@ grid:
     }
     x += dx;
     z += dz;
-    cell = Func_43f080(x, z);
+    cell = GetGridStack_43f080(x, z);
     n = cell->count;
     if (n != 0) {
         p = g_48ac9c + cell->poly;
         while (n--) {
             if (p->flags & 1) {
-                Func_43f1c0(p);
+                GetGridSquareHeight_43f1c0(p);
                 if ((u32)m->field_04 >= 0x100) {
                     m->steps = 6;
                     m->field_20 = x;
                     m->field_24 = z;
                     m->field_28 = (u32 *)p;
                     m->field_80 = (m->field_20 << 8) + (s16)g_origin_x_48aca4 + 0x80;
-                    m->field_82 = Func_43f1c0(p);
+                    m->field_82 = GetGridSquareHeight_43f1c0(p);
                     m->field_84 = (m->field_24 << 8) + (s16)g_origin_z_48aca0 + 0x80;
                     m->dx = ((m->field_80 << 16) - m->x) / m->steps;
                     m->dy = ((m->field_82 << 16) - m->y) / m->steps;
@@ -450,7 +450,7 @@ grid:
             }
         }
     }
-    if (*(s32 *)&g_event_index_495118 == 7) {
+    if (*(s32 *)&g_Game_map_theme_g_495118 == 7) {
         u8 *rec = g_497028[*(u16 *)obj];
 
         if (*(s16 *)rec != 0) {
@@ -469,23 +469,23 @@ grid:
             if (x0 < out.x && out.x < xl && z0 < out.z && out.z < zl
                 && *(s16 *)(grid + 2) <= out.y && *(s16 *)(rec + 2) >= out.y
                 && (*(u8 *)(*(PTR32(u8) *)(grid + 4) + (((out.z - z0) & ~0x80) >> 7) * w + (((out.x - x0) & ~0x80) >> 7)) & 4)) {
-                Func_408c50((MOVER *)m, 2, 0);
+                FrogKill_408c50((MOVER *)m, 2, 0);
             }
         }
     }
 }
 
 /* FUNCTION 0x00424620 */
-void __fastcall Func_424620(ENTITY *e)
+void __fastcall ENTSTRSwpCreatePress_424620(ENTITY *e)
 {
     STATE_ANIM *s = (STATE_ANIM *)e->field_4c;
     u8 *obj = e->field_08;
 
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     s->field_00 = 0;
     s->field_02 = *(u16 *)(obj + 0x3e);
     s->field_04 = 2;
-    Func_40e770(e, 0x7c, 0x300, 0x500);
+    PlayMovingSound_40e770(e, 0x7c, 0x300, 0x500);
 }
 
 /* Up and down movement data at offset 0x18 of the map object. */
@@ -499,7 +499,7 @@ typedef struct BOB_DATA {
 } BOB_DATA;
 
 /* FUNCTION 0x00424660 */
-void __fastcall Func_424660(ENTITY *e)
+void __fastcall ENTSTRSwpUpdatePress_424660(ENTITY *e)
 {
     STATE_ANIM *s = (STATE_ANIM *)e->field_4c;
     BOB_DATA *d = (BOB_DATA *)(e->field_08 + 0x18);
@@ -522,9 +522,9 @@ void __fastcall Func_424660(ENTITY *e)
             if (*(s32 *)(e->field_10 + 0x18) > d->y) {
                 s->field_00 = !s->field_00;
                 if (e->field_0c & 0x3c) {
-                    Func_44c290(0x7b, NULL, 0, 0);
-                } else if (Func_42b860(e, 0, 0) < 0x600) {
-                    Func_44c290(0x69, NULL, 0, 0);
+                    MRSNDPlaySound_44c290(0x7b, NULL, 0, 0);
+                } else if (DistanceToFrogger_42b860(e, 0, 0) < 0x600) {
+                    MRSNDPlaySound_44c290(0x69, NULL, 0, 0);
                 }
             }
         }
@@ -540,9 +540,9 @@ void __fastcall Func_424660(ENTITY *e)
             if (*(s32 *)(e->field_10 + 0x18) < d->y) {
                 s->field_00 = !s->field_00;
                 if (e->field_0c & 0x3c) {
-                    Func_44c290(0x7b, NULL, 0, 0);
-                } else if (Func_42b860(e, 0, 0) < 0x600) {
-                    Func_44c290(0x69, NULL, 0, 0);
+                    MRSNDPlaySound_44c290(0x7b, NULL, 0, 0);
+                } else if (DistanceToFrogger_42b860(e, 0, 0) < 0x600) {
+                    MRSNDPlaySound_44c290(0x69, NULL, 0, 0);
                 }
             }
         }
@@ -551,40 +551,40 @@ void __fastcall Func_424660(ENTITY *e)
 }
 
 /* FUNCTION 0x00424800 */
-void Func_424800(void)
+void ScriptCBSwpOilDrum_424800(void)
 {
-    Func_44c290(0x6c, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x6c, NULL, 0, 0);
 }
 
 /* FUNCTION 0x00424820 */
-void Func_424820(void)
+void ScriptCBSwpPallet_424820(void)
 {
-    Func_44c290(0xf, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0xf, NULL, 0, 0);
 }
 
 /* FUNCTION 0x00424840 */
-void Func_424840(void)
+void ScriptCBSwpRaccoon_424840(void)
 {
-    Func_44c290(0x6d, NULL, 0, 0);
-    Func_44c290(0x13, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x6d, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x13, NULL, 0, 0);
 }
 
 /* FUNCTION 0x00424870 */
-void Func_424870(void)
+void ScriptCBSwpSunkCar_424870(void)
 {
-    Func_44c290(0xe, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0xe, NULL, 0, 0);
 }
 
 /* FUNCTION 0x00424890 */
-void Func_424890(void)
+void ScriptCBSwpStatPipe_424890(void)
 {
-    Func_44c290(0x6c, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x6c, NULL, 0, 0);
 }
 
 /* FUNCTION 0x004248b0 */
-void Func_4248b0(void)
+void ScriptCBSwpStatPipeBigStr_4248b0(void)
 {
-    Func_44c290(0x6c, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x6c, NULL, 0, 0);
 }
 s32 Func_446f60(s32 a);
 
@@ -628,14 +628,14 @@ typedef struct STATE_PATH {
 typedef char pad_4248d0_0[1], pad_4248d0_1[1], pad_4248d0_2[1], pad_4248d0_3[1], pad_4248d0_4[1], pad_4248d0_5[1], pad_4248d0_6[1], pad_4248d0_7[1], pad_4248d0_8[1], pad_4248d0_9[1], pad_4248d0_10[1];
 
 /* FUNCTION 0x004248d0 */
-void __fastcall Func_4248d0(ENTITY *e)
+void __fastcall ENTSTRSwpCreateRat_4248d0(ENTITY *e)
 {
     STATE_PATH *s;
     PATH_DATA *d;
     s32 yy, xx, zz;
     s32 len;
 
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
     s = (STATE_PATH *)e->field_4c;
     d = (PATH_DATA *)(e->field_08 + 0x18);
     s->field_04 = (s16)(d->field_20 / (s16)30);
@@ -679,12 +679,12 @@ void __fastcall Func_4248d0(ENTITY *e)
     s->pos.y <<= 4;
     s->pos.z <<= 4;
 }
-void Func_430fb0(u8 *a);
+void GameAddObjectToViewports_430fb0(u8 *a);
 
-void __fastcall Func_42af80(ENTITY *e, s32 b, s32 c, s32 d);
-void __fastcall Func_42b110(ENTITY *e, s32 b, s32 c, s32 d);
-void Func_453e00(void *p, s32 frame);
-u8 *Func_4540a0(MATRIX32 *m, s32 flags, void *data);
+void __fastcall SetLiveEntityScaleColours_42af80(ENTITY *e, s32 b, s32 c, s32 d);
+void __fastcall SetLiveEntityCustomAmbient_42b110(ENTITY *e, s32 b, s32 c, s32 d);
+void MRAnimEnvSingleSetAction_453e00(void *p, s32 frame);
+u8 *MRCreate3DSprite_4540a0(MATRIX32 *m, s32 flags, void *data);
 
 /* Matrix words written as 32-bit values. */
 typedef struct MATRIX_W {
@@ -699,7 +699,7 @@ extern char g_46f2d8[];
 s32 Func_446ee0(s32 angle);
 
 /* FUNCTION 0x00424b20 */
-void __fastcall Func_424b20(ENTITY *e)
+void __fastcall ENTSTRSwpUpdateRat_424b20(ENTITY *e)
 {
     STATE_PATH *s = (STATE_PATH *)e->field_4c;
     PATH_DATA *d = (PATH_DATA *)(e->field_08 + 0x18);
@@ -707,7 +707,7 @@ void __fastcall Func_424b20(ENTITY *e)
 
     switch (s->field_00) {
     case 0:
-        Func_453e00(e->field_34, 1);
+        MRAnimEnvSingleSetAction_453e00(e->field_34, 1);
         *(u16 *)(e->field_34 + 8) |= 0x100;
         s->field_02 = 0;
         s->field_28[0] = 0;
@@ -727,14 +727,14 @@ void __fastcall Func_424b20(ENTITY *e)
         }
         break;
     case 2:
-        Func_453e00(e->field_34, 2);
+        MRAnimEnvSingleSetAction_453e00(e->field_34, 2);
         *(u16 *)(e->field_34 + 8) |= 0x100;
         s->field_02 = 0;
         s->field_00 = 3;
         break;
     case 3:
         if (++s->field_02 == 0x18) {
-            Func_453e00(e->field_34, 0);
+            MRAnimEnvSingleSetAction_453e00(e->field_34, 0);
             *(u16 *)(e->field_34 + 8) &= 0xfeff;
             s->field_02 = 0;
             s->field_00 = 4;
@@ -745,7 +745,7 @@ void __fastcall Func_424b20(ENTITY *e)
         s->pos.y += s->vel1.y;
         s->pos.z += s->vel1.z;
         if (s->len1 == ++s->field_02) {
-            Func_453e00(e->field_34, 1);
+            MRAnimEnvSingleSetAction_453e00(e->field_34, 1);
             *(u16 *)(e->field_34 + 8) |= 0x100;
             s->field_02 = 0;
             s->field_08 = s->pos.y;
@@ -771,12 +771,12 @@ void __fastcall Func_424b20(ENTITY *e)
             g_496f60.t[0] >>= 4;
             g_496f60.t[1] >>= 4;
             g_496f60.t[2] >>= 4;
-            fx = Func_4540a0((MATRIX32 *)&g_496f60, 0x80, g_46f2d8);
+            fx = MRCreate3DSprite_4540a0((MATRIX32 *)&g_496f60, 0x80, g_46f2d8);
             *(u16 *)(*(PTR32(u8) *)(fx + 0x2c) + 0xc) |= 0x1000;
             *(u16 *)(*(PTR32(u8) *)(fx + 0x2c) + 0xe) = 0xfff0;
-            Func_430fb0(fx);
-            Func_42af80(e, 0x80, 0x80, 0x80);
-            Func_42b110(e, 0xff, 0, 0xff);
+            GameAddObjectToViewports_430fb0(fx);
+            SetLiveEntityScaleColours_42af80(e, 0x80, 0x80, 0x80);
+            SetLiveEntityCustomAmbient_42b110(e, 0xff, 0, 0xff);
         }
         s->field_28[1] += s->step2;
         if (s->len2 == ++s->field_02) {
@@ -787,8 +787,8 @@ void __fastcall Func_424b20(ENTITY *e)
         s->pos.x = d->pts[0].x << 4;
         s->pos.y = d->pts[0].y << 4;
         s->pos.z = d->pts[0].z << 4;
-        Func_42af80(e, 0x80, 0x80, 0x80);
-        Func_42b110(e, 0xff, 0xff, 0xff);
+        SetLiveEntityScaleColours_42af80(e, 0x80, 0x80, 0x80);
+        SetLiveEntityCustomAmbient_42b110(e, 0xff, 0xff, 0xff);
         s->field_08 = s->pos.y;
         s->field_70 = 0;
         s->field_00 = 0;
@@ -803,42 +803,42 @@ void __fastcall Func_424b20(ENTITY *e)
 }
 
 /* FUNCTION 0x00424ed0 */
-void __fastcall Func_424ed0(ENTITY *e)
+void __fastcall ScriptCBSwpMutantFish_424ed0(ENTITY *e)
 {
     if (!(*(u16 *)(e->field_08 + 6) & 2)) {
         if (*(s32 *)(*(PTR32(u8) *)(e->field_08 + 0xc) + 0x34) == 0) {
-            Func_42af80(e, 0x40, 0xa0, 0x60);
-            Func_42b110(e, 0x40, 0x40, 0x40);
+            SetLiveEntityScaleColours_42af80(e, 0x40, 0xa0, 0x60);
+            SetLiveEntityCustomAmbient_42b110(e, 0x40, 0x40, 0x40);
         } else {
-            Func_42af80(e, 0x80, 0x80, 0x80);
-            Func_42b110(e, 0x40, 0xd0, 0x40);
+            SetLiveEntityScaleColours_42af80(e, 0x80, 0x80, 0x80);
+            SetLiveEntityCustomAmbient_42b110(e, 0x40, 0xd0, 0x40);
         }
         e->field_0c |= 0x6000;
     }
 }
-void __fastcall Func_42a780(ENTITY *e);
+void __fastcall ENTSTRCreateMovingMOF_42a780(ENTITY *e);
 
-void Func_451510(u8 *a, s32 b);
+void MRAnimEnvFlipbookSetAction_451510(u8 *a, s32 b);
 
 /* FUNCTION 0x00424f40 */
-void __fastcall Func_424f40(ENTITY *e)
+void __fastcall ENTSTRSwpCreateSlug_424f40(ENTITY *e)
 {
-    Func_42a780(e);
+    ENTSTRCreateMovingMOF_42a780(e);
     if (*(s32 *)(e->field_08 + 0x24) == 1) {
-        Func_451510(e->field_34, 1);
+        MRAnimEnvFlipbookSetAction_451510(e->field_34, 1);
     }
 }
 
 /* FUNCTION 0x00424f70 */
-void Func_424f70(void)
+void ScriptCBSwpPelicanCall_424f70(void)
 {
-    Func_44c290(0x78, NULL, 0, 0);
+    MRSNDPlaySound_44c290(0x78, NULL, 0, 0);
 }
 
 void Func_447170(SVEC3 *a, void *b);
 
 /* FUNCTION 0x00424f90 */
-void __fastcall Func_424f90(ENTITY *e)
+void __fastcall ENTSTRSwpCreateWeir_424f90(ENTITY *e)
 {
     SVEC3 v;
     u8 *p = e->field_08 + 0x18;
@@ -847,7 +847,7 @@ void __fastcall Func_424f90(ENTITY *e)
     v.y = 0;
     v.z = 0x400;
     Func_447170(&v, p);
-    Func_42a6b0(e);
+    ENTSTRCreateDynamicMOF_42a6b0(e);
 }
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT

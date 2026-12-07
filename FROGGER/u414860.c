@@ -143,68 +143,68 @@ typedef struct SCRIPT_BODY {
 
 typedef void (__fastcall *SCRIPT_CALLBACK)(SCRIPT_OWNER *owner);
 
-extern s32 g_48545c;
-extern PTR32(s32) g_script_table_47c598[];
+extern s32 g_Game_over_no_new_sound_48545c;
+extern PTR32(s32) g_Scripts_47c598[];
 /* Words per script command, indexed by opcode. */
 extern s32 g_474918[];
 extern PLAYER g_players_498650[4];
-extern VIEW g_object_records_497120[];
-extern OBJECT_SLOT g_slots_496d70[5];
-extern u32 g_496d64;
+extern VIEW g_Cameras_497120[];
+extern OBJECT_SLOT g_Checkpoint_data_496d70[5];
+extern u32 g_Checkpoints_496d64;
 extern PTR32(void) g_callbacks_47c790[];
 extern u32 g_part_list_count_494764;
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 extern u32 g_4747c8[]; /* holds pointers; the element type is a placeholder */
 
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void Func_451510(void *a, s32 b);
-void Func_453e00(void *a, s32 b);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void MRAnimEnvFlipbookSetAction_451510(void *a, s32 b);
+void MRAnimEnvSingleSetAction_453e00(void *a, s32 b);
 int rand(void);
-void __fastcall Func_415f90(s32 *args, SCRIPT *script, s32 *ret);
+void __fastcall BranchToNewScript_415f90(s32 *args, SCRIPT *script, s32 *ret);
 s32 Func_446f60(u32 value);
 void Func_447000(VECTOR *in, VECTOR *out);
-void Func_45af60(OWNER_MATRIX *matrix);
-void __fastcall Func_409970(PLAYER *player);
-void Func_405980(PLAYER *player, s32 dir, s32 c, s32 d, s32 e);
+void MRGenerateYXMatrixFromZColumn_45af60(OWNER_MATRIX *matrix);
+void __fastcall FROG_FALL_409970(PLAYER *player);
+void JumpFrog_405980(PLAYER *player, s32 dir, s32 c, s32 d, s32 e);
 void Func_447480(void *matrix, SVECTOR *in, SVECTOR *out);
-void __fastcall Func_40e770(SCRIPT_OWNER *owner, s32 b, s32 c, s32 d);
-void __fastcall Func_408c50(PLAYER *frog, s32 value, void *extra);
+void __fastcall PlayMovingSound_40e770(SCRIPT_OWNER *owner, s32 b, s32 c, s32 d);
+void __fastcall FrogKill_408c50(PLAYER *frog, s32 value, void *extra);
 s32 Func_446ee0(s32 angle);
-void __fastcall Func_42bdd0(SCRIPT_OWNER *owner);
-void __fastcall Func_42be60(SCRIPT_OWNER *owner);
-void __fastcall Func_415fd0(SCRIPT *script, SCRIPT_OWNER *owner);
+void __fastcall LiveEntityInitPop_42bdd0(SCRIPT_OWNER *owner);
+void __fastcall LiveEntityStartPolyPiecePop_42be60(SCRIPT_OWNER *owner);
+void __fastcall UpdateScriptCallbacks_415fd0(SCRIPT *script, SCRIPT_OWNER *owner);
 s32 Func_446f00(s32 angle);
 void Func_4478f0(void *matrix, OWNER_MATRIX *rot);
 void Func_447170(SVECTOR *angles, OWNER_MATRIX *out);
 void Func_447c70(OWNER_MATRIX *a, OWNER_MATRIX *b, void *out);
-void __fastcall Func_415f70(SCRIPT *script);
-void __fastcall Func_415be0(SCRIPT_OWNER *owner);
-void __fastcall Func_415f40(SCRIPT *script, s32 index, s32 *base);
-s32 __fastcall Func_416090(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args);
-s32 __fastcall Func_4160b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args);
+void __fastcall ResetScript_415f70(SCRIPT *script);
+void __fastcall UpdateScriptInfo_415be0(SCRIPT_OWNER *owner);
+void __fastcall StartScript_415f40(SCRIPT *script, s32 index, s32 *base);
+s32 __fastcall ENTSCR_NO_COLLISION_command_416090(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args);
+s32 __fastcall ENTSCR_COLLISION_command_4160b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args);
 
 /* FUNCTION 0x00414860 */
-s32 __fastcall Func_414860(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PLAY_SOUND_command_414860(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
-    if (g_48545c == 0)
-        Func_44c290(args[0], 0, 0, 0);
+    if (g_Game_over_no_new_sound_48545c == 0)
+        MRSNDPlaySound_44c290(args[0], 0, 0, 0);
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x004148a0 */
-s32 __fastcall Func_4148a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_SET_ACTION_command_4148a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (owner->field_0c & 0x1000)
-        Func_451510(owner->field_34, args[0]);
+        MRAnimEnvFlipbookSetAction_451510(owner->field_34, args[0]);
     else
-        Func_453e00(owner->field_34, args[0]);
+        MRAnimEnvSingleSetAction_453e00(owner->field_34, args[0]);
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x004148e0 */
-s32 __fastcall Func_4148e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_WAIT_UNTIL_ACTION_FINISHED_command_4148e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (owner->field_0c & 0x1000) {
         if (((s16 *)*(PTR32(u8) *)((u8 *)owner->field_34 + 0x20))[3] - 1 <= ((s16 *)*(PTR32(u8) *)((u8 *)owner->field_34 + 0x20))[6]) {
@@ -221,7 +221,7 @@ s32 __fastcall Func_4148e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414930 */
-s32 __fastcall Func_414930(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_WAIT_UNTIL_TIMER_command_414930(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (args[0] == 1) {
         if (script->regs[args[1]] <= script->field_72) {
@@ -238,7 +238,7 @@ s32 __fastcall Func_414930(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414980 */
-s32 __fastcall Func_414980(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_SET_TIMER_command_414980(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (args[0] == 1)
         script->field_72 = script->regs[args[1]];
@@ -249,20 +249,20 @@ s32 __fastcall Func_414980(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x004149b0 */
-s32 __fastcall Func_4149b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_END_command_4149b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     return 2;
 }
 
 /* FUNCTION 0x004149c0 */
-s32 __fastcall Func_4149c0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_RESTART_command_4149c0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
-    script->pc = g_script_table_47c598[script->index];
+    script->pc = g_Scripts_47c598[script->index];
     return 0;
 }
 
 /* FUNCTION 0x004149e0 */
-s32 __fastcall Func_4149e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_WAIT_UNTIL_PATH_END_command_4149e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     /* One test per flag bit (a single 0xf0000 mask picks another register). */
     if (owner->field_08) {
@@ -278,7 +278,7 @@ s32 __fastcall Func_4149e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414a10 */
-s32 __fastcall Func_414a10(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_DEVIATE_command_414a10(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 i = args[1];
 
@@ -309,7 +309,7 @@ s32 __fastcall Func_414a10(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414ab0 */
-s32 __fastcall Func_414ab0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_WAIT_DEVIATED_command_414ab0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (script->field_28[0] == 0 && script->field_28[1] == 0 && script->field_28[2] == 0) {
         script->pc = args;
@@ -319,16 +319,16 @@ s32 __fastcall Func_414ab0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414ae0 */
-s32 __fastcall Func_414ae0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PLAY_RNDSOUND_command_414ae0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
-    if (g_48545c == 0 && rand() % *(s16 *)&args[1] == 1)
-        Func_44c290(args[0], 0, 0, 0);
+    if (g_Game_over_no_new_sound_48545c == 0 && rand() % *(s16 *)&args[1] == 1)
+        MRSNDPlaySound_44c290(args[0], 0, 0, 0);
     script->pc = args + 2;
     return 0;
 }
 
 /* FUNCTION 0x00414b30 */
-s32 __fastcall Func_414b30(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_SETLOOP_command_414b30(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->cur.a = (s32)ADDR32(args);
     script->pc = args;
@@ -339,14 +339,14 @@ s32 __fastcall Func_414b30(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414b60 */
-s32 __fastcall Func_414b60(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_ENDLOOP_command_414b60(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->pc = PTR_OF(s32 *, script->cur.a);
     return 1;
 }
 
 /* FUNCTION 0x00414b70 */
-s32 __fastcall Func_414b70(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_BREAKLOOP_IF_TIMER_command_414b70(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 value;
 
@@ -365,48 +365,48 @@ s32 __fastcall Func_414b70(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414bc0 */
-s32 __fastcall Func_414bc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_SCRIPT_IF_command_414bc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     switch (args[1]) {
     case 0:
         if (owner->field_0c & 0x3c0) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 1:
         if (!(owner->field_0c & 0x3c0)) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 2:
         if (script->field_28[0] == 0 && script->field_28[1] == 0 && script->field_28[2] == 0) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 3:
         if (script->field_10[0] == 0 && script->field_10[1] == 0 && script->field_10[2] == 0) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 4:
         if (owner->field_0c & 0x3c) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 5:
         if (!(owner->field_0c & 0x3c)) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 6:
         if (rand() % args[3] == 1) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
@@ -414,12 +414,12 @@ s32 __fastcall Func_414bc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
         break;
     case 8:
         if (((OWNER_OBJECT *)owner->field_08)->field_0c->field_08 & 0xf0000) {
-            Func_415f90(args, script, args);
+            BranchToNewScript_415f90(args, script, args);
             return 0;
         }
         break;
     case 9:
-        Func_415f90(args, script, args);
+        BranchToNewScript_415f90(args, script, args);
         return 0;
     }
     script->pc = args + 4;
@@ -427,7 +427,7 @@ s32 __fastcall Func_414bc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414d40 */
-s32 __fastcall Func_414d40(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PAUSE_ENTITY_ON_PATH_command_414d40(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_OBJECT *)owner->field_08)->field_0c->field_08 &= ~1;
     script->pc = args;
@@ -435,7 +435,7 @@ s32 __fastcall Func_414d40(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414d60 */
-s32 __fastcall Func_414d60(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_UNPAUSE_ENTITY_ON_PATH_command_414d60(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_OBJECT *)owner->field_08)->field_0c->field_08 |= 1;
     script->pc = args;
@@ -443,7 +443,7 @@ s32 __fastcall Func_414d60(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414d80 */
-s32 __fastcall Func_414d80(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_ROTATE_command_414d80(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_16[args[0]] = args[1];
     script->field_0a[args[0]] = args[2];
@@ -453,7 +453,7 @@ s32 __fastcall Func_414d80(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414dc0 */
-s32 __fastcall Func_414dc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_WAIT_UNTIL_ROTATED_command_414dc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (script->field_10[0] == 0 && script->field_10[1] == 0 && script->field_10[2] == 0) {
         script->pc = args;
@@ -463,7 +463,7 @@ s32 __fastcall Func_414dc0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00414df0 */
-s32 __fastcall Func_414df0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_HOME_IN_ON_FROG_command_414df0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     VECTOR d;
     VECTOR dir;
@@ -482,7 +482,7 @@ s32 __fastcall Func_414df0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
                 ((OWNER_MATRIX *)owner->field_10)->m[0][2] = dir.vx;
                 ((OWNER_MATRIX *)owner->field_10)->m[1][2] = dir.vy;
                 ((OWNER_MATRIX *)owner->field_10)->m[2][2] = dir.vz;
-                Func_45af60(owner->field_10);
+                MRGenerateYXMatrixFromZColumn_45af60(owner->field_10);
                 if (args[0] == 1) {
                     ((OWNER_MATRIX *)owner->field_10)->t[0] += (script->regs[args[1]] >> 8) * ((OWNER_MATRIX *)owner->field_10)->m[0][2] >> 12;
                     ((OWNER_MATRIX *)owner->field_10)->t[1] += (script->regs[args[1]] >> 8) * ((OWNER_MATRIX *)owner->field_10)->m[1][2] >> 12;
@@ -504,7 +504,7 @@ s32 __fastcall Func_414df0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415010 */
-s32 __fastcall Func_415010(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_EJECT_FROG_command_415010(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 a;
     s32 b;
@@ -520,14 +520,14 @@ s32 __fastcall Func_415010(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
     for (i = 0; i < 4; i++) {
         if (owner->field_0c & (4 << i)) {
             PLAYER *player = &g_players_498650[i];
-            VIEW *view = &g_object_records_497120[player->camera];
+            VIEW *view = &g_Cameras_497120[player->camera];
 
             if (b == 0)
-                Func_409970(player);
+                FROG_FALL_409970(player);
             else if (player->flags & 4)
-                Func_405980(player, (player->field_0c - player->field_100) & 3, 2, a, b);
+                JumpFrog_405980(player, (player->field_0c - player->field_100) & 3, 2, a, b);
             else
-                Func_405980(player, (player->field_0c - view->field_f4) & 3, 2, a, b);
+                JumpFrog_405980(player, (player->field_0c - view->field_f4) & 3, 2, a, b);
         }
     }
     script->pc = args + 3;
@@ -535,7 +535,7 @@ s32 __fastcall Func_415010(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415100 */
-s32 __fastcall Func_415100(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_RETURN_GOSUB_IF_command_415100(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     switch (args[0]) {
     case 0:
@@ -577,7 +577,7 @@ s32 __fastcall Func_415100(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415210 */
-s32 __fastcall Func_415210(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_CHOOSE_RND_CHECKPOINT_command_415210(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s16 tries = 0;
     s16 i;
@@ -585,11 +585,11 @@ s32 __fastcall Func_415210(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
     if (rand() % 5 < 2) {
         i = rand() % 5;
         do {
-            if (!(g_496d64 & (1 << i))) {
-                g_slots_496d70[i].object->field_06 |= 8;
-                if (g_slots_496d70[i].object->field_06 != 0) {
-                    *(u32 *)&script->field_50[0] = *(u32 *)&g_slots_496d70[i].pos[0];
-                    script->field_50[2] = g_slots_496d70[i].pos[2];
+            if (!(g_Checkpoints_496d64 & (1 << i))) {
+                g_Checkpoint_data_496d70[i].object->field_06 |= 8;
+                if (g_Checkpoint_data_496d70[i].object->field_06 != 0) {
+                    *(u32 *)&script->field_50[0] = *(u32 *)&g_Checkpoint_data_496d70[i].pos[0];
+                    script->field_50[2] = g_Checkpoint_data_496d70[i].pos[2];
                     script->field_58 = i;
                     goto done;
                 }
@@ -614,7 +614,7 @@ done:
 }
 
 /* FUNCTION 0x004152e0 */
-s32 __fastcall Func_4152e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_APPEAR_ENTITY_command_4152e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_POSITION *)owner->field_10)->field_14 = script->field_50[0];
     ((OWNER_POSITION *)owner->field_10)->field_18 = script->field_50[1];
@@ -626,7 +626,7 @@ s32 __fastcall Func_4152e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415320 */
-s32 __fastcall Func_415320(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_DISAPPEAR_ENTITY_command_415320(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_OBJECT *)owner->field_08)->field_06 |= 1;
     ((OWNER_OBJECT *)owner->field_08)->field_06 |= 8;
@@ -635,37 +635,37 @@ s32 __fastcall Func_415320(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415340 */
-s32 __fastcall Func_415340(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_START_SCRIPT_command_415340(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->index = args[0];
-    script->pc = g_script_table_47c598[args[0]];
+    script->pc = g_Scripts_47c598[args[0]];
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x00415370 */
-s32 __fastcall Func_415370(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_AWARD_FROG_POINTS_command_415370(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x00415380 */
-s32 __fastcall Func_415380(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_AWARD_FROG_LIVES_command_415380(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x00415390 */
-s32 __fastcall Func_415390(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_AWARD_FROG_TIME_command_415390(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x004153a0 */
-s32 __fastcall Func_4153a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_STOP_ROTATE_command_4153a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_10[0] = 0;
     script->field_10[1] = 0;
@@ -675,7 +675,7 @@ s32 __fastcall Func_4153a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x004153c0 */
-s32 __fastcall Func_4153c0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_STOP_DEVIATE_command_4153c0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_28[0] = 0;
     script->field_28[1] = 0;
@@ -685,7 +685,7 @@ s32 __fastcall Func_4153c0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x004153e0 */
-s32 __fastcall Func_4153e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_CLEAR_DEVIATE_command_4153e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_22[0] = 0;
     script->field_22[1] = 0;
@@ -704,7 +704,7 @@ s32 __fastcall Func_4153e0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415420 */
-s32 __fastcall Func_415420(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PREPARE_REGISTERS_command_415420(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 i;
 
@@ -717,7 +717,7 @@ s32 __fastcall Func_415420(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415470 */
-s32 __fastcall Func_415470(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_RETURN_DEVIATE_command_415470(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     u16 axis = *(u16 *)(args + 1);
 
@@ -750,7 +750,7 @@ s32 __fastcall Func_415470(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415520 */
-s32 __fastcall Func_415520(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_REGISTER_CALLBACK_command_415520(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_5c[args[0]] = g_callbacks_47c790[args[1]];
     script->field_64[args[0]] = args[2];
@@ -761,7 +761,7 @@ s32 __fastcall Func_415520(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415560 */
-s32 __fastcall Func_415560(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_SET_ENTITY_TYPE_command_415560(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     script->field_70 = args[0];
     script->pc = args + 1;
@@ -769,7 +769,7 @@ s32 __fastcall Func_415560(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415580 */
-s32 __fastcall Func_415580(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PLAY_SOUND_DISTANCE_command_415580(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     SVECTOR v;
     volatile s32 best = 9999999;
@@ -813,14 +813,14 @@ s32 __fastcall Func_415580(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
                 best = Func_446f60(d);
         }
     } while (i < 4);
-    if (g_48545c == 0) {
+    if (g_Game_over_no_new_sound_48545c == 0) {
         if (args[0] == 1) {
             if (script->regs[args[1]] < Func_446f60(best))
-                Func_44c290(script->regs[args[2]], 0, 0, 0);
+                MRSNDPlaySound_44c290(script->regs[args[2]], 0, 0, 0);
         } else {
             Func_446f60(best);
             if (Func_446f60(best) < args[1])
-                Func_44c290(args[2], 0, 0, 0);
+                MRSNDPlaySound_44c290(args[2], 0, 0, 0);
         }
     }
     script->pc = args + 5;
@@ -828,7 +828,7 @@ s32 __fastcall Func_415580(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415740 */
-s32 __fastcall Func_415740(SCRIPT_OWNER *owner, SCRIPT *script, s16 *args)
+s32 __fastcall ENTSCR_PLAY_MOVING_SOUND_command_415740(SCRIPT_OWNER *owner, SCRIPT *script, s16 *args)
 {
     s32 c;
     s32 d;
@@ -841,7 +841,7 @@ s32 __fastcall Func_415740(SCRIPT_OWNER *owner, SCRIPT *script, s16 *args)
         d = *(s32 *)(args + 6);
     }
     if (owner->field_54 == 0)
-        Func_40e770(owner, args[0], c, d);
+        PlayMovingSound_40e770(owner, args[0], c, d);
     script->pc = (s32 *)(args + 8);
     return 0;
 }
@@ -887,18 +887,18 @@ typedef struct SOUND_VOICE {
     s32 handle;
 } SOUND_VOICE;
 
-EFFECT *Func_4540a0(void *matrix, s32 flags, void *data);
-void Func_430fb0(EFFECT *effect);
-void Func_44c5d0(s32 handle, s32 value);
+EFFECT *MRCreate3DSprite_4540a0(void *matrix, s32 flags, void *data);
+void GameAddObjectToViewports_430fb0(EFFECT *effect);
+void MRSNDPitchBend_44c5d0(s32 handle, s32 value);
 
 /* FUNCTION 0x00415790 */
-s32 __fastcall Func_415790(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_STOP_command_415790(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     return 1;
 }
 
 /* FUNCTION 0x004157a0 */
-s32 __fastcall Func_4157a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_MUTATE_MESH_COLOR_command_4157a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 b;
     s32 g;
@@ -955,9 +955,9 @@ s32 __fastcall Func_4157a0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x004158d0 */
-s32 __fastcall Func_4158d0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_NO_COLL_CHECKPOINT_command_4158d0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
-    OWNER_OBJECT *object = g_slots_496d70[script->field_58].object;
+    OWNER_OBJECT *object = g_Checkpoint_data_496d70[script->field_58].object;
 
     if (object)
         object->field_06 |= 8;
@@ -966,16 +966,16 @@ s32 __fastcall Func_4158d0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415900 */
-s32 __fastcall Func_415900(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_KILL_SAFE_FROG_command_415900(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 i;
 
     if (owner->field_0c & 0x3c) {
         for (i = 0; i < 4; i++) {
             if (owner->field_0c & (4 << i)) {
-                Func_408c50(&g_players_498650[i], args[0], 0);
+                FrogKill_408c50(&g_players_498650[i], args[0], 0);
                 if (args[1] != 0)
-                    Func_44c290(args[1], 0, 0, 0);
+                    MRSNDPlaySound_44c290(args[1], 0, 0, 0);
             }
         }
     }
@@ -984,43 +984,43 @@ s32 __fastcall Func_415900(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415980 */
-s32 __fastcall Func_415980(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_COLL_CHECKPOINT_command_415980(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        if (g_slots_496d70[i].object)
-            g_slots_496d70[i].object->field_06 &= ~8;
+        if (g_Checkpoint_data_496d70[i].object)
+            g_Checkpoint_data_496d70[i].object->field_06 &= ~8;
     }
     script->pc = args;
     return 0;
 }
 
 /* FUNCTION 0x004159b0 */
-s32 __fastcall Func_4159b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_CHANGE_ENTITY_ANIM_command_4159b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if ((owner->field_0c & 2) && !(((OWNER_OBJECT *)owner->field_08)->field_06 & 2)) {
         if (owner->field_0c & 0x1000)
-            Func_451510(owner->field_34, args[0]);
+            MRAnimEnvFlipbookSetAction_451510(owner->field_34, args[0]);
         else
-            Func_453e00(owner->field_34, args[0]);
+            MRAnimEnvSingleSetAction_453e00(owner->field_34, args[0]);
     }
     script->pc = args + 1;
     return 0;
 }
 
 /* FUNCTION 0x00415a00 */
-s32 __fastcall Func_415a00(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_CREATE_3D_SPRITE_command_415a00(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     EFFECT *effect;
     SVECTOR pos;
     s32 n;
 
-    if (g_event_index_495118 != 5) {
-        effect = Func_4540a0(owner->field_10, 0x80, (u8 *)g_4747c8);
+    if (g_Game_map_theme_g_495118 != 5) {
+        effect = MRCreate3DSprite_4540a0(owner->field_10, 0x80, (u8 *)g_4747c8);
         effect->field_2c->field_0c |= 0x1000;
         effect->field_2c->field_0e = -0x10;
-        Func_430fb0(effect);
+        GameAddObjectToViewports_430fb0(effect);
     } else {
         n = ((OWNER_OBJECT *)owner->field_08)->field_00[2];
         pos.vx = 0;
@@ -1028,13 +1028,13 @@ s32 __fastcall Func_415a00(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
         pos.vz = (0x13 - n) << 7;
         n -= 0x12;
         while (n--) {
-            effect = Func_4540a0(owner->field_10, 0x80, (u8 *)g_4747c8);
+            effect = MRCreate3DSprite_4540a0(owner->field_10, 0x80, (u8 *)g_4747c8);
             effect->field_2c->field_0c |= 0x1000;
             effect->field_2c->field_0e = -0x10;
             effect->field_10 = *(u32 *)&pos.vx;
             effect->field_14 = pos.vz;
             pos.vz += 0x100;
-            Func_430fb0(effect);
+            GameAddObjectToViewports_430fb0(effect);
         }
     }
     script->pc = args + 1;
@@ -1042,7 +1042,7 @@ s32 __fastcall Func_415a00(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x00415af0 */
-s32 __fastcall Func_415af0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_PITCH_BEND_MOVING_SOUND_command_415af0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     s32 low;
     s32 high;
@@ -1071,18 +1071,18 @@ s32 __fastcall Func_415af0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
             value = low;
         else if (value > high)
             value = high;
-        Func_44c5d0(handle, value);
+        MRSNDPitchBend_44c5d0(handle, value);
     }
     script->pc = args + 6;
     return 0;
 }
 
 /* FUNCTION 0x00415bb0 */
-s32 __fastcall Func_415bb0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_POP_command_415bb0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     if (owner->field_58 == 0) {
-        Func_42bdd0(owner);
-        Func_42be60(owner);
+        LiveEntityInitPop_42bdd0(owner);
+        LiveEntityStartPolyPiecePop_42be60(owner);
     }
     script->pc = args;
     return 0;
@@ -1090,17 +1090,17 @@ s32 __fastcall Func_415bb0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 
 /* The command table, and the matrices that the script runner works with. */
 #ifdef FROGGER_PORT   /* 4-byte addresses in the exe's data */
-extern FP<s32 (SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)> g_script_commands_474850[];
+extern FP<s32 (SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)> g_Script_commands_474850[];
 #else
-extern SCRIPT_COMMAND g_script_commands_474850[];
+extern SCRIPT_COMMAND g_Script_commands_474850[];
 #endif
 extern OWNER_MATRIX g_4ab6c0;
-extern OWNER_MATRIX g_4ab6a0;
+extern OWNER_MATRIX g_MRRot_matrix_X_e_4ab6a0;
 extern OWNER_MATRIX g_4ab6e0;
 
 /* Runs one frame of an owner's script: commands, then movement and turning. */
 /* FUNCTION 0x00415be0 */
-void __fastcall Func_415be0(SCRIPT_OWNER *owner)
+void __fastcall UpdateScriptInfo_415be0(SCRIPT_OWNER *owner)
 {
     SCRIPT_BODY *body = owner->field_08;
     SCRIPT *script = owner->field_3c[5];
@@ -1115,7 +1115,7 @@ void __fastcall Func_415be0(SCRIPT_OWNER *owner)
     if (!(script->flags & 1))
         return;
     do {
-        result = g_script_commands_474850[*script->pc](owner, script, script->pc + 1);
+        result = g_Script_commands_474850[*script->pc](owner, script, script->pc + 1);
     } while (result == 0);
     for (i = 0; i < 3; i++) {
         if (script->field_28[i]) {
@@ -1172,11 +1172,11 @@ void __fastcall Func_415be0(SCRIPT_OWNER *owner)
         if (script->field_04[0]) {
             c = Func_446f00(script->field_04[0]);
             s = Func_446ee0(script->field_04[0]);
-            g_4ab6a0.m[1][1] = c;
-            g_4ab6a0.m[1][2] = -s;
-            g_4ab6a0.m[2][1] = s;
-            g_4ab6a0.m[2][2] = c;
-            Func_4478f0(owner->field_10, &g_4ab6a0);
+            g_MRRot_matrix_X_e_4ab6a0.m[1][1] = c;
+            g_MRRot_matrix_X_e_4ab6a0.m[1][2] = -s;
+            g_MRRot_matrix_X_e_4ab6a0.m[2][1] = s;
+            g_MRRot_matrix_X_e_4ab6a0.m[2][2] = c;
+            Func_4478f0(owner->field_10, &g_MRRot_matrix_X_e_4ab6a0);
         }
         if (script->field_04[1]) {
             c = Func_446f00(script->field_04[1]);
@@ -1214,7 +1214,7 @@ void __fastcall Func_415be0(SCRIPT_OWNER *owner)
         ((OWNER_MATRIX *)owner->field_10)->t[1] = bm->t[1] + script->field_1c[1];
         ((OWNER_MATRIX *)owner->field_10)->t[2] = bm->t[2] + script->field_1c[2];
     }
-    Func_415fd0(script, owner);
+    UpdateScriptCallbacks_415fd0(script, owner);
     script->field_72++;
     switch (result) {
     case 2:
@@ -1231,24 +1231,24 @@ void __fastcall Func_415be0(SCRIPT_OWNER *owner)
 }
 
 /* FUNCTION 0x00415f40 */
-void __fastcall Func_415f40(SCRIPT *script, s32 index, s32 *base)
+void __fastcall StartScript_415f40(SCRIPT *script, s32 index, s32 *base)
 {
-    Func_415f70(script);
+    ResetScript_415f70(script);
     script->flags = 1;
     script->index = index;
-    script->pc = g_script_table_47c598[index];
+    script->pc = g_Scripts_47c598[index];
     script->field_78 = base[2] + 0x18;
 }
 
 /* FUNCTION 0x00415f70 */
-void __fastcall Func_415f70(SCRIPT *script)
+void __fastcall ResetScript_415f70(SCRIPT *script)
 {
     memset(script, 0, sizeof(SCRIPT));
     script->field_70 = 0;
 }
 
 /* FUNCTION 0x00415f90 */
-void __fastcall Func_415f90(s32 *args, SCRIPT *script, s32 *ret)
+void __fastcall BranchToNewScript_415f90(s32 *args, SCRIPT *script, s32 *ret)
 {
     if (args[0] == 1) {
         script->field_3c = ret + 4;
@@ -1256,13 +1256,13 @@ void __fastcall Func_415f90(s32 *args, SCRIPT *script, s32 *ret)
         script->saved.b = script->cur.b;
         script->flags |= 2;
     }
-    script->pc = g_script_table_47c598[args[2]];
+    script->pc = g_Scripts_47c598[args[2]];
     script->cur.a = 0;
     script->cur.b = 0;
 }
 
 /* FUNCTION 0x00415fd0 */
-void __fastcall Func_415fd0(SCRIPT *script, SCRIPT_OWNER *owner)
+void __fastcall UpdateScriptCallbacks_415fd0(SCRIPT *script, SCRIPT_OWNER *owner)
 {
     s32 i;
 
@@ -1308,7 +1308,7 @@ void __fastcall Func_415fd0(SCRIPT *script, SCRIPT_OWNER *owner)
 }
 
 /* FUNCTION 0x00416090 */
-s32 __fastcall Func_416090(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_NO_COLLISION_command_416090(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_OBJECT *)owner->field_08)->field_06 |= 8;
     script->pc = args;
@@ -1316,7 +1316,7 @@ s32 __fastcall Func_416090(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 }
 
 /* FUNCTION 0x004160b0 */
-s32 __fastcall Func_4160b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
+s32 __fastcall ENTSCR_COLLISION_command_4160b0(SCRIPT_OWNER *owner, SCRIPT *script, s32 *args)
 {
     ((OWNER_OBJECT *)owner->field_08)->field_06 &= ~8;
     script->pc = args;
@@ -1331,7 +1331,7 @@ u32 g_4747c0[2] = {
 u32 g_4747c8[34] = {
 #include "4747c8.h"
 };
-SCRIPT_COMMAND g_script_commands_474850[50] = {
+SCRIPT_COMMAND g_Script_commands_474850[50] = {
 #include "474850.h"
 };
 s32 g_474918[50] = {

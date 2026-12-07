@@ -7,7 +7,7 @@ typedef struct DDOBJ {
 } DDOBJ;
 
 s32 __stdcall Func_45d430(u8 *desc, void *ctx);
-void Func_45b840(const char *fmt, ...);
+void MRPrintf_45b840(const char *fmt, ...);
 
 /* Table of 16-byte format IDs: entries 1..32 are the known ones, 0, 33 and 34 are
  * remembered separately. */
@@ -29,9 +29,9 @@ typedef char pad_45d3f0_0[1], pad_45d3f0_1[1], pad_45d3f0_2[1], pad_45d3f0_3[1],
 void Func_45d3f0(u8 *p)
 {
     *(u16 *)(p + 2) |= 0x200;
-    Func_45b840("MRInitialiseForceFeedbackDevice(): Enumerating effects:\n");
+    MRPrintf_45b840("MRInitialiseForceFeedbackDevice(): Enumerating effects:\n");
     if ((*(PTR32(DDOBJ) *)(p + 0x98))->vtbl[0x13](*(PTR32(DDOBJ) *)(p + 0x98), Func_45d430, p, 0) != 0)
-        Func_45b840("IDirectInputDevice2::EnumEffects() failed\n");
+        MRPrintf_45b840("IDirectInputDevice2::EnumEffects() failed\n");
 }
 
 /* Enumeration callback: records which known format IDs the driver offers. */
@@ -53,7 +53,7 @@ s32 __stdcall Func_45d430(u8 *desc, void *ctx)
     i = 0;
     for (p = ids; p < ids + 32; p++, i++) {
         if (memcmp(*p, desc + 4, 16) == 0) {
-            Func_45b840(">%s\n", desc + 0x20);
+            MRPrintf_45b840(">%s\n", desc + 0x20);
             g_499200[i] = ids[i];
             return 1;
         }
@@ -67,7 +67,7 @@ s32 __stdcall Func_45d430(u8 *desc, void *ctx)
     } else {
         return 1;
     }
-    Func_45b840(">%s\n", desc + 0x20);
+    MRPrintf_45b840(">%s\n", desc + 0x20);
     return 1;
 }
 

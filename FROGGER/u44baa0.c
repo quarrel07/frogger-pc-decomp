@@ -19,13 +19,13 @@ typedef struct VEC4_44B {
 
 void Func_447000(VEC4_44B *v, s32 *out);
 
-void Func_44baa0(SVEC_44B *p, s32 *c);
+void MRCalculateSplineBezierMatrix_44baa0(SVEC_44B *p, s32 *c);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_44baa0_0[1], pad_44baa0_1[1], pad_44baa0_2[1], pad_44baa0_3[1], pad_44baa0_4[1], pad_44baa0_5[1], pad_44baa0_6[1], pad_44baa0_7[1], pad_44baa0_8[1], pad_44baa0_9[1], pad_44baa0_10[1], pad_44baa0_11[1], pad_44baa0_12[1], pad_44baa0_13[1], pad_44baa0_14[1], pad_44baa0_15[1], pad_44baa0_16[1], pad_44baa0_17[1], pad_44baa0_18[1], pad_44baa0_19[1], pad_44baa0_20[1], pad_44baa0_21[1], pad_44baa0_22[1], pad_44baa0_23[1], pad_44baa0_24[1], pad_44baa0_25[1];
 
 /* FUNCTION 0x0044baa0 */
-void Func_44baa0(SVEC_44B *p, s32 *c)
+void MRCalculateSplineBezierMatrix_44baa0(SVEC_44B *p, s32 *c)
 {
     SVEC_44B v0;
     SVEC_44B v1;
@@ -66,7 +66,7 @@ void Func_44baa0(SVEC_44B *p, s32 *c)
 typedef char pad_44bc70_0[1], pad_44bc70_1[1], pad_44bc70_2[1], pad_44bc70_3[1], pad_44bc70_4[1], pad_44bc70_5[1], pad_44bc70_6[1], pad_44bc70_7[1], pad_44bc70_8[1], pad_44bc70_9[1];
 
 /* FUNCTION 0x0044bc70 */
-void Func_44bc70(s32 *c, s32 t, s16 *out)
+void MRCalculateSplinePoint_44bc70(s32 *c, s32 t, s16 *out)
 {
     int unused_44bc70_0, unused_44bc70_1, unused_44bc70_2, unused_44bc70_3, unused_44bc70_4, unused_44bc70_5, unused_44bc70_6, unused_44bc70_7, unused_44bc70_8, unused_44bc70_9, unused_44bc70_10, unused_44bc70_11, unused_44bc70_12;
     s32 t2 = t * t >> 3;
@@ -79,7 +79,7 @@ void Func_44bc70(s32 *c, s32 t, s16 *out)
 }
 
 /* FUNCTION 0x0044bd20 */
-void Func_44bd20(s32 *c, s32 t, s32 *out)
+void MRCalculateSplineTangentNormalised_44bd20(s32 *c, s32 t, s32 *out)
 {
     VEC4_44B v;
     s32 t2 = t * t * 3 >> 3;

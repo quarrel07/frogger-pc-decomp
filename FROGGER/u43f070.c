@@ -3,7 +3,7 @@
 #include "frogger.h"
 
 /* FUNCTION 0x0043F070 */
-void Func_43f070(void)
+void InitialiseGrid_43f070(void)
 {
 }
 
@@ -21,7 +21,7 @@ extern s32 g_48acb4;
 typedef char pad_43f080_0[1], pad_43f080_1[1], pad_43f080_2[1], pad_43f080_3[1];
 
 /* FUNCTION 0x0043F080 */
-MAP_CELL *__fastcall Func_43f080(s32 x, s32 z)
+MAP_CELL *__fastcall GetGridStack_43f080(s32 x, s32 z)
 {
     return g_48acc0 + (g_48acb4 * z + x);
 }
@@ -35,33 +35,33 @@ typedef struct POLY_F4 {
     PTR32(u16) verts;  /* 0x04 */
 } POLY_F4;
 
-extern PTR32(SVECTOR) g_496ff8;
+extern PTR32(SVECTOR) g_Map_vertices_496ff8;
 extern s32 g_origin_x_48aca4;
 extern s32 g_origin_z_48aca0;
 
 /* FUNCTION 0x0043F0A0 */
-void __fastcall Func_43f0a0(POLY_F4 *poly, SVECTOR *out)
+void __fastcall GetGridSquareCentre_43f0a0(POLY_F4 *poly, SVECTOR *out)
 {
     s32 x;
     s32 z;
 
-    x = out->vx = (g_496ff8[poly->verts[1]].vx + g_496ff8[poly->verts[2]].vx +
-         g_496ff8[poly->verts[3]].vx + g_496ff8[poly->verts[0]].vx) >> 2;
-    z = out->vz = (g_496ff8[poly->verts[1]].vz + g_496ff8[poly->verts[2]].vz +
-         g_496ff8[poly->verts[3]].vz + g_496ff8[poly->verts[0]].vz) >> 2;
+    x = out->vx = (g_Map_vertices_496ff8[poly->verts[1]].vx + g_Map_vertices_496ff8[poly->verts[2]].vx +
+         g_Map_vertices_496ff8[poly->verts[3]].vx + g_Map_vertices_496ff8[poly->verts[0]].vx) >> 2;
+    z = out->vz = (g_Map_vertices_496ff8[poly->verts[1]].vz + g_Map_vertices_496ff8[poly->verts[2]].vz +
+         g_Map_vertices_496ff8[poly->verts[3]].vz + g_Map_vertices_496ff8[poly->verts[0]].vz) >> 2;
     out->vx = ((x - g_origin_x_48aca4) & 0xff00) + g_origin_x_48aca4 + 0x80;
     out->vz = ((z - g_origin_z_48aca0) & 0xff00) + g_origin_z_48aca0 + 0x80;
-    out->vy = (g_496ff8[poly->verts[1]].vy + g_496ff8[poly->verts[2]].vy +
-               g_496ff8[poly->verts[3]].vy + g_496ff8[poly->verts[0]].vy) >> 2;
+    out->vy = (g_Map_vertices_496ff8[poly->verts[1]].vy + g_Map_vertices_496ff8[poly->verts[2]].vy +
+               g_Map_vertices_496ff8[poly->verts[3]].vy + g_Map_vertices_496ff8[poly->verts[0]].vy) >> 2;
 }
 
 /* FUNCTION 0x0043F1C0 */
-s32 __fastcall Func_43f1c0(POLY_F4 *poly)
+s32 __fastcall GetGridSquareHeight_43f1c0(POLY_F4 *poly)
 {
     u16 *v = poly->verts;
 
-    return (g_496ff8[v[1]].vy + g_496ff8[v[2]].vy +
-            g_496ff8[v[3]].vy + g_496ff8[v[0]].vy) >> 2;
+    return (g_Map_vertices_496ff8[v[1]].vy + g_Map_vertices_496ff8[v[2]].vy +
+            g_Map_vertices_496ff8[v[3]].vy + g_Map_vertices_496ff8[v[0]].vy) >> 2;
 }
 
 typedef struct VECTOR {
@@ -72,7 +72,7 @@ void Func_447000(VECTOR *in, VECTOR *out);
 void Func_4472c0(VECTOR *a, VECTOR *b, VECTOR *out);
 
 /* FUNCTION 0x0043F210 */
-void __fastcall Func_43f210(POLY_F4 *poly, VECTOR *out)
+void __fastcall GetGridSquareAverageNormal_43f210(POLY_F4 *poly, VECTOR *out)
 {
     VECTOR a;
     VECTOR b;
@@ -81,10 +81,10 @@ void __fastcall Func_43f210(POLY_F4 *poly, VECTOR *out)
     u16 *v = poly->verts;
     SVECTOR *p0, *p1, *p3, *p2;
 
-    p0 = &g_496ff8[v[0]];
-    p1 = &g_496ff8[v[1]];
-    p2 = &g_496ff8[v[2]];
-    p3 = &g_496ff8[v[3]];
+    p0 = &g_Map_vertices_496ff8[v[0]];
+    p1 = &g_Map_vertices_496ff8[v[1]];
+    p2 = &g_Map_vertices_496ff8[v[2]];
+    p3 = &g_Map_vertices_496ff8[v[3]];
 
     b.vx = (p1->vx - p0->vx) * 16;
     b.vy = (p1->vy - p0->vy) * 16;
@@ -119,7 +119,7 @@ extern PTR32(POLY_F4) g_48ac9c;
 typedef char pad_43f3d0_4[1], pad_43f3d0_5[1], pad_43f3d0_6[1], pad_43f3d0_7[1], pad_43f3d0_8[1], pad_43f3d0_9[1];
 
 /* FUNCTION 0x0043F3D0 */
-s32 __fastcall Func_43f3d0(s32 x, s32 y, s32 z, POLY_F4 **out)
+s32 __fastcall GetHeightFromWorldXYZ_43f3d0(s32 x, s32 y, s32 z, POLY_F4 **out)
 {
     s32 n;
     POLY_F4 *poly;
@@ -137,20 +137,20 @@ s32 __fastcall Func_43f3d0(s32 x, s32 y, s32 z, POLY_F4 **out)
     while (n--) {
         poly--;
         v = poly->verts;
-        if (g_496ff8[v[0]].vy >= y || g_496ff8[v[1]].vy >= y || g_496ff8[v[2]].vy >= y || g_496ff8[v[3]].vy >= y)
+        if (g_Map_vertices_496ff8[v[0]].vy >= y || g_Map_vertices_496ff8[v[1]].vy >= y || g_Map_vertices_496ff8[v[2]].vy >= y || g_Map_vertices_496ff8[v[3]].vy >= y)
             break;
     }
     x &= 0xff;
     fz = z & 0xff;
     if (fz >= x) {
         v = poly->verts;
-        y0 = g_496ff8[v[0]].vy;
+        y0 = g_Map_vertices_496ff8[v[0]].vy;
         fz = 0x100 - fz;
-        r = (((g_496ff8[v[1]].vy - y0) * x) >> 8) + (((g_496ff8[v[2]].vy - y0) * fz) >> 8) + y0;
+        r = (((g_Map_vertices_496ff8[v[1]].vy - y0) * x) >> 8) + (((g_Map_vertices_496ff8[v[2]].vy - y0) * fz) >> 8) + y0;
     } else {
-        y0 = g_496ff8[poly->verts[3]].vy;
+        y0 = g_Map_vertices_496ff8[poly->verts[3]].vy;
         x = 0x100 - x;
-        r = (((g_496ff8[poly->verts[1]].vy - y0) * fz) >> 8) + (((g_496ff8[poly->verts[2]].vy - y0) * x) >> 8) + y0;
+        r = (((g_Map_vertices_496ff8[poly->verts[1]].vy - y0) * fz) >> 8) + (((g_Map_vertices_496ff8[poly->verts[2]].vy - y0) * x) >> 8) + y0;
     }
     if (out != NULL)
         *out = poly;
@@ -164,7 +164,7 @@ typedef struct HEIGHT_INFO {
 } HEIGHT_INFO;
 
 /* FUNCTION 0x0043F550 */
-void __fastcall Func_43f550(s32 x, s32 z, HEIGHT_INFO *out)
+void __fastcall GetGridInfoFromWorldXZ_43f550(s32 x, s32 z, HEIGHT_INFO *out)
 {
     VECTOR b;
     s32 y2;
@@ -184,17 +184,17 @@ void __fastcall Func_43f550(s32 x, s32 z, HEIGHT_INFO *out)
     b.vx = 0;
     b.vz = 0x100;
     if (fz >= fx) {
-        y0 = g_496ff8[poly->verts[0]].vy;
-        y1 = g_496ff8[poly->verts[1]].vy;
-        y2 = g_496ff8[poly->verts[2]].vy;
+        y0 = g_Map_vertices_496ff8[poly->verts[0]].vy;
+        y1 = g_Map_vertices_496ff8[poly->verts[1]].vy;
+        y2 = g_Map_vertices_496ff8[poly->verts[2]].vy;
         fz = 0x100 - fz;
         out->y = (((y1 - y0) * fx) >> 8) + (((y2 - y0) * fz) >> 8) + y0;
         a.vy = y1 - y0;
         b.vy = y0 - y2;
     } else {
-        y1 = g_496ff8[poly->verts[1]].vy;
-        y2 = g_496ff8[poly->verts[2]].vy;
-        y3 = g_496ff8[poly->verts[3]].vy;
+        y1 = g_Map_vertices_496ff8[poly->verts[1]].vy;
+        y2 = g_Map_vertices_496ff8[poly->verts[2]].vy;
+        y3 = g_Map_vertices_496ff8[poly->verts[3]].vy;
         fx = 0x100 - fx;
         out->y = (((y1 - y3) * fz) >> 8) + (((y2 - y3) * fx) >> 8) + y3;
         a.vy = y3 - y2;
@@ -225,7 +225,7 @@ s32 Func_446f60(s32 a);
 
 
 /* FUNCTION 0x0043F6B0 */
-void __fastcall Func_43f6b0(POINT12 *from, SVECTOR *to, LINE_INFO *out)
+void __fastcall GetNextGridLineIntersectionInit_43f6b0(POINT12 *from, SVECTOR *to, LINE_INFO *out)
 {
     VECTOR *dir;
     s32 dz;
@@ -274,13 +274,13 @@ typedef struct LINE_WALK {
 void Func_447080(SVECTOR *in, SVECTOR *out);
 int abs(int);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-s32 __fastcall Func_43fa20(SVECTOR *from, SVECTOR *dir, s32 cx, s32 cz);
+s32 __fastcall Does2DLineIntersectGridTile_43fa20(SVECTOR *from, SVECTOR *dir, s32 cx, s32 cz);
 #else
-s32 __fastcall Func_43fa20(SVECTOR *from, SVECTOR *dir, s16 cx, s16 cz);
+s32 __fastcall Does2DLineIntersectGridTile_43fa20(SVECTOR *from, SVECTOR *dir, s16 cx, s16 cz);
 #endif
 
 /* FUNCTION 0x0043F780 */
-s32 __fastcall Func_43f780(LINE_WALK *w)
+s32 __fastcall GetNextTileInteresectingLine_43f780(LINE_WALK *w)
 {
     SVECTOR d;
     s16 c;
@@ -328,7 +328,7 @@ s32 __fastcall Func_43f780(LINE_WALK *w)
                 d.vx = w->dir.vx >> 8;
                 d.vy = w->dir.vy >> 8;
                 d.vz = w->dir.vz >> 8;
-                if (Func_43fa20(&w->pos, &d, c, pz)) {
+                if (Does2DLineIntersectGridTile_43fa20(&w->pos, &d, c, pz)) {
                     w->pos.vx -= w->dir.vx >> 12;
                     w->pos.vy -= w->dir.vy >> 12;
                     w->pos.vz -= w->dir.vz >> 12;
@@ -336,7 +336,7 @@ s32 __fastcall Func_43f780(LINE_WALK *w)
                     w->px = w->cx;
                     return *(s32 *)&w->cx;
                 }
-                if (Func_43fa20(&w->pos, &d, w->px, w->cz)) {
+                if (Does2DLineIntersectGridTile_43fa20(&w->pos, &d, w->px, w->cz)) {
                     w->pos.vx -= w->dir.vx >> 12;
                     w->pos.vy -= w->dir.vy >> 12;
                     w->pos.vz -= w->dir.vz >> 12;
@@ -359,7 +359,7 @@ s32 __fastcall Func_43f780(LINE_WALK *w)
 
 
 /* FUNCTION 0x0043FA20 */
-s32 __fastcall Func_43fa20(SVECTOR *from, SVECTOR *dir, s32 cx, s32 cz)
+s32 __fastcall Does2DLineIntersectGridTile_43fa20(SVECTOR *from, SVECTOR *dir, s32 cx, s32 cz)
 {
     SVECTOR p;
     SVECTOR d;
@@ -399,7 +399,7 @@ s32 __fastcall Func_43fa20(SVECTOR *from, SVECTOR *dir, s32 cx, s32 cz)
 }
 
 /* FUNCTION 0x0043FBB0 */
-s32 __fastcall Func_43fbb0(u8 *p)
+s32 __fastcall GetGridStackHeight_43fbb0(u8 *p)
 {
     return p[1] << 6;
 }

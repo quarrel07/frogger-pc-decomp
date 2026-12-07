@@ -4,7 +4,7 @@
 
 void Func_4300a0(u32 id, s32 loop);
 
-extern s32 g_event_index_495118;
+extern s32 g_Game_map_theme_g_495118;
 
 
 
@@ -138,14 +138,14 @@ typedef struct APPFLAGS_440 {
 
 
 /* FUNCTION 0x0043E580 */
-void Func_43e580(void)
+void PlayZoneComplete_43e580(void)
 {
-    Func_4300a0(g_event_index_495118 + 0x16, 0);
+    Func_4300a0(g_Game_map_theme_g_495118 + 0x16, 0);
 }
 extern s32 g_481450;
 
 /* FUNCTION 0x0043E5A0 */
-void Func_43e5a0(s32 id)
+void PlayLevelMusic_43e5a0(s32 id)
 {
     if (id != -1) {
         Func_4300a0(id, 1);

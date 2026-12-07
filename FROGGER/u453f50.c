@@ -93,21 +93,21 @@ typedef struct VECTOR_ {
     s32 pad;
 } VECTOR_;
 
-void *Alloc_446c60(u32 size, const char *name);
-void *Func_4581e0(u16 type, void *a, u16 b, s16 *c);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void *MRCreateObject_4581e0(u16 type, void *a, u16 b, s16 *c);
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct NODE;
-void Func_458390(struct NODE *n);
+void MRKillObject_458390(struct NODE *n);
 #else
-void Func_458390(void *obj);
+void MRKillObject_458390(void *obj);
 #endif
 
 s32 Func_446f00(s32 angle);
 s32 Func_446ee0(s32 angle);
 void Func_44ce30(u32 *ot, void *prim);
 void Func_447400(MATRIX_ *m, void *in, VECTOR_ *out);
-u32 Func_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
+u32 MRCalculateCustomInstanceLights_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
 void Func_447c70(void *a, MATRIX_ *b, MATRIX_ *out);
 void Func_448600(void);
 void Func_448860(void);
@@ -116,13 +116,13 @@ void Func_44ba40(void);
 void Func_448dd0(void);
 void Func_449960(void);
 
-extern s32 g_49aaa0;
-extern PTR32(u8) g_app_488980;
+extern s32 g_MRFrame_index_49aaa0;
+extern PTR32(u8) g_MRDisplay_ptr_488980;
 extern u16 g_49aa5c;
 extern u8 g_4ab710[];
 extern MATRIX_ g_4ab650;
 extern PTR32(u8) g_488720;
-extern PTR32(MATRIX_) g_matrix_4ab620;
+extern PTR32(MATRIX_) g_MRWorldtrans_ptr_4ab620;
 extern PTR32(MATRIX_) g_4ab700;
 extern PTR32(u8) g_48871c;
 extern u32 g_488c68[];
@@ -131,17 +131,17 @@ extern s32 g_49aa60;
 extern u8 g_49aa66;
 extern u16 g_49a858;
 
-SPRITE *Func_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data);
-void Func_454080(u8 *obj);
-void *Func_4540a0(void *a, u16 b, u16 *image);
-void Func_454150(void *obj);
-void Func_454160(SPRITE3 *sp, u16 *image);
-void Func_4541e0(u8 *sp, u8 *view);
-void Func_4545e0(u8 *obj, u8 *view);
-void Func_454f50(u8 *obj);
+SPRITE *MRCreate2DSprite_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data);
+void MRKill2DSprite_454080(u8 *obj);
+void *MRCreate3DSprite_4540a0(void *a, u16 b, u16 *image);
+void MRKill3DSprite_454150(void *obj);
+void MRChangeSprite_454160(SPRITE3 *sp, u16 *image);
+void MRDisplay2DSprite_4541e0(u8 *sp, u8 *view);
+void MRDisplay3DSpriteInstance_4545e0(u8 *obj, u8 *view);
+void MRProcessSpriteAnim_454f50(u8 *obj);
 
 /* FUNCTION 0x00453f50 */
-SPRITE *Func_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data)
+SPRITE *MRCreate2DSprite_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data)
 {
     u32 flags;
     SPRITE *spr;
@@ -151,7 +151,7 @@ SPRITE *Func_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data)
         flags = 0x30;
     else
         flags = 0x20;
-    spr = (SPRITE *)Alloc_446c60(0xa4, "MR2DSPR");
+    spr = (SPRITE *)MRAllocMem_446c60(0xa4, "MR2DSPR");
     spr->prims[0].tag = 0x20003;
     spr->prims[0].v[0].field_02 = 1;
     spr->prims[0].v[1].field_02 = 1;
@@ -198,14 +198,14 @@ SPRITE *Func_453f50(s16 x, s16 y, SPRITE_OWNER *owner, TEXTURE *tex, void *data)
 }
 
 /* FUNCTION 0x00454080 */
-void Func_454080(u8 *obj)
+void MRKill2DSprite_454080(u8 *obj)
 {
     *(u16 *)(obj + 0x9e) = 2;
-    *(s16 *)(obj + 0xa0) = (s16)g_49aaa0;
+    *(s16 *)(obj + 0xa0) = (s16)g_MRFrame_index_49aaa0;
 }
 
 /* FUNCTION 0x004540a0 */
-void *Func_4540a0(void *a, u16 b, u16 *image)
+void *MRCreate3DSprite_4540a0(void *a, u16 b, u16 *image)
 {
     s32 mode;
     u8 *n;
@@ -215,7 +215,7 @@ void *Func_4540a0(void *a, u16 b, u16 *image)
         mode = 0x10;
     else
         mode = 0;
-    n = (u8 *)Func_4581e0(3, a, b, 0);
+    n = (u8 *)MRCreateObject_4581e0(3, a, b, 0);
     if (n) {
         sp = *(PTR32(SPRITE3) *)(n + 0x2c);
         sp->flags = mode;
@@ -246,13 +246,13 @@ void *Func_4540a0(void *a, u16 b, u16 *image)
 }
 
 /* FUNCTION 0x00454150 */
-void Func_454150(void *obj)
+void MRKill3DSprite_454150(void *obj)
 {
-    Func_458390(PORT_CAST(struct NODE *)obj);
+    MRKillObject_458390(PORT_CAST(struct NODE *)obj);
 }
 
 /* FUNCTION 0x00454160 */
-void Func_454160(SPRITE3 *sp, u16 *image)
+void MRChangeSprite_454160(SPRITE3 *sp, u16 *image)
 {
     SPRITE3 *s = sp;
 
@@ -281,7 +281,7 @@ void Func_454160(SPRITE3 *sp, u16 *image)
  * flips, scale, rotation and position, then adds it to the order table. */
 
 /* FUNCTION 0x004541e0 */
-void Func_4541e0(u8 *sp, u8 *view)
+void MRDisplay2DSprite_4541e0(u8 *sp, u8 *view)
 {
     u32 v;
     s32 sx1;
@@ -291,7 +291,7 @@ void Func_4541e0(u8 *sp, u8 *view)
     s32 sy0;
     s16 y1;
     s16 *pos;
-    u8 *poly = sp + 0x28 + g_49aaa0 * 0x30;
+    u8 *poly = sp + 0x28 + g_MRFrame_index_49aaa0 * 0x30;
     s16 x0;
     s16 y0;
     s16 c;
@@ -313,7 +313,7 @@ void Func_4541e0(u8 *sp, u8 *view)
 
     if (*(PTR32(u8) *)(sp + 8) == 0)
         return;
-    slot = (PTR32(u8) *)(sp + 0x88 + g_49aaa0 * 4);
+    slot = (PTR32(u8) *)(sp + 0x88 + g_MRFrame_index_49aaa0 * 4);
     if (*slot != *(PTR32(u8) *)(sp + 8)) {
         *slot = *(PTR32(u8) *)(sp + 8);
         if (**(PTR32(u16) *)(sp + 8) & 1)
@@ -325,14 +325,14 @@ void Func_4541e0(u8 *sp, u8 *view)
         *(u16 *)(poly + 0x24) = *(u16 *)(*(PTR32(u8) *)(sp + 8) + 0xc);
         *(u16 *)(poly + 0x2c) = *(u16 *)(*(PTR32(u8) *)(sp + 8) + 0xe);
         *(u32 *)(poly + 8) = *(u16 *)(*(PTR32(u8) *)(sp + 8) + 0xa);
-        if (*(u32 *)(g_app_488980 + 0x34) & 0x100000)
+        if (*(u32 *)(g_MRDisplay_ptr_488980 + 0x34) & 0x100000)
             *(u32 *)(poly + 4) |= 0x400;
         if (*(u16 *)(sp + 0xc) & 0x4000) {
             poly[0x14] = (*(PTR32(u8) *)(sp + 8))[8] - 1;
             poly[0x1c] = (*(PTR32(u8) *)(sp + 8))[4] - 1;
             poly[0x24] = (*(PTR32(u8) *)(sp + 8))[0xe] - 1;
             poly[0x2c] = (*(PTR32(u8) *)(sp + 8))[0xc] - 1;
-            if (!(*(u32 *)(g_app_488980 + 0x34) & 0x200000))
+            if (!(*(u32 *)(g_MRDisplay_ptr_488980 + 0x34) & 0x200000))
                 *(u32 *)(poly + 4) &= ~0x400;
         }
         if (*(u16 *)(sp + 0xc) & 0x8000) {
@@ -340,7 +340,7 @@ void Func_4541e0(u8 *sp, u8 *view)
             poly[0x25] = (*(PTR32(u8) *)(sp + 8))[5] - 1;
             poly[0x1d] = (*(PTR32(u8) *)(sp + 8))[0xf] - 1;
             poly[0x2d] = (*(PTR32(u8) *)(sp + 8))[9] - 1;
-            if (!(*(u32 *)(g_app_488980 + 0x34) & 0x400000))
+            if (!(*(u32 *)(g_MRDisplay_ptr_488980 + 0x34) & 0x400000))
                 *(u32 *)(poly + 4) &= ~0x400;
         }
     }
@@ -415,7 +415,7 @@ void Func_4541e0(u8 *sp, u8 *view)
     v = *(u32 *)(poly + 4) & 0xffffff00;
     *(u32 *)(poly + 4) = v;
     *(u32 *)(poly + 4) |= (*(u32 *)(poly + 4) & 0x400) ? 0x12 : 3;
-    Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_49aaa0 * 4) + z, poly);
+    Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_MRFrame_index_49aaa0 * 4) + z, poly);
 }
 
 /* Builds this frame's 3D sprite quad: image coordinates, a camera-facing
@@ -423,7 +423,7 @@ void Func_4541e0(u8 *sp, u8 *view)
  * order table at its depth. */
 
 /* FUNCTION 0x004545e0 */
-void Func_4545e0(u8 *obj, u8 *view)
+void MRDisplay3DSpriteInstance_4545e0(u8 *obj, u8 *view)
 {
     u32 r = 0;
     PTR32(u8) *slot;
@@ -444,10 +444,10 @@ void Func_4545e0(u8 *obj, u8 *view)
 
     part = *(PTR32(u8) *)(obj + 8);
     spr = *(PTR32(u8) *)(part + 0x2c);
-    poly = obj + 0xc + g_49aaa0 * 0x30;
+    poly = obj + 0xc + g_MRFrame_index_49aaa0 * 0x30;
     if (*(PTR32(u8) *)(spr + 8) == 0)
         goto done;
-    slot = (PTR32(u8) *)(obj + 0x74 + g_49aaa0 * 4);
+    slot = (PTR32(u8) *)(obj + 0x74 + g_MRFrame_index_49aaa0 * 4);
     if (*slot != *(PTR32(u8) *)(spr + 8)) {
         *slot = *(PTR32(u8) *)(spr + 8);
         if (**(PTR32(u16) *)(spr + 8) & 1)
@@ -490,30 +490,30 @@ void Func_4545e0(u8 *obj, u8 *view)
     if (*(u16 *)(spr + 0xc) & 0x40) {
         rot = (u32 *)g_4ab710;
         if (*(u16 *)(part + 0xa) & 0x80)
-            g_matrix_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc);
+            g_MRWorldtrans_ptr_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc);
         else
-            g_matrix_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc) + 3;
+            g_MRWorldtrans_ptr_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc) + 3;
     } else {
         rot = (u32 *)g_4ab700;
         if (*(u16 *)(part + 0xa) & 0x80) {
-            if (g_matrix_4ab620 != *(PTR32(MATRIX_) *)(part + 0xc)) {
-                g_matrix_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc);
-                Func_447c70(view + 0x8c, g_matrix_4ab620, g_4ab700);
+            if (g_MRWorldtrans_ptr_4ab620 != *(PTR32(MATRIX_) *)(part + 0xc)) {
+                g_MRWorldtrans_ptr_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc);
+                Func_447c70(view + 0x8c, g_MRWorldtrans_ptr_4ab620, g_4ab700);
             }
-        } else if (g_matrix_4ab620 != *(PTR32(MATRIX_) *)(part + 0xc) + 3) {
-            Func_447c70(view + 0x8c, g_matrix_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc) + 3, g_4ab700);
+        } else if (g_MRWorldtrans_ptr_4ab620 != *(PTR32(MATRIX_) *)(part + 0xc) + 3) {
+            Func_447c70(view + 0x8c, g_MRWorldtrans_ptr_4ab620 = *(PTR32(MATRIX_) *)(part + 0xc) + 3, g_4ab700);
         }
     }
-    Func_447400(g_matrix_4ab620, part + 0x10, &out);
-    pos.vx = (s16)g_matrix_4ab620->t[0] - *(s16 *)(view + 0xa0) + (s16)out.vx;
-    pos.vy = (s16)g_matrix_4ab620->t[1] - *(s16 *)(view + 0xa4) + (s16)out.vy;
-    pos.vz = (s16)g_matrix_4ab620->t[2] - *(s16 *)(view + 0xa8) + (s16)out.vz;
+    Func_447400(g_MRWorldtrans_ptr_4ab620, part + 0x10, &out);
+    pos.vx = (s16)g_MRWorldtrans_ptr_4ab620->t[0] - *(s16 *)(view + 0xa0) + (s16)out.vx;
+    pos.vy = (s16)g_MRWorldtrans_ptr_4ab620->t[1] - *(s16 *)(view + 0xa4) + (s16)out.vy;
+    pos.vz = (s16)g_MRWorldtrans_ptr_4ab620->t[2] - *(s16 *)(view + 0xa8) + (s16)out.vz;
     Func_447400((MATRIX_ *)(view + 0x8c), &pos, (VECTOR_ *)g_4ab700->t);
     if (!(*(u16 *)(obj + 0x7e) & 3) && (*(u16 *)(part + 0xa) & 1)
         && (*(u16 *)(part + 0xa) & 2)
         && (*(s16 *)(view + 0x106) == 0 || !(*(u16 *)(part + 0xa) & 4))) {
         if (!(*(u16 *)(spr + 0xc) & 0x40)) {
-            Func_447c70(view + 0x114, g_matrix_4ab620, &g_4ab650);
+            Func_447c70(view + 0x114, g_MRWorldtrans_ptr_4ab620, &g_4ab650);
             *(u32 *)(g_488720 + 0x20) = ((u32 *)&g_4ab650)[0];
             *(u32 *)(g_488720 + 0x24) = ((u32 *)&g_4ab650)[1];
             *(u32 *)(g_488720 + 0x28) = ((u32 *)&g_4ab650)[2];
@@ -528,10 +528,10 @@ void Func_4545e0(u8 *obj, u8 *view)
         }
         r = 0;
     } else {
-        u32 light = Func_4589c0(part, *(u16 *)(obj + 0x7e), obj + 0x6c, obj + 0x70);
+        u32 light = MRCalculateCustomInstanceLights_4589c0(part, *(u16 *)(obj + 0x7e), obj + 0x6c, obj + 0x70);
         r = light;
         if (!(*(u16 *)(spr + 0xc) & 0x40))
-            Func_447c70(&g_4ab650, g_matrix_4ab620, &g_4ab650);
+            Func_447c70(&g_4ab650, g_MRWorldtrans_ptr_4ab620, &g_4ab650);
         *(u32 *)(g_488720 + 0x20) = ((u32 *)&g_4ab650)[0];
         *(u32 *)(g_488720 + 0x24) = ((u32 *)&g_4ab650)[1];
         *(u32 *)(g_488720 + 0x28) = ((u32 *)&g_4ab650)[2];
@@ -625,18 +625,18 @@ void Func_4545e0(u8 *obj, u8 *view)
                 *(u32 *)(g_48871c + 0) = src[0];
                 *(u32 *)(g_48871c + 4) = src[1];
                 Func_448dd0();
-                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_49aaa0 * 4) + z, poly);
+                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_MRFrame_index_49aaa0 * 4) + z, poly);
                 *(u32 *)(poly + 0xc) = *(u32 *)(g_48871c + 0x58);
             } else if (*(u16 *)(*(PTR32(u8) *)(obj + 8) + 0xa) & 7) {
                 *(u32 *)(g_48871c + 0x18) = *(u32 *)(spr + 0x10);
                 *(u32 *)(g_48871c + 0) = src[0];
                 *(u32 *)(g_48871c + 4) = src[1];
                 Func_449960();
-                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_49aaa0 * 4) + z, poly);
+                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_MRFrame_index_49aaa0 * 4) + z, poly);
                 *(u32 *)(poly + 0xc) = *(u32 *)(g_48871c + 0x58);
             } else {
                 *(u32 *)(poly + 0xc) = *(u32 *)(spr + 0x10);
-                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_49aaa0 * 4) + z, poly);
+                Func_44ce30(*(PTR32(u32) *)(view + 0x5c + g_MRFrame_index_49aaa0 * 4) + z, poly);
             }
         }
     }
@@ -662,7 +662,7 @@ extern ScriptCmd g_488c78[];
 #endif
 
 /* FUNCTION 0x00454f50 */
-void Func_454f50(u8 *obj)
+void MRProcessSpriteAnim_454f50(u8 *obj)
 {
     s32 more;
 
@@ -677,14 +677,14 @@ void Func_454f50(u8 *obj)
 }
 
 /* FUNCTION 0x00454f90 */
-s32 Func_454f90(SPRITE3 *sp)
+s32 MRSprtCodeNOP_454f90(SPRITE3 *sp)
 {
     sp->pc++;
     return 0;
 }
 
 /* FUNCTION 0x00454fa0 */
-s32 Func_454fa0(SPRITE3 *sp)
+s32 MRSprtCodeSETIMAGE_454fa0(SPRITE3 *sp)
 {
     sp->image = sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -692,7 +692,7 @@ s32 Func_454fa0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00454fd0 */
-s32 Func_454fd0(SPRITE3 *sp)
+s32 MRSprtCodeSETBLANK_454fd0(SPRITE3 *sp)
 {
     sp->image = 0;
     sp->pc++;
@@ -700,7 +700,7 @@ s32 Func_454fd0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00454ff0 */
-s32 Func_454ff0(SPRITE3 *sp)
+s32 MRSprtCodeSETSPEED_454ff0(SPRITE3 *sp)
 {
     sp->reload = sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -708,7 +708,7 @@ s32 Func_454ff0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455020 */
-s32 Func_455020(SPRITE3 *sp)
+s32 MRSprtCodeSETSCALE_455020(SPRITE3 *sp)
 {
     sp->scale = sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -716,7 +716,7 @@ s32 Func_455020(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455050 */
-s32 Func_455050(SPRITE3 *sp)
+s32 MRSprtCodeSETCOLOUR_455050(SPRITE3 *sp)
 {
     s32 *p = &sp->script[sp->pc];
 
@@ -728,7 +728,7 @@ s32 Func_455050(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455090 */
-s32 Func_455090(SPRITE3 *sp)
+s32 MRSprtCodeSETOTOFFSET_455090(SPRITE3 *sp)
 {
     sp->field_e = sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -736,7 +736,7 @@ s32 Func_455090(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x004550c0 */
-s32 Func_4550c0(SPRITE3 *sp)
+s32 MRSprtCodeSETMASTERPOS_4550c0(SPRITE3 *sp)
 {
     s32 *p = &sp->script[sp->pc];
 
@@ -747,7 +747,7 @@ s32 Func_4550c0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455100 */
-s32 Func_455100(SPRITE3 *sp)
+s32 MRSprtCodeSETFLAGS_455100(SPRITE3 *sp)
 {
     sp->flags |= sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -755,7 +755,7 @@ s32 Func_455100(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455130 */
-s32 Func_455130(SPRITE3 *sp)
+s32 MRSprtCodeCLRFLAGS_455130(SPRITE3 *sp)
 {
     sp->flags &= ~sp->script[sp->pc + 1];
     sp->pc += 2;
@@ -763,7 +763,7 @@ s32 Func_455130(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455160 */
-s32 Func_455160(SPRITE3 *sp)
+s32 MRSprtCodeENTERCRITICAL_455160(SPRITE3 *sp)
 {
     sp->flags |= 0x200;
     sp->pc++;
@@ -771,7 +771,7 @@ s32 Func_455160(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455180 */
-s32 Func_455180(SPRITE3 *sp)
+s32 MRSprtCodeEXITCRITICAL_455180(SPRITE3 *sp)
 {
     sp->flags &= ~0x200;
     sp->pc++;
@@ -779,7 +779,7 @@ s32 Func_455180(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x004551a0 */
-s32 Func_4551a0(SPRITE3 *sp)
+s32 MRSprtCodeSETCOUNT_4551a0(SPRITE3 *sp)
 {
     s16 pos;
 
@@ -791,7 +791,7 @@ s32 Func_4551a0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x004551d0 */
-s32 Func_4551d0(SPRITE3 *sp)
+s32 MRSprtCodeLOOPBACK_4551d0(SPRITE3 *sp)
 {
     if (sp->field_24 < 0) {
         sp->pc = sp->field_22;
@@ -807,24 +807,24 @@ s32 Func_4551d0(SPRITE3 *sp)
 }
 
 /* FUNCTION 0x00455210 */
-s32 Func_455210(SPRITE3 *sp)
+s32 MRSprtCodeRESTART_455210(SPRITE3 *sp)
 {
     sp->pc = 0;
     return 1;
 }
 
 /* FUNCTION 0x00455220 */
-s32 Func_455220(SPRITE3 *sp)
+s32 MRSprtCodeHALT_455220(SPRITE3 *sp)
 {
     sp->reload = 0x7fff;
     return 0;
 }
 
 /* FUNCTION 0x00455230 */
-s32 Func_455230(SPRITE3 *sp)
+s32 MRSprtCodeKILL_455230(SPRITE3 *sp)
 {
     if (sp->flags & 0x20) {
-        Func_454080((u8 *)sp);
+        MRKill2DSprite_454080((u8 *)sp);
         return 0;
     }
     *(u16 *)((u8 *)sp->node + 0xa) |= 0x100;

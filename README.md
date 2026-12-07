@@ -20,6 +20,7 @@ The game and the DLLs are written in C and built with Visual C++ 4.2. The setup 
 
 - **No game files.** The repository holds only source code, with no game files and no Microsoft files. The parts of the original files that aren't code, such as built-in data, dialog boxes and icons, are copied from your disc when you build.
 - **A few small pieces aren't original code.** The original linker threw away some unused code, and that left marks in the files that ordinary code can't reproduce. In a few other spots, only an unusual way of writing the code gives exactly the same result. These pieces are called stand-ins. Each one is labeled in the source, except the game's linker leftovers, which are listed in `config/linker_standins.tsv`.
+- **Names from the PlayStation version.** Most of the game's function names, and some of its variable names, come from the PlayStation version's source code, preserved by Highway Frogs in [frogger-psx](https://github.com/HighwayFrogs/frogger-psx). The PC game was ported from that code, and each PC function was matched to its PlayStation counterpart by comparing their code.
 - **Earlier versions helped.** The DLLs' names come from debug versions of the same DLLs in a November 1997 release. Five functions the linker threw away from the game were rebuilt from a July 1997 prototype that still had them.
 
 ## Installation
@@ -117,7 +118,7 @@ Ghidra, decomp-permuter, and Wine (run through CrossOver on macOS).
 ## Credits
 
 - [Kneesnap](https://github.com/Kneesnap), for [FrogLord](https://github.com/Kneesnap/FrogLord). The project's early tools for exploring the game's files were based on its code.
-- The [Highway Frogs](https://github.com/HighwayFrogs) community, for preserving Frogger's prototypes.
+- The [Highway Frogs](https://github.com/HighwayFrogs) community, for preserving Frogger's prototypes and the PlayStation source code.
 - The [LEGO Island decompilation](https://github.com/isledecomp/isle) team, for their notes on Visual C++ 4.2.
 
 ## Legal

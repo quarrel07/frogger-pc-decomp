@@ -178,8 +178,8 @@ extern u16 g_49a858;
 extern s32 g_49a83c;
 extern PTR32(u32) g_48871c;
 extern PTR32(s32) g_488720;
-extern PTR32(u8) g_49a840;
-extern PTR32(u32) g_matrix_4ab620;
+extern PTR32(u8) g_MREnv_strip_d_49a840;
+extern PTR32(u32) g_MRWorldtrans_ptr_4ab620;
 extern PTR32(u32) g_4ab700;
 extern s32 g_49aa60;
 
@@ -189,102 +189,102 @@ void Func_449960(void);
 void Func_44b660(void);
 void Func_449ba0(void);
 void Func_4490c0(void);
-void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
-void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
-void Func_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit));
-void Func_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit));
-void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_GE4_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_GE4_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_GE3_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_GE3_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_HLF4_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit));
+void MRDisplayMeshPolys_HLF3_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit));
+void MRSpecialDisplayMeshPolys_E4_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_E4_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_E3_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_4606a0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_E3_4606a0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_E3_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_460ce0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_E3_460ce0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT4_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_461270(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT4_461270(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT4_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_461980(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT4_461980(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT3_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_461e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT3_461e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT3_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_462380(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
-#endif
-#ifdef FROGGER_PORT   /* the definition's parameter types */
-struct G4Z;
-void Func_462e60(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit);
-#else
-void Func_462e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT3_462380(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct G4Z;
-void Func_462750(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_G4_462e60(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_462750(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_G4_462e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+#endif
+#ifdef FROGGER_PORT   /* the definition's parameter types */
+struct G4Z;
+void MRSpecialDisplayMeshPolys_G4_462750(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode);
+#else
+void MRSpecialDisplayMeshPolys_G4_462750(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct GTRI3;
-void Func_463850(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_G3_463850(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_463850(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_G3_463850(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct GTRI3;
-void Func_463340(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_G3_463340(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_463340(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_G3_463340(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT4_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_463c20(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT4_463c20(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_FT4_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_4640e0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_FT4_4640e0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT3_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_464500(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT3_464500(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
-void Func_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
-#ifdef FROGGER_PORT   /* the definition's parameter types */
-struct QUAD4F;
-void Func_465140(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit);
-#else
-void Func_465140(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
-#endif
+void MRDisplayMeshPolys_FT3_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct QUAD4F;
-void Func_464ca0(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_F4_465140(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_464ca0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_F4_465140(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+struct QUAD4F;
+void MRSpecialDisplayMeshPolys_F4_464ca0(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_465540(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_F4_464ca0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
-void Func_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit);
+#ifdef FROGGER_PORT   /* the definition's parameter types */
+void MRSpecialDisplayMeshPolys_F3_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+#else
+void MRSpecialDisplayMeshPolys_F3_465540(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+#endif
+void MRDisplayMeshPolys_F3_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit);
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_45d610_0[1], pad_45d610_1[1], pad_45d610_2[1], pad_45d610_3[1], pad_45d610_4[1],
@@ -294,7 +294,7 @@ typedef char pad_45d610_0[1], pad_45d610_1[1], pad_45d610_2[1], pad_45d610_3[1],
 /* Environment-mapped quads: texture coords come from the transformed normals,
  * colors from lighting (with depth cueing when lit is set) unless flags has 0x20. */
 /* FUNCTION 0x0045d610 */
-void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_GE4_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 cb;
     u32 *ot;
@@ -324,8 +324,8 @@ void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, 
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     for (; count--; p++, idx += 14, ctx->left--) {
         back = 0;
         q0 = &g_49b570[idx[0]];
@@ -376,11 +376,11 @@ void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, 
         p->v[1].z = q1->z;
         p->v[2].z = q3->z;
         p->v[3].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[4] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -497,10 +497,10 @@ void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, 
     ctx->idx = idx;
 }
 
-/* Like Func_45d610 for quads that may face away: skips a quad only when both
+/* Like MRSpecialDisplayMeshPolys_GE4_45d610 for quads that may face away: skips a quad only when both
  * of its triangles face away; no flat-color mode. */
 /* FUNCTION 0x0045dd50 */
-void Func_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_GE4_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
 {
     s32 d;
     s32 cc;
@@ -531,8 +531,8 @@ void Func_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
     rec = idx;
     ot = ctx->ot;
     count = rec[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     near_z = ctx->near_z;
     far_z = ctx->far_z;
     bias = ctx->bias;
@@ -581,11 +581,11 @@ void Func_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
         q->v[1].z = q1->z;
         q->v[2].z = q3->z;
         q->v[3].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         vp = (u32 *)(norms + rec[4] * 8);
         g_48871c[0] = vp[0];
         g_48871c[1] = vp[1];
@@ -661,10 +661,10 @@ typedef char pad_45e470_0[1], pad_45e470_1[1], pad_45e470_2[1], pad_45e470_3[1],
     pad_45e470_5[1], pad_45e470_6[1], pad_45e470_7[1], pad_45e470_8[1], pad_45e470_9[1], pad_45e470_10[1],
     pad_45e470_11[1], pad_45e470_12[1];
 
-/* Triangle form of Func_45d610 (twelve-entry face records). With mode bit 2
+/* Triangle form of MRSpecialDisplayMeshPolys_GE4_45d610 (twelve-entry face records). With mode bit 2
  * back faces are kept too, lit with negated normals when bit 4 is also set. */
 /* FUNCTION 0x0045e470 */
-void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_GE3_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     SCRVTX *q2;
     u32 flags;
@@ -690,8 +690,8 @@ void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, 
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     for (; count--; p++, idx += 12, ctx->left--) {
         u32 col;
         UVPAIR t;
@@ -742,11 +742,11 @@ void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, 
         p->v[0].z = q0->z;
         p->v[1].z = q1->z;
         p->v[2].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[3] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -826,9 +826,9 @@ void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, 
     ctx->idx = idx;
 }
 
-/* Front-facing lit triangles only: Func_45e470 without the mode bits. */
+/* Front-facing lit triangles only: MRSpecialDisplayMeshPolys_GE3_45e470 without the mode bits. */
 /* FUNCTION 0x0045ebd0 */
-void Func_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_GE3_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
 {
     u32 col;
     u16 v0;
@@ -853,8 +853,8 @@ void Func_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     for (; count--; p++, idx += 12, ctx->left--) {
         q0 = &g_49b570[idx[0]];
         q1 = &g_49b570[idx[1]];
@@ -898,11 +898,11 @@ void Func_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
         p->v[0].z = q0->z;
         p->v[1].z = q1->z;
         p->v[2].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[3] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -962,7 +962,7 @@ typedef char pad_45f1e0_0[1], pad_45f1e0_1[1], pad_45f1e0_2[1], pad_45f1e0_3[1],
 /* Adds the front-facing quads of a face list to the depth-sorted list as a quad
  * and two triangles, skipping ones fully off screen (unless g_49a83c is 2). */
 /* FUNCTION 0x0045f1e0 */
-void Func_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit))
+void MRDisplayMeshPolys_HLF4_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit))
 {
     s32 cb;
     s32 d;
@@ -1053,7 +1053,7 @@ typedef char pad_45f5d0_0[1], pad_45f5d0_1[1], pad_45f5d0_2[1], pad_45f5d0_3[1],
 /* Adds the front-facing triangles of a face list as outlined triangles to the
  * depth-sorted list, skipping ones fully off screen (unless g_49a83c is 2). */
 /* FUNCTION 0x0045f5d0 */
-void Func_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit))
+void MRDisplayMeshPolys_HLF3_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit))
 {
     u32 *ot;
     u32 count;
@@ -1128,10 +1128,10 @@ void Func_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit
 /* Unused names: they keep the next functions identical. */
 typedef char pad_45f8f0_0[1], pad_45f8f0_1[1];
 
-/* Flat-lit form of Func_45d610 (twelve-entry face records, one normal). With
+/* Flat-lit form of MRSpecialDisplayMeshPolys_GE4_45d610 (twelve-entry face records, one normal). With
  * mode bit 2 back faces are kept too, lit with the negated normal when bit 4 is also set. */
 /* FUNCTION 0x0045f8f0 */
-void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_E4_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 d;
     s32 area;
@@ -1157,8 +1157,8 @@ void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit,
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     for (; count--; p++, idx += 12, ctx->left--) {
         s32 ca;
         s16 *n;
@@ -1220,11 +1220,11 @@ void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit,
         p->v[1].z = q1->z;
         p->v[2].z = q3->z;
         p->v[3].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[4] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -1296,10 +1296,10 @@ void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit,
 /* Unused names: they keep the next functions identical. */
 typedef char pad_460030_0[1];
 
-/* Func_45f8f0 without the mode bits: a quad is skipped only when both of its
+/* MRSpecialDisplayMeshPolys_E4_45f8f0 without the mode bits: a quad is skipped only when both of its
  * triangles face away. */
 /* FUNCTION 0x00460030 */
-void Func_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_E4_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
 {
     u32 count;
     s32 d;
@@ -1328,8 +1328,8 @@ void Func_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    u0 = g_49a840[4] + 0x40;
-    v0 = g_49a840[5] + 0x40;
+    u0 = g_MREnv_strip_d_49a840[4] + 0x40;
+    v0 = g_MREnv_strip_d_49a840[5] + 0x40;
     q = p;
     for (; count--; q++, idx += 12, ctx->left--) {
         q0 = &g_49b570[idx[0]];
@@ -1378,11 +1378,11 @@ void Func_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
         q->v[1].z = q1->z;
         q->v[2].z = q3->z;
         q->v[3].z = q2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[4] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -1441,9 +1441,9 @@ typedef char pad_4606a0_0[1], pad_4606a0_1[1], pad_4606a0_2[1], pad_4606a0_3[1],
 
 /* Normal vector as stored in the face normal list. */
 
-/* Like Func_460ce0 with the draw-mode bits of Func_461e60. */
+/* Like MRDisplayMeshPolys_E3_460ce0 with the draw-mode bits of MRSpecialDisplayMeshPolys_GT3_461e60. */
 /* FUNCTION 0x004606a0 */
-void Func_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_E3_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 k;
     u32 count;
@@ -1472,8 +1472,8 @@ void Func_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    ub = g_49a840[4] + 0x40;
-    vb = g_49a840[5] + 0x40;
+    ub = g_MREnv_strip_d_49a840[4] + 0x40;
+    vb = g_MREnv_strip_d_49a840[5] + 0x40;
     for (; count--; p++, idx += 10, ctx->left--) {
         v0 = &g_49b570[idx[0]];
         v1 = &g_49b570[idx[1]];
@@ -1519,11 +1519,11 @@ void Func_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u
         p->v[0].z = v0->z;
         p->v[1].z = v1->z;
         p->v[2].z = v2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + idx[3] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -1589,9 +1589,9 @@ typedef char pad_460ce0_0[1], pad_460ce0_1[1], pad_460ce0_2[1], pad_460ce0_3[1],
 
 /* Adds the front-facing environment-mapped triangles of a face list (ten-entry
  * face records) to the depth-sorted list: texture coords come from the point
- * normals turned by the g_matrix_4ab620 matrix. */
+ * normals turned by the g_MRWorldtrans_ptr_4ab620 matrix. */
 /* FUNCTION 0x00460ce0 */
-void Func_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_E3_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
 {
     u32 *ot;
     s32 cc;
@@ -1620,8 +1620,8 @@ void Func_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
     far_z = ctx->far_z;
     near_z = ctx->near_z;
     count = idx[-1];
-    ub = g_49a840[4] + 0x40;
-    vb = g_49a840[5] + 0x40;
+    ub = g_MREnv_strip_d_49a840[4] + 0x40;
+    vb = g_MREnv_strip_d_49a840[5] + 0x40;
     q = p;
     rec = idx;
     for (; count; q++, rec += 10, ctx->left--, count--) {
@@ -1667,11 +1667,11 @@ void Func_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
         q->v[0].z = v0->z;
         q->v[1].z = v1->z;
         q->v[2].z = v2->z;
-        g_488720[0] = g_matrix_4ab620[0];
-        g_488720[1] = g_matrix_4ab620[1];
-        g_488720[2] = g_matrix_4ab620[2];
-        g_488720[3] = g_matrix_4ab620[3];
-        g_488720[4] = g_matrix_4ab620[4];
+        g_488720[0] = g_MRWorldtrans_ptr_4ab620[0];
+        g_488720[1] = g_MRWorldtrans_ptr_4ab620[1];
+        g_488720[2] = g_MRWorldtrans_ptr_4ab620[2];
+        g_488720[3] = g_MRWorldtrans_ptr_4ab620[3];
+        g_488720[4] = g_MRWorldtrans_ptr_4ab620[4];
         ctx->vec = (u32 *)(norms + rec[3] * 8);
         g_48871c[0] = ctx->vec[0];
         g_48871c[1] = ctx->vec[1];
@@ -1723,9 +1723,9 @@ typedef char pad_461270_0[1], pad_461270_1[1], pad_461270_2[1], pad_461270_3[1],
     pad_461270_5[1], pad_461270_6[1], pad_461270_7[1], pad_461270_8[1], pad_461270_9[1], pad_461270_10[1],
     pad_461270_11[1];
 
-/* Like Func_461980 with the draw-mode bits of Func_461e60. */
+/* Like MRDisplayMeshPolys_GT4_461980 with the draw-mode bits of MRSpecialDisplayMeshPolys_GT3_461e60. */
 /* FUNCTION 0x00461270 */
-void Func_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_GT4_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 d;
     u32 flags;
@@ -1894,7 +1894,7 @@ typedef char pad_461980_0[1], pad_461980_1[1], pad_461980_2[1], pad_461980_3[1],
 /* Adds the front-facing Gouraud-lit quads of a face list (eighteen-entry face
  * records) to the depth-sorted list. */
 /* FUNCTION 0x00461980 */
-void Func_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_GT4_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
 {
     s32 far_z;
     s32 k;
@@ -2003,11 +2003,11 @@ void Func_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit)
 typedef char pad_461e60_0[1], pad_461e60_1[1], pad_461e60_2[1], pad_461e60_3[1], pad_461e60_4[1],
     pad_461e60_5[1], pad_461e60_6[1], pad_461e60_7[1], pad_461e60_8[1], pad_461e60_9[1];
 
-/* Like Func_462380 with draw-mode bits: 2 = two-sided (back faces use negated
+/* Like MRDisplayMeshPolys_GT3_462380 with draw-mode bits: 2 = two-sided (back faces use negated
  * normals when 4 is also set), 0x18 = force the 0x40000 flag, 0x20 = flat color
  * without lighting. */
 /* FUNCTION 0x00461e60 */
-void Func_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_GT3_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     NVEC neg[3];
     u32 count;
@@ -2139,7 +2139,7 @@ typedef char pad_462380_0[1];
 /* Adds the front-facing Gouraud-lit triangles of a face list (fourteen-entry
  * face records) to the depth-sorted list. */
 /* FUNCTION 0x00462380 */
-void Func_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_GT3_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
 {
     s32 d;
     s32 far_z;
@@ -2236,10 +2236,10 @@ void Func_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit)
 typedef char pad_462750_0[1], pad_462750_1[1], pad_462750_2[1], pad_462750_3[1], pad_462750_4[1],
     pad_462750_5[1], pad_462750_6[1];
 
-/* Gouraud-lit quads with the draw-mode bits of Func_461e60 (ten-entry face
+/* Gouraud-lit quads with the draw-mode bits of MRSpecialDisplayMeshPolys_GT3_461e60 (ten-entry face
  * records; 0x10 forces the 0x40000 flag). */
 /* FUNCTION 0x00462750 */
-void Func_462750(u32 a, u8 *norms, u16 *idx, G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_G4_462750(u32 a, u8 *norms, u16 *idx, G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 near_z;
     u32 flags;
@@ -2408,7 +2408,7 @@ typedef char pad_462e60_0[1], pad_462e60_1[1], pad_462e60_2[1], pad_462e60_3[1],
 /* Adds the front-facing gouraud-lit quads of a face list (four normals per
  * face) to the depth-sorted list. */
 /* FUNCTION 0x00462e60 */
-void Func_462e60(u32 a, u8 *norms, u16 *idx, G4Z *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_G4_462e60(u32 a, u8 *norms, u16 *idx, G4Z *p, DRAWCTX *ctx, s32 lit)
 {
     s32 cd;
     u32 col;
@@ -2520,10 +2520,10 @@ void Func_462e60(u32 a, u8 *norms, u16 *idx, G4Z *p, DRAWCTX *ctx, s32 lit)
 typedef char pad_463340_0[1], pad_463340_1[1], pad_463340_2[1], pad_463340_3[1], pad_463340_4[1],
     pad_463340_5[1], pad_463340_6[1], pad_463340_7[1], pad_463340_8[1];
 
-/* Like Func_463850 with draw flags: 2 draws back faces (4 also flips their
+/* Like MRDisplayMeshPolys_G3_463850 with draw flags: 2 draws back faces (4 also flips their
  * normals), 0x10 forces the 0x40000 packet flag, 0x20 skips lighting. */
 /* FUNCTION 0x00463340 */
-void Func_463340(u32 a, u8 *norms, u16 *idx, GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_G3_463340(u32 a, u8 *norms, u16 *idx, GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     u32 shift;
     s32 d;
@@ -2651,7 +2651,7 @@ void Func_463340(u32 a, u8 *norms, u16 *idx, GTRI3 *p, DRAWCTX *ctx, s32 lit, u3
 /* Adds the front-facing gouraud-lit triangles of a face list (three normals
  * per face) to the depth-sorted list. */
 /* FUNCTION 0x00463850 */
-void Func_463850(u32 a, u8 *norms, u16 *idx, GTRI3 *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_G3_463850(u32 a, u8 *norms, u16 *idx, GTRI3 *p, DRAWCTX *ctx, s32 lit)
 {
     s32 cd;
     s32 far_z;
@@ -2749,10 +2749,10 @@ typedef char pad_463c20_0[1], pad_463c20_1[1], pad_463c20_2[1], pad_463c20_3[1],
     pad_463c20_5[1], pad_463c20_6[1], pad_463c20_7[1], pad_463c20_8[1], pad_463c20_9[1], pad_463c20_10[1],
     pad_463c20_11[1];
 
-/* Textured quads with draw flags (see Func_463340; 0x08 or 0x10 forces the
+/* Textured quads with draw flags (see MRSpecialDisplayMeshPolys_G3_463340; 0x08 or 0x10 forces the
  * 0x40000 packet flag). */
 /* FUNCTION 0x00463c20 */
-void Func_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_FT4_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s16 neg[4];
     s32 d;
@@ -2873,7 +2873,7 @@ void Func_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit,
 /* Adds the front-facing lit textured quads of a face list to the depth-sorted
  * list; depth cueing only applies past depth g_49aa60. */
 /* FUNCTION 0x004640e0 */
-void Func_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_FT4_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
 {
     SCRVTX *v3;
     s32 cc;
@@ -2972,9 +2972,9 @@ void Func_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit)
 /* Unused names: they keep the next functions identical. */
 typedef char pad_464500_0[1], pad_464500_1[1], pad_464500_2[1], pad_464500_3[1], pad_464500_4[1];
 
-/* Textured triangles with draw flags (see Func_463c20). */
+/* Textured triangles with draw flags (see MRSpecialDisplayMeshPolys_FT4_463c20). */
 /* FUNCTION 0x00464500 */
-void Func_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_FT3_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     u32 col;
     s32 cb;
@@ -3091,9 +3091,9 @@ typedef char pad_464920_0[1], pad_464920_1[1], pad_464920_2[1], pad_464920_3[1],
     pad_464920_11[1], pad_464920_12[1], pad_464920_13[1], pad_464920_14[1], pad_464920_15[1],
     pad_464920_16[1], pad_464920_17[1];
 
-/* Like Func_465960 for textured triangles (twelve-entry face records). */
+/* Like MRDisplayMeshPolys_F3_465960 for textured triangles (twelve-entry face records). */
 /* FUNCTION 0x00464920 */
-void Func_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_FT3_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
 {
     u16 *rec;
     u32 count;
@@ -3186,9 +3186,9 @@ void Func_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit)
 typedef char pad_464ca0_0[1], pad_464ca0_1[1], pad_464ca0_2[1], pad_464ca0_3[1], pad_464ca0_4[1],
     pad_464ca0_5[1], pad_464ca0_6[1], pad_464ca0_7[1], pad_464ca0_8[1], pad_464ca0_9[1];
 
-/* Flat quads with draw flags (see Func_463340). */
+/* Flat quads with draw flags (see MRSpecialDisplayMeshPolys_G3_463340). */
 /* FUNCTION 0x00464ca0 */
-void Func_464ca0(u32 a, u8 *norms, u16 *idx, QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_F4_464ca0(u32 a, u8 *norms, u16 *idx, QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     s32 back;
     u32 shift;
@@ -3306,7 +3306,7 @@ typedef char pad_465140_0[1], pad_465140_1[1], pad_465140_2[1];
 /* Adds the front-facing lit quads of a face list to the depth-sorted list;
  * depth cueing only applies past depth g_49aa60. */
 /* FUNCTION 0x00465140 */
-void Func_465140(u32 a, u8 *norms, u16 *idx, QUAD4F *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_F4_465140(u32 a, u8 *norms, u16 *idx, QUAD4F *p, DRAWCTX *ctx, s32 lit)
 {
     s32 clip;
     s32 ca;
@@ -3408,10 +3408,10 @@ void Func_465140(u32 a, u8 *norms, u16 *idx, QUAD4F *p, DRAWCTX *ctx, s32 lit)
     ctx->idx = idx;
 }
 
-/* Like Func_465960 with draw flags: 2 draws back faces (4 also flips their
+/* Like MRDisplayMeshPolys_F3_465960 with draw flags: 2 draws back faces (4 also flips their
  * normal), 0x10 forces the 0x40000 packet flag, 0x20 skips lighting. */
 /* FUNCTION 0x00465540 */
-void Func_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode)
+void MRSpecialDisplayMeshPolys_F3_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode)
 {
     u32 count;
     u32 *ot;
@@ -3524,7 +3524,7 @@ typedef char pad_465960_0[1];
  * loads the face normals into the lighting registers and lights them, with
  * depth cueing when lit is set. */
 /* FUNCTION 0x00465960 */
-void Func_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit)
+void MRDisplayMeshPolys_F3_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit)
 {
     SCRVTX *v0;
     SCRVTX *v1;

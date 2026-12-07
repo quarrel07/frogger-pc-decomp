@@ -1,17 +1,17 @@
 name	address	size	owner	section	evidence	confidence
 g_46f030	46f030	32	00401000	.data	between literals of other files, used here only	proven
-g_46f0a8	46f0a8	16	00404930	.data	between literals of other files, not used here	likely
-g_46f0b8	46f0b8	160	00404930	.data	between literals of other files, used here	proven
-g_46f158	46f158	64	00404930	.data	between literals of other files, used here	proven
-g_46f198	46f198	24	00404930	.data	between literals of other files, not used here	proven
+g_Frog_current_control_methods_46f0a8	46f0a8	16	00404930	.data	between literals of other files, not used here	likely
+g_Frog_control_methods_46f0b8	46f0b8	160	00404930	.data	between literals of other files, used here	proven
+g_Frog_fixed_vectors_46f158	46f158	64	00404930	.data	between literals of other files, used here	proven
+g_Frog_input_ports_46f198	46f198	24	00404930	.data	between literals of other files, not used here	proven
 g_46f1b0	46f1b0	16	00404930	.data	between literals of other files, used here only	proven
 g_46f1c0	46f1c0	8	00404930	.data	between literals of other files, not used here	proven
 	46f1c8	32	00404930	.data	between literals of other files, a table used here points to it	proven
 	46f1e8	32	00404930	.data	between literals of other files, a table used here points to it	proven
 	46f208	32	00404930	.data	between literals of other files, a table used here points to it	proven
 	46f228	32	00404930	.data	between literals of other files, a table used here points to it	proven
-g_46f248	46f248	24	00404930	.data	between literals of other files, used here	proven
-g_46f260	46f260	4	00404930	.data	between literals of other files, used here	proven
+g_Frog_jump_shadow_offsets_46f248	46f248	24	00404930	.data	between literals of other files, used here	proven
+g_Frog_jump_shadow_textures_46f260	46f260	4	00404930	.data	between literals of other files, used here	proven
 g_46f264	46f264	4	00404930	.data	between literals of other files, used here only	proven
 g_46f268	46f268	16	00404930	.data	between literals of other files, used here only	proven
 g_handlers_46f278	46f278	40	00404930	.data	between literals of other files, used here only	proven
@@ -35,14 +35,14 @@ g_46f2d8	46f2d8	136	0040ab30	.data	order of the users, used here	likely
 	46f680	32	0040ab30	.data	order of the users, no code uses it	guess
 	46f6a0	80	0040ab30	.data	order of the users, no code uses it	guess
 	46f6f0	32	0040ab30	.data	order of the users, no code uses it	guess
-g_modes_46f710	46f710	364	0040d150	.data	order of the users, used here only	likely
+g_Option_page_info_46f710	46f710	364	0040d150	.data	order of the users, used here only	likely
 g_46f87c	46f87c	4	0040d150	.data	order of the users, used here	likely
 g_46f890	46f890	144	0040e590	.data	between literals of other files, used here	proven
 g_46f920	46f920	24	0040e590	.data	between literals of other files, not used here	likely
 g_46f938	46f938	5608	0040e590	.data	between literals of other files, not used here	likely
 g_table_470f20	470f20	480	0040e590	.data	between literals of other files, not used here	likely
 g_471100	471100	16	0040e590	.data	between literals of other files, not used here	likely
-g_471110	471110	2144	0040e590	.data	between literals of other files, not used here	likely
+g_Map_library_471110	471110	2144	0040e590	.data	between literals of other files, not used here	likely
 g_471970	471970	4	0040e590	.data	between literals of other files, not used here	likely
 g_471974	471974	4	0040e590	.data	between literals of other files, not used here	likely
 g_471978	471978	4	0040e590	.data	between literals of other files, not used here	likely
@@ -58,8 +58,8 @@ g_471994	471994	404	0040e590	.data	between literals of other files, not used her
 	471b60	32	0040e870	.data	literal of an initializer	likely
 g_471b80	471b80	8	0040e870	.data	between literals of other files, used here	proven
 g_471b88	471b88	304	0040e870	.data	between literals of other files, used here	proven
-g_471cb8	471cb8	3128	0040e870	.data	between literals of other files, used here	proven
-g_4728f0	4728f0	552	0040e870	.data	between literals of other files, used here	proven
+g_Sel_arcade_levels_471cb8	471cb8	3128	0040e870	.data	between literals of other files, used here	proven
+g_Sel_race_levels_4728f0	4728f0	552	0040e870	.data	between literals of other files, used here	proven
 g_472b18	472b18	8	0040e870	.data	between literals of other files, used here only	proven
 g_472b20	472b20	40	0040e870	.data	between literals of other files, used here only	proven
 g_472b48	472b48	4	0040e870	.data	between literals of other files, used here only	proven
@@ -234,7 +234,7 @@ g_474724	474724	4	00412040	.data	between literals of other files, used here only
 g_474728	474728	12	00412040	.data	between literals of other files, used here only	proven
 (none)	4747c0	8	00414860	.data	order of the users, no code uses it	guess
 g_4747c8	4747c8	136	00414860	.data	order of the users, used here only	likely
-g_script_commands_474850	474850	200	00414860	.data	order of the users, used here only	likely
+g_Script_commands_474850	474850	200	00414860	.data	order of the users, used here only	likely
 g_474918	474918	200	00414860	.data	order of the users, used here	likely
 g_4749e0	4749e0	24	004160d0	.data	order of the users, used here only	likely
 g_4749f8	4749f8	24	004160d0	.data	order of the users, used here only	likely
@@ -310,7 +310,7 @@ g_475250	475250	48	004219d0	.data	order of the users, used here only	likely
 	475734	12	004231e0	.data	literal of an initializer	guess
 	475740	20	004231e0	.data	literal of an initializer	guess
 	475754	20	004231e0	.data	literal of an initializer	guess
-g_475768	475768	16	004231e0	.data	order of the users, not used here	guess
+g_Null_vector_475768	475768	16	004231e0	.data	order of the users, not used here	guess
 g_475778	475778	408	004231e0	.data	order of the users, not used here	guess
 g_475910	475910	8	004231e0	.data	order of the users, no code uses it	guess
 g_timer_ticks_475918	475918	4	004231e0	.data	order of the users, used here	likely
@@ -479,7 +479,7 @@ g_4773f0	4773f0	4	0042c050	.data	between literals of other files, used here only
 g_4773f4	4773f4	4	0042c050	.data	between literals of other files, used here only	proven
 g_4773f8	4773f8	8	0042c050	.data	between literals of other files, used here	proven
 g_hiscores_477400	477400	200	0042c050	.data	between literals of other files, used here	proven
-g_level_hiscores_4774c8	4774c8	3600	0042c050	.data	between literals of other files, used here	proven
+g_Level_high_scores_4774c8	4774c8	3600	0042c050	.data	between literals of other files, used here	proven
 g_4782d8	4782d8	4	0042c050	.data	between literals of other files, used here only	proven
 g_4782dc	4782dc	4	0042c050	.data	between literals of other files, used here only	proven
 g_478338	478338	4	0042f060	.data	order of the users, used here only	likely
@@ -514,7 +514,7 @@ g_478564	478564	4	00430170	.data	order of the users, not used here	guess
 g_478568	478568	4	00430170	.data	order of the users, not used here	guess
 g_47856c	47856c	4	00430170	.data	order of the users, not used here	guess
 g_478570	478570	16	00430170	.data	order of the users, not used here	guess
-g_478580	478580	16	00430170	.data	order of the users, not used here	guess
+g_Game_y_axis_pos_478580	478580	16	00430170	.data	order of the users, not used here	guess
 g_478590	478590	16	00430170	.data	order of the users, not used here	guess
 g_4785a0	4785a0	240	00430170	.data	order of the users, used here only	likely
 g_478690	478690	4	00430170	.data	order of the users, used here	likely
@@ -533,8 +533,8 @@ g_4786f0	4786f0	72	00430170	.data	order of the users, used here	likely
 g_478738	478738	8	00430170	.data	order of the users, not used here	guess
 g_478740	478740	24	00430170	.data	order of the users, used here only	likely
 g_478758	478758	40	00430170	.data	order of the users, used here only	likely
-g_478780	478780	56	00430170	.data	order of the users, used here only	likely
-g_4787b8	4787b8	56	00430170	.data	order of the users, used here only	likely
+g_Game_mainloop_setup_functions_478780	478780	56	00430170	.data	order of the users, used here only	likely
+g_Game_mainloop_update_functions_4787b8	4787b8	56	00430170	.data	order of the users, used here only	likely
 g_4787f0	4787f0	4	00430170	.data	order of the users, used here only	likely
 g_4787f4	4787f4	4	00430170	.data	order of the users, used here only	likely
 g_4787f8	4787f8	32	00430170	.data	order of the users, used here only	likely
@@ -626,7 +626,7 @@ g_47c428	47c428	32	004357f0	.data	order of the users, used here only	likely
 	47c538	32	004357f0	.data	order of the users, no code uses it	guess
 	47c558	32	004357f0	.data	order of the users, no code uses it	guess
 	47c578	32	004357f0	.data	order of the users, no code uses it	guess
-g_script_table_47c598	47c598	36	004357f0	.data	order of the users, not used here	guess
+g_Scripts_47c598	47c598	36	004357f0	.data	order of the users, not used here	guess
 g_47c5bc	47c5bc	468	004357f0	.data	order of the users, not used here	guess
 g_callbacks_47c790	47c790	100	004357f0	.data	order of the users, not used here	guess
 g_47c7f4	47c7f4	4	004357f0	.data	order of the users, not used here	guess
@@ -1139,7 +1139,7 @@ g_48544c	48544c	4	0043fbc0	.data	between literals of other files, used here only
 g_485450	485450	4	0043fbc0	.data	between literals of other files, used here	proven
 g_485454	485454	4	0043fbc0	.data	between literals of other files, used here only	proven
 g_485458	485458	4	0043fbc0	.data	between literals of other files, used here only	proven
-g_48545c	48545c	4	0043fbc0	.data	between literals of other files, used here	proven
+g_Game_over_no_new_sound_48545c	48545c	4	0043fbc0	.data	between literals of other files, used here	proven
 g_485460	485460	4	0043fbc0	.data	between literals of other files, used here	proven
 g_485464	485464	4	0043fbc0	.data	between literals of other files, used here only	proven
 g_485468	485468	16	0043fbc0	.data	between literals of other files, used here only	proven
@@ -1190,7 +1190,7 @@ g_4887e0	4887e0	384	0044bdc0	.data	order of the users, used here only	likely
 g_488960	488960	4	0044bdc0	.data	order of the users, used here only	likely
 g_48896c	48896c	4	0044cdf0	.data	between literals of other files, used here only	proven
 (none)	488978	8	0044d580	.data	between literals of other files, no code uses it	likely
-g_app_488980	488980	4	0044d580	.data	between literals of other files, used here	proven
+g_MRDisplay_ptr_488980	488980	4	0044d580	.data	between literals of other files, used here	proven
 g_488984	488984	4	0044d580	.data	between literals of other files, not used here	likely
 g_488988	488988	4	0044d580	.data	between literals of other files, not used here	likely
 g_4889e8	4889e8	32	0044ec30	.data	order of the users, used here only	likely
@@ -1260,7 +1260,7 @@ g_48ab20	48ab20	4	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ab24	48ab24	4	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ab28	48ab28	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ab2c	48ab2c	4	0043fbc0	COMMON	order of the users, used here only	likely
-g_48ab30	48ab30	16	0043fbc0	COMMON	order of the users, used here	likely
+g_Playagain_ex_sprite_ptr_48ab30	48ab30	16	0043fbc0	COMMON	order of the users, used here	likely
 g_48ab40	48ab40	96	0043fbc0	COMMON	order of the users, used here only	likely
 g_48aba0	48aba0	16	0043fbc0	COMMON	order of the users, used here	likely
 g_48abb0	48abb0	16	0043fbc0	COMMON	order of the users, used here only	likely
@@ -1284,7 +1284,7 @@ g_48ac2c	48ac2c	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac30	48ac30	16	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac40	48ac40	16	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ac50	48ac50	4	0043fbc0	COMMON	order of the users, used here	likely
-g_48ac54	48ac54	4	0043fbc0	COMMON	order of the users, used here	likely
+g_Playagain_pa_sprite_ptr_48ac54	48ac54	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac58	48ac58	4	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ac5c	48ac5c	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac60	48ac60	4	0043fbc0	COMMON	order of the users, used here only	likely
@@ -1292,7 +1292,7 @@ g_48ac64	48ac64	12	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ac70	48ac70	16	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ac80	48ac80	16	0043fbc0	COMMON	order of the users, used here only	likely
 g_48ac90	48ac90	4	0043fbc0	COMMON	order of the users, used here only	likely
-g_48ac94	48ac94	4	0043fbc0	COMMON	order of the users, used here	likely
+g_Playagain_cc_sprite_ptr_48ac94	48ac94	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac98	48ac98	4	0043fbc0	COMMON	order of the users, used here	likely
 g_48ac9c	48ac9c	4	0043f070	COMMON	order of the users, used here	likely
 g_origin_z_48aca0	48aca0	4	0043f070	COMMON	order of the users, used here	likely
@@ -1304,16 +1304,16 @@ g_48acb4	48acb4	4	0043f070	COMMON	order of the users, used here	likely
 g_48acb8	48acb8	4	0043f070	COMMON	order of the users, not used here	guess
 g_48acbc	48acbc	4	0043f070	COMMON	order of the users, not used here	guess
 g_48acc0	48acc0	4	0043f070	COMMON	order of the users, used here	likely
-g_48acc4	48acc4	4	0043e5c0	COMMON	order of the users, used here	likely
-g_48acc8	48acc8	4	0043e5c0	COMMON	order of the users, used here	likely
+g_Frog_model_pieces_mof_b_48acc4	48acc4	4	0043e5c0	COMMON	order of the users, used here	likely
+g_Frog_model_pieces_polys_d_48acc8	48acc8	4	0043e5c0	COMMON	order of the users, used here	likely
 g_48accc	48accc	4	0043e5c0	COMMON	order of the users, used here	likely
-g_48acd0	48acd0	128	0043e5c0	COMMON	order of the users, used here	likely
+g_Model_MOF_ptrs_48acd0	48acd0	128	0043e5c0	COMMON	order of the users, used here	likely
 g_48ad50	48ad50	4	0043d6a0	COMMON	order of the users, used here only	likely
 g_48ad54	48ad54	12	0043d080	COMMON	order of the users, used here only	likely
 g_48ad60	48ad60	4092	0043d080	COMMON	order of the users, used here only	likely
 g_48bd5c	48bd5c	4	0043d080	COMMON	order of the users, used here only	likely
 g_48bd60	48bd60	4092	0043d080	COMMON	order of the users, used here only	likely
-g_48cd5c	48cd5c	4	0043ce10	COMMON	order of the users, used here	likely
+g_Cav_light_switch_48cd5c	48cd5c	4	0043ce10	COMMON	order of the users, used here	likely
 g_48cd60	48cd60	4	0043a3a0	COMMON	order of the users, used here only	guess
 g_48cd64	48cd64	4	0043a3a0	COMMON	order of the users, used here only	likely
 g_48cd68	48cd68	8	0043a3a0	COMMON	order of the users, used here only	likely
@@ -1354,8 +1354,8 @@ g_48cfe0	48cfe0	16	00437210	COMMON	order of the users, used here only	likely
 g_48cff0	48cff0	16	00437210	COMMON	order of the users, not used here	guess
 g_48d000	48d000	16	00437210	COMMON	order of the users, used here only	likely
 g_48d010	48d010	32	00437210	COMMON	order of the users, used here	likely
-g_48d030	48d030	768	004357f0	COMMON	order of the users, used here	guess
-g_48d330	48d330	1120	00430170	COMMON	order of the users, used here	guess
+g_Map_mof_ptrs_48d030	48d030	768	004357f0	COMMON	order of the users, used here	guess
+g_Map_mof_index_48d330	48d330	1120	00430170	COMMON	order of the users, used here	guess
 g_48d790	48d790	1520	00430170	COMMON	order of the users, not used here	guess
 g_48dd80	48dd80	1488	00430170	COMMON	order of the users, not used here	guess
 g_48e350	48e350	384	00430170	COMMON	order of the users, not used here	guess
@@ -1385,10 +1385,10 @@ g_493d40	493d40	2288	00430170	COMMON	order of the users, not used here	guess
 g_494630	494630	304	00430170	COMMON	order of the users, not used here	guess
 g_multiplayer_494760	494760	4	00430170	COMMON	order of the users, used here	likely
 g_part_list_count_494764	494764	4	00430170	COMMON	order of the users, used here	likely
-g_494768	494768	4	00430170	COMMON	order of the users, used here	likely
+g_Game_map_494768	494768	4	00430170	COMMON	order of the users, used here	likely
 g_49476c	49476c	4	00430170	COMMON	order of the users, used here	likely
 g_494770	494770	4	00430170	COMMON	order of the users, used here	likely
-g_494774	494774	12	00430170	COMMON	order of the users, used here	likely
+g_Game_flags_494774	494774	12	00430170	COMMON	order of the users, used here	likely
 g_494780	494780	16	00430170	COMMON	order of the users, used here	likely
 g_494790	494790	16	00430170	COMMON	order of the users, not used here	guess
 g_4947a0	4947a0	976	00430170	COMMON	order of the users, used here only	likely
@@ -1406,16 +1406,16 @@ g_4950b4	4950b4	4	00430170	COMMON	order of the users, used here only	likely
 g_4950b8	4950b8	4	00430170	COMMON	order of the users, used here	likely
 g_4950bc	4950bc	4	00430170	COMMON	order of the users, used here	likely
 g_4950c0	4950c0	4	00430170	COMMON	order of the users, used here	likely
-g_4950c4	4950c4	4	00430170	COMMON	order of the users, used here	likely
+g_Game_timer_4950c4	4950c4	4	00430170	COMMON	order of the users, used here	likely
 g_4950c8	4950c8	4	00430170	COMMON	order of the users, used here	likely
 g_4950cc	4950cc	4	00430170	COMMON	order of the users, not used here	guess
 g_4950d0	4950d0	72	00430170	COMMON	order of the users, used here only	likely
-g_event_index_495118	495118	4	00430170	COMMON	order of the users, used here	likely
+g_Game_map_theme_g_495118	495118	4	00430170	COMMON	order of the users, used here	likely
 g_49511c	49511c	4	00430170	COMMON	order of the users, used here only	likely
 g_495120	495120	4	00430170	COMMON	order of the users, used here only	likely
 g_495124	495124	4	00430170	COMMON	order of the users, used here	likely
-g_495128	495128	4	00430170	COMMON	order of the users, used here	likely
-g_49512c	49512c	4	00430170	COMMON	order of the users, used here	likely
+g_Game_reset_flags_495128	495128	4	00430170	COMMON	order of the users, used here	likely
+g_Game_display_height_49512c	49512c	4	00430170	COMMON	order of the users, used here	likely
 g_495130	495130	4	00430170	COMMON	order of the users, used here	likely
 g_495134	495134	4	00430170	COMMON	order of the users, used here only	likely
 g_495138	495138	8	00430170	COMMON	order of the users, used here only	likely
@@ -1425,13 +1425,13 @@ g_player_count_495180	495180	4	00430170	COMMON	order of the users, used here	lik
 g_495184	495184	4	00430170	COMMON	order of the users, used here only	likely
 g_495188	495188	4	00430170	COMMON	order of the users, used here	likely
 g_49518c	49518c	4	00430170	COMMON	order of the users, used here only	likely
-g_495190	495190	4	00430170	COMMON	order of the users, used here	likely
+g_Game_map_timer_speed_495190	495190	4	00430170	COMMON	order of the users, used here	likely
 g_495194	495194	4	00430170	COMMON	order of the users, used here only	likely
 g_495198	495198	4	00430170	COMMON	order of the users, used here	likely
 g_49519c	49519c	4	00430170	COMMON	order of the users, used here	likely
 g_view_4951a0	4951a0	16	00430170	COMMON	order of the users, used here	likely
 g_4951b0	4951b0	24	00430170	COMMON	order of the users, used here only	likely
-g_4951c8	4951c8	4	0042f060	COMMON	order of the users, used here	guess
+g_Game_display_width_a_4951c8	4951c8	4	0042f060	COMMON	order of the users, used here	guess
 g_4951cc	4951cc	4	0042f060	COMMON	order of the users, used here	guess
 g_4951d0	4951d0	32	0042f060	COMMON	order of the users, used here only	likely
 g_4951f0	4951f0	16	0042f060	COMMON	order of the users, used here only	likely
@@ -1440,7 +1440,7 @@ g_495210	495210	80	0042f060	COMMON	order of the users, used here	likely
 g_495260	495260	32	0042c050	COMMON	order of the users, used here only	likely
 g_495280	495280	48	0042c050	COMMON	order of the users, used here only	likely
 g_4952b0	4952b0	20	0042c050	COMMON	order of the users, used here only	likely
-g_4952c4	4952c4	4	0042c050	COMMON	order of the users, used here	likely
+g_High_score_view_flyon_counter_4952c4	4952c4	4	0042c050	COMMON	order of the users, used here	likely
 g_4952c8	4952c8	8	0042c050	COMMON	order of the users, used here only	likely
 g_4952d0	4952d0	40	0042c050	COMMON	order of the users, used here	likely
 g_4952f8	4952f8	8	0042c050	COMMON	order of the users, used here	likely
@@ -1462,18 +1462,18 @@ g_495548	495548	8	0042c050	COMMON	order of the users, used here	likely
 g_495550	495550	16	0042c050	COMMON	order of the users, used here only	likely
 g_495560	495560	40	0042c050	COMMON	order of the users, used here	likely
 g_495588	495588	8	0042c050	COMMON	order of the users, used here only	likely
-g_level_scores_495590	495590	4800	0042c050	COMMON	order of the users, not used here	guess
-g_496850	496850	4	0042c050	COMMON	order of the users, used here	likely
+g_Frog_score_data_495590	495590	4800	0042c050	COMMON	order of the users, not used here	guess
+g_High_score_view_flyoff_counter_bz_496850	496850	4	0042c050	COMMON	order of the users, used here	likely
 g_496854	496854	4	0042c050	COMMON	order of the users, used here only	likely
 g_496858	496858	8	0042c050	COMMON	order of the users, used here	likely
 g_496860	496860	120	0042c050	COMMON	order of the users, no code uses it	guess
 g_4968d8	4968d8	4	0042c050	COMMON	order of the users, used here	likely
 g_4968dc	4968dc	4	0042c050	COMMON	order of the users, used here	likely
 g_4968e0	4968e0	40	0042a330	COMMON	order of the users, not used here	guess
-g_496908	496908	8	0042a330	COMMON	order of the users, used here	likely
+g_Fade_bottom_right_pos_a_496908	496908	8	0042a330	COMMON	order of the users, used here	likely
 g_496910	496910	16	0042a330	COMMON	order of the users, used here only	likely
 g_496920	496920	104	0042a330	COMMON	order of the users, used here only	likely
-g_496988	496988	8	0042a330	COMMON	order of the users, used here	likely
+g_Fade_top_left_pos_496988	496988	8	0042a330	COMMON	order of the users, used here	likely
 g_496990	496990	16	00429630	COMMON	order of the users, used here only	likely
 g_4969a0	4969a0	96	00429630	COMMON	order of the users, used here only	likely
 g_496a00	496a00	8	00428950	COMMON	order of the users, used here	likely
@@ -1487,11 +1487,11 @@ g_496be0	496be0	256	00428950	COMMON	order of the users, used here only	likely
 g_496ce0	496ce0	80	00428950	COMMON	order of the users, used here only	likely
 g_496d30	496d30	4	00428950	COMMON	order of the users, used here	likely
 g_event_bits_496d34	496d34	4	00428950	COMMON	order of the users, used here	likely
-g_496d38	496d38	8	00427cd0	COMMON	order of the users, not used here	guess
+g_Checkpoint_last_collected_496d38	496d38	8	00427cd0	COMMON	order of the users, not used here	guess
 g_496d40	496d40	36	00427cd0	COMMON	order of the users, used here	likely
-g_496d64	496d64	4	00427cd0	COMMON	order of the users, used here	likely
-g_event_bits_496d68	496d68	8	00427cd0	COMMON	order of the users, used here	likely
-g_slots_496d70	496d70	460	00427cd0	COMMON	order of the users, used here	likely
+g_Checkpoints_496d64	496d64	4	00427cd0	COMMON	order of the users, used here	likely
+g_Gold_frogs_496d68	496d68	8	00427cd0	COMMON	order of the users, used here	likely
+g_Checkpoint_data_496d70	496d70	460	00427cd0	COMMON	order of the users, used here	likely
 g_496f3c	496f3c	4	00427c40	COMMON	order of the users, not used here	guess
 g_496f40	496f40	32	00427c40	COMMON	order of the users, used here	likely
 g_496f60	496f60	32	00423d30	COMMON	order of the users, used here only	likely
@@ -1501,24 +1501,24 @@ g_496fa0	496fa0	16	004231e0	COMMON	order of the users, not used here	guess
 g_496fb0	496fb0	16	004231e0	COMMON	order of the users, not used here	guess
 g_496fc0	496fc0	4	004231e0	COMMON	order of the users, used here only	likely
 g_496fc4	496fc4	4	004231e0	COMMON	order of the users, used here only	likely
-g_496fc8	496fc8	4	0041db20	COMMON	order of the users, used here	likely
+g_Map_light_header_496fc8	496fc8	4	0041db20	COMMON	order of the users, used here	likely
 g_496fcc	496fcc	4	0041db20	COMMON	order of the users, used here only	likely
 g_496fd0	496fd0	4	0041db20	COMMON	order of the users, used here	likely
 g_496fd4	496fd4	4	0041db20	COMMON	order of the users, used here only	likely
-g_light_496fd8	496fd8	4	0041db20	COMMON	order of the users, used here	likely
+g_Map_general_header_496fd8	496fd8	4	0041db20	COMMON	order of the users, used here	likely
 g_496fdc	496fdc	4	0041db20	COMMON	order of the users, used here	likely
 g_496fe0	496fe0	8	0041db20	COMMON	order of the users, used here	likely
 g_496fe8	496fe8	8	0041db20	COMMON	order of the users, used here only	likely
 g_496ff0	496ff0	8	0041db20	COMMON	order of the users, used here only	likely
-g_496ff8	496ff8	4	0041db20	COMMON	order of the users, used here	likely
+g_Map_vertices_496ff8	496ff8	4	0041db20	COMMON	order of the users, used here	likely
 g_496ffc	496ffc	4	0041db20	COMMON	order of the users, used here	likely
 g_497000	497000	4	0041db20	COMMON	order of the users, used here	likely
 g_map_base_497004	497004	4	0041db20	COMMON	order of the users, used here only	likely
 g_497008	497008	4	0041db20	COMMON	order of the users, used here	likely
 g_49700c	49700c	4	0041db20	COMMON	order of the users, used here only	likely
 g_497010	497010	4	0041db20	COMMON	order of the users, used here only	likely
-g_497014	497014	4	0041db20	COMMON	order of the users, used here only	likely
-g_497018	497018	4	0041db20	COMMON	order of the users, used here	likely
+g_Map_graphical_header_497014	497014	4	0041db20	COMMON	order of the users, used here only	likely
+g_Map_lights_497018	497018	4	0041db20	COMMON	order of the users, used here	likely
 g_49701c	49701c	4	0041db20	COMMON	order of the users, used here only	likely
 g_497020	497020	4	0041db20	COMMON	order of the users, used here	likely
 g_497024	497024	4	0041db20	COMMON	order of the users, used here	likely
@@ -1537,19 +1537,19 @@ g_4970b0	4970b0	4	0041b020	COMMON	order of the users, used here only	likely
 g_timer_period_4970b4	4970b4	12	0041b020	COMMON	order of the users, used here only	likely
 g_session_desc_4970c0	4970c0	80	0041b020	COMMON	order of the users, used here only	likely
 g_497110	497110	16	0041b020	COMMON	order of the users, used here only	likely
-g_object_records_497120	497120	1184	0041a090	COMMON	order of the users, used here	likely
+g_Cameras_497120	497120	1184	0041a090	COMMON	order of the users, used here	likely
 g_4975c0	4975c0	16	00417a80	COMMON	order of the users, used here only	likely
 g_4975d0	4975d0	16	00417a80	COMMON	order of the users, used here only	likely
 g_4975e0	4975e0	16	00417a80	COMMON	order of the users, used here	likely
 g_4975f0	4975f0	1040	00417a80	COMMON	order of the users, used here	likely
 g_497a00	497a00	16	00417a80	COMMON	order of the users, used here only	likely
-g_497a10	497a10	8	00417a80	COMMON	order of the users, used here	likely
+g_Map_light_max_r2_497a10	497a10	8	00417a80	COMMON	order of the users, used here	likely
 g_497a18	497a18	8	00417a80	COMMON	order of the users, not used here	guess
 g_497a20	497a20	16	00417a80	COMMON	order of the users, used here only	likely
 g_497a30	497a30	16	00417a80	COMMON	order of the users, used here	likely
 g_497a40	497a40	16	00417a80	COMMON	order of the users, used here only	likely
 g_497a50	497a50	16	00417a80	COMMON	order of the users, used here	likely
-g_497a60	497a60	16	00417a80	COMMON	order of the users, used here	likely
+g_Map_light_min_r2_a_497a60	497a60	16	00417a80	COMMON	order of the users, used here	likely
 g_497a70	497a70	32	00417a80	COMMON	order of the users, used here only	likely
 g_497a90	497a90	16	004160d0	COMMON	order of the users, used here only	likely
 g_497aa0	497aa0	64	004160d0	COMMON	order of the users, used here only	likely
@@ -1579,7 +1579,7 @@ g_sprite_list_497e50	497e50	40	00411950	COMMON	order of the users, used here onl
 g_497e78	497e78	4	0040e870	COMMON	order of the users, used here only	guess
 g_497e7c	497e7c	4	0040e870	COMMON	order of the users, used here only	likely
 g_497e80	497e80	4	0040e870	COMMON	order of the users, used here only	likely
-g_497e84	497e84	4	0040e870	COMMON	order of the users, used here only	likely
+g_Sel_level_ptr_497e84	497e84	4	0040e870	COMMON	order of the users, used here only	likely
 g_497e88	497e88	4	0040e870	COMMON	order of the users, used here only	likely
 g_497e8c	497e8c	4	0040e870	COMMON	order of the users, used here only	likely
 g_497e90	497e90	4	0040e870	COMMON	order of the users, used here only	likely
@@ -1649,10 +1649,10 @@ g_4984c8	4984c8	4	0040e870	COMMON	order of the users, used here	likely
 g_4984cc	4984cc	4	0040e870	COMMON	order of the users, used here only	likely
 g_4984d0	4984d0	8	0040e870	COMMON	order of the users, used here only	likely
 g_4984d8	4984d8	8	0040d150	COMMON	order of the users, not used here	guess
-g_4984e0	4984e0	4	0040d150	COMMON	order of the users, used here	guess
+g_Option_viewport_ptr_b_4984e0	4984e0	4	0040d150	COMMON	order of the users, used here	guess
 g_4984e4	4984e4	12	0040d150	COMMON	order of the users, used here	guess
 g_4984f0	4984f0	16	0040d150	COMMON	order of the users, used here	likely
-g_498500	498500	16	0040d150	COMMON	order of the users, used here	likely
+g_Option_page_request_g_498500	498500	16	0040d150	COMMON	order of the users, used here	likely
 g_498510	498510	48	0040d150	COMMON	order of the users, used here	likely
 g_timed_items_498540	498540	120	0040d150	COMMON	order of the users, used here only	likely
 g_4985b8	4985b8	4	0040d150	COMMON	order of the users, used here only	likely
@@ -1709,7 +1709,7 @@ g_499c30	499c30	128	00458e40	COMMON	order of the users, used here	likely
 g_499cb0	499cb0	4	004584a0	COMMON	order of the users, used here	guess
 g_499cb4	499cb4	12	004584a0	COMMON	order of the users, used here	likely
 g_499cc0	499cc0	128	004581e0	COMMON	order of the users, not used here	guess
-g_499d40	499d40	4	004581e0	COMMON	order of the users, used here	likely
+g_MRObject_root_ptr_499d40	499d40	4	004581e0	COMMON	order of the users, used here	likely
 g_499d44	499d44	12	004581e0	COMMON	order of the users, used here	likely
 g_499d50	499d50	48	00457200	COMMON	order of the users, not used here	guess
 g_499d80	499d80	48	00457200	COMMON	order of the users, used here only	likely
@@ -1721,11 +1721,11 @@ g_499dc0	499dc0	16	00455250	COMMON	order of the users, used here	likely
 g_499dd0	499dd0	32	00455250	COMMON	order of the users, used here only	likely
 g_499df0	499df0	8	00455250	COMMON	order of the users, used here only	likely
 g_499df8	499df8	4	00455250	COMMON	order of the users, used here	likely
-g_env_count_499dfc	499dfc	4	00451580	COMMON	order of the users, used here	likely
+g_MRNumber_of_anim_envs_499dfc	499dfc	4	00451580	COMMON	order of the users, used here	likely
 g_499e00	499e00	32	00451580	COMMON	order of the users, used here only	likely
 g_events_499e20	499e20	16	00451580	COMMON	order of the users, used here	likely
 g_499e30	499e30	36	00451580	COMMON	order of the users, not used here	guess
-g_env_root_499e54	499e54	12	00451580	COMMON	order of the users, used here	likely
+g_MRAnim_env_root_ptr_499e54	499e54	12	00451580	COMMON	order of the users, used here	likely
 g_499e60	499e60	16	0044fd00	COMMON	order of the users, used here only	likely
 g_joy_message_499e70	499e70	16	0044fd00	COMMON	order of the users, used here	likely
 g_499e80	499e80	16	0044fd00	COMMON	order of the users, used here only	likely
@@ -1739,11 +1739,11 @@ g_49a610	49a610	16	0044fd00	COMMON	order of the users, used here only	likely
 g_49a620	49a620	256	0044fd00	COMMON	order of the users, used here only	likely
 g_49a720	49a720	256	0044fd00	COMMON	order of the users, used here	likely
 g_lock_49a820	49a820	24	0044fd00	COMMON	order of the users, used here only	likely
-g_49a838	49a838	4	0044ec30	COMMON	order of the users, used here	likely
+g_MRTexture_list_ptr_49a838	49a838	4	0044ec30	COMMON	order of the users, used here	likely
 g_49a83c	49a83c	4	0044ec30	COMMON	order of the users, not used here	guess
-g_49a840	49a840	4	0044ec30	COMMON	order of the users, used here	likely
+g_MREnv_strip_d_49a840	49a840	4	0044ec30	COMMON	order of the users, used here	likely
 g_49a844	49a844	4	0044d580	COMMON	order of the users, used here only	likely
-g_49a848	49a848	4	0044d580	COMMON	order of the users, used here	likely
+g_MRViewport_root_ptr_49a848	49a848	4	0044d580	COMMON	order of the users, used here	likely
 g_49a84c	49a84c	2	0044d580	COMMON	order of the users, used here	likely
 g_49a84e	49a84e	2	0044d580	COMMON	order of the users, used here only	likely
 g_49a850	49a850	4	0044d580	COMMON	order of the users, used here	likely
@@ -1759,9 +1759,9 @@ g_49aa68	49aa68	4	0044d580	COMMON	order of the users, used here	likely
 g_49aa6c	49aa6c	4	0044d580	COMMON	order of the users, used here only	likely
 g_49aa70	49aa70	16	0044cdf0	COMMON	order of the users, used here only	likely
 g_49aa80	49aa80	24	0044cdf0	COMMON	order of the users, used here	likely
-g_49aa98	49aa98	4	0044cdf0	COMMON	order of the users, used here	likely
+g_MRFrame_number_l_49aa98	49aa98	4	0044cdf0	COMMON	order of the users, used here	likely
 g_49aa9c	49aa9c	4	0044cdf0	COMMON	order of the users, used here only	likely
-g_49aaa0	49aaa0	4	0044cdf0	COMMON	order of the users, used here	likely
+g_MRFrame_index_49aaa0	49aaa0	4	0044cdf0	COMMON	order of the users, used here	likely
 g_49aaa4	49aaa4	4	0044cdf0	COMMON	order of the users, used here only	likely
 g_49aaa8	49aaa8	104	0044cdf0	COMMON	order of the users, used here only	likely
 g_49ab10	49ab10	24	0044cdf0	COMMON	order of the users, used here	likely
@@ -1770,8 +1770,8 @@ g_49ab2c	49ab2c	4	0044cdf0	COMMON	order of the users, used here only	likely
 g_49ab30	49ab30	16	0044cdf0	COMMON	order of the users, used here only	likely
 g_49ab40	49ab40	1136	0044cdf0	COMMON	order of the users, used here	likely
 g_49afb0	49afb0	44	0044cdf0	COMMON	order of the users, not used here	guess
-g_49afdc	49afdc	4	0044cdf0	COMMON	order of the users, used here	likely
-g_49afe0	49afe0	4	0044cdf0	COMMON	order of the users, used here	likely
+g_MROT_root_ptr_e_49afdc	49afdc	4	0044cdf0	COMMON	order of the users, used here	likely
+g_MRNumber_of_OTs_b_49afe0	49afe0	4	0044cdf0	COMMON	order of the users, used here	likely
 g_49afe4	49afe4	4	0044bdc0	COMMON	order of the users, used here only	likely
 g_49afe8	49afe8	8	0044bdc0	COMMON	order of the users, used here only	likely
 g_49aff0	49aff0	16	0044bdc0	COMMON	order of the users, used here only	likely
@@ -1799,14 +1799,14 @@ g_49b4b0	49b4b0	192	0044bdc0	COMMON	order of the users, used here only	likely
 g_49b570	49b570	65664	004485c0	COMMON	order of the users, used here	likely
 g_4ab5f0	4ab5f0	16	004485c0	COMMON	order of the users, used here only	likely
 g_4ab600	4ab600	32	00447e90	COMMON	order of the users, not used here	guess
-g_matrix_4ab620	4ab620	4	00447e90	COMMON	order of the users, used here	likely
+g_MRWorldtrans_ptr_4ab620	4ab620	4	00447e90	COMMON	order of the users, used here	likely
 g_4ab624	4ab624	12	00447e90	COMMON	order of the users, used here only	likely
 g_4ab630	4ab630	32	00447e90	COMMON	order of the users, used here	likely
 g_4ab650	4ab650	32	00447e90	COMMON	order of the users, used here	likely
 g_4ab670	4ab670	8	00447e90	COMMON	order of the users, used here	likely
-g_4ab678	4ab678	8	00447e90	COMMON	order of the users, not used here	guess
+g_MRTemp_svec_h_4ab678	4ab678	8	00447e90	COMMON	order of the users, not used here	guess
 g_4ab680	4ab680	32	00447e90	COMMON	order of the users, used here only	likely
-g_4ab6a0	4ab6a0	32	00447e90	COMMON	order of the users, used here	likely
+g_MRRot_matrix_X_e_4ab6a0	4ab6a0	32	00447e90	COMMON	order of the users, used here	likely
 g_4ab6c0	4ab6c0	32	00447e90	COMMON	order of the users, used here	likely
 g_4ab6e0	4ab6e0	32	00447e90	COMMON	order of the users, used here	likely
 g_4ab700	4ab700	16	00447e90	COMMON	order of the users, used here	likely

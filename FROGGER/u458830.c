@@ -2,13 +2,13 @@
 #include <stddef.h>
 #include "frogger.h"
 
-void *Func_4581e0(u16 type, void *a, u16 b, s16 *c);
+void *MRCreateObject_4581e0(u16 type, void *a, u16 b, s16 *c);
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct NODE;
-void Func_458390(struct NODE *n);
+void MRKillObject_458390(struct NODE *n);
 #else
-void Func_458390(void *obj);
+void MRKillObject_458390(void *obj);
 #endif
 
 typedef struct NODE {
@@ -29,9 +29,9 @@ typedef struct NODE {
 
 
 /* FUNCTION 0x00458830 */
-NODE *Func_458830(s32 a, s32 b, void *c, u16 d)
+NODE *MRCreateLight_458830(s32 a, s32 b, void *c, u16 d)
 {
-    NODE *n = (NODE *)Func_4581e0(2, c, d, 0);
+    NODE *n = (NODE *)MRCreateObject_4581e0(2, c, d, 0);
     s16 *p;
 
     if (n) {
@@ -45,9 +45,9 @@ NODE *Func_458830(s32 a, s32 b, void *c, u16 d)
 }
 
 /* FUNCTION 0x00458870 */
-void Func_458870(void *obj)
+void MRKillLight_458870(void *obj)
 {
-    Func_458390((NODE *)obj);
+    MRKillObject_458390((NODE *)obj);
 }
 
 typedef struct LNODE {
@@ -59,7 +59,7 @@ typedef struct LNODE {
 } LNODE;
 
 /* FUNCTION 0x00458880 */
-void Func_458880(u8 *obj)
+void MRUpdateViewportColourMatrix_458880(u8 *obj)
 {
     u16 i = 0;
     LNODE *n = **(PTR32(PTR32(LNODE)) *)(obj + 0xf0);
@@ -88,7 +88,7 @@ void Func_458880(u8 *obj)
 
 
 /* FUNCTION 0x00458940 */
-void Func_458940(u8 *obj)
+void MRUpdateViewportLightMatrix_458940(u8 *obj)
 {
     u16 i = 0;
     LNODE *n = **(PTR32(PTR32(LNODE)) *)(obj + 0xf0);
@@ -152,7 +152,7 @@ typedef struct VECTOR_ {
 extern MATRIX_ g_4ab650;
 extern PTR32(u8) g_488720;
 void Func_447400(MATRIX_ *m, void *in, VECTOR_ *out);
-u32 Func_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
+u32 MRCalculateCustomInstanceLights_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
 extern MATRIX_ g_4ab600;
 void Func_447000(VECTOR_ *in, VECTOR_ *out);
 
@@ -165,7 +165,7 @@ void Func_4478f0(void *dst, MATRIX_ *src);
  * the scene's fixed light matrix), ambient and color matrices. Returns
  * bit 1 when the ambient color was set and bit 0 when the color matrix was. */
 /* FUNCTION 0x004589c0 */
-u32 Func_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb)
+u32 MRCalculateCustomInstanceLights_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb)
 {
     PTR32(u8) *slot;
     s32 k;

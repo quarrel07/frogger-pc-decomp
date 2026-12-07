@@ -9,7 +9,7 @@ typedef struct MATRIX {
 } MATRIX;
 extern MATRIX g_4ab6e0;
 
-void Func_45b840(const char *fmt, s32 arg, ...);
+void MRPrintf_45b840(const char *fmt, s32 arg, ...);
 
 typedef struct CONFIG_448 {
     u8 pad_00[4];
@@ -25,7 +25,7 @@ __declspec(dllimport) void *__stdcall LockResource(void *data);
 __declspec(dllimport) void *__stdcall SetActiveWindow(void *hwnd);
 __declspec(dllimport) s32 __stdcall ShowCursor(s32 show);
 __declspec(dllimport) void *__stdcall SetCursor(void *cursor);
-extern PTR32(CONFIG_448) g_app_488980;
+extern PTR32(CONFIG_448) g_MRDisplay_ptr_488980;
 extern s32 g_488548;
 #ifdef FROGGER_PORT   /* 4-byte addresses in the exe's data */
 extern FP<void (void)> g_4ab624;
@@ -48,45 +48,45 @@ extern volatile u32 *volatile g_499cb0;
 extern u16 g_499cb4;
 extern volatile u32 g_499cc0[2];
 #ifdef FROGGER_PORT
-extern volatile PTR32(volatile u32) g_499d40;
+extern volatile PTR32(volatile u32) g_MRObject_root_ptr_499d40;
 #else
-extern volatile u32 *volatile g_499d40;
+extern volatile u32 *volatile g_MRObject_root_ptr_499d40;
 #endif
 extern u16 g_499d44;
 extern volatile u32 g_499d50[2];
 #ifdef FROGGER_PORT
-extern volatile PTR32(volatile u32) g_49afdc;
+extern volatile PTR32(volatile u32) g_MROT_root_ptr_e_49afdc;
 #else
-extern volatile u32 *volatile g_49afdc;
+extern volatile u32 *volatile g_MROT_root_ptr_e_49afdc;
 #endif
-extern u16 g_49afe0;
+extern u16 g_MRNumber_of_OTs_b_49afe0;
 extern volatile u32 g_49afb0[2];
 #ifdef FROGGER_PORT
-extern volatile PTR32(volatile u32) g_49a848;
+extern volatile PTR32(volatile u32) g_MRViewport_root_ptr_49a848;
 #else
-extern volatile u32 *volatile g_49a848;
+extern volatile u32 *volatile g_MRViewport_root_ptr_49a848;
 #endif
 extern volatile u32 g_49a860[2];
 #ifdef FROGGER_PORT
-extern volatile PTR32(volatile u32) g_env_root_499e54;
+extern volatile PTR32(volatile u32) g_MRAnim_env_root_ptr_499e54;
 #else
-extern volatile u32 *volatile g_env_root_499e54;
+extern volatile u32 *volatile g_MRAnim_env_root_ptr_499e54;
 #endif
 extern volatile u32 g_499e30[2];
-extern u16 g_env_count_499dfc;
+extern u16 g_MRNumber_of_anim_envs_499dfc;
 extern s32 g_events_499e20;
 extern MATRIX g_4ab630;
-extern MATRIX g_4ab6a0;
+extern MATRIX g_MRRot_matrix_X_e_4ab6a0;
 extern MATRIX g_4ab6e0;
 extern MATRIX g_4ab6c0;
 extern MATRIX g_4ab710;
 extern s32 g_49aa68;
 extern s32 g_49a854;
 extern s32 g_49a850;
-extern s32 g_matrix_4ab620;
+extern s32 g_MRWorldtrans_ptr_4ab620;
 extern s32 g_499dc0;
 extern s32 g_499df8;
-extern s32 g_49a840;
+extern s32 g_MREnv_strip_d_49a840;
 extern PTR32(MATRIX) g_4ab700;
 extern MATRIX g_4ab680;
 extern PTR32(MATRIX) g_4ab670;
@@ -95,39 +95,39 @@ extern MATRIX g_4ab650;
 /* Starts the renderer, loads the arc cosine table and resets the
  * matrices and lists. Returns 1 on failure. */
 /* FUNCTION 0x00447e90 */
-s32 Func_447e90(void (*shutdown)(void), s32 arg)
+s32 MRInitialise_447e90(void (*shutdown)(void), s32 arg)
 {
     void *res;
     void *data;
 
     g_488548 = 1;
-    Func_45b840("\n%s\n\n", ADDR32("Internal PC API Version 1.43 (c)1997 SCEE"));
+    MRPrintf_45b840("\n%s\n\n", ADDR32("Internal PC API Version 1.43 (c)1997 SCEE"));
     g_4ab624 = shutdown;
-    g_app_488980->field_10 = (u8 *)g_app_488980 + 0x14;
+    g_MRDisplay_ptr_488980->field_10 = (u8 *)g_MRDisplay_ptr_488980 + 0x14;
     if (Func_448200(PORT_PTR_OF(struct MODE_448 *, arg)) == 0)
         return 1;
-    res = FindResourceA(g_app_488980->field_c, (char *)0x6a, "ACOSTABLE");
-    data = LoadResource(g_app_488980->field_c, res);
+    res = FindResourceA(g_MRDisplay_ptr_488980->field_c, (char *)0x6a, "ACOSTABLE");
+    data = LoadResource(g_MRDisplay_ptr_488980->field_c, res);
     g_499280 = LockResource(data);
     g_499cb0 = g_499cc0;
     g_499cc0[0] = 0;
     g_499cb0[1] = 0;
     g_499cb4 = 0;
-    g_499d40 = g_499d50;
+    g_MRObject_root_ptr_499d40 = g_499d50;
     g_499d50[0] = 0;
-    g_499d40[1] = 0;
+    g_MRObject_root_ptr_499d40[1] = 0;
     g_499d44 = 0;
-    g_49afdc = g_49afb0;
+    g_MROT_root_ptr_e_49afdc = g_49afb0;
     g_49afb0[1] = 0;
-    g_49afdc[0] = 0;
-    g_49afe0 = 0;
-    g_49a848 = g_49a860;
+    g_MROT_root_ptr_e_49afdc[0] = 0;
+    g_MRNumber_of_OTs_b_49afe0 = 0;
+    g_MRViewport_root_ptr_49a848 = g_49a860;
     g_49a860[0] = 0;
-    g_49a848[1] = 0;
-    g_env_root_499e54 = g_499e30;
+    g_MRViewport_root_ptr_49a848[1] = 0;
+    g_MRAnim_env_root_ptr_499e54 = g_499e30;
     g_499e30[1] = 0;
-    g_env_root_499e54[0] = 0;
-    g_env_count_499dfc = 0;
+    g_MRAnim_env_root_ptr_499e54[0] = 0;
+    g_MRNumber_of_anim_envs_499dfc = 0;
     g_events_499e20 = 0;
     *(u32 *)&g_4ab630.m[0][0] = 0x1000;
     *(u32 *)&g_4ab630.m[0][2] = 0;
@@ -137,11 +137,11 @@ s32 Func_447e90(void (*shutdown)(void), s32 arg)
     g_4ab630.t[0] = 0;
     g_4ab630.t[1] = 0;
     g_4ab630.t[2] = 0;
-    *(u32 *)&g_4ab6a0.m[0][0] = 0x1000;
-    *(u32 *)&g_4ab6a0.m[0][2] = 0;
-    *(u32 *)&g_4ab6a0.m[1][1] = 0x1000;
-    *(u32 *)&g_4ab6a0.m[2][0] = 0;
-    g_4ab6a0.m[2][2] = 0x1000;
+    *(u32 *)&g_MRRot_matrix_X_e_4ab6a0.m[0][0] = 0x1000;
+    *(u32 *)&g_MRRot_matrix_X_e_4ab6a0.m[0][2] = 0;
+    *(u32 *)&g_MRRot_matrix_X_e_4ab6a0.m[1][1] = 0x1000;
+    *(u32 *)&g_MRRot_matrix_X_e_4ab6a0.m[2][0] = 0;
+    g_MRRot_matrix_X_e_4ab6a0.m[2][2] = 0x1000;
     *(u32 *)&g_4ab6e0.m[0][0] = 0x1000;
     *(u32 *)&g_4ab6e0.m[0][2] = 0;
     *(u32 *)&g_4ab6e0.m[1][1] = 0x1000;
@@ -163,13 +163,13 @@ s32 Func_447e90(void (*shutdown)(void), s32 arg)
     g_49aa68 = 0;
     g_49a854 = 0;
     g_49a850 = 0;
-    g_matrix_4ab620 = 0;
+    g_MRWorldtrans_ptr_4ab620 = 0;
     g_499dc0 = 0;
     g_499df8 = 0;
-    g_49a840 = 0;
+    g_MREnv_strip_d_49a840 = 0;
     g_4ab700 = &g_4ab680;
     g_4ab670 = &g_4ab650;
-    SetActiveWindow(g_app_488980->field_4);
+    SetActiveWindow(g_MRDisplay_ptr_488980->field_4);
     ShowCursor(0);
     SetCursor(0);
     return 0;
@@ -189,11 +189,11 @@ void Func_4480d0(void)
     g_4ab624 = NULL;
 }
 void Func_446c40(void);
-s32 Func_446ec0(void);
-void Func_446ed0(void);
+s32 MRCheckMem_446ec0(void);
+void MRShowMem_446ed0(void);
 
 void __stdcall Func_457b20(void);
-void Func_44d1b0(void);
+void MRKillDisplay_44d1b0(void);
 void __stdcall Func_4590e0(void);
 void Func_44fdc0(void);
 void Func_44cd90(void);
@@ -221,20 +221,20 @@ void Func_448100(s32 code, char *fmt, ...)
         g_4ab624();
     g_4ab624 = NULL;
     Func_457b20();
-    Func_44d1b0();
+    MRKillDisplay_44d1b0();
     Func_4590e0();
     Func_44fdc0();
     Func_44cd90();
     Func_4480d0();
-    Func_446ec0();
+    MRCheckMem_446ec0();
     /* The original passes 0 to this empty function. */
-    ((void (*)(s32))Func_446ed0)(0);
+    ((void (*)(s32))MRShowMem_446ed0)(0);
     Func_446c40();
     if (code == 1 && fmt != NULL) {
         SetCursor(LoadCursorA(NULL, (char *)0x7f00));
         ShowCursor(1);
         OutputDebugStringA(msg);
-        MessageBoxA(g_app_488980->field_4, msg, "Frogger v3.0e", 0x30);
+        MessageBoxA(g_MRDisplay_ptr_488980->field_4, msg, "Frogger v3.0e", 0x30);
     }
     Func_457470();
     exit(code);
@@ -317,13 +317,13 @@ s32 Func_448200(MODE_448 *mode)
         goto done;
     }
     GetModuleFileNameA(g_48854c, msg, 0x200);
-    Func_45b840("MRInitialiseRendererFromRegistry() Attached to DLL: %s\n", ADDR32(msg));
+    MRPrintf_45b840("MRInitialiseRendererFromRegistry() Attached to DLL: %s\n", ADDR32(msg));
     setup = PORT_CAST(s32 (__stdcall *)(void *, void *, void *))GetProcAddress(g_48854c, cfg.setup);
     if (setup == NULL) {
         sprintf(msg, "Could not find the DLL setup function in %s.", cfg.dll);
         goto done;
     }
-    if (setup(g_app_488980, g_488984, g_488550) == 0) {
+    if (setup(g_MRDisplay_ptr_488980, g_488984, g_488550) == 0) {
         sprintf(msg, "DLL setup function failed in %s.", cfg.dll);
         goto done;
     }
@@ -349,7 +349,7 @@ done:
         SetCursor(LoadCursorA(NULL, (char *)0x7f00));
         ShowCursor(1);
         if (msg[0] != 0)
-            MessageBoxA(g_app_488980->field_4, msg, "Frogger v3.0e", 0x30);
+            MessageBoxA(g_MRDisplay_ptr_488980->field_4, msg, "Frogger v3.0e", 0x30);
         if (failed)
             Func_448480();
         return 0;
@@ -407,7 +407,7 @@ void Func_448480(void)
     char path[260];
     char cwd[260];
 
-    if (g_app_488980->field_c == 0) {
+    if (g_MRDisplay_ptr_488980->field_c == 0) {
         if (g_488cc4 != NULL)
             CloseHandle(g_488cc4);
         g_488cc4 = NULL;
@@ -423,7 +423,7 @@ void Func_448480(void)
         strcat(path, "\\VideoSetup.exe");
         GetCurrentDirectoryA(0x104, cwd);
         if (!CreateProcessA(path, NULL, NULL, NULL, 0, 0, NULL, cwd, &si, &pi))
-            Func_45b840("EXE: %s failed\n", ADDR32(path));
+            MRPrintf_45b840("EXE: %s failed\n", ADDR32(path));
     }
 }
 
@@ -443,14 +443,14 @@ void Func_448580(void)
 /* ---- Variables ---- */
 #ifndef FROGGER_PORT
 u8 g_4ab600[32];
-s32 g_matrix_4ab620;
+s32 g_MRWorldtrans_ptr_4ab620;
 void (*g_4ab624)(void);
 MATRIX g_4ab630;
 MATRIX g_4ab650;
 PTR32(MATRIX) g_4ab670;
-s16 g_4ab678[3];
+s16 g_MRTemp_svec_h_4ab678[3];
 MATRIX g_4ab680;
-MATRIX g_4ab6a0;
+MATRIX g_MRRot_matrix_X_e_4ab6a0;
 MATRIX g_4ab6c0;
 MATRIX g_4ab6e0;
 PTR32(MATRIX) g_4ab700;

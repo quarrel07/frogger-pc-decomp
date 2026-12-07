@@ -272,13 +272,13 @@ typedef struct QUAD4F {
     s16 z[4];
 } QUAD4F;
 
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 extern PTR32(u8) g_49a85c;
-extern PTR32(PTR32(u8)) g_49a838;
+extern PTR32(PTR32(u8)) g_MRTexture_list_ptr_49a838;
 extern s32 g_49a83c;
 extern PTR32(u32) g_48871c;
 extern PTR32(s32) g_488720;
-extern PTR32(u32) g_matrix_4ab620;
+extern PTR32(u32) g_MRWorldtrans_ptr_4ab620;
 extern PTR32(u32) g_4ab700;
 extern s32 g_49aa60;
 extern u16 g_49aa5c;
@@ -288,148 +288,148 @@ extern MATRIX g_4ab600;
 extern MATRIX g_4ab650;
 
 void Func_44ce30(u32 *a, void *b);
-void Func_44ed10(u8 *p, s32 b);
-u32 *Func_44fa50(u8 *set, u16 part, u16 index);
-s32 Func_44fad0(u8 *set, u16 part, u16 index);
-s32 Func_44ecc0(u8 *part);
+void MRWritePartPrimCodes_44ed10(u8 *p, s32 b);
+u32 *MRPartGetPrim_44fa50(u8 *set, u16 part, u16 index);
+s32 MRPartGetPrimOffset_44fad0(u8 *set, u16 part, u16 index);
+s32 MRCalculatePartPrimSize_44ecc0(u8 *part);
 void Func_447c70(MATRIX *a, MATRIX *b, MATRIX *out);
 void Func_447400(MATRIX *m, SVECTOR *in, VECTOR *out);
 void Func_448600(void);
-s32 Func_44f710(SVECTOR *v, u32 *z);
-s32 Func_44f8a0(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreen_44f710(SVECTOR *v, u32 *z);
+s32 MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(SVECTOR *v, u32 *z);
 void Func_44ce60(u32 *tag, u32 value, u32 *prim);
-u32 Func_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
+u32 MRCalculateCustomInstanceLights_4589c0(u8 *obj, u32 mode, u8 *col, u8 *amb);
 void __fastcall Func_44b760(SVECTOR *v, s32 n);
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_F3_465540(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_465540(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_F3_465540(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct QUAD4F;
-void Func_465140(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_F4_465140(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_465140(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_F4_465140(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct QUAD4F;
-void Func_464ca0(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_F4_464ca0(u32 a, u8 *norms, u16 *idx, struct QUAD4F *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_464ca0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_F4_464ca0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT3_464500(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_464500(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT3_464500(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_FT4_4640e0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_4640e0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_FT4_4640e0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_FT4_463c20(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_463c20(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
-#endif
-
-#ifdef FROGGER_PORT   /* the definition's parameter types */
-struct GTRI3;
-void Func_463850(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit);
-#else
-void Func_463850(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_FT4_463c20(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct GTRI3;
-void Func_463340(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_G3_463850(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_463340(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_G3_463850(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+#endif
+
+#ifdef FROGGER_PORT   /* the definition's parameter types */
+struct GTRI3;
+void MRSpecialDisplayMeshPolys_G3_463340(u32 a, u8 *norms, u16 *idx, struct GTRI3 *p, DRAWCTX *ctx, s32 lit, u32 mode);
+#else
+void MRSpecialDisplayMeshPolys_G3_463340(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct G4Z;
-void Func_462e60(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_G4_462e60(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_462e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_G4_462e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
 struct G4Z;
-void Func_462750(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_G4_462750(u32 a, u8 *norms, u16 *idx, struct G4Z *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_462750(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_G4_462750(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT3_462380(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_462380(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT3_462380(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT3_461e60(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_461e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT3_461e60(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT4_461980(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_461980(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_GT4_461980(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT4_461270(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_461270(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_GT4_461270(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_E3_460ce0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
 #else
-void Func_460ce0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_E3_460ce0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_E3_4606a0(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #else
-void Func_4606a0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRSpecialDisplayMeshPolys_E3_4606a0(u32 a, u8 *norms, u16 *idx, void *p, DRAWCTX *ctx, s32 lit, u32 mode);
 #endif
 
 #ifdef FROGGER_PORT   /* the definition's parameter types */
-void Func_45b860(void);
+void MRDebugPlotHilitePrims_45b860(void);
 #else
-void Func_45b860(u8 *parts, u16 part, MODELINST *inst, u32 color);
+void MRDebugPlotHilitePrims_45b860(u8 *parts, u16 part, MODELINST *inst, u32 color);
 #endif
 
-void Func_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit));
-void Func_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit));
-void Func_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit);
-void Func_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
-void Func_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
-void Func_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
-void Func_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
-void Func_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_HLF3_45f5d0(u32 a, u32 b, u16 *idx, WIRETRI *p, DRAWCTX *ctx VC_ARG(s32 lit));
+void MRDisplayMeshPolys_HLF4_45f1e0(u32 a, u32 b, u16 *idx, WIREQUAD *p, DRAWCTX *ctx VC_ARG(s32 lit));
+void MRDisplayMeshPolys_F3_465960(u32 a, u8 *norms, u16 *idx, TRI3 *p, DRAWCTX *ctx, s32 lit);
+void MRDisplayMeshPolys_FT3_464920(u32 a, u8 *norms, u16 *idx, TEXTRI *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_GE4_45d610(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_GE4_45dd50(u32 a, u8 *norms, u16 *idx, TEXQUAD *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_GE3_45e470(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_GE3_45ebd0(u32 a, u8 *norms, u16 *idx, TEXTRIG *p, DRAWCTX *ctx, s32 lit);
+void MRSpecialDisplayMeshPolys_E4_45f8f0(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit, u32 mode);
+void MRDisplayMeshPolys_E4_460030(u32 a, u8 *norms, u16 *idx, FTEXQUAD *p, DRAWCTX *ctx, s32 lit);
 
-void Func_45b870(u8 *obj);
-void Func_45bdf0(u8 *m);
-void Func_45c020(u8 *m);
-void Func_45c6c0(u8 *p, s32 b);
-void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame);
+void MRProcessEffect_45b870(u8 *obj);
+void MRStaticResolveMOF_45bdf0(u8 *m);
+void MRStaticResolveMOFTextures_45c020(u8 *m);
+void MRStaticPatchMOFTranslucency_45c6c0(u8 *p, s32 b);
+void MRStaticDisplayMeshInstance_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame);
 
 /* Steps the screen fade: states 1-2 fade a full-screen polygon in or out, states
  * 3-4 close two bars from the top and bottom. Sets flag 0x10 when done. */
 /* FUNCTION 0x0045b870 */
-void Func_45b870(u8 *obj)
+void MRProcessEffect_45b870(u8 *obj)
 {
     FADE *f;
     s32 *lv;
@@ -438,20 +438,20 @@ void Func_45b870(u8 *obj)
     switch (f->state) {
     case 1:
     case 2:
-        if (f->start[g_49aaa0]) {
-            f->start[g_49aaa0] = 0;
-            f->buf[g_49aaa0].fill.p.field_04 = 1;
-            f->buf[g_49aaa0].fill.p.field_1c[0] = 1;
-            f->buf[g_49aaa0].fill.p.field_1c[1] = 1;
-            f->buf[g_49aaa0].fill.p.field_1c[2] = 1;
-            f->buf[g_49aaa0].fill.p.field_1c[3] = 1;
-            f->buf[g_49aaa0].fill.p.field_04 |= 0x40000;
-            f->buf[g_49aaa0].fill.p.r = 0;
-            f->buf[g_49aaa0].fill.p.g = 0;
-            f->buf[g_49aaa0].fill.p.b = 0;
-            f->buf[g_49aaa0].fill.p.a = 0x80;
-            f->buf[g_49aaa0].fill.mode = 0x20011;
-            f->buf[g_49aaa0].fill.field_08 &= 0xff;
+        if (f->start[g_MRFrame_index_49aaa0]) {
+            f->start[g_MRFrame_index_49aaa0] = 0;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_04 = 1;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_1c[0] = 1;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_1c[1] = 1;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_1c[2] = 1;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_1c[3] = 1;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.field_04 |= 0x40000;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.r = 0;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.g = 0;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.b = 0;
+            f->buf[g_MRFrame_index_49aaa0].fill.p.a = 0x80;
+            f->buf[g_MRFrame_index_49aaa0].fill.mode = 0x20011;
+            f->buf[g_MRFrame_index_49aaa0].fill.field_08 &= 0xff;
         }
         if (f->state == 1) {
             lv = &f->level;
@@ -468,40 +468,40 @@ void Func_45b870(u8 *obj)
                     *(u16 *)(obj + 8) |= 0x10;
             }
         }
-        f->buf[g_49aaa0].fill.p.a = (u8)(*lv * 2);
-        f->buf[g_49aaa0].fill.p.x0 = 0;
-        f->buf[g_49aaa0].fill.p.y0 = 0;
-        f->buf[g_49aaa0].fill.p.x1 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].fill.p.y1 = 0;
-        f->buf[g_49aaa0].fill.p.x2 = 0;
-        f->buf[g_49aaa0].fill.p.y2 = *(s16 *)(obj + 0x12);
-        f->buf[g_49aaa0].fill.p.x3 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].fill.p.y3 = *(s16 *)(obj + 0x12);
-        Func_44ce30((u32 *)g_49a85c, &f->buf[g_49aaa0].fill.p);
-        Func_44ce30((u32 *)g_49a85c, &f->buf[g_49aaa0].fill);
+        f->buf[g_MRFrame_index_49aaa0].fill.p.a = (u8)(*lv * 2);
+        f->buf[g_MRFrame_index_49aaa0].fill.p.x0 = 0;
+        f->buf[g_MRFrame_index_49aaa0].fill.p.y0 = 0;
+        f->buf[g_MRFrame_index_49aaa0].fill.p.x1 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].fill.p.y1 = 0;
+        f->buf[g_MRFrame_index_49aaa0].fill.p.x2 = 0;
+        f->buf[g_MRFrame_index_49aaa0].fill.p.y2 = *(s16 *)(obj + 0x12);
+        f->buf[g_MRFrame_index_49aaa0].fill.p.x3 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].fill.p.y3 = *(s16 *)(obj + 0x12);
+        Func_44ce30((u32 *)g_49a85c, &f->buf[g_MRFrame_index_49aaa0].fill.p);
+        Func_44ce30((u32 *)g_49a85c, &f->buf[g_MRFrame_index_49aaa0].fill);
         return;
     case 3:
     case 4:
-        if (f->start[g_49aaa0]) {
-            f->start[g_49aaa0] = 0;
-            f->buf[g_49aaa0].bars.top.field_04 = 1;
-            f->buf[g_49aaa0].bars.top.field_1c[0] = 1;
-            f->buf[g_49aaa0].bars.top.field_1c[1] = 1;
-            f->buf[g_49aaa0].bars.top.field_1c[2] = 1;
-            f->buf[g_49aaa0].bars.top.field_1c[3] = 1;
-            f->buf[g_49aaa0].bars.top.r = 0;
-            f->buf[g_49aaa0].bars.top.g = 0;
-            f->buf[g_49aaa0].bars.top.b = 0;
-            f->buf[g_49aaa0].bars.top.a = 0x80;
-            f->buf[g_49aaa0].bars.bottom.field_04 = 1;
-            f->buf[g_49aaa0].bars.bottom.field_1c[0] = 1;
-            f->buf[g_49aaa0].bars.bottom.field_1c[1] = 1;
-            f->buf[g_49aaa0].bars.bottom.field_1c[2] = 1;
-            f->buf[g_49aaa0].bars.bottom.field_1c[3] = 1;
-            f->buf[g_49aaa0].bars.bottom.r = 0;
-            f->buf[g_49aaa0].bars.bottom.g = 0;
-            f->buf[g_49aaa0].bars.bottom.b = 0;
-            f->buf[g_49aaa0].bars.bottom.a = 0x80;
+        if (f->start[g_MRFrame_index_49aaa0]) {
+            f->start[g_MRFrame_index_49aaa0] = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.field_04 = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.field_1c[0] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.field_1c[1] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.field_1c[2] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.field_1c[3] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.r = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.g = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.b = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.top.a = 0x80;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.field_04 = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.field_1c[0] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.field_1c[1] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.field_1c[2] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.field_1c[3] = 1;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.r = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.g = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.b = 0;
+            f->buf[g_MRFrame_index_49aaa0].bars.bottom.a = 0x80;
         }
         if (f->speed) {
             f->speed--;
@@ -509,24 +509,24 @@ void Func_45b870(u8 *obj)
             if (!f->speed)
                 *(u16 *)(obj + 8) |= 0x10;
         }
-        f->buf[g_49aaa0].bars.top.x0 = 0;
-        f->buf[g_49aaa0].bars.top.y0 = 0;
-        f->buf[g_49aaa0].bars.top.x1 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].bars.top.y1 = 0;
-        f->buf[g_49aaa0].bars.top.x2 = 0;
-        f->buf[g_49aaa0].bars.top.y2 = (*(s16 *)(obj + 0x12) >> 1) - (s16)(f->pos >> 16);
-        f->buf[g_49aaa0].bars.top.x3 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].bars.top.y3 = (*(s16 *)(obj + 0x12) >> 1) - (s16)(f->pos >> 16);
-        f->buf[g_49aaa0].bars.bottom.x0 = 0;
-        f->buf[g_49aaa0].bars.bottom.y0 = (s16)(f->pos >> 16) + (*(s16 *)(obj + 0x12) >> 1);
-        f->buf[g_49aaa0].bars.bottom.x1 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].bars.bottom.y1 = (s16)(f->pos >> 16) + (*(s16 *)(obj + 0x12) >> 1);
-        f->buf[g_49aaa0].bars.bottom.x2 = 0;
-        f->buf[g_49aaa0].bars.bottom.y2 = *(s16 *)(obj + 0x12) & ~1;
-        f->buf[g_49aaa0].bars.bottom.x3 = *(s16 *)(obj + 0x10);
-        f->buf[g_49aaa0].bars.bottom.y3 = *(s16 *)(obj + 0x12) & ~1;
-        Func_44ce30((u32 *)g_49a85c, &f->buf[g_49aaa0].bars.top);
-        Func_44ce30((u32 *)g_49a85c, &f->buf[g_49aaa0].bars.bottom);
+        f->buf[g_MRFrame_index_49aaa0].bars.top.x0 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.top.y0 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.top.x1 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].bars.top.y1 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.top.x2 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.top.y2 = (*(s16 *)(obj + 0x12) >> 1) - (s16)(f->pos >> 16);
+        f->buf[g_MRFrame_index_49aaa0].bars.top.x3 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].bars.top.y3 = (*(s16 *)(obj + 0x12) >> 1) - (s16)(f->pos >> 16);
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.x0 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.y0 = (s16)(f->pos >> 16) + (*(s16 *)(obj + 0x12) >> 1);
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.x1 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.y1 = (s16)(f->pos >> 16) + (*(s16 *)(obj + 0x12) >> 1);
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.x2 = 0;
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.y2 = *(s16 *)(obj + 0x12) & ~1;
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.x3 = *(s16 *)(obj + 0x10);
+        f->buf[g_MRFrame_index_49aaa0].bars.bottom.y3 = *(s16 *)(obj + 0x12) & ~1;
+        Func_44ce30((u32 *)g_49a85c, &f->buf[g_MRFrame_index_49aaa0].bars.top);
+        Func_44ce30((u32 *)g_49a85c, &f->buf[g_MRFrame_index_49aaa0].bars.bottom);
         break;
     }
 }
@@ -534,7 +534,7 @@ void Func_45b870(u8 *obj)
 /* Model fix-up after loading: turns file offsets into pointers (once), builds the
  * primitive lists (once), then resets every part. Parts are 0x2c bytes at +0x10. */
 /* FUNCTION 0x0045bdf0 */
-void Func_45bdf0(u8 *m)
+void MRStaticResolveMOF_45bdf0(u8 *m)
 {
     u32 *p;
     u32 *e;
@@ -567,8 +567,8 @@ void Func_45bdf0(u8 *m)
                         *(u32 *)(f + 4) = **(PTR32(u32) *)(q + 0xc) + *(u16 *)(f + 2) * 8;
                         *(u32 *)(f + 8) = 0;
                     } else if (f[1] & 2) {
-                        *(PTR32(u32) *)(f + 4) = Func_44fa50(m, (u16)i, *(u16 *)(f + 2));
-                        *(s32 *)(f + 8) = Func_44fad0(m, (u16)i, *(u16 *)(f + 2));
+                        *(PTR32(u32) *)(f + 4) = MRPartGetPrim_44fa50(m, (u16)i, *(u16 *)(f + 2));
+                        *(s32 *)(f + 8) = MRPartGetPrimOffset_44fad0(m, (u16)i, *(u16 *)(f + 2));
                     }
                     f += 0xc;
                 }
@@ -599,8 +599,8 @@ void Func_45bdf0(u8 *m)
                     e = p + 1;
                     n = *p;
                     while (n--) {
-                        e[2] = Func_44fad0(m, (u16)i, (u16)e[1]);
-                        e[1] = ADDR32(Func_44fa50(m, (u16)i, (u16)e[1]));
+                        e[2] = MRPartGetPrimOffset_44fad0(m, (u16)i, (u16)e[1]);
+                        e[1] = ADDR32(MRPartGetPrim_44fa50(m, (u16)i, (u16)e[1]));
                         e[3] += ADDR32(m);
                         e += 4;
                     }
@@ -625,7 +625,7 @@ void Func_45bdf0(u8 *m)
         q = m + 0x10;
         i = 0;
         while (i < *(u32 *)(m + 0xc)) {
-            *(s32 *)(q + 0x18) = Func_44ecc0(q);
+            *(s32 *)(q + 0x18) = MRCalculatePartPrimSize_44ecc0(q);
             i++;
             q += 0x2c;
         }
@@ -633,7 +633,7 @@ void Func_45bdf0(u8 *m)
     }
     q = m + 0x10;
     for (i = 0; i < *(u32 *)(m + 0xc); i++) {
-        Func_44ed10(q, 0);
+        MRWritePartPrimCodes_44ed10(q, 0);
         q += 0x2c;
     }
 }
@@ -642,7 +642,7 @@ void Func_45bdf0(u8 *m)
  * primitive blocks (u16 type, u16 count) and scales the vertex colors by the
  * light entry, then takes the entry's offset back off the parts listed at +0x24. */
 /* FUNCTION 0x0045c020 */
-void Func_45c020(u8 *m)
+void MRStaticResolveMOFTextures_45c020(u8 *m)
 {
     u8 *q;
     u16 k;
@@ -675,7 +675,7 @@ void Func_45c020(u8 *m)
                 break;
             case 2:
                 while (n--) {
-                    e = g_49a838[*(u16 *)((u8 *)p + 0x12)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)((u8 *)p + 0x12)];
                     *(u16 *)((u8 *)p + 0xe) = *(u16 *)(e + 0xa);
                     ((u8 *)p)[0x8] = e[4] + e[2] * ((u8 *)p)[0x8] / 0xff;
                     ((u8 *)p)[0x9] = e[5] + e[3] * ((u8 *)p)[0x9] / 0xff;
@@ -689,7 +689,7 @@ void Func_45c020(u8 *m)
                 break;
             case 3:
                 while (n--) {
-                    e = g_49a838[*(u16 *)((u8 *)p + 0xa)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)((u8 *)p + 0xa)];
                     *(u16 *)((u8 *)p + 0x12) = *(u16 *)(e + 0xa);
                     ((u8 *)p)[0xc] = e[4] + e[2] * ((u8 *)p)[0xc] / 0xff;
                     ((u8 *)p)[0xd] = e[5] + e[3] * ((u8 *)p)[0xd] / 0xff;
@@ -713,7 +713,7 @@ void Func_45c020(u8 *m)
                 break;
             case 6:
                 while (n--) {
-                    e = g_49a838[*(u16 *)((u8 *)p + 0x16)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)((u8 *)p + 0x16)];
                     *(u16 *)((u8 *)p + 0x12) = *(u16 *)(e + 0xa);
                     ((u8 *)p)[0xc] = e[4] + e[2] * ((u8 *)p)[0xc] / 0xff;
                     ((u8 *)p)[0xd] = e[5] + e[3] * ((u8 *)p)[0xd] / 0xff;
@@ -727,7 +727,7 @@ void Func_45c020(u8 *m)
                 break;
             case 7:
                 while (n--) {
-                    e = g_49a838[*(u16 *)((u8 *)p + 0x1c)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)((u8 *)p + 0x1c)];
                     *(u16 *)((u8 *)p + 0x16) = *(u16 *)(e + 0xa);
                     ((u8 *)p)[0x10] = e[4] + e[2] * ((u8 *)p)[0x10] / 0xff;
                     ((u8 *)p)[0x11] = e[5] + e[3] * ((u8 *)p)[0x11] / 0xff;
@@ -767,7 +767,7 @@ void Func_45c020(u8 *m)
                 b = PTR_OF(u8 *, r[1]);
                 switch (r[0]) {
                 case 2:
-                    e = g_49a838[*(u16 *)(b + 0x12)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)(b + 0x12)];
                     b[0x8] -= e[4];
                     b[0x9] -= e[5];
                     b[0xc] -= e[4];
@@ -776,7 +776,7 @@ void Func_45c020(u8 *m)
                     b[0x11] -= e[5];
                     break;
                 case 3:
-                    e = g_49a838[*(u16 *)(b + 0xa)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)(b + 0xa)];
                     b[0xc] -= e[4];
                     b[0xd] -= e[5];
                     b[0x10] -= e[4];
@@ -787,7 +787,7 @@ void Func_45c020(u8 *m)
                     b[0x17] -= e[5];
                     break;
                 case 6:
-                    e = g_49a838[*(u16 *)(b + 0x16)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)(b + 0x16)];
                     b[0xc] -= e[4];
                     b[0xd] -= e[5];
                     b[0x10] -= e[4];
@@ -796,7 +796,7 @@ void Func_45c020(u8 *m)
                     b[0x15] -= e[5];
                     break;
                 case 7:
-                    e = g_49a838[*(u16 *)(b + 0x1c)];
+                    e = g_MRTexture_list_ptr_49a838[*(u16 *)(b + 0x1c)];
                     b[0x10] -= e[4];
                     b[0x11] -= e[5];
                     b[0x14] -= e[4];
@@ -815,14 +815,14 @@ void Func_45c020(u8 *m)
 }
 
 /* FUNCTION 0x0045c6c0 */
-void Func_45c6c0(u8 *p, s32 b)
+void MRStaticPatchMOFTranslucency_45c6c0(u8 *p, s32 b)
 {
     u8 *q;
     u16 i;
 
     q = p + 0x10;
     for (i = 0; i < *(u32 *)(p + 0xc); i++) {
-        Func_44ed10(q, b);
+        MRWritePartPrimCodes_44ed10(q, b);
         q += 0x2c;
     }
 }
@@ -831,7 +831,7 @@ void Func_45c6c0(u8 *p, s32 b)
  * the matrices, depth range and lighting, then hands each face list to its
  * packet builder. */
 /* FUNCTION 0x0045c700 */
-void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
+void MRStaticDisplayMeshInstance_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
 {
     MODELHDR *hdr;
     MATRIX *m;
@@ -868,14 +868,14 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         m = hdr->matrix;
     else
         m = hdr->matrix + 3;
-    if ((MATRIX *)g_matrix_4ab620 != m) {
-        g_matrix_4ab620 = (u32 *)m;
+    if ((MATRIX *)g_MRWorldtrans_ptr_4ab620 != m) {
+        g_MRWorldtrans_ptr_4ab620 = (u32 *)m;
         Func_447c70(&view->matrix, m, (MATRIX *)g_4ab700);
     }
-    Func_447400((MATRIX *)g_matrix_4ab620, &hdr->pos, &pos);
-    rel.vx = (s16)((MATRIX *)g_matrix_4ab620)->t[0] - (s16)view->matrix.t[0] + (s16)pos.vx;
-    rel.vy = (s16)((MATRIX *)g_matrix_4ab620)->t[1] - (s16)view->matrix.t[1] + (s16)pos.vy;
-    rel.vz = (s16)((MATRIX *)g_matrix_4ab620)->t[2] - (s16)view->matrix.t[2] + (s16)pos.vz;
+    Func_447400((MATRIX *)g_MRWorldtrans_ptr_4ab620, &hdr->pos, &pos);
+    rel.vx = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[0] - (s16)view->matrix.t[0] + (s16)pos.vx;
+    rel.vy = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[1] - (s16)view->matrix.t[1] + (s16)pos.vy;
+    rel.vz = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[2] - (s16)view->matrix.t[2] + (s16)pos.vz;
     Func_447400(&view->matrix, &rel, (VECTOR *)(g_4ab700 + 5));
     g_488720[0] = g_4ab700[0];
     g_488720[1] = g_4ab700[1];
@@ -906,10 +906,10 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
     bound = *(PTR32(SVECTOR) *)((u8 *)part->frames + 8 + frame * 0x10);
     if (!(dflags & 8) && bound) {
         if (dflags & 0x10) {
-            if (!Func_44f8a0(bound, &dist))
+            if (!MRCheckBoundingBoxOnScreenUsingEdges_44f8a0(bound, &dist))
                 return;
         } else {
-            if (!Func_44f710(bound, &dist))
+            if (!MRCheckBoundingBoxOnScreen_44f710(bound, &dist))
                 return;
         }
         if (dist >> g_49aa66 >= g_49aa5c)
@@ -926,13 +926,13 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
             g_48871c[1] = inst->layer->pos[1];
             if (inst->layer->matrix != hdr->matrix) {
                 if (hdr->flags & 0x80)
-                    g_matrix_4ab620 = (u32 *)hdr->matrix;
+                    g_MRWorldtrans_ptr_4ab620 = (u32 *)hdr->matrix;
                 else
-                    g_matrix_4ab620 = (u32 *)(inst->layer->matrix + 3);
-                Func_447c70(&view->matrix, (MATRIX *)g_matrix_4ab620, &g_4ab600);
-                rel.vx = (s16)((MATRIX *)g_matrix_4ab620)->t[0] - (s16)view->matrix.t[0];
-                rel.vy = (s16)((MATRIX *)g_matrix_4ab620)->t[1] - (s16)view->matrix.t[1];
-                rel.vz = (s16)((MATRIX *)g_matrix_4ab620)->t[2] - (s16)view->matrix.t[2];
+                    g_MRWorldtrans_ptr_4ab620 = (u32 *)(inst->layer->matrix + 3);
+                Func_447c70(&view->matrix, (MATRIX *)g_MRWorldtrans_ptr_4ab620, &g_4ab600);
+                rel.vx = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[0] - (s16)view->matrix.t[0];
+                rel.vy = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[1] - (s16)view->matrix.t[1];
+                rel.vz = (s16)((MATRIX *)g_MRWorldtrans_ptr_4ab620)->t[2] - (s16)view->matrix.t[2];
                 Func_447400(&view->matrix, &rel, (VECTOR *)g_4ab600.t);
                 g_488720[0] = ((u32 *)&g_4ab600)[0];
                 g_488720[1] = ((u32 *)&g_4ab600)[1];
@@ -950,7 +950,7 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
             }
             inst->layer->depth += inst->layer->bias;
         }
-        ctx.ot = inst->layer->ot[g_49aaa0];
+        ctx.ot = inst->layer->ot[g_MRFrame_index_49aaa0];
         ctx.shift = inst->layer->depth_shift;
         ctx.far_z = 1 << inst->layer->shift;
         ctx.field_30 = inst->layer->depth;
@@ -982,7 +982,7 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
     }
     if (!(inst->mode & 3) && (hdr->flags & 1) && (hdr->flags & 2)
         && (!view->field_106 || !(hdr->flags & 4))) {
-        Func_447c70(&view->light, (MATRIX *)g_matrix_4ab620, &g_4ab650);
+        Func_447c70(&view->light, (MATRIX *)g_MRWorldtrans_ptr_4ab620, &g_4ab650);
         g_488720[8] = ((u32 *)&g_4ab650)[0];
         g_488720[9] = ((u32 *)&g_4ab650)[1];
         g_488720[10] = ((u32 *)&g_4ab650)[2];
@@ -990,8 +990,8 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         g_488720[12] = ((u32 *)&g_4ab650)[4];
         light = 0;
     } else {
-        light = Func_4589c0((u8 *)hdr, inst->mode, inst->col, inst->amb);
-        Func_447c70(&g_4ab650, (MATRIX *)g_matrix_4ab620, &g_4ab650);
+        light = MRCalculateCustomInstanceLights_4589c0((u8 *)hdr, inst->mode, inst->col, inst->amb);
+        Func_447c70(&g_4ab650, (MATRIX *)g_MRWorldtrans_ptr_4ab620, &g_4ab650);
         g_488720[8] = ((u32 *)&g_4ab650)[0];
         g_488720[9] = ((u32 *)&g_4ab650)[1];
         g_488720[10] = ((u32 *)&g_4ab650)[2];
@@ -1006,7 +1006,7 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
     g_488720[5] = g_4ab700[5];
     g_488720[6] = g_4ab700[6];
     g_488720[7] = g_4ab700[7];
-    p = inst->prims[li] + part->prim_size / 4 * g_49aaa0;
+    p = inst->prims[li] + part->prim_size / 4 * g_MRFrame_index_49aaa0;
     fr = (u32 *)((u8 *)part->frames + frame * 0x10);
     verts = PTR_OF(SVECTOR *, fr[0]);
     norms = PTR_OF(u8 *, fr[1]);
@@ -1022,9 +1022,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 0:
             ctx.left = n;
             if (!mode)
-                Func_465960(ADDR32(verts), norms, idx, (TRI3 *)p, &ctx, lit);
+                MRDisplayMeshPolys_F3_465960(ADDR32(verts), norms, idx, (TRI3 *)p, &ctx, lit);
             else
-                Func_465540(ADDR32(verts), norms, idx, (TRI3 *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_F3_465540(ADDR32(verts), norms, idx, (TRI3 *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1032,9 +1032,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 1:
             ctx.left = n;
             if (!mode)
-                Func_465140(ADDR32(verts), norms, idx, PORT_CAST(struct QUAD4F *)p, &ctx, lit);
+                MRDisplayMeshPolys_F4_465140(ADDR32(verts), norms, idx, PORT_CAST(struct QUAD4F *)p, &ctx, lit);
             else
-                Func_464ca0(ADDR32(verts), norms, idx, PORT_CAST(struct QUAD4F *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_F4_464ca0(ADDR32(verts), norms, idx, PORT_CAST(struct QUAD4F *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1042,9 +1042,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 2:
             ctx.left = n;
             if (!mode)
-                Func_464920(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit);
+                MRDisplayMeshPolys_FT3_464920(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit);
             else
-                Func_464500(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_FT3_464500(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1052,9 +1052,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 3:
             ctx.left = n;
             if (!mode)
-                Func_4640e0(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit);
+                MRDisplayMeshPolys_FT4_4640e0(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit);
             else
-                Func_463c20(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_FT4_463c20(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1062,9 +1062,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 4:
             ctx.left = n;
             if (!mode)
-                Func_463850(ADDR32(verts), norms, idx, PORT_CAST(struct GTRI3 *)p, &ctx, lit);
+                MRDisplayMeshPolys_G3_463850(ADDR32(verts), norms, idx, PORT_CAST(struct GTRI3 *)p, &ctx, lit);
             else
-                Func_463340(ADDR32(verts), norms, idx, PORT_CAST(struct GTRI3 *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_G3_463340(ADDR32(verts), norms, idx, PORT_CAST(struct GTRI3 *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1072,9 +1072,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 5:
             ctx.left = n;
             if (!mode)
-                Func_462e60(ADDR32(verts), norms, idx, PORT_CAST(struct G4Z *)p, &ctx, lit);
+                MRDisplayMeshPolys_G4_462e60(ADDR32(verts), norms, idx, PORT_CAST(struct G4Z *)p, &ctx, lit);
             else
-                Func_462750(ADDR32(verts), norms, idx, PORT_CAST(struct G4Z *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_G4_462750(ADDR32(verts), norms, idx, PORT_CAST(struct G4Z *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1082,9 +1082,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 6:
             ctx.left = n;
             if (!mode)
-                Func_462380(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit);
+                MRDisplayMeshPolys_GT3_462380(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit);
             else
-                Func_461e60(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_GT3_461e60(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1092,9 +1092,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 7:
             ctx.left = n;
             if (!mode)
-                Func_461980(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit);
+                MRDisplayMeshPolys_GT4_461980(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit);
             else
-                Func_461270(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_GT4_461270(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1102,9 +1102,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 8:
             ctx.left = n;
             if (!mode)
-                Func_460ce0(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit);
+                MRDisplayMeshPolys_E3_460ce0(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit);
             else
-                Func_4606a0(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_E3_4606a0(ADDR32(verts), norms, idx, (TEXTRI *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1112,23 +1112,23 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 9:
             ctx.left = n;
             if (!mode)
-                Func_460030(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit);
+                MRDisplayMeshPolys_E4_460030(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit);
             else
-                Func_45f8f0(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_E4_45f8f0(ADDR32(verts), norms, idx, (FTEXQUAD *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
             break;
         case 0xc:
             ctx.left = n;
-            Func_45f5d0(ADDR32(verts), ADDR32(norms), idx, (WIRETRI *)p, &ctx VC_ARG(lit));
+            MRDisplayMeshPolys_HLF3_45f5d0(ADDR32(verts), ADDR32(norms), idx, (WIRETRI *)p, &ctx VC_ARG(lit));
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
             break;
         case 0xd:
             ctx.left = n;
-            Func_45f1e0(ADDR32(verts), ADDR32(norms), idx, (WIREQUAD *)((void *)p), &ctx VC_ARG(lit));
+            MRDisplayMeshPolys_HLF4_45f1e0(ADDR32(verts), ADDR32(norms), idx, (WIREQUAD *)((void *)p), &ctx VC_ARG(lit));
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1136,9 +1136,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 0xe:
             ctx.left = n;
             if (!mode)
-                Func_45ebd0(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit);
+                MRDisplayMeshPolys_GE3_45ebd0(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit);
             else
-                Func_45e470(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_GE3_45e470(ADDR32(verts), norms, idx, (TEXTRIG *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1146,9 +1146,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
         case 0xf:
             ctx.left = n;
             if (!mode)
-                Func_45dd50(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit);
+                MRDisplayMeshPolys_GE4_45dd50(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit);
             else
-                Func_45d610(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit, mode);
+                MRSpecialDisplayMeshPolys_GE4_45d610(ADDR32(verts), norms, idx, (TEXQUAD *)p, &ctx, lit, mode);
             p = (u32 *)ctx.out;
             idx = ctx.idx;
             n = ctx.left;
@@ -1167,9 +1167,9 @@ void Func_45c700(MODELINST *inst, VIEWER *view, u8 lod, u8 frame)
     g_488720[0xf] = view->field_154[2] << 4;
     if (data->flags & 0x2000) {
 #ifdef FROGGER_PORT
-        Func_45b860();
+        MRDebugPlotHilitePrims_45b860();
 #else
-        Func_45b860(*(u8 **)(lods + 4), li, inst, 0xffffff);
+        MRDebugPlotHilitePrims_45b860(*(u8 **)(lods + 4), li, inst, 0xffffff);
 #endif
     }
 }

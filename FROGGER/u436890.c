@@ -3,11 +3,11 @@
 #include "frogger.h"
 
 /* FUNCTION 0x00436890 */
-void Func_436890(void)
+void InitialiseMapDebugDisplay_436890(void)
 {
 }
 
 /* FUNCTION 0x004368a0 */
-void Func_4368a0(void)
+void KillMapDebugDisplay_4368a0(void)
 {
 }

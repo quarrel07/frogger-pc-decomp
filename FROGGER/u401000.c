@@ -475,8 +475,8 @@ ENTRY g_list_root_4991b0;
 extern u32 g_part_list_count_494764;
 extern s32 g_origin_x_48aca4;
 extern s32 g_origin_z_48aca0;
-extern PTR32(SVECTOR) g_496ff8;
-extern u32 g_494774;
+extern PTR32(SVECTOR) g_Map_vertices_496ff8;
+extern u32 g_Game_flags_494774;
 extern PTR32(COLL_ENTRY) g_4984d8[];
 
 #ifdef FROGGER_PORT
@@ -491,7 +491,7 @@ extern u32 g_476a58[];
 extern PTR32(VIEW) g_495080[];
 extern PTR32(u32) g_48871c;
 extern PTR32(MATRIX) g_4ab700;
-extern s32 g_49aaa0;
+extern s32 g_MRFrame_index_49aaa0;
 extern u32 g_475778[];
 extern TEXTURE_INFO g_493d40;
 extern u16 g_488a08[];
@@ -499,25 +499,25 @@ extern MATRIX g_4ab630;
 extern MODEL_ENTRY g_model_entries_4760d8[];
 extern u32 g_player_count_495180;
 
-void *Alloc_446c60(u32 size, const char *name);
-void Release_446e00(void *memory);
-s32 Func_44c290(s32 id, s16 *pos, s32 a, s32 b);
-void Func_411ba0(GAME_OBJECT *object, int a, int b);
-void __fastcall Func_408440(GAME_OBJECT *object, u32 b, u32 c, u32 d);
-u32 Func_00427b70(POSITION_FRAME *frame);
+void *MRAllocMem_446c60(u32 size, const char *name);
+void MRFreeMem_446e00(void *memory);
+s32 MRSNDPlaySound_44c290(s32 id, s16 *pos, s32 a, s32 b);
+void AddFrogScore_411ba0(GAME_OBJECT *object, int a, int b);
+void __fastcall FrogSetScaling_408440(GAME_OBJECT *object, u32 b, u32 c, u32 d);
+u32 GetWorldYQuadrantFromMatrix_427b70(POSITION_FRAME *frame);
 void Func_447660(SVECTOR *in, VECTOR *out);
-void Func_4033e0(ENTRY *entry);
+void ResetTrail_4033e0(ENTRY *entry);
 s32 Func_446f00(s32 value);
 s32 Func_446ee0(s32 angle);
 void Func_447000(VECTOR *in, VECTOR *out);
 void Func_4472c0(VECTOR *a, VECTOR *b, VECTOR *out);
-s32 __fastcall Func_43f3d0(s32 x, s32 y, s32 z, TERRAIN_POLY **poly);
-void Func_44baa0(SVECTOR *points, s32 *spline);
-void Func_44bc70(s32 *spline, s32 t, SVECTOR *out);
-void Func_44bd20(s32 *spline, s32 t, VECTOR *out);
-void Func_00427b20(MATRIX *out, VECTOR *a, VECTOR *b, VECTOR *c);
+s32 __fastcall GetHeightFromWorldXYZ_43f3d0(s32 x, s32 y, s32 z, TERRAIN_POLY **poly);
+void MRCalculateSplineBezierMatrix_44baa0(SVECTOR *points, s32 *spline);
+void MRCalculateSplinePoint_44bc70(s32 *spline, s32 t, SVECTOR *out);
+void MRCalculateSplineTangentNormalised_44bd20(s32 *spline, s32 t, VECTOR *out);
+void WriteAxesAsMatrix_427b20(MATRIX *out, VECTOR *a, VECTOR *b, VECTOR *c);
 void Func_447400(MATRIX *m, SVECTOR *in, VECTOR *out);
-void Func_44ea80(VIEW *view);
+void MRSetActiveViewport_44ea80(VIEW *view);
 void Func_448860(void);
 void Func_448600(void);
 void Func_44ba10(void);
@@ -535,15 +535,15 @@ void Func_4478f0(void *dst, MATRIX *src);
 void Func_447170(SVECTOR *rotation, MATRIX *out);
 void Func_447ab0(MATRIX *scale, MATRIX *m);
 void Func_447c70(void *a, void *b, void *out);
-MODEL_INSTANCE *Func_44fb80(void *model, POSITION_FRAME *frame, int flags, s16 *position);
-void Func_430fb0(MODEL_INSTANCE *instance);
+MODEL_INSTANCE *MRCreatePgen_44fb80(void *model, POSITION_FRAME *frame, int flags, s16 *position);
+void GameAddObjectToViewports_430fb0(MODEL_INSTANCE *instance);
 
-void InitList_401000(void);
+void InitialiseEffects_401000(void);
 ENTRY *CreateEffect_401020(u16 kind);
 ENTRY *CreateShadow_4010d0(TEXTURE_INFO *texture, void *a, void *b);
 
 /* FUNCTION 0x00401000 */
-void InitList_401000(void)
+void InitialiseEffects_401000(void)
 {
     g_list_head_4991a4 = &g_list_root_4991b0.next;
     g_list_root_4991b0.next = 0;
@@ -556,16 +556,16 @@ ENTRY *CreateEffect_401020(u16 kind)
 
     switch (kind) {
     case EFFECT_SHADOW:
-        entry = (ENTRY *)Alloc_446c60(0x37c, "SHADOW EFFECT");
+        entry = (ENTRY *)MRAllocMem_446c60(0x37c, "SHADOW EFFECT");
         break;
     case EFFECT_SIGHTS:
-        entry = (ENTRY *)Alloc_446c60(0x7c, "SIGHTS EFFECT");
+        entry = (ENTRY *)MRAllocMem_446c60(0x7c, "SIGHTS EFFECT");
         break;
     case EFFECT_TRAIL:
-        entry = (ENTRY *)Alloc_446c60(0xd0, "TRAIL EFFECT");
+        entry = (ENTRY *)MRAllocMem_446c60(0xd0, "TRAIL EFFECT");
         break;
     case EFFECT_TONGUE:
-        entry = (ENTRY *)Alloc_446c60(0x1af4, "TONGUE EFFECT");
+        entry = (ENTRY *)MRAllocMem_446c60(0x1af4, "TONGUE EFFECT");
         break;
     }
     entry->next = *g_list_head_4991a4;
@@ -626,7 +626,7 @@ ENTRY *CreateShadow_4010d0(TEXTURE_INFO *texture, void *a, void *b)
 }
 
 /* FUNCTION 0x00401220 */
-void RemoveEntry_401220(ENTRY *entry)
+void KillEffect_401220(ENTRY *entry)
 {
     *entry->prev_link = entry->next;
     if (entry->next != 0) {
@@ -634,17 +634,17 @@ void RemoveEntry_401220(ENTRY *entry)
     }
     switch (entry->kind) {
     case 3:
-        Release_446e00(entry->data->field_14);
+        MRFreeMem_446e00(entry->data->field_14);
         break;
     }
-    Release_446e00(entry);
+    MRFreeMem_446e00(entry);
 }
 
 /* FUNCTION 0x00401260 */
-void RemoveAllEntries_401260(void)
+void KillAllEffects_401260(void)
 {
     while (*g_list_head_4991a4 != 0) {
-        RemoveEntry_401220(*g_list_head_4991a4);
+        KillEffect_401220(*g_list_head_4991a4);
     }
 }
 /* Updates every effect in the list once per frame. */
@@ -682,7 +682,7 @@ void UpdateEffects_401290(void)
         }
         switch (entry->kind) {
         case EFFECT_SHADOW:
-            if (!(g_494774 & 0x100)) {
+            if (!(g_Game_flags_494774 & 0x100)) {
                 SHADOW_DATA *data = (SHADOW_DATA *)entry->data;
                 TEXTURE_INFO *tex = data->texture;
                 if (flags & 1) {
@@ -739,7 +739,7 @@ void UpdateEffects_401290(void)
                     s32 cs;
                     s32 angle;
                     s32 sn;
-                    angle = Func_00427b70(PTR_OF(POSITION_FRAME *, data->field_358)) << 10;
+                    angle = GetWorldYQuadrantFromMatrix_427b70(PTR_OF(POSITION_FRAME *, data->field_358)) << 10;
                     cs = Func_446f00(angle);
                     sn = Func_446ee0(angle);
                     g_4ab600.m[0][0] = (s16)cs;
@@ -772,7 +772,7 @@ void UpdateEffects_401290(void)
                     entry->flags |= 0x20;
                     for (i = 0; i < 4; i++) {
                         SH_W[i * 4] = (s16)c[i].vx;
-                        y = Func_43f3d0(c[i].vx, c[i].vy, c[i].vz, 0);
+                        y = GetHeightFromWorldXYZ_43f3d0(c[i].vx, c[i].vy, c[i].vz, 0);
                         SH_W[i * 4 + 1] = (s16)y;
                         SH_W[i * 4 + 2] = (s16)c[i].vz;
                     }
@@ -784,24 +784,24 @@ void UpdateEffects_401290(void)
                 }
                 entry->flags &= ~0x20;
                 SH_W[0] = (s16)c[0].vx;
-                y = Func_43f3d0(c[0].vx, c[0].vy, c[0].vz, &poly0);
+                y = GetHeightFromWorldXYZ_43f3d0(c[0].vx, c[0].vy, c[0].vz, &poly0);
                 if (y != 0xbabe) {
                     SH_W[1] = (s16)y;
                     SH_W[2] = (s16)c[0].vz;
                     SH_W[4] = (s16)c[1].vx;
-                    y = Func_43f3d0(c[1].vx, c[1].vy, c[1].vz, 0);
+                    y = GetHeightFromWorldXYZ_43f3d0(c[1].vx, c[1].vy, c[1].vz, 0);
                     if (y != 0xbabe) {
                         SH_W[5] = (s16)y;
                         SH_W[6] = (s16)c[1].vz;
                         SH_UV[0] = tex->field_04;
                         SH_UV[1] = tex->field_08;
                         SH_W[24] = (s16)c[2].vx;
-                        y = Func_43f3d0(c[2].vx, c[2].vy, c[2].vz, &poly1);
+                        y = GetHeightFromWorldXYZ_43f3d0(c[2].vx, c[2].vy, c[2].vz, &poly1);
                         if (y != 0xbabe) {
                             SH_W[25] = (s16)y;
                             SH_W[26] = (s16)c[2].vz;
                             SH_W[28] = (s16)c[3].vx;
-                            y = Func_43f3d0(c[3].vx, c[3].vy, c[3].vz, 0);
+                            y = GetHeightFromWorldXYZ_43f3d0(c[3].vx, c[3].vy, c[3].vz, 0);
                             if (y != 0xbabe) {
                                 SH_W[29] = (s16)y;
                                 SH_W[30] = (s16)c[3].vz;
@@ -813,8 +813,8 @@ void UpdateEffects_401290(void)
                                     SH_W[12] = (s16)c[1].vx;
                                     SH_W[10] = (s16)c[0].vz & 0xff00;
                                     SH_W[14] = (s16)c[1].vz & 0xff00;
-                                    base = g_496ff8[poly0->verts[2]].vy;
-                                    top = g_496ff8[poly0->verts[3]].vy;
+                                    base = g_Map_vertices_496ff8[poly0->verts[2]].vy;
+                                    top = g_Map_vertices_496ff8[poly0->verts[3]].vy;
                                     SH_W[9] = (s16)(((c[0].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[13] = (s16)(((c[1].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_UVB[5] = ((u8 *)tex)[5] + (u8)(((u8 *)tex)[3] * (c[0].vz & 0xff) / span);
@@ -822,8 +822,8 @@ void UpdateEffects_401290(void)
                                     SH_W[20] = (s16)c[3].vx;
                                     SH_W[18] = (s16)c[0].vz & 0xff00;
                                     SH_W[22] = (s16)c[1].vz & 0xff00;
-                                    base = g_496ff8[poly1->verts[0]].vy;
-                                    top = g_496ff8[poly1->verts[1]].vy;
+                                    base = g_Map_vertices_496ff8[poly1->verts[0]].vy;
+                                    top = g_Map_vertices_496ff8[poly1->verts[1]].vy;
                                     SH_W[17] = (s16)(((c[2].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[21] = (s16)(((c[3].vx & 0xff) * (top - base)) >> 8) + base;
                                 } else if (c[0].vx - c[2].vx > 0x40) {
@@ -831,8 +831,8 @@ void UpdateEffects_401290(void)
                                     SH_W[14] = (s16)c[1].vz;
                                     SH_W[8] = (s16)c[0].vx & 0xff00;
                                     SH_W[12] = (s16)c[1].vx & 0xff00;
-                                    top = g_496ff8[poly0->verts[0]].vy;
-                                    base = g_496ff8[poly0->verts[2]].vy;
+                                    top = g_Map_vertices_496ff8[poly0->verts[0]].vy;
+                                    base = g_Map_vertices_496ff8[poly0->verts[2]].vy;
                                     SH_W[9] = (s16)(((c[0].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[13] = (s16)(((c[1].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_UVB[5] = ((u8 *)tex)[5] + (u8)(((u8 *)tex)[3] * (c[0].vx & 0xff) / span);
@@ -840,8 +840,8 @@ void UpdateEffects_401290(void)
                                     SH_W[22] = (s16)c[3].vz;
                                     SH_W[16] = (s16)c[0].vx & 0xff00;
                                     SH_W[20] = (s16)c[1].vx & 0xff00;
-                                    top = g_496ff8[poly1->verts[1]].vy;
-                                    base = g_496ff8[poly1->verts[3]].vy;
+                                    top = g_Map_vertices_496ff8[poly1->verts[1]].vy;
+                                    base = g_Map_vertices_496ff8[poly1->verts[3]].vy;
                                     SH_W[17] = (s16)(((c[2].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[21] = (s16)(((c[3].vz & 0xff) * (top - base)) >> 8) + base;
                                 } else if (dz < -0x40) {
@@ -849,8 +849,8 @@ void UpdateEffects_401290(void)
                                     SH_W[12] = (s16)c[1].vx;
                                     SH_W[10] = (s16)c[2].vz & 0xff00;
                                     SH_W[14] = (s16)c[3].vz & 0xff00;
-                                    base = g_496ff8[poly0->verts[0]].vy;
-                                    top = g_496ff8[poly0->verts[1]].vy;
+                                    base = g_Map_vertices_496ff8[poly0->verts[0]].vy;
+                                    top = g_Map_vertices_496ff8[poly0->verts[1]].vy;
                                     SH_W[9] = (s16)(((c[0].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[13] = (s16)(((c[1].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_UVB[5] = ((u8 *)tex)[5] + (u8)(((u8 *)tex)[3] * (0x100 - (c[0].vz & 0xff)) / span);
@@ -858,8 +858,8 @@ void UpdateEffects_401290(void)
                                     SH_W[20] = (s16)c[3].vx;
                                     SH_W[18] = (s16)c[2].vz & 0xff00;
                                     SH_W[22] = (s16)c[3].vz & 0xff00;
-                                    base = g_496ff8[poly1->verts[2]].vy;
-                                    top = g_496ff8[poly1->verts[3]].vy;
+                                    base = g_Map_vertices_496ff8[poly1->verts[2]].vy;
+                                    top = g_Map_vertices_496ff8[poly1->verts[3]].vy;
                                     SH_W[17] = (s16)(((c[2].vx & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[21] = (s16)(((c[3].vx & 0xff) * (top - base)) >> 8) + base;
                                 } else {
@@ -867,8 +867,8 @@ void UpdateEffects_401290(void)
                                     SH_W[14] = (s16)c[1].vz;
                                     SH_W[8] = (s16)c[2].vx & 0xff00;
                                     SH_W[12] = (s16)c[3].vx & 0xff00;
-                                    top = g_496ff8[poly0->verts[1]].vy;
-                                    base = g_496ff8[poly0->verts[3]].vy;
+                                    top = g_Map_vertices_496ff8[poly0->verts[1]].vy;
+                                    base = g_Map_vertices_496ff8[poly0->verts[3]].vy;
                                     SH_W[9] = (s16)(((c[0].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[13] = (s16)(((c[1].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_UVB[5] = ((u8 *)tex)[5] + (u8)(((u8 *)tex)[3] * (0x100 - (c[0].vx & 0xff)) / span);
@@ -876,8 +876,8 @@ void UpdateEffects_401290(void)
                                     SH_W[22] = (s16)c[3].vz;
                                     SH_W[16] = (s16)c[2].vx & 0xff00;
                                     SH_W[20] = (s16)c[3].vx & 0xff00;
-                                    top = g_496ff8[poly1->verts[0]].vy;
-                                    base = g_496ff8[poly1->verts[2]].vy;
+                                    top = g_Map_vertices_496ff8[poly1->verts[0]].vy;
+                                    base = g_Map_vertices_496ff8[poly1->verts[2]].vy;
                                     SH_W[17] = (s16)(((c[2].vz & 0xff) * (top - base)) >> 8) + base;
                                     SH_W[21] = (s16)(((c[3].vz & 0xff) * (top - base)) >> 8) + base;
                                 }
@@ -897,15 +897,15 @@ void UpdateEffects_401290(void)
             }
             break;
         case EFFECT_SIGHTS:
-            if (!(g_494774 & 0x100)) {
+            if (!(g_Game_flags_494774 & 0x100)) {
                 *(s16 *)((u8 *)entry->data + 0x66) += 1;
             }
             break;
         case EFFECT_TRAIL:
-            if (!(g_494774 & 0x100)) {
+            if (!(g_Game_flags_494774 & 0x100)) {
                 SEGMENT_DATA *trail;
                 if (flags & 0x80) {
-                    Func_4033e0(entry);
+                    ResetTrail_4033e0(entry);
                     entry->flags &= ~0x80;
                 }
                 trail = (SEGMENT_DATA *)entry->data;
@@ -948,7 +948,7 @@ void UpdateEffects_401290(void)
             }
             break;
         case EFFECT_TONGUE:
-            if (!(g_494774 & 0x100)) {
+            if (!(g_Game_flags_494774 & 0x100)) {
                 TONGUE_DATA *data = (TONGUE_DATA *)entry->data;
                 LINK_TARGET *held;
                 s16 *seg;
@@ -981,13 +981,13 @@ void UpdateEffects_401290(void)
                             *PTR_OF(u16 *, (data->field_1ac8 + 6)) |= 1;
                             id = *PTR_OF(u16 *, (data->field_1ac8 + 4));
                             kind = &g_4984d8[(id & 0x9fff) >> 15][id & 0x7fff];
-                            Func_408440(PTR_OF(GAME_OBJECT *, data->field_1adc), 0x1400, 4, 4);
+                            FrogSetScaling_408440(PTR_OF(GAME_OBJECT *, data->field_1adc), 0x1400, 4, 4);
                             if (kind->field_04[6] != 0) {
                                 PTR_OF(COLL_HANDLER, kind->field_04[6])(PTR_OF(void *, data->field_1adc), PTR_OF(void *, data->field_1ac8), 0);
                             } else {
-                                Func_411ba0(PTR_OF(GAME_OBJECT *, data->field_1adc), g_476a58[*PTR_OF(u16 *, (data->field_1ac8 + 0x38))], 0);
+                                AddFrogScore_411ba0(PTR_OF(GAME_OBJECT *, data->field_1adc), g_476a58[*PTR_OF(u16 *, (data->field_1ac8 + 0x38))], 0);
                             }
-                            Func_44c290(5, 0, 0, 0);
+                            MRSNDPlaySound_44c290(5, 0, 0, 0);
                             data->field_1ac8 = 0;
                         }
                     }
@@ -1028,18 +1028,18 @@ void UpdateEffects_401290(void)
                     pts[2].vy = ((TG_M->m[1][2] >> 5) - (TG_M->m[1][0] >> 5)) + pts[0].vy;
                     pts[2].vz = ((TG_M->m[2][2] >> 5) - (TG_M->m[2][0] >> 5)) + pts[0].vz;
                 }
-                Func_44baa0(pts, spline);
+                MRCalculateSplineBezierMatrix_44baa0(pts, spline);
                 seg = (s16 *)data->field_0c;
                 for (i = 0; i <= (s32)data->field_08; i++) {
-                    Func_44bc70(spline, (i * 0x800) / 8, (SVECTOR *)seg);
-                    Func_44bd20(spline, (i * 0x800) / 8, &c[2]);
+                    MRCalculateSplinePoint_44bc70(spline, (i * 0x800) / 8, (SVECTOR *)seg);
+                    MRCalculateSplineTangentNormalised_44bd20(spline, (i * 0x800) / 8, &c[2]);
                     c[1].vx = TG_M->m[0][1];
                     c[1].vy = TG_M->m[1][1];
                     c[1].vz = TG_M->m[2][1];
                     Func_4472c0(&c[1], &c[2], &c[0]);
                     Func_447000(&c[0], &c[0]);
                     Func_4472c0(&c[2], &c[0], &c[1]);
-                    Func_00427b20(&g_4ab600, &c[0], &c[1], &c[2]);
+                    WriteAxesAsMatrix_427b20(&g_4ab600, &c[0], &c[1], &c[2]);
                     g_488720[0] = ((u32 *)&g_4ab600)[0];
                     g_488720[1] = ((u32 *)&g_4ab600)[1];
                     g_488720[2] = ((u32 *)&g_4ab600)[2];
@@ -1068,7 +1068,7 @@ void UpdateEffects_401290(void)
 
 /* Draws every effect in the list into each view. */
 /* FUNCTION 0x004025d0 */
-void DrawEffects_4025d0(void)
+void RenderEffects_4025d0(void)
 {
     ENTRY *next;
     u32 xy2;
@@ -1089,7 +1089,7 @@ void DrawEffects_4025d0(void)
     while (entry != 0) {
         if (entry->field_0b != 0 && --entry->field_0b == 0) {
             next = (ENTRY *)entry->prev_link;
-            RemoveEntry_401220(entry);
+            KillEffect_401220(entry);
             entry = next;
         }
         entry = entry->next;
@@ -1099,7 +1099,7 @@ void DrawEffects_4025d0(void)
         if (view == 0) {
             continue;
         }
-        Func_44ea80(view);
+        MRSetActiveViewport_44ea80(view);
         sv.vx = -(s16)view->matrix.t[0];
         sv.vy = -(s16)view->matrix.t[1];
         sv.vz = -(s16)view->matrix.t[2];
@@ -1122,7 +1122,7 @@ void DrawEffects_4025d0(void)
             data = (SHADOW_DATA *)entry->data;
             k = (entry->flags & 0x20) ? 1 : 2;
             while (k--) {
-                QUAD_PRIM *prim = &data->prims[k][j][g_49aaa0];
+                QUAD_PRIM *prim = &data->prims[k][j][g_MRFrame_index_49aaa0];
                 u32 *verts = &data->field_308[k * 8];
                 u16 *uv = (u16 *)&data->field_308[16 + k * 2];
                 g_48871c[0] = verts[0];
@@ -1164,7 +1164,7 @@ void DrawEffects_4025d0(void)
         if (view == 0) {
             continue;
         }
-        Func_44ea80(view);
+        MRSetActiveViewport_44ea80(view);
         for (entry = *g_list_head_4991a4; entry != 0; entry = entry->next) {
             if (entry->field_0b != 0 || (entry->flags & 4)) {
                 continue;
@@ -1179,7 +1179,7 @@ void DrawEffects_4025d0(void)
                 if (trail->field_08 == 0) {
                     break;
                 }
-                tri = (u32 *)trail->tris[j * 2 + g_49aaa0];
+                tri = (u32 *)trail->tris[j * 2 + g_MRFrame_index_49aaa0];
                 k = trail->field_04 + 1;
                 if (trail->count == k) {
                     k = 0;
@@ -1239,8 +1239,8 @@ void DrawEffects_4025d0(void)
                     tri[16] = rgb;
                     holder = PTR_OF(OT_HOLDER *, trail->field_a4[j]);
                     if (holder != 0) {
-                        Func_44ce30(holder->ot[g_49aaa0] + (1 << holder->shift) - 1, tri);
-                        Func_44ce30(PTR_OF(OT_HOLDER *, trail->field_a4[j])->ot[g_49aaa0] +
+                        Func_44ce30(holder->ot[g_MRFrame_index_49aaa0] + (1 << holder->shift) - 1, tri);
+                        Func_44ce30(PTR_OF(OT_HOLDER *, trail->field_a4[j])->ot[g_MRFrame_index_49aaa0] +
                                     (1 << PTR_OF(OT_HOLDER *, trail->field_a4[j])->shift) - 1, tri + 10);
                     } else {
                         GTE_STSZ(&z);
@@ -1253,9 +1253,9 @@ void DrawEffects_4025d0(void)
                 }
                 holder = PTR_OF(OT_HOLDER *, trail->field_a4[j]);
                 if (holder != 0) {
-                    Func_44ce30(holder->ot[g_49aaa0] + (1 << holder->shift) - 1, &trail->items[j * 2 + g_49aaa0]);
+                    Func_44ce30(holder->ot[g_MRFrame_index_49aaa0] + (1 << holder->shift) - 1, &trail->items[j * 2 + g_MRFrame_index_49aaa0]);
                 } else {
-                    Func_44ce30(view->ot + z, &trail->items[j * 2 + g_49aaa0]);
+                    Func_44ce30(view->ot + z, &trail->items[j * 2 + g_MRFrame_index_49aaa0]);
                 }
                 break;
             }
@@ -1267,7 +1267,7 @@ void DrawEffects_4025d0(void)
                 s32 half;
                 data = (TONGUE_DATA *)entry->data;
                 point = data->field_0c;
-                segment = data->segments[j][g_49aaa0][0];
+                segment = data->segments[j][g_MRFrame_index_49aaa0][0];
                 sv.vx = -(s16)view->matrix.t[0];
                 sv.vy = -(s16)view->matrix.t[1];
                 sv.vz = -(s16)view->matrix.t[2];
@@ -1353,8 +1353,8 @@ void DrawEffects_4025d0(void)
                 if (data->field_08 == 0) {
                     break;
                 }
-                Func_44ce30(view->ot + z, &data->items[j][g_49aaa0]);
-                tip = &data->tips[j][g_49aaa0];
+                Func_44ce30(view->ot + z, &data->items[j][g_MRFrame_index_49aaa0]);
+                tip = &data->tips[j][g_MRFrame_index_49aaa0];
                 Func_44b9e0();
                 GTE_STSZ(&z);
                 z >>= view->ot_shift;
@@ -1396,7 +1396,7 @@ void DrawEffects_4025d0(void)
 }
 
 /* FUNCTION 0x00403250 */
-void Func_403250(UNKNOWN_403250 *item, u32 value)
+void SetupABRChangeFT3_403250(UNKNOWN_403250 *item, u32 value)
 {
     item->field_04 = 0x20011;
     item->field_08 = (value & 0xffff) << 8;
@@ -1424,7 +1424,7 @@ ENTRY *CreateTrail_403270(MATRIX *matrix, SVECTOR *ends, u32 count)
     data->field_98 = 0;
     data->field_b8 = 0x80808;
     data->field_bc = 0x80808;
-    data->tris[0] = Alloc_446c60(count * 0x290, "TRA_TRIS");
+    data->tris[0] = MRAllocMem_446c60(count * 0x290, "TRA_TRIS");
     size = count * 0x50;
     data->tris[1] = (TRI_PRIM *)((u8 *)data->tris[0] + size);
     for (i = 1; i < 4; i++) {
@@ -1450,16 +1450,16 @@ ENTRY *CreateTrail_403270(MATRIX *matrix, SVECTOR *ends, u32 count)
                 tri->flags |= 0x40000;
                 tri++;
             }
-            Func_403250(item, 1);
+            SetupABRChangeFT3_403250(item, 1);
             item++;
         }
     }
-    Func_4033e0(entry);
+    ResetTrail_4033e0(entry);
     return entry;
 }
 
 /* FUNCTION 0x004033e0 */
-void Func_4033e0(ENTRY *entry)
+void ResetTrail_4033e0(ENTRY *entry)
 {
     SEGMENT_DATA *data = (SEGMENT_DATA *)entry->data;
     s32 i = 0;
@@ -1560,7 +1560,7 @@ ENTRY *CreateTongue_4034d0(u32 a, u32 b)
                 segment->code3 = 0x80;
                 segment++;
             }
-            Func_403250(item, 0);
+            SetupABRChangeFT3_403250(item, 0);
             item++;
             tip->flags = 0x20003;
             tip->field_16 = 1;
@@ -1584,7 +1584,7 @@ ENTRY *CreateTongue_4034d0(u32 a, u32 b)
 }
 
 /* FUNCTION 0x004036d0 */
-void Func_4036d0(ENTRY *entry, LINKED_ITEM *item)
+void StartTongue_4036d0(ENTRY *entry, LINKED_ITEM *item)
 {
     ENTRY_DATA *data = entry->data;
 
@@ -1599,7 +1599,7 @@ void Func_4036d0(ENTRY *entry, LINKED_ITEM *item)
 }
 
 /* FUNCTION 0x00403710 */
-void Func_403710(ENTRY *entry)
+void ResetTongue_403710(ENTRY *entry)
 {
     ENTRY_DATA *data = entry->data;
 
@@ -1610,7 +1610,7 @@ void Func_403710(ENTRY *entry)
 }
 
 /* FUNCTION 0x00403730 */
-POLY_PIECE *CreatePolyPieces_403730(PIECE_MODEL *model)
+POLY_PIECE *CreateMeshPolyPieces_403730(PIECE_MODEL *model)
 {
     u32 kind;
     u16 *prim;
@@ -1624,7 +1624,7 @@ POLY_PIECE *CreatePolyPieces_403730(PIECE_MODEL *model)
     mesh = &model->mesh;
     left = mesh->count;
     prim = mesh->prims;
-    pieces = p = (POLY_PIECE *)Alloc_446c60(left * 0x38, "POLY PIECES");
+    pieces = p = (POLY_PIECE *)MRAllocMem_446c60(left * 0x38, "POLY PIECES");
     verts = *mesh->verts;
     while (left != 0) {
         kind = prim[0];
@@ -1701,7 +1701,7 @@ POLY_PIECE *CreatePolyPieces_403730(PIECE_MODEL *model)
 }
 
 /* FUNCTION 0x00403a70 */
-void UpdateParticleGroup_403a70(PARTICLE_GROUP *group)
+void UpdatePolyPiecePop_403a70(PARTICLE_GROUP *group)
 {
     u32 i;
     PARTICLE *particle;
@@ -1728,7 +1728,7 @@ void UpdateParticleGroup_403a70(PARTICLE_GROUP *group)
 
 /* Draws a model's faces into one view's ordering table. */
 /* FUNCTION 0x00403b00 */
-void DrawFlatModel_403b00(FLAT_MODEL *model, u8 *owner, u32 index)
+void RenderPolyPiecePop_403b00(FLAT_MODEL *model, u8 *owner, u32 index)
 {
     s32 scale;
     PIECE_MESH *mesh;
@@ -1747,7 +1747,7 @@ void DrawFlatModel_403b00(FLAT_MODEL *model, u8 *owner, u32 index)
     view = g_495080[index];
     mesh = &((PIECE_MODEL *)model->header)->mesh;
     face = mesh->prims;
-    prim = PTR_OF(u32 *, (mesh->prim_bytes * g_49aaa0 + **(PTR32(u32) *)(owner + 0x18)));
+    prim = PTR_OF(u32 *, (mesh->prim_bytes * g_MRFrame_index_49aaa0 + **(PTR32(u32) *)(owner + 0x18)));
     depth = model->depth;
     Func_447170(&model->rotation, &m);
     Func_4478f0(&m, model->matrix);
@@ -1930,7 +1930,7 @@ void DrawFlatModel_403b00(FLAT_MODEL *model, u8 *owner, u32 index)
 }
 
 /* FUNCTION 0x00404860 */
-MODEL_INSTANCE *AttachModel_404860(GAME_OBJECT *object, int kind, s16 *position)
+MODEL_INSTANCE *CreateParticleEffect_404860(GAME_OBJECT *object, int kind, s16 *position)
 {
     void *model;
     s16 local[3];
@@ -1943,16 +1943,16 @@ MODEL_INSTANCE *AttachModel_404860(GAME_OBJECT *object, int kind, s16 *position)
     }
     if (model != 0) {
         if (position != 0) {
-            instance = Func_44fb80(model, object->frame, 0x80, position);
+            instance = MRCreatePgen_44fb80(model, object->frame, 0x80, position);
         } else {
             position = local;
             position[0] = (s16)object->frame->x;
             position[1] = (s16)object->frame->y;
             position[2] = (s16)object->frame->z;
-            instance = Func_44fb80(model, object->frame, 0x80, position);
+            instance = MRCreatePgen_44fb80(model, object->frame, 0x80, position);
         }
         instance->field_2c->owner = object;
-        Func_430fb0(instance);
+        GameAddObjectToViewports_430fb0(instance);
         object->field_160 |= g_model_entries_4760d8[kind].flags;
         return instance;
     }

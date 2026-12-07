@@ -237,10 +237,10 @@ typedef struct UV_ANIM {
     PTR32(UV_ENTRY) polys;
 } UV_ANIM;
 
-extern u32 g_event_index_495118;
+extern u32 g_Game_map_theme_g_495118;
 extern PTR32(SLOT) g_4975d0[];
 extern u32 g_part_list_count_494764;
-extern u32 g_494768;
+extern u32 g_Game_map_494768;
 extern PTR32(SLOT_HDR) g_497a00[4];
 extern PTR32(u16) g_4975c0;
 extern PTR32(SVEC4) g_497a20;
@@ -252,52 +252,52 @@ extern VEC g_4975e0;
 extern PTR32(u16) g_497a40;
 extern u32 g_474b90[4];    /* the colors of levels 42 to 45 */
 extern u16 g_47b020[];
-extern s32 g_497a10;
+extern s32 g_Map_light_max_r2_497a10;
 extern PTR32(CELL_48) g_497024;
 extern s16 g_4975f0[];
 extern PTR32(MATRIX) g_488720;
-extern s32 g_497a60;
+extern s32 g_Map_light_min_r2_a_497a60;
 extern PTR32(MATRIX) g_4ab700;
 extern PTR32(u8) g_495080[];
 extern PLAYER g_players_498650[4];
-extern s16 g_4ab678[3];
-extern u32 g_471110[];
+extern s16 g_MRTemp_svec_h_4ab678[3];
+extern u32 g_Map_library_471110[];
 extern PTR32(GTE_REGS) g_48871c;
-extern s32 g_49aaa0;
-extern PTR32(SVEC4) g_496ff8;
+extern s32 g_MRFrame_index_49aaa0;
+extern PTR32(SVEC4) g_Map_vertices_496ff8;
 extern u16 g_49aa5c;
 extern u8 g_49aa66;
 extern PTR32(u8) g_49a85c;
-extern PTR32(LIST_HDR) g_496fc8;
-extern PTR32(ITEM_28) g_497018;
-extern u8 g_475768[];
+extern PTR32(LIST_HDR) g_Map_light_header_496fc8;
+extern PTR32(ITEM_28) g_Map_lights_497018;
+extern u8 g_Null_vector_475768[];
 extern u8 g_475778[];
-extern u32 g_4950c4;
+extern u32 g_Game_timer_4950c4;
 extern PTR32(UV_ANIM) g_496fe0;
 extern PTR32(LIST_HDR) g_497008;
 extern u32 g_495124;
 extern u32 g_474ba0[4];    /* the colors of levels 42 to 45 */
 extern PTR32(void) g_474bb0[];
 
-void *Alloc_446c60(u32 size, char *name);
-s32 Func_459120(s32 id);
-void Func_4593a0(s32 id);
+void *MRAllocMem_446c60(u32 size, char *name);
+s32 MRLoadResource_459120(s32 id);
+void MRProcessResource_4593a0(s32 id);
 void Func_45a870(void);
-u16 *Func_459500(s32 id);
+u16 *MRGetResourceAddr_459500(s32 id);
 void Func_44ce50(GRID_POLY *poly, GRID_POLY *next);
-void Func_0041efb0(void);
-void Func_00427c40(void);
-void Func_419ee0(void);
+void MapCreateWibbleWater_41efb0(void);
+void WaterInitialiseSinOffsetsTable_427c40(void);
+void MapCreateWireframeLines_419ee0(void);
 void Func_41a040(void);
-void Release_446e00(void *memory);
-void Func_0041f470(void);
-void Func_459480(s32 value);
-s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget);
-void __fastcall Func_42a350(u8 *entity);
+void MRFreeMem_446e00(void *memory);
+void MapCleanUpWibbleWater_41f470(void);
+void MRUnloadResource_459480(s32 value);
+s32 __fastcall ExpandMapGroup_417f70(s16 value, s32 index, s32 budget);
+void __fastcall CreateLiveEntity_42a350(u8 *entity);
 void Func_447660(SVEC *in, s32 *out);
-void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc);
-void __fastcall Func_4199f0(s32 index);
-void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc);
+void __fastcall MapRenderQuads_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc);
+void __fastcall RenderSkyLand_4199f0(s32 index);
+void __fastcall MapRenderTris_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc);
 void Func_448860(void);
 void Func_448600(void);
 void Func_44ce30(u8 *list, GRID_POLY *poly);
@@ -305,15 +305,15 @@ void Func_44ba40(void);
 void Func_44ba10(void);
 void Func_44b9e0(void);
 void Func_447000(VEC *in, VEC *out);
-FRAME *Func_4584a0(void *a, void *b, FRAME *parent);
-void Func_45af60(MATRIX *matrix);
-void *Func_458830(u32 kind, u32 a, FRAME *frame, u32 flags);
-void Func_430fb0(void *handle);
-void Func_458560(void *item);
+FRAME *MRCreateFrame_4584a0(void *a, void *b, FRAME *parent);
+void MRGenerateYXMatrixFromZColumn_45af60(MATRIX *matrix);
+void *MRCreateLight_458830(u32 kind, u32 a, FRAME *frame, u32 flags);
+void GameAddObjectToViewports_430fb0(void *handle);
+void MRKillFrame_458560(void *item);
 void Func_45adf0(void *target, void *data, s32 count);
 
 /* FUNCTION 0x00417a80 */
-void Func_417a80(void)
+void InitialiseMapDisplay_417a80(void)
 {
     u32 i;
     u32 n;
@@ -328,7 +328,7 @@ void Func_417a80(void)
     s32 count;
     SLOT_HDR *hdr;
 
-    g_4975d0[0] = Alloc_446c60(g_part_list_count_494764 * 0x6800, "Map poly groups");
+    g_4975d0[0] = MRAllocMem_446c60(g_part_list_count_494764 * 0x6800, "Map poly groups");
     for (i = 1; i < g_part_list_count_494764; i++)
         g_4975d0[i] = g_4975d0[i - 1] + 0x80;
     slot = g_4975d0[0];
@@ -338,7 +338,7 @@ void Func_417a80(void)
         slot->field_04 = 0;
         slot++;
     }
-    g_497a00[0] = Alloc_446c60(g_part_list_count_494764 * 0xd8, "Map poly nodes");
+    g_497a00[0] = MRAllocMem_446c60(g_part_list_count_494764 * 0xd8, "Map poly nodes");
     for (i = 1; i < g_part_list_count_494764; i++)
         (&g_497a00[0])[i] = (&g_497a00[0])[i - 1] + 9;
     hdr = g_497a00[0];
@@ -347,14 +347,14 @@ void Func_417a80(void)
         hdr->field_00 = 0;
         hdr++;
     }
-    if (g_event_index_495118 == 8) {
-        Func_459120(0x2a0);
-        Func_4593a0(0x2a0);
+    if (g_Game_map_theme_g_495118 == 8) {
+        MRLoadResource_459120(0x2a0);
+        MRProcessResource_4593a0(0x2a0);
         Func_41a040();
         Func_45a870();
-        g_4975c0 = Func_459500(0x2a0);
+        g_4975c0 = MRGetResourceAddr_459500(0x2a0);
         g_497a40 = g_4975c0 + 2;
-        g_497a20 = Alloc_446c60((g_4975c0[1] + 1) * (g_4975c0[0] + 1) * 8, "SKY LAND VERTICES");
+        g_497a20 = MRAllocMem_446c60((g_4975c0[1] + 1) * (g_4975c0[0] + 1) * 8, "SKY LAND VERTICES");
         g_497a50.x = 0;
         g_497a50.y = 0;
         g_497a50.z = 0;
@@ -365,7 +365,7 @@ void Func_417a80(void)
         g_497a30.y = 0;
         g_497a30.z = 0;
         count = g_4975c0[1] * g_4975c0[0];
-        g_497a70[0] = Alloc_446c60(g_part_list_count_494764 * count * 0x60, "SKY LAND QUADS");
+        g_497a70[0] = MRAllocMem_446c60(g_part_list_count_494764 * count * 0x60, "SKY LAND QUADS");
         g_497a70[1] = g_497a70[0] + count;
         for (i = 1; i < g_part_list_count_494764; i++) {
             g_497a70[i * 2] = g_497a70[i * 2 - 1] + count;
@@ -379,7 +379,7 @@ void Func_417a80(void)
                 for (y = 0; y < g_4975c0[1]; y++) {
                     for (x = 0; x < g_4975c0[0]; x++) {
                         tex = g_478858[g_47b020[*map & 0x3fff]];
-                        poly->field_00[3] = g_474b90[g_494768 - 42];
+                        poly->field_00[3] = g_474b90[g_Game_map_494768 - 42];
                         poly->field_00[1] = 0x20003;
                         poly->v[0].z = 1;
                         poly->v[1].z = 1;
@@ -431,31 +431,31 @@ void Func_417a80(void)
             }
         }
     }
-    if (g_494768 == 5) {
-        g_497a10 = 0x800000;
-        g_497a60 = 0x800000;
+    if (g_Game_map_494768 == 5) {
+        g_Map_light_max_r2_497a10 = 0x800000;
+        g_Map_light_min_r2_a_497a60 = 0x800000;
     }
-    Func_419ee0();
-    Func_0041efb0();
-    Func_00427c40();
+    MapCreateWireframeLines_419ee0();
+    MapCreateWibbleWater_41efb0();
+    WaterInitialiseSinOffsetsTable_427c40();
 }
 
 /* Unused names: they keep the next functions identical. */
 typedef char pad_417f00_0[1], pad_417f00_1[1], pad_417f00_2[1], pad_417f00_3[1], pad_417f00_4[1], pad_417f00_5[1], pad_417f00_6[1], pad_417f00_7[1], pad_417f00_8[1], pad_417f00_9[1], pad_417f00_10[1], pad_417f00_11[1], pad_417f00_12[1], pad_417f00_13[1], pad_417f00_14[1], pad_417f00_15[1], pad_417f00_16[1], pad_417f00_17[1], pad_417f00_18[1], pad_417f00_19[1], pad_417f00_20[1], pad_417f00_21[1], pad_417f00_22[1], pad_417f00_23[1], pad_417f00_24[1], pad_417f00_25[1], pad_417f00_26[1], pad_417f00_27[1], pad_417f00_28[1], pad_417f00_29[1];
 
 /* FUNCTION 0x00417f00 */
-void Func_417f00(void)
+void DeinitialiseMapDisplay_417f00(void)
 {
-    if (g_event_index_495118 == 8) {
-        Release_446e00(g_497a20);
-        Release_446e00(g_497a70[0]);
-        Func_459480(0x2a0);
+    if (g_Game_map_theme_g_495118 == 8) {
+        MRFreeMem_446e00(g_497a20);
+        MRFreeMem_446e00(g_497a70[0]);
+        MRUnloadResource_459480(0x2a0);
     }
-    Func_0041f470();
+    MapCleanUpWibbleWater_41f470();
 }
 
 /* FUNCTION 0x00417f40 */
-SLOT *__fastcall Func_417f40(s32 index)
+SLOT *__fastcall FindFreePolyGroup_417f40(s32 index)
 {
     SLOT *slot = g_4975d0[index];
     s32 n = 0x80;
@@ -468,7 +468,7 @@ SLOT *__fastcall Func_417f40(s32 index)
 }
 
 /* FUNCTION 0x00417f70 */
-s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget)
+s32 __fastcall ExpandMapGroup_417f70(s16 value, s32 index, s32 budget)
 {
     s32 total;
     CELL_48 *cell = &g_497024[value];
@@ -487,7 +487,7 @@ s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget)
             if (!(W16(e, 6) & 1))
                 W32(*(PTR32(u8) *)(e + 8), 0xc) &= ~1;
         } else if (!(W16(e, 6) & 1)) {
-            Func_42a350(e);
+            CreateLiveEntity_42a350(e);
         }
     }
     total = cell->counts[0] + cell->counts[1] + cell->counts[2] + cell->counts[3]
@@ -499,7 +499,7 @@ s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget)
     } else {
     if (total == 0)
         return budget;
-    slot = Func_417f40(index);
+    slot = FindFreePolyGroup_417f40(index);
     if (slot == NULL)
         return budget;
     if (budget < total)
@@ -511,7 +511,7 @@ s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget)
          + cell->counts[3] * 0x30 + cell->counts[4] * 0x28 + cell->counts[5] * 0x30
          + cell->counts[6] * 0x30 + cell->counts[7] * 0x3c;
     slot->field_06 = 0;
-    mem = (u8 *)Alloc_446c60(size * 2, "POLY_GROUP_PRIMS");
+    mem = (u8 *)MRAllocMem_446c60(size * 2, "POLY_GROUP_PRIMS");
     slot->field_c8 = mem;
     p1 = mem + size;
     slot->field_cc = ADDR32(p1);
@@ -799,12 +799,12 @@ s32 __fastcall Func_417f70(s16 value, s32 index, s32 budget)
 
 /* Calls 0x417f70 for each cell in list number index, until the list ends or the budget is used up. */
 /* FUNCTION 0x004188b0 */
-void __fastcall Func_4188b0(s32 index)
+void __fastcall CreateMapGroups_4188b0(s32 index)
 {
     s16 *list = &g_4975f0[index * 0x81];
     s32 budget = 0x9c4;
     while (*list >= 0 && budget > 0) {
-        budget = Func_417f70(*list, index, budget);
+        budget = ExpandMapGroup_417f70(*list, index, budget);
         list++;
     }
 }
@@ -813,7 +813,7 @@ void __fastcall Func_4188b0(s32 index)
 typedef char pad_4188f0_0[1], pad_4188f0_1[1], pad_4188f0_2[1], pad_4188f0_3[1], pad_4188f0_4[1], pad_4188f0_5[1], pad_4188f0_6[1], pad_4188f0_7[1], pad_4188f0_8[1], pad_4188f0_9[1], pad_4188f0_10[1], pad_4188f0_11[1];
 
 /* FUNCTION 0x004188f0 */
-void __fastcall Func_4188f0(s32 index)
+void __fastcall RenderMap_4188f0(s32 index)
 {
     SLOT *slot = g_4975d0[index];
     SLOT_HDR *hdr = (&g_497a00[0])[index];
@@ -822,15 +822,15 @@ void __fastcall Func_4188f0(s32 index)
     POLY_DESC *dp = &desc;
     s32 n;
 
-    g_4ab678[0] = -(s16)owner->field_a0;
-    g_4ab678[1] = -(s16)owner->field_a4;
-    g_4ab678[2] = -(s16)owner->field_a8;
+    g_MRTemp_svec_h_4ab678[0] = -(s16)owner->field_a0;
+    g_MRTemp_svec_h_4ab678[1] = -(s16)owner->field_a4;
+    g_MRTemp_svec_h_4ab678[2] = -(s16)owner->field_a8;
     ((u32 *)g_488720)[0] = owner->matrix[0];
     ((u32 *)g_488720)[1] = owner->matrix[1];
     ((u32 *)g_488720)[2] = owner->matrix[2];
     ((u32 *)g_488720)[3] = owner->matrix[3];
     ((u32 *)g_488720)[4] = owner->matrix[4];
-    Func_447660((SVEC *)g_4ab678, g_4ab700->t);
+    Func_447660((SVEC *)g_MRTemp_svec_h_4ab678, g_4ab700->t);
     g_488720->t[0] = g_4ab700->t[0];
     g_488720->t[1] = g_4ab700->t[1];
     g_488720->t[2] = g_4ab700->t[2];
@@ -841,7 +841,7 @@ void __fastcall Func_4188f0(s32 index)
         case 1:
             (&slot->field_00->field_34)[index] = 0;
             slot->field_00 = NULL;
-            Release_446e00(slot->field_c8);
+            MRFreeMem_446e00(slot->field_c8);
             slot->field_04--;
             break;
         case 2:
@@ -873,7 +873,7 @@ void __fastcall Func_4188f0(s32 index)
     dp->z_offset = 0x18;
     dp->z_stride = 2;
     if (hdr[0].field_00)
-        Func_419400((PTR32(POLY_NODE) *)&hdr[0], dp);
+        MapRenderTris_419400((PTR32(POLY_NODE) *)&hdr[0], dp);
     dp->src_stride = 0x1c;
     dp->dst_stride = 0x28;
     dp->vert_stride = 8;
@@ -881,27 +881,27 @@ void __fastcall Func_4188f0(s32 index)
     dp->xy_offset = 0x10;
     dp->z_offset = 0x16;
     dp->z_stride = 8;
-    Func_419400((PTR32(POLY_NODE) *)&hdr[2], dp);
+    MapRenderTris_419400((PTR32(POLY_NODE) *)&hdr[2], dp);
     dp->src_stride = 0x14;
     dp->dst_stride = 0x28;
     dp->vert_stride = 8;
     dp->flags = 2;
-    if (g_471110[g_494768 * 9] & 1)
+    if (g_Map_library_471110[g_Game_map_494768 * 9] & 1)
         dp->flags = 6;
     dp->xy_offset = 0xc;
     dp->z_offset = 0x20;
     dp->z_stride = 2;
-    Func_419400((PTR32(POLY_NODE) *)&hdr[4], dp);
+    MapRenderTris_419400((PTR32(POLY_NODE) *)&hdr[4], dp);
     dp->src_stride = 0x24;
     dp->dst_stride = 0x30;
     dp->vert_stride = 0xc;
     dp->flags = 3;
-    if (g_471110[g_494768 * 9] & 1)
+    if (g_Map_library_471110[g_Game_map_494768 * 9] & 1)
         dp->flags = 7;
     dp->xy_offset = 0x10;
     dp->z_offset = 0x16;
     dp->z_stride = 0xc;
-    Func_419400((PTR32(POLY_NODE) *)&hdr[6], dp);
+    MapRenderTris_419400((PTR32(POLY_NODE) *)&hdr[6], dp);
     dp->src_stride = 0xc;
     dp->dst_stride = 0x24;
     dp->vert_stride = 4;
@@ -909,7 +909,7 @@ void __fastcall Func_4188f0(s32 index)
     dp->xy_offset = 0xc;
     dp->z_offset = 0x1c;
     dp->z_stride = 2;
-    Func_418e90((PTR32(POLY_NODE) *)&hdr[1], dp);
+    MapRenderQuads_418e90((PTR32(POLY_NODE) *)&hdr[1], dp);
     dp->src_stride = 0x1c;
     dp->dst_stride = 0x30;
     dp->vert_stride = 8;
@@ -917,33 +917,33 @@ void __fastcall Func_4188f0(s32 index)
     dp->xy_offset = 0x10;
     dp->z_offset = 0x16;
     dp->z_stride = 8;
-    Func_418e90((PTR32(POLY_NODE) *)&hdr[3], dp);
+    MapRenderQuads_418e90((PTR32(POLY_NODE) *)&hdr[3], dp);
     dp->src_stride = 0x18;
     dp->dst_stride = 0x30;
     dp->vert_stride = 8;
     dp->flags = 2;
-    if (g_471110[g_494768 * 9] & 1)
+    if (g_Map_library_471110[g_Game_map_494768 * 9] & 1)
         dp->flags = 6;
     dp->xy_offset = 0xc;
     dp->z_offset = 0x28;
     dp->z_stride = 2;
-    Func_418e90((PTR32(POLY_NODE) *)&hdr[5], dp);
+    MapRenderQuads_418e90((PTR32(POLY_NODE) *)&hdr[5], dp);
     dp->src_stride = 0x28;
     dp->dst_stride = 0x3c;
     dp->vert_stride = 0xc;
     dp->flags = 3;
-    if (g_471110[g_494768 * 9] & 1)
+    if (g_Map_library_471110[g_Game_map_494768 * 9] & 1)
         dp->flags = 7;
     dp->xy_offset = 0x10;
     dp->z_offset = 0x16;
     dp->z_stride = 0xc;
-    Func_418e90((PTR32(POLY_NODE) *)&hdr[7], dp);
-    if (g_event_index_495118 == 8)
-        Func_4199f0(index);
+    MapRenderQuads_418e90((PTR32(POLY_NODE) *)&hdr[7], dp);
+    if (g_Game_map_theme_g_495118 == 8)
+        RenderSkyLand_4199f0(index);
 }
 
 /* FUNCTION 0x00418df0 */
-void Func_418df0(void)
+void FreeAllPolyGroups_418df0(void)
 {
     SLOT *slot;
     SLOT_HDR *hdr;
@@ -959,7 +959,7 @@ void Func_418df0(void)
             slot->field_00->field_40 = 0;
             slot->field_00 = NULL;
             slot->field_04 = 0;
-            Release_446e00(slot->field_c8);
+            MRFreeMem_446e00(slot->field_c8);
         }
         slot++;
     }
@@ -969,14 +969,14 @@ void Func_418df0(void)
         hdr->field_00 = 0;
         hdr++;
     }
-    Release_446e00(g_4975d0[0]);
-    Release_446e00(g_497a00[0]);
+    MRFreeMem_446e00(g_4975d0[0]);
+    MRFreeMem_446e00(g_497a00[0]);
 }
 
 /* GTE results are copied as words into locals; d's u16 stores also keep d in memory. */
 
 /* FUNCTION 0x00418e90 */
-void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
+void __fastcall MapRenderQuads_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
 {
     s32 off0 = desc->xy_offset;
     s32 otz;
@@ -1004,17 +1004,17 @@ void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
     u32 lim;
 
     if (desc->flags & 4)
-        scale = 0x800000u / (u32)(g_497a10 - g_497a60);
+        scale = 0x800000u / (u32)(g_Map_light_max_r2_497a10 - g_Map_light_min_r2_a_497a60);
     else
         scale = 0;
     for (node = *list; node != NULL; node = node->next) {
         s32 n;
 
-        dst = node->dst[g_49aaa0];
+        dst = node->dst[g_MRFrame_index_49aaa0];
         src = node->src;
         n = node->count;
         for (i = 0; i < 4; i++)
-            v[i] = &g_496ff8[src[i]];
+            v[i] = &g_Map_vertices_496ff8[src[i]];
         while (n--) {
             if (desc->flags & 4) {
                 for (j = 0; j < 4; j++) {
@@ -1022,12 +1022,12 @@ void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
                     *(u16 *)&d.y = v[j]->y - desc->y;
                     *(u16 *)&d.z = v[j]->z - desc->z;
                     dist[j] = d.x * d.x + d.y * d.y + d.z * d.z;
-                    if (dist[j] < g_497a60)
+                    if (dist[j] < g_Map_light_min_r2_a_497a60)
                         col[j] = 0x10808080;
-                    else if (dist[j] > g_497a10)
+                    else if (dist[j] > g_Map_light_max_r2_497a10)
                         col[j] = 0x10000000;
                     else
-                        col[j] = (0x80 - ((u32)((dist[j] - g_497a60) * scale) >> 16)) * 0x10101 | 0x10000000;
+                        col[j] = (0x80 - ((u32)((dist[j] - g_Map_light_min_r2_a_497a60) * scale) >> 16)) * 0x10101 | 0x10000000;
                 }
                 dst[off0 - 4] = ((u8 *)col)[0];
                 dst[off0 - 3] = ((u8 *)col)[1];
@@ -1039,20 +1039,20 @@ void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
             otz = 0;
             if (desc->flags & 1) {
                 if (src[4] & 2) {
-                    u = v[0]->x + g_4ab678[0];
-                    w = v[0]->z + g_4ab678[2];
+                    u = v[0]->x + g_MRTemp_svec_h_4ab678[0];
+                    w = v[0]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off0 + 4] = (u >> 5) - 0x80;
                     dst[off0 + 5] = (w >> 5) - 0x80;
-                    u = v[1]->x + g_4ab678[0];
-                    w = v[1]->z + g_4ab678[2];
+                    u = v[1]->x + g_MRTemp_svec_h_4ab678[0];
+                    w = v[1]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off1 + 4] = (u >> 5) - 0x80;
                     dst[off1 + 5] = (w >> 5) - 0x80;
-                    u = v[2]->x + g_4ab678[0];
-                    w = v[2]->z + g_4ab678[2];
+                    u = v[2]->x + g_MRTemp_svec_h_4ab678[0];
+                    w = v[2]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off2 + 4] = (u >> 5) - 0x80;
                     dst[off2 + 5] = (w >> 5) - 0x80;
-                    u = v[3]->x + g_4ab678[0];
-                    w = v[3]->z + g_4ab678[2];
+                    u = v[3]->x + g_MRTemp_svec_h_4ab678[0];
+                    w = v[3]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off3 + 4] = (u >> 5) - 0x80;
                     dst[off3 + 5] = (w >> 5) - 0x80;
                     otz = g_49aa5c - 2;
@@ -1072,15 +1072,15 @@ void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
             COPY_SVEC4(&g_48871c->v2, v[2]);
             Func_448860();
             src = (u16 *)((u8 *)src + desc->src_stride);
-            v[0] = &g_496ff8[src[0]];
-            v[1] = &g_496ff8[src[1]];
-            v[2] = &g_496ff8[src[2]];
+            v[0] = &g_Map_vertices_496ff8[src[0]];
+            v[1] = &g_Map_vertices_496ff8[src[1]];
+            v[2] = &g_Map_vertices_496ff8[src[2]];
             Func_44ba40();
             *(u32 *)(dst + off0) = g_48871c->sxy0;
             COPY_SVEC4(&g_48871c->v0, v[3]);
             *(u32 *)&opz = ((u32 *)g_48871c)[0x18];
             Func_448600();
-            v[3] = &g_496ff8[src[3]];
+            v[3] = &g_Map_vertices_496ff8[src[3]];
             if (opz <= 0) {
                 Func_44ba40();
                 *(u32 *)&opz = ((u32 *)g_48871c)[0x18];
@@ -1127,10 +1127,10 @@ void __fastcall Func_418e90(PTR32(POLY_NODE) *list, POLY_DESC *desc)
 /* Unused names: they keep the next functions identical. */
 typedef char pad_419400_0[1], pad_419400_1[1], pad_419400_2[1];
 
-/* Three-vertex version of Func_418e90. */
+/* Three-vertex version of MapRenderQuads_418e90. */
 
 /* FUNCTION 0x00419400 */
-void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
+void __fastcall MapRenderTris_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
 {
     s32 off0 = desc->xy_offset;
     s32 off1 = off0 + desc->vert_stride;
@@ -1155,15 +1155,15 @@ void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
     u32 col[3];
 
     if (desc->flags & 4)
-        scale = 0x800000u / (u32)(g_497a10 - g_497a60);
+        scale = 0x800000u / (u32)(g_Map_light_max_r2_497a10 - g_Map_light_min_r2_a_497a60);
     else
         scale = 0;
     for (node = *list; node != NULL; node = node->next) {
-        dst = node->dst[g_49aaa0];
+        dst = node->dst[g_MRFrame_index_49aaa0];
         src = node->src;
         n = node->count;
         for (i = 0; i < 3; i++)
-            v[i] = &g_496ff8[src[i]];
+            v[i] = &g_Map_vertices_496ff8[src[i]];
         while (n--) {
             if (desc->flags & 4) {
                 for (j = 0; j < 3; j++) {
@@ -1171,12 +1171,12 @@ void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
                     *(u16 *)&d.y = v[j]->y - desc->y;
                     *(u16 *)&d.z = v[j]->z - desc->z;
                     dist[j] = d.x * d.x + d.y * d.y + d.z * d.z;
-                    if (dist[j] < g_497a60)
+                    if (dist[j] < g_Map_light_min_r2_a_497a60)
                         col[j] = 0x808080;
-                    else if (dist[j] > g_497a10)
+                    else if (dist[j] > g_Map_light_max_r2_497a10)
                         col[j] = 0;
                     else
-                        col[j] = (0x80 - ((u32)((dist[j] - g_497a60) * scale) >> 16)) * 0x10101;
+                        col[j] = (0x80 - ((u32)((dist[j] - g_Map_light_min_r2_a_497a60) * scale) >> 16)) * 0x10101;
                 }
                 dst[off0 - 4] = ((u8 *)col)[0];
                 dst[off0 - 3] = ((u8 *)col)[1];
@@ -1187,16 +1187,16 @@ void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
             otz = 0;
             if (desc->flags & 1) {
                 if (src[4] & 2) {
-                    u0 = v[0]->x + g_4ab678[0];
-                    w0 = v[0]->z + g_4ab678[2];
+                    u0 = v[0]->x + g_MRTemp_svec_h_4ab678[0];
+                    w0 = v[0]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off0 + 4] = (u0 >> 5) - 0x80;
                     dst[off0 + 5] = (w0 >> 5) - 0x80;
-                    u1 = v[1]->x + g_4ab678[0];
-                    w1 = v[1]->z + g_4ab678[2];
+                    u1 = v[1]->x + g_MRTemp_svec_h_4ab678[0];
+                    w1 = v[1]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off1 + 4] = (u1 >> 5) - 0x80;
                     dst[off1 + 5] = (w1 >> 5) - 0x80;
-                    u2 = v[2]->x + g_4ab678[0];
-                    w2 = v[2]->z + g_4ab678[2];
+                    u2 = v[2]->x + g_MRTemp_svec_h_4ab678[0];
+                    w2 = v[2]->z + g_MRTemp_svec_h_4ab678[2];
                     dst[off2 + 4] = (u2 >> 5) - 0x80;
                     dst[off2 + 5] = (w2 >> 5) - 0x80;
                     otz = g_49aa5c - 2;
@@ -1216,7 +1216,7 @@ void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
             Func_448860();
             src = (u16 *)((u8 *)src + desc->src_stride);
             for (i = 0; i < 3; i++)
-                v[i] = &g_496ff8[src[i]];
+                v[i] = &g_Map_vertices_496ff8[src[i]];
             Func_44ba40();
             *(u32 *)&opz = ((u32 *)g_48871c)[0x18];
             if (opz > 0) {
@@ -1256,7 +1256,7 @@ void __fastcall Func_419400(PTR32(POLY_NODE) *list, POLY_DESC *desc)
 }
 
 /* FUNCTION 0x00419880 */
-void Func_419880(void)
+void CreateMapLights_419880(void)
 {
     ITEM_28 *item;
     s32 n;
@@ -1265,8 +1265,8 @@ void Func_419880(void)
     VEC vec;
     s32 ok;
 
-    n = g_496fc8->count;
-    item = g_497018;
+    n = g_Map_light_header_496fc8->count;
+    item = g_Map_lights_497018;
     parent = NULL;
     while (n--) {
         ok = 0;
@@ -1275,7 +1275,7 @@ void Func_419880(void)
         case 1:
             if (item->kind == 2) {
                 flags = 0;
-                item->frame = Func_4584a0(g_475768, g_475778, parent);
+                item->frame = MRCreateFrame_4584a0(g_Null_vector_475768, g_475778, parent);
                 vec.x = item->field_14.x;
                 vec.y = item->field_14.y;
                 vec.z = item->field_14.z;
@@ -1283,7 +1283,7 @@ void Func_419880(void)
                 item->frame->matrix.m[0][2] = vec.x;
                 item->frame->matrix.m[1][2] = vec.y;
                 item->frame->matrix.m[2][2] = vec.z;
-                Func_45af60(&item->frame->matrix);
+                MRGenerateYXMatrixFromZColumn_45af60(&item->frame->matrix);
                 COPY_ROT3(&item->frame->field_60, &item->frame->matrix);
                 ok = 1;
             } else if (item->kind == 1) {
@@ -1294,29 +1294,29 @@ void Func_419880(void)
             break;
         }
         if (ok == 1) {
-            item->field_24 = (s32)ADDR32(Func_458830(item->kind, item->field_08, item->frame, flags));
-            Func_430fb0(PTR_OF(void *, item->field_24));
+            item->field_24 = (s32)ADDR32(MRCreateLight_458830(item->kind, item->field_08, item->frame, flags));
+            GameAddObjectToViewports_430fb0(PTR_OF(void *, item->field_24));
         }
         item++;
     }
 }
 
 /* FUNCTION 0x004199b0 */
-void Func_4199b0(void)
+void KillMapLightsFrames_4199b0(void)
 {
     ITEM_28 *item;
     s32 n;
-    n = g_496fc8->count;
-    item = g_497018;
+    n = g_Map_light_header_496fc8->count;
+    item = g_Map_lights_497018;
     while (n--) {
         if (item->frame != NULL)
-            Func_458560(item->frame);
+            MRKillFrame_458560(item->frame);
         item++;
     }
 }
 
 /* FUNCTION 0x004199f0 */
-void __fastcall Func_4199f0(s32 index)
+void __fastcall RenderSkyLand_4199f0(s32 index)
 {
     SVEC4 pos;
     SVEC4 *p2;
@@ -1348,7 +1348,7 @@ void __fastcall Func_4199f0(s32 index)
     p3 = g_497a20 + g_4975c0[0] + 2;
     p0 = g_497a20;
     p1 = g_497a20 + 1;
-    poly = ((POLY_PAIR *)g_497a70)[index].p[g_49aaa0];
+    poly = ((POLY_PAIR *)g_497a70)[index].p[g_MRFrame_index_49aaa0];
     for (row = 0; row < g_4975c0[1]; row++) {
         for (col = 0; col < g_4975c0[0]; col++) {
             COPY_SVEC4(&g_48871c->v0, p2);
@@ -1381,7 +1381,7 @@ void __fastcall Func_4199f0(s32 index)
         p1++;
     }
 
-    poly = ((POLY_PAIR *)g_497a70)[index].p[g_49aaa0];
+    poly = ((POLY_PAIR *)g_497a70)[index].p[g_MRFrame_index_49aaa0];
     for (i = 0; i < (u32)g_4975c0[0] * g_4975c0[1]; i++) {
         if (abs(((SVEC *)&poly->v[0])->x - ((SVEC *)&poly->v[3])->x) < 0x100 &&
             abs(((SVEC *)&poly->v[0])->y - ((SVEC *)&poly->v[3])->y) < 0x100)
@@ -1391,10 +1391,10 @@ void __fastcall Func_4199f0(s32 index)
 }
 
 /* FUNCTION 0x00419d00 */
-void Func_419d00(void)
+void UpdateSkyLand_419d00(void)
 {
-    if (g_event_index_495118 == 8) {
-        if ((g_4950c4 & 0x7f) == 0) {
+    if (g_Game_map_theme_g_495118 == 8) {
+        if ((g_Game_timer_4950c4 & 0x7f) == 0) {
             if ((g_497a50.x >> 16) <= 0xb00 && (g_497a50.x >> 16) >= -0xb00 &&
                 (g_497a50.z >> 16) <= 0xb00 && (g_497a50.z >> 16) >= -0xb00) {
                 g_497a30.x = rand() & 0x3ff;
@@ -1409,7 +1409,7 @@ void Func_419d00(void)
             g_497a30.x <<= 3;
             g_497a30.y <<= 3;
             g_497a30.z <<= 3;
-        } else if ((u8)g_4950c4 < 0x60) {
+        } else if ((u8)g_Game_timer_4950c4 < 0x60) {
             g_4975e0.x += g_497a30.x;
             g_4975e0.y += g_497a30.y;
             g_4975e0.z += g_497a30.z;
@@ -1427,12 +1427,12 @@ void Func_419d00(void)
 }
 
 /* FUNCTION 0x00419ee0 */
-void Func_419ee0(void)
+void MapCreateWireframeLines_419ee0(void)
 {
 }
 
 /* FUNCTION 0x00419ef0 */
-void AnimateTextures_419ef0(void)
+void MapUpdateAnimatedPolys_419ef0(void)
 {
     UV_ANIM *anim = g_496fe0;
     s32 n = g_497008->count;
@@ -1478,7 +1478,7 @@ void AnimateTextures_419ef0(void)
 /* FUNCTION 0x0041a040 */
 void Func_41a040(void)
 {
-    u32 value = g_474ba0[g_494768 - 42];
+    u32 value = g_474ba0[g_Game_map_494768 - 42];
     PTR32(void) *p;
     if ((g_495124 & 4) == 0) {
         p = g_474bb0;
@@ -1494,13 +1494,13 @@ PTR32(SLOT) g_4975d0[4];
 VEC g_4975e0;
 s16 g_4975f0[520];
 PTR32(SLOT_HDR) g_497a00[4];
-s32 g_497a10;
+s32 g_Map_light_max_r2_497a10;
 u8 g_497a18[8];
 PTR32(SVEC4) g_497a20;
 VEC g_497a30;
 PTR32(u16) g_497a40;
 VEC g_497a50;
-s32 g_497a60;
+s32 g_Map_light_min_r2_a_497a60;
 PTR32(GRID_POLY) g_497a70[8];
 #endif
 
