@@ -125,5 +125,5 @@ Ghidra, decomp-permuter, and Wine (run through CrossOver on macOS).
 
 This is a preservation and research project. It is not affiliated with or endorsed by any owner of Frogger.
 
-- The code was rebuilt from the game's own files. No original source code was used.
+- The code was rebuilt from the game's own files. Most function names, and some variable names, come from the PlayStation version's source code; no code was copied from it.
 - The project claims no rights over the game or its code.
