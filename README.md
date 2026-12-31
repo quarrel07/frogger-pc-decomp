@@ -23,6 +23,10 @@ The game and the DLLs are written in C and built with Visual C++ 4.2. The setup 
 - **Names from the PlayStation version.** Most of the game's function names, and some of its variable names, come from the PlayStation version's source code, preserved by Highway Frogs in [frogger-psx](https://github.com/HighwayFrogs/frogger-psx). The PC game was ported from that code, and each PC function was matched to its PlayStation counterpart by comparing their code.
 - **Earlier versions helped.** The DLLs' names come from debug versions of the same DLLs in a November 1997 release. Five functions the linker threw away from the game were rebuilt from a July 1997 prototype that still had them.
 
+## AI disclosure
+
+AI was heavily used in this project for the code, tools and documentation, with human guidance throughout. The build checks that the code matches the original programs.
+
 ## Installation
 
 You need your own copies of:
