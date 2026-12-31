@@ -104,8 +104,6 @@ def other_places(row):
     what, row = row['what'], other_names(row)
     if what.startswith('__imp__Reg'):
         row['object'], row['place'] = 'u401000.obj', 'first'
-    elif 'WideChar' in what:
-        row['object'], row['place'] = 'u414860.obj', 'last'
     elif what == '__chkstk':
         row['place'] = 'after:_malloc'
     return row

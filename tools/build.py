@@ -96,11 +96,11 @@ NEEDED = {
     VC + 'LIB/UUID.LIB': '4c91b0e0ced78d5c160e73b286ed43c8137c7270',
 }
 # What the recovered source gives today, without stand-ins. Change it only with a source change whose effect on A is understood.
-ALONE = 'a2279f8b06686c73e98cda3de8f6f5bff7525950'
+ALONE = 'c6b6f5e8f767f40fb8bd7f069d266d81d04cf26c'
 # Measured on December 1, 2026. Measure again before changing what this says.
 REAL_LINK = '''Two builds have given the bytes of the link with the stand-ins, both with the original's time stamps and the stand-ins: the native one, and one on Windows XP on
 December 1, 2026 (tools/windows_kit.py). There, Microsoft's own CL, LIB, CVTRES and LINK made both links, with one MSVCRT40.DLL from the VC 4.2
-disc (4.10.6038) beside them. The one without stand-ins was the recorded exe (ALONE), and all 80 objects were as known, apart from time stamps. Some inputs were
+disc (4.10.6038) beside them. The one without stand-ins was the recorded exe (a2279f8b..., before WideToAnsi was in the source), and all 80 objects were as known, apart from time stamps. Some inputs were
 made on a Mac: data from the exe, .def files, names, response files, what's joined to three objects, and the stand-ins. Without that
 DLL beside them, the objects were the same, but the exes weren't (892 and 890 bytes, besides time stamps). Which DLL Windows took then wasn't checked. In CrossOver with its own DLL, an earlier
 test gave another order of the import slots. It isn't known which tools or DLLs the original was made with, or shown that LINK's sort (qsort)
@@ -370,8 +370,9 @@ def source(folder):
         with open(path, encoding='latin1') as f:
             text = f.read()
         counts = [counts[0] + len(check.ANNOT.findall(text)), counts[1] + len(re.findall(r'^/\* DROPPED, from the press build', text, re.M))]
+    more = ', and WideToAnsi, written after a Microsoft sample (config/README.md)' if os.path.exists(os.path.join(folder, 'u41b020.c')) else ''
     return (f"the recovered source (v3.0e's {counts[0]} functions, and {counts[1]} function{'s' * (counts[1] != 1)} that its linker very likely "
-            'or likely dropped, rebuilt from the July 1997 press build)')
+            f'or likely dropped, rebuilt from the July 1997 press build{more})')
 
 
 SOURCE = source(os.path.join(ROOT, 'FROGGER'))

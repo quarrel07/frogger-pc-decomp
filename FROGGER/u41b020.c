@@ -60,6 +60,23 @@ void __cdecl MNSetLocalPlayerName_41b400(char *name);
 s32 MNCreatePlayer_41c400(void);
 void MNGetSessionDescription_41c290(void);
 
+#ifndef FROGGER_PORT   /* the game never calls it */
+__declspec(dllimport) s32 __stdcall WideCharToMultiByte(u32 page, u32 flags, const u16 *wide, s32 wide_len,
+                                                        char *out, s32 out_size, const char *unknown, s32 *used);
+
+/* DROPPED (likely): v3.0e's linker threw this function away, and two traces show it. The import list has an earlier use of
+ * WideCharToMultiByte than any in the exe, and the text "-" stands with this file's texts, though only u43fbc0.c still uses it.
+ * Microsoft's DirectPlay samples have a small function that uses both ("-" replaces characters that can't be converted).
+ * The code here is ours, after what that function does. Its place in the file and its name aren't known. */
+int WideToAnsi(char *out, u16 *wide, int out_size)
+{
+    int length;
+    s32 used;
+    length = WideCharToMultiByte(0, 0, wide, -1, out, out_size, "-", &used);
+    return length;
+}
+#endif
+
 /* FUNCTION 0x0041b020 */
 s32 Func_41b020(void)
 {
@@ -423,10 +440,6 @@ typedef struct ADDR_LIST {
 s32 __stdcall MNCallBack_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
                           ADDR_LIST **context);
 
-
-
-/* Unused names: they keep the next functions identical. */
-typedef char pad_41b650_0[1];
 /* FUNCTION 0x0041b650 */
 s32 __stdcall MNCallBack_41b650(void *sp, void *conn, u32 size, NET_NAME *name, u32 flags,
                           ADDR_LIST **context)
@@ -445,9 +458,6 @@ s32 __stdcall MNCallBack_41b650(void *sp, void *conn, u32 size, NET_NAME *name, 
     *context = list;
     return 1;
 }
-
-/* Unused names: they keep the next functions identical. */
-typedef char pad_41b740_6[1], pad_41b740_7[1], pad_41b740_8[1], pad_41b740_9[1], pad_41b740_10[1], pad_41b740_11[1], pad_41b740_12[1], pad_41b740_13[1], pad_41b740_14[1], pad_41b740_15[1], pad_41b740_16[1], pad_41b740_17[1], pad_41b740_18[1], pad_41b740_19[1], pad_41b740_20[1], pad_41b740_21[1], pad_41b740_22[1], pad_41b740_23[1], pad_41b740_24[1], pad_41b740_25[1], pad_41b740_26[1], pad_41b740_27[1];
 
 /* FUNCTION 0x0041b740 */
 void __cdecl MNDeleteServiceProviderList_41b740(PTR32(s32) *list)
@@ -709,7 +719,7 @@ s32 __stdcall MNSessionCallBack_41bc30(NET_SESSION_DESC *desc, u32 *timeout, u32
 
 
 /* Unused names: they keep the next functions identical. */
-typedef char pad_41bd90_28[1], pad_41bd90_29[1], pad_41bd90_30[1];
+typedef char pad_41bd90_0[1], pad_41bd90_1[1], pad_41bd90_2[1], pad_41bd90_3[1], pad_41bd90_4[1], pad_41bd90_5[1], pad_41bd90_6[1], pad_41bd90_7[1], pad_41bd90_8[1];
 
 /* FUNCTION 0x0041bd90 */
 s32 Func_41bd90(void)
@@ -765,11 +775,6 @@ s32 Func_41bd90(void)
     }
     return 1;
 }
-
-
-
-/* Unused names: they keep the next functions identical. */
-typedef char pad_41bfb0_31[1], pad_41bfb0_32[1], pad_41bfb0_33[1], pad_41bfb0_34[1], pad_41bfb0_35[1], pad_41bfb0_36[1];
 
 /* FUNCTION 0x0041bfb0 */
 void Func_41bfb0(void)
@@ -957,7 +962,7 @@ void MNCloseSession_41c300(void);
 void Func_437210(void);
 
 /* Unused names: they keep the next functions identical. */
-typedef char pad_41c500_37[1], pad_41c500_38[1], pad_41c500_39[1], pad_41c500_40[1], pad_41c500_41[1], pad_41c500_42[1];
+typedef char pad_41c500_0[1], pad_41c500_1[1], pad_41c500_2[1], pad_41c500_3[1], pad_41c500_4[1], pad_41c500_5[1], pad_41c500_6[1], pad_41c500_7[1], pad_41c500_8[1], pad_41c500_9[1], pad_41c500_10[1], pad_41c500_11[1];
 
 /* FUNCTION 0x0041c500 */
 void __cdecl MNDPlaySystemMessage_41c500(s32 *msg, s32 size, s32 from, s32 to)

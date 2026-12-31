@@ -12,7 +12,7 @@ build.py links twice with the same objects: A without this tool, and B with the 
 Only copies of object files change, before the link. The table's columns:
   kind        name    an undefined name in the object's symbol table. Nothing refers to it: no code, no data, no address field
               text    a copy of a string constant that another of our objects has too. LINK keeps the first one, so this copy
-                      is the one in B's exe, and its bytes (3 in all, for "-" and "") do come from the stand-ins
+                      is the one in B's exe, and its bytes (1 in all, for "") do come from the stand-ins
               fields  address fields in a data section of linker_standins.obj that nothing refers to: LINK drops it
   object      the object whose copy changes
   place       name: first, last, before:NAME or after:NAME (of the external names in the symbol table). Rows with the

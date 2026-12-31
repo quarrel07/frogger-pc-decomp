@@ -4,13 +4,15 @@ The tables that the build and the checks read. Notes on the ones whose rows need
 
 ## linker_standins.tsv
 
-**These rows are not recovered code**, and they are no evidence of what the original code was. Some functions of the original were dropped by LINK (/OPT:REF), but they left traces in the exe: the order of some library code and imports, which copy of two texts was kept, and empty space in .reloc. A few of these functions are rebuilt from another build and are in FROGGER (config/dropped.tsv). The code of the others isn't known: each row stands for a trace that is left without them. The rows were chosen so that the exe fits. Other rows give exactly the same bytes (tools/linker_standins_test.py shows two other sets). build.py links twice: without these rows (the recovered source, which isn't the original) and with them. What they do to the exe:
+**These rows are not recovered code**, and they are no evidence of what the original code was. Some functions of the original were dropped by LINK (/OPT:REF), but they left traces in the exe: the order of some library code and imports, which copy of a text was kept, and empty space in .reloc. A few of these functions are rebuilt from another build and are in FROGGER (config/dropped.tsv). The code of the others isn't known: each row stands for a trace that is left without them. The rows were chosen so that the exe fits. Other rows give exactly the same bytes (tools/linker_standins_test.py shows two other sets). build.py links twice: without these rows (the recovered source, which isn't the original) and with them. What they do to the exe:
 
-- 3 bytes of its texts come from the two text rows: "-" (2d 00 at 0x474de4) and "" (00 at 0x474de8). They are copies of texts that our own objects have too. LINK keeps one copy of each, and with the rows it is the row's. No other text, data, code, import or address field does.
+- 1 byte of its texts comes from the text row: "" (00 at 0x474de8). It is a copy of a text that our own objects have too. LINK keeps one copy, and with the row it is the row's. No other text, data, code, import or address field does.
 - The name rows change only the order of library code, its data and imports, and the alignment and header fields that follow from it.
 - The fields row makes .reloc bigger: 1,024 more zero bytes at the end of the file, and 4 bytes in the headers.
 
 The evidence is only about a row's place. ARBITRARY: chosen only to fit. The columns are explained in tools/linker_standins.py. The numbers of places that fit were measured before the functions of config/dropped.tsv were in FROGGER, with 13 rows.
+
+Two rows went when their function was found: `WideToAnsi` in FROGGER/u41b020.c stands for the early use of WideCharToMultiByte and for the text "-" in front of " (Host)". The DirectPlay samples of Microsoft's DirectX SDK have a small function that passes this text to this import. That one function explains two traces that had nothing to do with each other before is the evidence; its place in the file, its name and its exact wording aren't known. It isn't in config/dropped.tsv, because no build that we have contains it.
 
 ## dropped.tsv
 
