@@ -64,10 +64,10 @@ void MNGetSessionDescription_41c290(void);
 __declspec(dllimport) s32 __stdcall WideCharToMultiByte(u32 page, u32 flags, const u16 *wide, s32 wide_len,
                                                         char *out, s32 out_size, const char *unknown, s32 *used);
 
-/* DROPPED (likely): v3.0e's linker threw this function away, and two traces show it. The import list has an earlier use of
+/* DROPPED (very likely): v3.0e's linker threw this function away, and two traces show it. The import list has an earlier use of
  * WideCharToMultiByte than any in the exe, and the text "-" stands with this file's texts, though only u43fbc0.c still uses it.
- * Microsoft's DirectPlay samples have a small function that uses both ("-" replaces characters that can't be converted).
- * The code here is ours, after what that function does. Its place in the file and its name aren't known. */
+ * The game's own installer (SETUP.EXE, 0x40d625) has this function: the same call with the same text, for DirectPlay. So does
+ * Microsoft's DirectPlay sample "Duel". Its place in this file and its name aren't known. */
 int WideToAnsi(char *out, u16 *wide, int out_size)
 {
     int length;

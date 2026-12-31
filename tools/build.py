@@ -370,7 +370,7 @@ def source(folder):
         with open(path, encoding='latin1') as f:
             text = f.read()
         counts = [counts[0] + len(check.ANNOT.findall(text)), counts[1] + len(re.findall(r'^/\* DROPPED, from the press build', text, re.M))]
-    more = ', and WideToAnsi, written after a Microsoft sample (config/README.md)' if os.path.exists(os.path.join(folder, 'u41b020.c')) else ''
+    more = ', and WideToAnsi, which the installer has too (config/README.md)' if os.path.exists(os.path.join(folder, 'u41b020.c')) else ''
     return (f"the recovered source (v3.0e's {counts[0]} functions, and {counts[1]} function{'s' * (counts[1] != 1)} that its linker very likely "
             f'or likely dropped, rebuilt from the July 1997 press build{more})')
 

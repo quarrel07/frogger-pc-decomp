@@ -12,7 +12,7 @@ The tables that the build and the checks read. Notes on the ones whose rows need
 
 The evidence is only about a row's place. ARBITRARY: chosen only to fit. The columns are explained in tools/linker_standins.py. The numbers of places that fit were measured before the functions of config/dropped.tsv were in FROGGER, with 13 rows.
 
-Two rows went when their function was found: `WideToAnsi` in FROGGER/u41b020.c stands for the early use of WideCharToMultiByte and for the text "-" in front of " (Host)". The DirectPlay samples of Microsoft's DirectX SDK have a small function that passes this text to this import. That one function explains two traces that had nothing to do with each other before is the evidence; its place in the file, its name and its exact wording aren't known. It isn't in config/dropped.tsv, because no build that we have contains it.
+Two rows went when their function was found: `WideToAnsi` in FROGGER/u41b020.c stands for the early use of WideCharToMultiByte and for the text "-" in front of " (Host)". The game's own installer (SETUP.EXE on the disc, 0x40d625) has this function, and so does Microsoft's DirectPlay sample "Duel". One function explains two traces that had nothing to do with each other before. Its place in the file and its name aren't known. It isn't in config/dropped.tsv, because that list is for functions from the press build.
 
 ## dropped.tsv
 
