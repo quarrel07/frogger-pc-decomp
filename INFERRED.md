@@ -7,8 +7,8 @@ Most of them stand for functions that nothing called. The original linker threw 
 | Where | Stand-ins |
 |---|---|
 | FROGGER.EXE | 8 rows in `config/linker_standins.tsv` |
-| SCEEUNIN.EXE | 12 in the source |
-| VIDSETUP.EXE | 17 in the source |
+| SCEEUNIN.EXE | 2 in the source |
+| VIDSETUP.EXE | 15 in the source |
 | FROGNUKE.EXE, the three DLLs | none |
 
 ## FROGGER.EXE
@@ -25,11 +25,20 @@ Each row's evidence and what speaks against it are in the table; `config/README.
 
 ## The setup programs
 
-`SETUP.EXE`, the game's installer, isn't decompiled here, but it was built on the same day (January 5, 1998), shares the class `CSetupApp`, and was compiled without optimization. 16 functions of our `SetupApp.cpp`, compiled that way, are in it byte for byte. It still has functions that these two programs dropped, so it shows what stood behind several marks.
+`SETUP.EXE`, the game's installer, isn't decompiled here, but it was built on the same day (January 5, 1998), shares the class `CSetupApp`, and was compiled without optimization. 18 functions of our `SetupApp.cpp`, compiled that way, are in it byte for byte. It still has functions that these two programs dropped, so it shows what stood behind several marks.
 
-- **Replaced:** `CSetupApp::Trace` (0x4078d0) in both programs, and `CSetupApp::LoadDriverIcon` (0x4076e2) in SCEEUNIN. Their names are ours.
-- **5 stand-ins whose real function is very likely known** (2 in SCEEUNIN, 3 in VIDSETUP): `MakePath` (0x404f4d) and `SetRegString` (0x40529d) in both, and `LoadDriverIcon` in VIDSETUP. With each of them the import table is still exactly the exe's. They can't replace the stand-ins yet: with them LINK keeps other copies of some functions with the same bytes, and the fold order stand-ins below were fitted around the old ones.
-- **1 for the two text conversions** in SCEEUNIN (`MessageDlg.cpp`). The installer has such a pair (0x40d625, 0x40d65b), but it gives the two imports in the wrong order.
-- **17 fold order stand-ins** (9 in SCEEUNIN, 8 in VIDSETUP). Each has only the size and the place of an unknown dropped function. Other sets may do as well.
-- **6 more in VIDSETUP:** an unused dialog class of which only the empty message map is left (`PageA.cpp`), a function that uses a GDI class (`VidWnd.cpp`), 0x400 bytes that nothing uses (`VidWnd.cpp`), three unused local variables that count as one (`MainDlg.cpp`), and two places where only `x ? x : 0` gives the exe's registers (`VidWnd.cpp`). We found nothing that shows what the original had there.
-- **A count of names.** `VIDSETUP/MainDlg.cpp` had three made-up declarations, because the compiler's choices there depend on how many names it has seen. With `Trace` in the class they aren't needed. That is a fit, not proof: the original's class had more functions than ours, and with those declared the count is off again.
+### SCEEUNIN.EXE
+
+- **14 dropped functions are the installer's code.** Most of the former stand-ins stood for them. Ours, compiled like the installer, are the same there: byte for byte, or apart from where local variables stand on the stack, which follows their names (ours are made up). That can also change a function's size a little.
+  - **Shown by this exe** (imports or library order): `MakePath`, `SetRegString`, `LoadDriverIcon`, `Trace`.
+  - **Not shown, but part of the same shared class:** `IsInstalled`, `SetAutoRun`, `CancelRename`, `WriteLine`, `ReadLine`.
+  - **Likely:** `AnsiToWide` and `WideToAnsi`. The imports show both uses, but in the other order than in the installer. `GuidFromString`, `ReadHex` and `HexDigit` are there only because they stand next to those two in the installer. The class and the place of these five are chosen.
+- **2 fold order stand-ins** (`UninstallDlg.cpp`). Each has only the size and the place of an unknown dropped function. We found 1,069 other pairs of small functions that should do as well.
+- **The fit is no proof.** With these functions in place, 2 stand-ins are enough where 9 were needed. But in a test, 11 of 34 sets of five made-up functions fit just as well as the five text functions.
+
+### VIDSETUP.EXE
+
+- **10 dropped functions are the installer's code**, the same way as in SCEEUNIN: `MakePath`, `SetRegString`, `LoadDriverIcon` and `Trace` are shown by this exe, the other six (here `MakeKey` too) come from the shared class. Three stand-ins stood for the first three.
+- **8 fold order stand-ins**, as above: five in `VidWnd.cpp`, one each in `BaseDlg.cpp`, `PageDlg.cpp` and `MainDlg.cpp`. They are no more proof than SCEEUNIN's: 15 of the sets we built give the same exe.
+- **6 more:** an unused dialog class of which only the empty message map is left (`PageA.cpp`), a function that uses a GDI class (`VidWnd.cpp`), 0x400 bytes that nothing uses (`VidWnd.cpp`), three unused local variables that count as one (`MainDlg.cpp`), and two places where only `x ? x : 0` gives the exe's registers (`VidWnd.cpp`). We found nothing that shows what the original had there.
+- **1 more, a count of names.** `VIDSETUP/MainDlg.cpp` has two made-up declarations that nothing uses, because the compiler's choices there depend on how many names it has seen. What the original had there isn't known.

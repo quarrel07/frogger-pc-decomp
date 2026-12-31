@@ -59,7 +59,7 @@ CSetupApp::~CSetupApp()
 	CoUninitialize();
 }
 
-// DROPPED: ten functions of this class (this one, SetRegString, IsInstalled to MakeKey, LoadDriverIcon, Trace) aren't called here,
+// DROPPED: nine functions of this class (this one, SetRegString, IsInstalled to ReadLine, LoadDriverIcon, Trace) aren't called here,
 // so LINK leaves them out. Their code is from SETUP.EXE, the game's installer, which shares this class and still has them.
 // Compiled with /Od, as it was, ours is the same there, byte for byte or apart from where locals stand on the stack (that
 // follows their names, which are ours). The exe shows this one, SetRegString, LoadDriverIcon and Trace: its imports and its
@@ -600,7 +600,6 @@ BOOL CSetupApp::ReadLine(HANDLE hFile, CString& str)
 	return TRUE;
 }
 
-// SETUP.EXE: 0x4075b9
 CString* CSetupApp::MakeKey(CString strName)
 {
 	CString* pRet = new CString(strName);

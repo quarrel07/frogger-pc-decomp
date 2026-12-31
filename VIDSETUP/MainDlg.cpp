@@ -7,6 +7,11 @@
 #include <d3d.h>
 #include "DxGuids.h"
 
+// STAND-IN (unknown declarations): two declarations nothing uses. The compiler's operand order below depends on how many
+// names are declared before it. How many the original had, and what they were, is not known
+void UnknownDecl1();
+void UnknownDecl2();
+
 // IDirect3D2 (DirectX 5): only the methods used here
 #undef INTERFACE
 #define INTERFACE IDirect3D2
@@ -313,6 +318,10 @@ void CMainDlg::OnPaint()
 		delete pFormat;
 	}
 }
+
+// STAND-IN (fold order 8): not recovered code, never called, dropped by LINK. It only has the size (144 bytes, 1 relocation)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn8(int a, int b, int c, int d) { return FoldOrderStandIn8(b, c, d, a + 0) + (a ^ 0x1b) * 0x190 + (a ^ 0x1e) * 0x197 + (a ^ 0x21) * 0x19e + (a ^ 0x24) * 0x1a5 + (a ^ 0x27) * 0x1ac + (a ^ 0x2a) * 0x1b3; }
 
 HCURSOR CMainDlg::OnQueryDragIcon()
 {

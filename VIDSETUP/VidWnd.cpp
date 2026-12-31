@@ -26,6 +26,10 @@ CPicWnd::CPicWnd()
 	pFont->Attach(::CreateFont(16, 0, 0, 0, 700, 0, 0, 0, 0, 4, 0x20, 2, 2, "Arial"));
 }
 
+// STAND-IN (fold order 1): not recovered code, never called, dropped by LINK. It only has the size (192 bytes, 9 relocations, EH funclet of 18 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn1(LPCTSTR p, int a, int b) { CString s0(p); return FoldOrderStandIn1(p, a + 0, b) + FoldOrderStandIn1(p, a + 1, b) + FoldOrderStandIn1(p, a + 2, b) + (a ^ 0x1a) * 0x183 + (a ^ 0x1d) * 0x18a + (a ^ 0x20) * 0x191; }
+
 CPicWnd::~CPicWnd()
 {
 	if (m_hOldImage)
@@ -38,11 +42,19 @@ CPicWnd::~CPicWnd()
 BEGIN_MESSAGE_MAP(CPicWnd, CStatic)
 END_MESSAGE_MAP()
 
+// STAND-IN (fold order 2): not recovered code, never called, dropped by LINK. It only has the size (272 bytes, 14 relocations, EH funclet of 34 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn2(LPCTSTR p, int a, int b) { CString s0(p), s1(p), s2(p); return FoldOrderStandIn2(p, a + 0, b) + FoldOrderStandIn2(p, a + 1, b) + FoldOrderStandIn2(p, a + 2, b) + FoldOrderStandIn2(p, a + 3, b) + (a ^ 0x1a) * 0x183 + (a ^ 0x1d) * 0x18a + (a ^ 0x20) * 0x191; }
+
 void CPicWnd::SetPos(int nRow, int nCol)
 {
 	m_nCol = nCol;
 	m_nRow = nRow;
 }
+
+// STAND-IN (fold order 3): not recovered code, never called, dropped by LINK. It only has the size (256 bytes, 13 relocations, EH funclet of 34 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn3(LPCTSTR p, int a, int b) { CString s0(p), s1(p), s2(p); return FoldOrderStandIn3(p, a + 0, b) + FoldOrderStandIn3(p, a + 1, b) + FoldOrderStandIn3(p, a + 2, b) + (a ^ 0x1a) * 0x183 + (a ^ 0x1d) * 0x18a + (a ^ 0x20) * 0x191; }
 
 void CPicWnd::FreeCursor()
 {
@@ -131,10 +143,6 @@ void CPicWnd::SetRect(const RECT* pRect)
 }
 
 
-// STAND-IN (fold order 13): not recovered code, never called, dropped by LINK. It only has the size (80 bytes, 1 relocation)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn13(int a, int b, int c, int d) { return FoldOrderStandIn13(b, c, d, a + 0) + (a ^ 0x1d) * 0x1aa + (a ^ 0x20) * 0x1b1; }
-
 void CPicWnd::DrawName(CDC* pDC)
 {
 	static CString strLast("");
@@ -203,6 +211,10 @@ void CPicWnd::SetTextAndCursor(CString strText, WORD wCursor)
 	SetText(strText);
 }
 
+// STAND-IN (fold order 4): not recovered code, never called, dropped by LINK. It only has the size (112 bytes, 7 relocations, EH funclet of 18 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn4(LPCTSTR p, int a, int b) { CString s0(p); return FoldOrderStandIn4(p, a + 0, b); }
+
 void CPicWnd::SetTextAndCursorId(CString strText, UINT nCursor)
 {
 	SetCursorId(nCursor);
@@ -240,6 +252,10 @@ void CPicWnd::LoadText(int nStrID)
 	m_strName = *pStr;
 	delete pStr;
 }
+
+// STAND-IN (fold order 5): not recovered code, never called, dropped by LINK. It only has the size (64 bytes, 2 relocations)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn5(int a, int b, int c, int d) { return FoldOrderStandIn5(b, c, d, a + 0) + FoldOrderStandIn5(b, c, d, a + 1); }
 
 void CPicWnd::Refresh()
 {

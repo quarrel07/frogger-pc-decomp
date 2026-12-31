@@ -110,6 +110,3 @@ BOOL CPageA::OnCommand(WPARAM wParam, LPARAM lParam)
 	return CDialog::OnCommand(wParam, lParam);
 }
 
-// STAND-IN (fold order 10): not recovered code, never called, dropped by LINK. It only has the size (256 bytes, 11 relocations, EH funclet of 26 bytes)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn10(LPCTSTR p, int a, int b) { CString s0(p), s1(p); return FoldOrderStandIn10(p, a + 0, b) + FoldOrderStandIn10(p, a + 1, b) + FoldOrderStandIn10(p, a + 2, b) + (a ^ 0x1a) * 0x183 + (a ^ 0x1d) * 0x18a + (a ^ 0x20) * 0x191 + (a ^ 0x23) * 0x198 + (a ^ 0x26) * 0x19f; }

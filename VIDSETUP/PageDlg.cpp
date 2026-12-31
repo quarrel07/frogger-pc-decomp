@@ -139,6 +139,10 @@ void CPageB::OnUser1Clicked()
 		m_adwFlags[1] &= ~8;
 }
 
+// STAND-IN (fold order 7): not recovered code, never called, dropped by LINK. It only has the size (304 bytes, 12 relocations, EH funclet of 34 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn7(LPCTSTR p, int a, int b) { CString s0(p), s1(p), s2(p); return FoldOrderStandIn7(p, a + 0, b) + FoldOrderStandIn7(p, a + 1, b) + (a ^ 0x1a) * 0x183 + (a ^ 0x1d) * 0x18a + (a ^ 0x20) * 0x191 + (a ^ 0x23) * 0x198 + (a ^ 0x26) * 0x19f + (a ^ 0x29) * 0x1a6; }
+
 void CPageB::OnUser2Clicked()
 {
 	m_pMain->m_pic.SetTextAndCursor(*m_pstrB[2], 0x96);

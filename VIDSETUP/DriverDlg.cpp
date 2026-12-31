@@ -23,10 +23,6 @@ CDriverInfo::~CDriverInfo()
 {
 }
 
-// STAND-IN (fold order 7): not recovered code, never called, dropped by LINK. It only has the size (176 bytes, 11 relocations, EH funclet of 34 bytes)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn7(LPCTSTR p, int a, int b) { CString s0(p), s1(p), s2(p); return FoldOrderStandIn7(p, a + 0, b); }
-
 CDriverDlg::CDriverDlg(CWnd* pParent)
 	: CDialog(IDD, pParent)
 {
@@ -49,20 +45,12 @@ CDriverDlg::~CDriverDlg()
 	}
 }
 
-// STAND-IN (fold order 6): not recovered code, never called, dropped by LINK. It only has the size (112 bytes, 7 relocations, EH funclet of 18 bytes)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn6(LPCTSTR p, int a, int b) { CString s0(p); return FoldOrderStandIn6(p, a + 0, b); }
-
 void CDriverDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDOK, m_btnOK);
 	DDX_Control(pDX, 0x418, m_list);
 }
-
-// STAND-IN (fold order 9): not recovered code, never called, dropped by LINK. It only has the size (64 bytes, 2 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn9(int a, int b, int c, int d) { return FoldOrderStandIn9(b, c, d, a + 0) + FoldOrderStandIn9(b, c, d, a + 1); }
 
 BEGIN_MESSAGE_MAP(CDriverDlg, CDialog)
 	ON_BN_CLICKED(IDOK, OnOKClicked)
@@ -142,10 +130,6 @@ void CDriverDlg::AddIcon(CDriverInfo* pInfo)
 	pInfo->m_hIcon = GetDriverIcon(pInfo);
 	pInfo->m_nImage = ImageList_ReplaceIcon(m_il.m_hImageList, -1, pInfo->m_hIcon);
 }
-
-// STAND-IN (fold order 14): not recovered code, never called, dropped by LINK. It only has the size (112 bytes, 7 relocations, EH funclet of 18 bytes)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn14(LPCTSTR p, int a, int b) { CString s0(p); return FoldOrderStandIn14(p, a + 0, b); }
 
 void CDriverDlg::FillList()
 {

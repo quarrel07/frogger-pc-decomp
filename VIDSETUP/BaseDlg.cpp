@@ -12,6 +12,10 @@ CBaseDlg::CBaseDlg(UINT nID, CMainDlg* pMain, CWnd* pParent)
 	m_pMain = pMain;
 }
 
+// STAND-IN (fold order 6): not recovered code, never called, dropped by LINK. It only has the size (128 bytes, 8 relocations, EH funclet of 18 bytes)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn6(LPCTSTR p, int a, int b) { CString s0(p); return FoldOrderStandIn6(p, a + 0, b) + FoldOrderStandIn6(p, a + 1, b); }
+
 CBaseDlg::~CBaseDlg()
 {
 }
