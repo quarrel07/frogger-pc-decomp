@@ -69,16 +69,3 @@ BOOL CMessageDlg::OnInitDialog()
 	return TRUE;
 }
 
-// STAND-IN (fold order 9): not recovered code, never called, dropped by LINK. It only has the size (4 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int __fastcall FoldOrderStandIn9(int a) { return a + 0x49; }
-
-// Stand-in: never called, so LINK drops it. The exe's import names show the original referred to WideCharToMultiByte and
-// then MultiByteToWideChar after UninstallDlg.cpp's references and before MFC's; which file and what code is not known.
-// SETUP.EXE, the game's installer, has two small functions with one call each (0x40d625, 0x40d65b), but in that order they give
-// the two imports the wrong way around, so they aren't the answer as they stand.
-int ConvertStandIn(LPCWSTR pwsz, LPSTR psz, int cb, LPWSTR pwszOut)
-{
-	int n = WideCharToMultiByte(CP_ACP, 0, pwsz, -1, psz, cb, NULL, NULL);
-	return n + MultiByteToWideChar(CP_ACP, 0, psz, -1, pwszOut, cb);
-}

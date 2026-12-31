@@ -67,7 +67,14 @@ public:
 	void RunSetup();                                        // not called in this program
 	void SetDlgText(CWnd* pWnd, UINT nID);                  // 0x4027ff
 	void Log(LONG nError);
-	// both in SETUP.EXE, the game's installer, which shares this class; not called in this program. The names are ours
+	// not called in this program, from SETUP.EXE (addresses there; SetupApp.cpp). The names are ours
+	BOOL MakePath(CString strPath);                         // 0x404f4d
+	void SetRegString(CString strKey, CString strName, CString strValue);   // 0x40529d
+	BOOL IsInstalled(int n1, int n2);                       // 0x406ea4
+	void SetAutoRun(BOOL bRun, BOOL bShowDialog);           // 0x406fff
+	void CancelRename(CString strFile);                     // 0x40723c
+	BOOL WriteLine(HANDLE hFile, CString& str);             // 0x407520
+	BOOL ReadLine(HANDLE hFile, CString& str);              // 0x407544
 	HICON LoadDriverIcon(CString& strFile, int nWidth, int nHeight);    // 0x4076e2
 	void Trace(int nLevel, LPCSTR pszFormat, ...);          // 0x4078d0
 	void AddSlashRef(CString& strPath, const CString& strAdd);

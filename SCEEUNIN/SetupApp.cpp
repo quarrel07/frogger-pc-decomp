@@ -49,25 +49,6 @@ WORD GetLanguage()
 	return 0;
 }
 
-// Stand-in, never called (LINK drops it): the order of the exe's import address table shows that the original file
-// referred here to one more KERNEL32 function, which no code that is kept uses. Which function is not known.
-// Very likely that function is CreateDirectory, in MakePath (SETUP.EXE, 0x404f4d): it stands between the destructor and
-// TrimPath there, and with it the whole import table is right too.
-// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
-// stand-in stays for now.
-WORD GetSystemLanguageStandIn()
-{
-	return (WORD)(GetSystemDefaultLCID() & 0x3ff);
-}
-
-// STAND-IN (fold order 2): not recovered code, never called, dropped by LINK. It only has the size (2 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-void FoldOrderStandIn2() { for (;;); }
-
-// STAND-IN (fold order 3): not recovered code, never called, dropped by LINK. It only has the size (26 bytes, 2 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn3() { return (GetLanguage() * GetLanguage()) << 1; }
-
 CSetupApp::CSetupApp()
 {
 	CoInitialize(NULL);
@@ -76,6 +57,36 @@ CSetupApp::CSetupApp()
 CSetupApp::~CSetupApp()
 {
 	CoUninitialize();
+}
+
+// DROPPED: ten functions of this class (this one, SetRegString, IsInstalled to MakeKey, LoadDriverIcon, Trace) aren't called here,
+// so LINK leaves them out. Their code is from SETUP.EXE, the game's installer, which shares this class and still has them.
+// Compiled with /Od, as it was, ours is the same there, byte for byte or apart from where locals stand on the stack (that
+// follows their names, which are ours). The exe shows this one, SetRegString, LoadDriverIcon and Trace: its imports and its
+// library order need them. For the others only the shared class speaks; LINK's choice among identical functions fits all of them.
+// SETUP.EXE: 0x404f4d. The import table's order has CreateDirectory here.
+BOOL CSetupApp::MakePath(CString strPath)
+{
+	CString strDone;
+	CString strRest;
+	if (strPath.GetAt(1) == ':')
+		strRest = strPath.Right(strPath.GetLength() - 3);
+	else
+		return FALSE;
+	strDone = strPath.Left(3);
+	while (strDone.GetLength() < strPath.GetLength())
+	{
+		int n = strRest.FindOneOf("\\/");
+		if (n != -1)
+		{
+			strDone += strRest.Left(n + 1);
+			strRest = strRest.Right(strRest.GetLength() - n - 1);
+		}
+		else
+			strDone += strRest;
+		CreateDirectory(strDone, NULL);
+	}
+	return TRUE;
 }
 
 void CSetupApp::TrimPath(CString strPath)
@@ -97,20 +108,20 @@ void CSetupApp::TrimPath(CString strPath)
 	}
 }
 
-// Stand-in: never called, so LINK drops it. The exe's import names show the original file had a function here that
-// referred to RegOpenKeyEx, RegSetValueEx and RegCloseKey (in that order).
-// Very likely it is SetRegString (SETUP.EXE, 0x40529d), with the same three calls in this order: with it
-// the whole import table is right too.
-// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
-// stand-in stays for now.
-BOOL SetRegStandIn(HKEY hRoot, LPCSTR pszKey, LPCSTR pszName, const BYTE* pData, DWORD cb)
+// SETUP.EXE: 0x40529d. The import names have RegOpenKeyEx, RegSetValueEx and RegCloseKey here, in this order.
+void CSetupApp::SetRegString(CString strKey, CString strName, CString strValue)
 {
 	HKEY hKey;
-	if (RegOpenKeyEx(hRoot, pszKey, 0, KEY_WRITE, &hKey) != ERROR_SUCCESS)
-		return FALSE;
-	RegSetValueEx(hKey, pszName, 0, REG_SZ, pData, cb);
-	RegCloseKey(hKey);
-	return TRUE;
+	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, strKey.GetBuffer(0), 0, KEY_ALL_ACCESS, &hKey) == ERROR_SUCCESS)
+	{
+		if (RegSetValueEx(hKey, strName, 0, REG_SZ, (BYTE*)strValue.GetBuffer(0), strValue.GetLength()) != ERROR_SUCCESS)
+		{
+			CString str;
+			str.Format("001: RegSetValueEx() failed: Key = %s, Value = %s, Data = %s", strKey, strName, strValue);
+			m_log.Write(str, FALSE);
+		}
+		RegCloseKey(hKey);
+	}
 }
 
 BOOL CSetupApp::GetRegString(CString strKey, CString strName, CString& strValue)
@@ -132,10 +143,6 @@ BOOL CSetupApp::GetRegString(CString strKey, CString strName, CString& strValue)
 	}
 	return FALSE;
 }
-
-// STAND-IN (fold order 4): not recovered code, never called, dropped by LINK. It only has the size (4 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int __fastcall FoldOrderStandIn4(int a) { return a + 0x41; }
 
 void CSetupApp::AddSlash(CString& strPath, CString strAdd)
 {
@@ -221,10 +228,6 @@ BOOL CSetupApp::IsTrue(CString strSection, CString strKey)
 		return TRUE;
 	return FALSE;
 }
-
-// STAND-IN (fold order 5): not recovered code, never called, dropped by LINK. It only has the size (58 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn5(int a, int b, int c, int d) { return (b ^ c) + c * b + d * 0x23 + (a ^ d) + b * c + c * 0x26 + (d ^ a) + a * d + b * 0x29 + (c ^ b) + d * a + a * 0x2c + (b ^ c); }
 
 CString* CSetupApp::Expand(CString strSection, CString strKey)
 {
@@ -435,26 +438,6 @@ int CSetupApp::CompareChar(HANDLE hIn, HANDLE hOut, char c)
 	return 0;
 }
 
-CString* CSetupApp::MakeKey(CString strName)
-{
-	CString* pRet = new CString(strName);
-	CString str(*pRet);
-	int pos = -1;
-	int n;
-	while ((n = str.FindOneOf("\\/:\"?<>|*")) != -1)
-	{
-		n++;
-		pos += n;
-		str = str.Mid(n);
-		pRet->SetAt(pos, '_');
-	}
-	return pRet;
-}
-
-// STAND-IN (fold order 6): not recovered code, never called, dropped by LINK. It only has the size (43 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn6(int a, int b, int c, int d) { return ((b ^ c) + c * b + d * 0x23 + (a ^ d) + b * c + c * 0x26 + (d ^ a)) + 0x41; }
-
 // The next two functions belong to the class the setup programs share. Nothing in this program calls them, so LINK
 // drops them; their references still set the order LINK takes library members in.
 void CSetupApp::RunProgram(CString strDir, CString strExe, CString strCmd)
@@ -521,6 +504,119 @@ void CSetupApp::RunSetup()
 // Never called, so LINK drops it. The exe's import names show its LoadLibrary, FindResource, FreeLibrary, LoadResource, LockResource
 // and SizeofResource (in that order). DROPPED, from SETUP.EXE: 0x4076e2. That program shares this class; compiled with /Od, as it
 // was, this function is the same there apart from where two locals stand on the stack (that follows their names, which are ours).
+// SETUP.EXE: 0x406ea4
+BOOL CSetupApp::IsInstalled(int n1, int n2)
+{
+	CString strSection("Product");
+	CString strKey;
+	CString strName;
+	SetItem(strSection, "RegistryPath", strKey);
+	SetItem(strSection, "InstalledPathString", strName);
+	CString str;
+	return GetRegString(strKey, strName, str);
+}
+
+// SETUP.EXE: 0x406fff
+void CSetupApp::SetAutoRun(BOOL bRun, BOOL bShowDialog)
+{
+	CString strSection("Product");
+	CString strKey;
+	CString strName;
+	SetItem(strSection, "RegistryPath", strKey);
+	SetItem(strSection, "AutoRunString", strName);
+	SetRegString(strKey, strName, bRun ? "1" : "0");
+	SetItem(strSection, "AutoRunShowDialogString", strName);
+	SetRegString(strKey, strName, bShowDialog ? "1" : "0");
+}
+
+// SETUP.EXE: 0x40723c
+void CSetupApp::CancelRename(CString strFile)
+{
+	char szSection[] = "rename";
+	char szKey[] = "NUL";
+	char szIni[] = "WinInit.ini";
+	char szTemp[] = "Temporary SCEE File.ini";
+	char szDefault[] = "";
+	OSVERSIONINFO osvi;
+	osvi.dwOSVersionInfoSize = sizeof(osvi);
+	GetVersionEx(&osvi);
+	if (osvi.dwPlatformId == VER_PLATFORM_WIN32_NT)
+		return;
+	char szDir[MAX_PATH];
+	char szIniPath[MAX_PATH];
+	char szTempPath[MAX_PATH];
+	GetWindowsDirectory(szDir, MAX_PATH);
+	strcat(szDir, "\\");
+	strcpy(szIniPath, szDir);
+	strcat(szIniPath, szIni);
+	HANDLE hIn = CreateFile(szIniPath, GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+	if (hIn == INVALID_HANDLE_VALUE)
+		return;
+	strcpy(szTempPath, szDir);
+	strcat(szTempPath, szTemp);
+	HANDLE hOut = CreateFile(szTempPath, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_FLAG_WRITE_THROUGH | FILE_ATTRIBUTE_NORMAL, NULL);
+	CString strFind = "NUL=" + strFile;
+	CString strLine;
+	int nLen = strFind.GetLength();
+	BOOL bMore;
+	do
+	{
+		bMore = ReadLine(hIn, strLine);
+		CString strStart = strLine.Left(nLen);
+		if (strStart.CompareNoCase(strFind))
+			WriteLine(hOut, strLine);
+	} while (bMore);
+	CloseHandle(hIn);
+	CloseHandle(hOut);
+	DeleteFile(szIniPath);
+	MoveFile(szTempPath, szIniPath);
+}
+
+// SETUP.EXE: 0x407520
+BOOL CSetupApp::WriteLine(HANDLE hFile, CString& str)
+{
+	return WriteStr(hFile, str.GetBuffer(0));
+}
+
+// SETUP.EXE: 0x407544
+BOOL CSetupApp::ReadLine(HANDLE hFile, CString& str)
+{
+	char c;
+	BOOL bOK = FALSE;
+	DWORD n;
+	str.Empty();
+	do
+	{
+		bOK = ReadFile(hFile, &c, 1, &n, NULL);
+		if (!bOK || n == 0)
+		{
+			str.Empty();
+			return FALSE;
+		}
+		str += c;
+		if (c == 0)
+			return FALSE;
+	} while (c != '\n');
+	return TRUE;
+}
+
+// SETUP.EXE: 0x4075b9
+CString* CSetupApp::MakeKey(CString strName)
+{
+	CString* pRet = new CString(strName);
+	CString str(*pRet);
+	int pos = -1;
+	int n;
+	while ((n = str.FindOneOf("\\/:\"?<>|*")) != -1)
+	{
+		n++;
+		pos += n;
+		str = str.Mid(n);
+		pRet->SetAt(pos, '_');
+	}
+	return pRet;
+}
+
 HICON CSetupApp::LoadDriverIcon(CString& strFile, int nWidth, int nHeight)
 {
 	HMODULE hMod;

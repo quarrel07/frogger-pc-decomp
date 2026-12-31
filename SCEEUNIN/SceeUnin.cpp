@@ -17,10 +17,6 @@ CSceeUninApp::CSceeUninApp()
 
 CSceeUninApp theApp;
 
-// STAND-IN (fold order 1): not recovered code, never called, dropped by LINK. It only has the size (11 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn1(int a) { return a * 0x31 + 0x32; }
-
 BOOL CSceeUninApp::InitInstance()
 {
 	HANDLE hSemaphore = CreateSemaphore(NULL, 1, 1, "SCEEUNIN");

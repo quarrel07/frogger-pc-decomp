@@ -3,6 +3,12 @@
 class CUninstallDlg : public CDialog
 {
 public:
+	// not called in this program, from SETUP.EXE (UninstallDlg.cpp)
+	int WideToAnsi(LPSTR psz, LPCWSTR pwsz, int cb);
+	int AnsiToWide(LPWSTR pwsz, LPCSTR psz, int cch);
+	HRESULT GuidFromString(LPCWSTR pwsz, GUID* pGuid);
+	void ReadHex(BYTE* pOut, LPSTR* pp, int nBytes, BOOL bReverse);
+	int HexDigit(LPSTR p);
 	CUninstallDlg(CWnd* pParent = NULL);
 	CUninstallDlg(CSceeUninApp* pApp, CWnd* pParent = NULL);
 

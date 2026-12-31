@@ -40,6 +40,14 @@ BEGIN_MESSAGE_MAP(CUninstallDlg, CDialog)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
+// STAND-IN (fold order 1): not recovered code, never called, dropped by LINK. It only has the size (11 bytes, 0 relocations)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn1(int a) { return a * 0x31 + 0x32; }
+
+// STAND-IN (fold order 2): not recovered code, never called, dropped by LINK. It only has the size (20 bytes, 0 relocations)
+// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
+int FoldOrderStandIn2(int a) { return ((((a * 0x31) ^ 0x32) * 0x33) ^ 0x34) * 0x35; }
+
 BOOL CUninstallDlg::Step4()
 {
 	CString strPath = m_pApp->m_str318;
@@ -391,10 +399,6 @@ BOOL CUninstallDlg::Step3()
 	return TRUE;
 }
 
-// STAND-IN (fold order 7): not recovered code, never called, dropped by LINK. It only has the size (57 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn7(int a, int b, int c, int d) { return (a * 0x11 + (b ^ a) + c * d + d * 0x14 + (a ^ b) + b * a + c * 0x17 + (d ^ c) + a * b + b * 0x1a) + 0x41; }
-
 void CUninstallDlg::DeleteRegKey(HKEY hRoot, CString strKey, int nValues)
 {
 	DWORD cbName = 0x400;
@@ -426,6 +430,85 @@ BOOL CUninstallDlg::Step1()
 	SetStatus(FALSE);
 	Sleep(2000);
 	return TRUE;
+}
+
+// DROPPED (likely): five small functions that aren't called here, from SETUP.EXE, where they stand together (0x40d625-0x40d8c0).
+// The exe's imports show a use of MultiByteToWideChar and then of WideCharToMultiByte in this program's own code, after this
+// file's others: these two functions have them. In SETUP.EXE they stand the other way around. The other three (GuidFromString,
+// ReadHex, HexDigit) are here because they belong to the same group there; nothing in this exe shows them directly. The class,
+// the place and the names are ours. SETUP.EXE: 0x40d65b
+int CUninstallDlg::AnsiToWide(LPWSTR pwsz, LPCSTR psz, int cch)
+{
+	int n;
+	n = MultiByteToWideChar(CP_ACP, 0, psz, -1, pwsz, cch);
+	return n;
+}
+
+// SETUP.EXE: 0x40d625
+int CUninstallDlg::WideToAnsi(LPSTR psz, LPCWSTR pwsz, int cb)
+{
+	int n;
+	BOOL bUsed;
+	n = WideCharToMultiByte(CP_ACP, 0, pwsz, -1, psz, cb, "-", &bUsed);
+	return n;
+}
+
+// SETUP.EXE: 0x40d688
+HRESULT CUninstallDlg::GuidFromString(LPCWSTR pwsz, GUID* pGuid)
+{
+	char szGuid[64];
+	LPSTR p = szGuid;
+	WideToAnsi(p, pwsz, sizeof(szGuid));
+	if (*p != '{')
+		return E_FAIL;
+	p++;
+	BYTE* pOut = (BYTE*)pGuid;
+	int nBytes = 4;
+	ReadHex(pOut, &p, nBytes, TRUE);
+	pOut += nBytes;
+	nBytes = 2;
+	ReadHex(pOut, &p, nBytes, TRUE);
+	pOut += nBytes;
+	nBytes = 2;
+	ReadHex(pOut, &p, nBytes, TRUE);
+	pOut += nBytes;
+	nBytes = 8;
+	ReadHex(pOut, &p, nBytes, FALSE);
+	pOut += nBytes;
+	if (*p != '}')
+	{
+		memset(pGuid, 0, sizeof(GUID));
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+// SETUP.EXE: 0x40d78f
+void CUninstallDlg::ReadHex(BYTE* pOut, LPSTR* pp, int nBytes, BOOL bReverse)
+{
+	for (int i = 0; i < nBytes; i++)
+	{
+		if (**pp == '-')
+			(*pp)++;
+		if (bReverse == TRUE)
+			*(pOut + nBytes - (i + 1)) = (HexDigit(*pp) << 4) + HexDigit(*pp + 1);
+		else
+			pOut[i] = (HexDigit(*pp) << 4) + HexDigit(*pp + 1);
+		*pp += 2;
+	}
+}
+
+// SETUP.EXE: 0x40d856
+int CUninstallDlg::HexDigit(LPSTR p)
+{
+	char c = *p;
+	if (c >= '0' && c <= '9')
+		return c - '0';
+	if (c >= 'a' && c <= 'f')
+		return c - 'a' + 10;
+	if (c >= 'A' && c <= 'F')
+		return c - 'A' + 10;
+	return 0;
 }
 
 BOOL CUninstallDlg::OnInitDialog()
@@ -484,10 +567,6 @@ BOOL CUninstallDlg::SetStatus(BOOL bX)
 	SetDlgItemText(1004, m_str168);
 	return TRUE;
 }
-
-// STAND-IN (fold order 8): not recovered code, never called, dropped by LINK. It only has the size (8 bytes, 0 relocations)
-// and the place of an unknown dropped function, which decide the copy LINK keeps of identical functions.
-int FoldOrderStandIn8(int a) { return a + 0x48; }
 
 BOOL CUninstallDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 {
