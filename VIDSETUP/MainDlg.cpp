@@ -7,13 +7,6 @@
 #include <d3d.h>
 #include "DxGuids.h"
 
-// STAND-IN (unknown declarations): three declarations nothing uses. The compiler's operand order in AddMode
-// depends on how many names are declared before it (it matches with 3, 7, 11... more); the original file
-// declared something here that is not known
-void UnknownDecl1();
-void UnknownDecl2();
-void UnknownDecl3();
-
 // IDirect3D2 (DirectX 5): only the methods used here
 #undef INTERFACE
 #define INTERFACE IDirect3D2

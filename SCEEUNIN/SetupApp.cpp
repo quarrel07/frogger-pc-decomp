@@ -51,6 +51,10 @@ WORD GetLanguage()
 
 // Stand-in, never called (LINK drops it): the order of the exe's import address table shows that the original file
 // referred here to one more KERNEL32 function, which no code that is kept uses. Which function is not known.
+// Very likely that function is CreateDirectory, in MakePath (SETUP.EXE, 0x404f4d): it stands between the destructor and
+// TrimPath there, and with it the whole import table is right too.
+// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
+// stand-in stays for now.
 WORD GetSystemLanguageStandIn()
 {
 	return (WORD)(GetSystemDefaultLCID() & 0x3ff);
@@ -94,7 +98,11 @@ void CSetupApp::TrimPath(CString strPath)
 }
 
 // Stand-in: never called, so LINK drops it. The exe's import names show the original file had a function here that
-// referred to RegOpenKeyEx, RegSetValueEx and RegCloseKey (in that order); its code is not known.
+// referred to RegOpenKeyEx, RegSetValueEx and RegCloseKey (in that order).
+// Very likely it is SetRegString (SETUP.EXE, 0x40529d), with the same three calls in this order: with it
+// the whole import table is right too.
+// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
+// stand-in stays for now.
 BOOL SetRegStandIn(HKEY hRoot, LPCSTR pszKey, LPCSTR pszName, const BYTE* pData, DWORD cb)
 {
 	HKEY hKey;
@@ -510,6 +518,39 @@ void CSetupApp::RunSetup()
 	str.ReleaseBuffer(0);
 }
 
+// Never called, so LINK drops it. The exe's import names show its LoadLibrary, FindResource, FreeLibrary, LoadResource, LockResource
+// and SizeofResource (in that order). DROPPED, from SETUP.EXE: 0x4076e2. That program shares this class; compiled with /Od, as it
+// was, this function is the same there apart from where two locals stand on the stack (that follows their names, which are ours).
+HICON CSetupApp::LoadDriverIcon(CString& strFile, int nWidth, int nHeight)
+{
+	HMODULE hMod;
+	LPCSTR pszFile = strFile;
+	hMod = LoadLibrary(pszFile);
+	if (!hMod)
+		return ::LoadIcon(NULL, IDI_APPLICATION);
+	HRSRC hRes;
+	int i = 1;
+	do
+	{
+		hRes = FindResource(hMod, MAKEINTRESOURCE(i), RT_GROUP_ICON);
+		i++;
+	} while (i <= 0x7fff && !hRes);
+	if (!hRes)
+	{
+		FreeLibrary(hMod);
+		return ::LoadIcon(NULL, IDI_APPLICATION);
+	}
+	HGLOBAL hData = LoadResource(hMod, hRes);
+	LPVOID pData = LockResource(hData);
+	int nID = LookupIconIdFromDirectoryEx((PBYTE)pData, TRUE, 0, 0, 0);
+	hRes = FindResource(hMod, MAKEINTRESOURCE(nID), RT_ICON);
+	hData = LoadResource(hMod, hRes);
+	pData = LockResource(hData);
+	HICON hIcon = CreateIconFromResourceEx((PBYTE)pData, SizeofResource(hMod, hRes), TRUE, 0x30000, nWidth, nHeight, 0);
+	FreeLibrary(hMod);
+	return hIcon;
+}
+
 void CSetupApp::SetDlgString(CWnd* pWnd, int nIDCtl, UINT nID)
 {
 	CString* p = GetStringPtr(nID);
@@ -524,9 +565,10 @@ void CSetupApp::SetDlgText(CWnd* pWnd, UINT nID)
 	delete p;
 }
 
-// Stand-in: never called, so LINK drops it (/O1 implies /Gy). The original file had a function referring to
-// vsprintf here: that reference sets the order LINK takes LIBCMT members in (the exe's layout shows it).
-void DebugTrace(LPCSTR pszFormat, ...)
+// Never called, so LINK drops it (/O1 implies /Gy). Its reference to vsprintf sets the order LINK takes LIBCMT members in, and the
+// exe's layout shows it. DROPPED, from SETUP.EXE: 0x4078d0. That program shares this class, and this function is the same there
+// byte for byte (compiled with /Od, as it was).
+void CSetupApp::Trace(int nLevel, LPCSTR pszFormat, ...)
 {
 	char szBuf[256];
 	va_list args;
@@ -534,35 +576,6 @@ void DebugTrace(LPCSTR pszFormat, ...)
 	vsprintf(szBuf, pszFormat, args);
 	va_end(args);
 	OutputDebugString(szBuf);
-}
-
-// Stand-in, never called (LINK drops it): the exe's import names show the original file had a function here that
-// referred to LoadLibrary, FindResource, FreeLibrary, LoadResource, LockResource and SizeofResource (in that order).
-// The other setup program's icon loader has that order, so its code stands here; the original's name is not known.
-HICON LoadDriverIconStandIn(const CString* pstrFile, int nWidth, int nHeight)
-{
-	HMODULE hMod = LoadLibrary(*pstrFile);
-	if (!hMod)
-		return ::LoadIcon(NULL, IDI_APPLICATION);
-	HRSRC hGroup;
-	int i = 1;
-	do
-	{
-		hGroup = FindResource(hMod, MAKEINTRESOURCE(i), RT_GROUP_ICON);
-		i++;
-	} while (i <= 0x7fff && !hGroup);
-	if (!hGroup)
-	{
-		FreeLibrary(hMod);
-		return ::LoadIcon(NULL, IDI_APPLICATION);
-	}
-	void* pGroup = LockResource(LoadResource(hMod, hGroup));
-	int nID = LookupIconIdFromDirectoryEx((PBYTE)pGroup, TRUE, 0, 0, 0);
-	HRSRC hIcon = FindResource(hMod, MAKEINTRESOURCE(nID), RT_ICON);
-	void* pBits = LockResource(LoadResource(hMod, hIcon));
-	HICON hResult = CreateIconFromResourceEx((PBYTE)pBits, SizeofResource(hMod, hIcon), TRUE, 0x30000, nWidth, nHeight, 0);
-	FreeLibrary(hMod);
-	return hResult;
 }
 
 CTempFile::CTempFile()

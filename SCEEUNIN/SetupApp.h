@@ -67,6 +67,9 @@ public:
 	void RunSetup();                                        // not called in this program
 	void SetDlgText(CWnd* pWnd, UINT nID);                  // 0x4027ff
 	void Log(LONG nError);
+	// both in SETUP.EXE, the game's installer, which shares this class; not called in this program. The names are ours
+	HICON LoadDriverIcon(CString& strFile, int nWidth, int nHeight);    // 0x4076e2
+	void Trace(int nLevel, LPCSTR pszFormat, ...);          // 0x4078d0
 	void AddSlashRef(CString& strPath, const CString& strAdd);
 
 	CStrTable m_strings;            // 0xc0

@@ -52,6 +52,10 @@ WORD GetLanguage()
 
 // STAND-IN, never called (LINK drops it): the order of the exe's import address table shows that the original file
 // referred here to one more KERNEL32 function, which no code that is kept uses (SCEEUNIN's copy of this class has the same).
+// Very likely that function is CreateDirectory, in MakePath (SETUP.EXE, 0x404f4d): it stands between the destructor and
+// TrimPath there, and with it the whole import table is right too.
+// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
+// stand-in stays for now.
 LCID GetSystemLanguageStandIn()
 {
 	return GetSystemDefaultLCID();
@@ -91,9 +95,13 @@ void CSetupApp::TrimPath(CString strPath)
 }
 
 // Stand-in: never called, so LINK drops it. The exe's import names show the original file had a function here that
-// referred to RegOpenKeyEx, RegSetValueEx and RegCloseKey (in that order); its code is not known.
+// referred to RegOpenKeyEx, RegSetValueEx and RegCloseKey (in that order).
 // (VIDSETUP: copied from SCEEUNIN's SetupApp.cpp, which shares this file; here too they set the order LINK takes
 // library members in: the whole file differs in fewer bytes with them)
+// Very likely it is SetRegString (SETUP.EXE, 0x40529d), with the same three calls in this order: with it
+// the whole import table is right too.
+// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
+// stand-in stays for now.
 BOOL SetRegStandIn(HKEY hRoot, LPCSTR pszKey, LPCSTR pszName, const BYTE* pData, DWORD cb)
 {
 	HKEY hKey;
@@ -537,24 +545,14 @@ void CSetupApp::SetDlgText(CWnd* pWnd, UINT nID)
 	delete p;
 }
 
-// Stand-in: never called, so LINK drops it (/O2 implies /Gy). The original file had a function referring to
-// vsprintf here: that reference sets the order LINK takes LIBCMT members in (the exe's layout shows it).
+// Stand-in: never called, so LINK drops it. The exe's import names show the original file had a function here that referred to
+// LoadLibrary, FindResource, FreeLibrary, LoadResource, LockResource and SizeofResource (in that order).
 // (VIDSETUP: copied from SCEEUNIN's SetupApp.cpp, which shares this file; here too they set the order LINK takes
 // library members in: the whole file differs in fewer bytes with them)
-void DebugTrace(LPCSTR pszFormat, ...)
-{
-	char szBuf[256];
-	va_list args;
-	va_start(args, pszFormat);
-	vsprintf(szBuf, pszFormat, args);
-	va_end(args);
-	OutputDebugString(szBuf);
-}
-
-// Stand-in like DebugTrace: the exe's import names show the original file had a function here that referred to
-// LoadLibrary, FindResource, FreeLibrary, LoadResource, LockResource and SizeofResource (in that order); its code is not known.
-// (VIDSETUP: copied from SCEEUNIN's SetupApp.cpp, which shares this file; here too they set the order LINK takes
-// library members in: the whole file differs in fewer bytes with them)
+// Very likely it is LoadDriverIcon (SETUP.EXE, 0x4076e2), with the same six calls in this order: with it
+// the whole import table is right too.
+// But with its code here LINK keeps other copies of some identical functions (see the fold order stand-ins), so this
+// stand-in stays for now.
 LPVOID LoadResStandIn(LPCSTR pszLib, LPCSTR pszName, LPCSTR pszType, DWORD* pcb)
 {
 	HINSTANCE hLib = LoadLibrary(pszLib);
@@ -568,6 +566,19 @@ LPVOID LoadResStandIn(LPCSTR pszLib, LPCSTR pszName, LPCSTR pszType, DWORD* pcb)
 	LPVOID p = LockResource(h);
 	*pcb = SizeofResource(hLib, hRes);
 	return p;
+}
+
+// Never called, so LINK drops it (/O2 implies /Gy). Its reference to vsprintf sets the order LINK takes LIBCMT members in, and the
+// exe's layout shows it. DROPPED, from SETUP.EXE: 0x4078d0. That program shares this class, and this function is the same there
+// byte for byte (compiled with /Od, as it was).
+void CSetupApp::Trace(int nLevel, LPCSTR pszFormat, ...)
+{
+	char szBuf[256];
+	va_list args;
+	va_start(args, pszFormat);
+	vsprintf(szBuf, pszFormat, args);
+	va_end(args);
+	OutputDebugString(szBuf);
 }
 
 CTempFile::CTempFile()

@@ -68,6 +68,8 @@ public:
 	void RunProgram(CString strDir, CString strExe, CString strCmd);  // 0x403de0
 	void RunSetup();                                        // 0x404060
 	void Log(LONG nError);
+	// in SETUP.EXE, the game's installer, which shares this class; not called in this program. The name is ours
+	void Trace(int nLevel, LPCSTR pszFormat, ...);          // 0x4078d0
 	void AddSlashRef(CString& strPath, const CString& strAdd);
 
 	CStrTable m_strings;            // 0xc0
