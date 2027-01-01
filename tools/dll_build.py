@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a renderer DLL of the game from its own folder (MRGLD16R/, MRD3D/) and compare it with the user's own copy from the disc.
 
-build.py --dll MRGLD16R runs this (it can run alone too: dll_build.py MRGLD16R [--out DIR]); check.py --dll MRGLD16R
+build.py --dll MRGLD16R runs this (it can run alone too: dll_build.py MRGLD16R [--changed] [--out DIR]); check.py --dll MRGLD16R
 compares a built DLL again. Like FROGGER.EXE, with the same tools and limits (vctools):
   1. config/dlls/<NAME>_vars.tsv, "c" rows: the starting values of the variables that the C defines (#ifdef GAME_DATA), as
      include files written from the user's DLL (gen/; pointers as names and texts). Then compile each object's .c of
@@ -25,6 +25,8 @@ compares a built DLL again. Like FROGGER.EXE, with the same tools and limits (vc
      COMMON variables at the end of the last object instead of an object of their own (cv_layout). The time stamps are the user's DLL's, given to LIB and LINK as their clock: copied
   5. compare every byte with the user's DLL: each differing range with its section and the function or variable there
 The result is build/dlls/<NAME>.DLL (and .map). Exit status: 0 identical, 1 it differs, 2 nothing was built.
+--changed: for a DLL whose source you changed. The same build, but the end says how many functions differ (tools/dllmatch.py)
+and where the DLL is, and the exit status is 0 unless something doesn't compile or link.
 """
 import argparse
 import contextlib
@@ -39,6 +41,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import attach  # noqa: E402
+import changed  # noqa: E402
 import check  # noqa: E402
 import extract_data  # noqa: E402
 import match  # noqa: E402
@@ -613,7 +616,7 @@ def real_drive_c(env):
                 shutil.rmtree(dst)
 
 
-def build(name, out, say=print):
+def build(name, out, say=print, is_changed=False):
     """-> exit status, as the docstring says"""
     cfg = DLLS[name]
     t0 = time.time()
@@ -770,7 +773,20 @@ def build(name, out, say=print):
         f'        1 text   the DLL\'s name in its export directory ({export_name})\n'
         '        2 values the time stamps of the link (and of the export object) and of the resources, given to LIB, LINK and '
         'CVTRES as their clock')
-    return report(name, os.path.join(out, name + '.DLL'), say)
+    result = os.path.join(out, name + '.DLL')
+    with open(result, 'rb') as f:
+        same = f.read() == want
+    r = vctools.limited_run([sys.executable, os.path.join(ROOT, 'tools/dllmatch.py'), name,
+                             *[os.path.join(work, o + '.obj') for o in cfg['objects']]], timeout=600)
+    found = changed.functions('dllmatch.py', r.stdout)
+    if is_changed:
+        if not found:
+            raise Failed(f'tools/dllmatch.py could not compare the functions (the DLL is there: {result}):\n{r.stdout[-2000:]}{r.stderr[-2000:]}')
+        say(changed.finished(result, found, same))
+        return 0
+    if not same:
+        say('\n' + changed.refused(found[0] if found else [], f'tools/build.py --dll {name}'))
+    return report(name, result, say)
 
 
 def report(name, path, say=print):
@@ -794,9 +810,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('name', choices=sorted(DLLS))
     ap.add_argument('--out', default=os.path.join(ROOT, 'build/dlls'))
+    ap.add_argument('--changed', action='store_true')
     a = ap.parse_args(argv)
     try:
-        return build(a.name, os.path.abspath(a.out), lambda s: print(s, flush=True))
+        return build(a.name, os.path.abspath(a.out), lambda s: print(s, flush=True), a.changed)
     except (Failed, vctools.Refused) as e:
         print(f'{e}\n\n{a.name}.DLL was not built.', flush=True)
         return 2

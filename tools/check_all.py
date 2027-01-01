@@ -96,6 +96,8 @@ def main():
         rows.append((file, text, time.time() - t))
         print(f'{file:<14}{text}   ({time.time() - t:.0f} s)', flush=True)
     print(f'\n{len(rows) - bad} of {len(rows)} files match byte for byte')
+    if bad:
+        print('If you changed the source on purpose, build the file with --changed (README.md, "Building a changed game")')
     sys.exit(1 if bad else 0)
 
 

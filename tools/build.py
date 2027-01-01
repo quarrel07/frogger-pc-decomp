@@ -8,8 +8,8 @@ The second one is the result. The first one must be exactly the recorded exe (AL
 The recovered source is v3.0e's 1198 functions, and a few functions that v3.0e's linker very likely or likely dropped. Those
 are rebuilt from another build (press, July 1997), not recovered from v3.0e (config/dropped.tsv, tools/dropped_check.py).
 The stand-ins are NOT recovered code (tools/linker_standins.py, config/linker_standins.tsv). The first link never uses them.
-Usage: build.py [--tools native|microsoft] [--msvcrt40 PATH] [--no-standins] [--real-link] [--fill-missing] [--src DIR] [--out DIR]
-       build.py --dll MRGLD16R [--tools native|microsoft] [--msvcrt40 PATH]    a renderer DLL instead (tools/dll_build.py)
+Usage: build.py [--changed] [--tools native|microsoft] [--msvcrt40 PATH] [--no-standins] [--real-link] [--fill-missing] [--src DIR] [--out DIR]
+       build.py --dll MRGLD16R [--changed] [--tools native|microsoft] [--msvcrt40 PATH]    a renderer DLL instead (tools/dll_build.py)
 It needs game/disc (a copy of the whole disc) and Visual C++ 4.2 in reference/msvc42, checked by SHA-1 (NEEDED).
 --tools          native: VC 4.2's tools translated to arm64 code (tools/native/setup.py; only on an arm64 Mac).
                  microsoft: Microsoft's own CL, LIB, CVTRES and LINK, directly on Windows and through Wine or CrossOver
@@ -36,6 +36,10 @@ Microsoft's own tools have also given both exes, on Windows XP, with one MSVCRT4
 If LINK cannot resolve a name, it stops with the list (build/exe/missing.tsv), and there is no exe.
 Every program it starts has limits that the kernel enforces (vctools.limited_run).
 
+--changed        build a game whose source you changed. A function that differs from the original doesn't stop the build; a file
+                 that doesn't compile, or a failed link, still does. The end says how many functions differ (tools/check.py) and
+                 where the exe is, and the exit status is 0. It is the link without the stand-ins: they are no code of the game,
+                 they were chosen so that the original source gives the original's bytes, and the checks on them only fit that
 --no-standins    only the link without the stand-ins. It doesn't load linker_standins.py or its table, so they can be missing
 --fill-missing   go on with something for the missing names (filled.tsv): a second name for a variable that has another
                  name already (renamed in copies of the objects), functions that are 16 bytes of int3, and 4 zero
@@ -72,6 +76,7 @@ if __name__ == '__main__':
     import vctools
     vctools.utf8_again()
 import attach  # noqa: E402
+import changed  # noqa: E402
 import check  # noqa: E402
 import extract_data  # noqa: E402
 import gen_data  # noqa: E402
@@ -378,6 +383,15 @@ def source(folder):
 SOURCE = source(os.path.join(ROOT, 'FROGGER'))
 
 
+def compare_functions():
+    """tools/check.py on every function of FROGGER, with the tools of this build -> changed.functions()'s result, or None"""
+    env = dict(os.environ)
+    if vctools.route() == 'microsoft':
+        env['VC'] = 'microsoft'
+    r = vctools.limited_run([sys.executable, os.path.join(ROOT, 'tools/check.py'), '--no-proof'], env=env, timeout=1800)
+    return changed.functions('check.py', r.stdout)
+
+
 def verdict(want, alone, both=None, count=0):
     """-> (the last line, the exit status). alone, both: the bytes of the exes without and with the stand-ins. both is None
     when the stand-ins weren't used. count: how many stand-ins there are."""
@@ -407,6 +421,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument('--tools', choices=['native', 'microsoft'], default=vctools.default_route())
     ap.add_argument('--msvcrt40', metavar='PATH')
+    ap.add_argument('--changed', action='store_true')
     ap.add_argument('--no-standins', action='store_true')
     ap.add_argument('--fill-missing', action='store_true')
     ap.add_argument('--real-link', action='store_true')
@@ -414,6 +429,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'build/exe'))
     ap.add_argument('--dll', metavar='NAME', help='build a renderer DLL instead: tools/dll_build.py')
     a = ap.parse_args()
+    if a.changed and (a.fill_missing or a.real_link or a.src != ap.get_default('src')):
+        ap.error('--changed builds FROGGER as it is: not with --fill-missing, --real-link or --src')
     why = vctools.check_route(a.tools)
     if why:
         fail(f'--tools {a.tools}: {why}')
@@ -424,7 +441,7 @@ def main():
         os.environ['VC_TOOLS'] = a.tools
         if a.tools == 'microsoft':
             check_inputs(a.msvcrt40)
-        sys.exit(dll_build.main([a.dll] + (['--out', os.path.abspath(a.out)] if a.out != ap.get_default('out') else [])))
+        sys.exit(dll_build.main([a.dll] + ['--changed'] * a.changed + (['--out', os.path.abspath(a.out)] if a.out != ap.get_default('out') else [])))
     if a.tools == 'microsoft' and a.real_link:
         fail('--real-link is only for the native route: the microsoft route links with the real LINK.EXE already')
     os.environ['VC_TOOLS'] = a.tools
@@ -437,7 +454,9 @@ def main():
     trial = a.fill_missing or src != os.path.normpath(os.path.join(ROOT, 'FROGGER'))
     t0 = time.time()
     rows, note = [], ''
-    if a.no_standins or a.fill_missing:
+    if a.changed:
+        print('Building a changed FROGGER.EXE, without the linker stand-ins.', flush=True)
+    elif a.no_standins or a.fill_missing:
         print(f'Building FROGGER.EXE without the linker stand-ins, from {SOURCE}'
               + (', WITH SOMETHING FOR THE MISSING NAMES, SO NOT A BUILD OF THE GAME' * a.fill_missing) + '.', flush=True)
     else:
@@ -556,13 +575,21 @@ def main():
     if code or not os.path.exists(built):
         fail('The link failed, so there is no exe to compare.')
     want, alone, both, texts, unused = data.raw, open(built, 'rb').read(), None, [], ()
+    if a.changed:
+        found = compare_functions()
+        if not found:
+            fail(f'tools/check.py could not compare the functions (the exe is there: {built})')
+        print(changed.finished(built, found, sha1(built) == ALONE or alone == want), flush=True)
+        sys.exit(0)
+    is_changed = sha1(built) != ALONE and alone != want and not trial
+    hint = '\n' + changed.refused((compare_functions() or [[]])[0], 'tools/build.py') if is_changed else ''
     if rows:
         before, where = files_in(link), [os.path.join(out, x) for x in ('link_standins', 'link_marked')]
         try:
             linker_standins.link(rows, link, where[0], run_tool)
             texts, unused = linker_standins.measure(rows, link, *where, run_tool)
         except linker_standins.Refused as e:
-            fail(str(e))
+            fail(str(e) + '\n' + hint)
         if files_in(link) != before:
             fail("A's files changed while B was made")
         with open(os.path.join(where[0], 'frogger.exe'), 'rb') as f:
@@ -611,6 +638,9 @@ def main():
         print(f'\n(tools/firstdiff.py {os.path.relpath(built, ROOT)} {os.path.relpath(built, ROOT)[:-3]}map names the differences.)')
     if trial:
         line, status = 'A TRIAL, NOT A BUILD OF THE GAME: ' + line, 3
+    if hint:
+        print(hint)
+        line += '. For a changed game: tools/build.py --changed'
     print('\n' + line, flush=True)
     sys.exit(status)
 

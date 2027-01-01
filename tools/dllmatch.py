@@ -89,7 +89,7 @@ def compare(code, rel, orig):
     while n and code[n - 1] in (0x90, 0xcc) and n - 1 not in rel:
         n -= 1
     for i in range(n):
-        if i not in rel and code[i] != orig[i]:
+        if i >= len(orig) or i not in rel and code[i] != orig[i]:
             return i
     if n < len(orig) and orig[n] not in (0xcc, 0x90):
         return n

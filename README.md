@@ -102,6 +102,33 @@ python3 tools/native/setup.py
 
 To build a single file, use `tools/build.py` for the game, `tools/build.py --dll MRD3D08R` for a DLL, or `tools/setup_build.py VIDSETUP` for a setup program.
 
+### Building a changed game
+
+The normal build reports an error when the result isn't the original, and names the functions that differ. After changing the source, build with `--changed` instead. On Windows:
+
+```
+py -3 tools\build.py --changed
+```
+
+On macOS:
+
+```
+python3 tools/build.py --changed
+```
+
+A file that doesn't compile, or a failed link, still stops the build. Otherwise it ends with the number of functions that differ from the original, their names, and the path of the new exe, `build/exe/link/frogger.exe`. A change to one function can also change the compiled code of others in the same file. The build never runs the exe. To play it, put it in a copy of the installed game's folder.
+
+A changed game is linked without the linker stand-ins. They aren't code of the game, and they only serve to make the unchanged source give the original's exact bytes.
+
+The other programs have the same option:
+
+| Program | Command | Result |
+|---|---|---|
+| a renderer DLL | `tools/build.py --dll MRD3D08R --changed` | `build/dlls/MRD3D08R.DLL` |
+| a setup program | `tools/setup_build.py VIDSETUP --changed` | `build/setup/VIDSETUP/VIDSETUP.EXE` |
+
+MRD3D08R.DLL and MRD3D16R.DLL share the source in `MRD3D/`, so a change there needs both built. New functions and variables go into the existing source files: the build refuses a file in `FROGGER/` without a function of the original.
+
 ## Project structure
 
 ```

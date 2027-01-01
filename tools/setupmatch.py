@@ -137,7 +137,7 @@ def main():
         if ok:
             good += 1
             good_bytes += size
-        print(f'{addr:08x} {size:5} {"match   " if ok else "DIFF    "} {label}' + ('' if ok else f'  (ours {len(mine)} B)'))
+        print(f'{addr:08x} {size:5} {"match   " if ok else "DIFF    "} {label}' + ('' if ok else f'  (ours {len(mine)} B) {sym}'))
         if not ok and verbose:
             a, t = masked(mine, relocs), masked(target, relocs)
             d = next((i for i in range(min(len(a), len(t))) if a[i] != t[i]), min(len(a), len(t)))

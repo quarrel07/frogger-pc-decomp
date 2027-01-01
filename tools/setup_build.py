@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Build a setup program (FROGNUKE, later SCEEUNIN and VIDSETUP) with Visual C++ 5.0 SP1 and compare it with the user's exe.
 
-Usage: setup_build.py PROGRAM [--no-link]
+Usage: setup_build.py PROGRAM [--changed] [--no-link]
 Steps: the resources are copied from the user's exe (game/disc/FROGGER/<PROGRAM>.EXE) into a .res file at build time
 (nothing of the game is in the repository), StdAfx.cpp makes the precompiled header (/Yc) and each other <PROGRAM>/*.cpp
 is compiled with it (/Yu), as an AppWizard project does (CL through tools/vc5tools.py), the functions are compared
 (tools/setupmatch.py), LINK 5.02 links the objects and the .res (NAFXCW, LIBCMT and CTL3D32S come from the objects'
 default libraries), and the whole file is compared byte for byte. The time stamps LINK and its CVTRES write are read
 from the user's exe at build time (the file header's, and the resource directory's). Output: build/setup/<PROGRAM>/.
+Exit status: 0 the same, 1 it differs or something failed. --changed: for a program whose source you changed. The same build, but
+the end says how many functions differ and where the exe is, and the exit status is 0 unless something doesn't compile or link.
 """
 import os
 import struct
@@ -15,6 +17,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changed  # noqa: E402
 import setupmatch  # noqa: E402
 import vc5tools  # noqa: E402
 import vctools  # noqa: E402
@@ -236,7 +239,9 @@ def main():
                                     *[vctools.winpath(os.path.join(src, s)) for s in files]], out)
         if r.returncode:
             sys.exit(f'{" ".join(files)}: CL failed\n{r.stdout}{r.stderr}')
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'setupmatch.py'), prog, *[os.path.join(out, o) for o in objs[:-1] if o in [os.path.splitext(x)[0] + '.obj' for x in sources]], *(['-v'] if '--v' in sys.argv else [])])
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'setupmatch.py'), prog, *[os.path.join(out, o) for o in objs[:-1] if o in [os.path.splitext(x)[0] + '.obj' for x in sources]], *(['-v'] if '--v' in sys.argv else [])], stdout=subprocess.PIPE, universal_newlines=True)
+    sys.stdout.write(r.stdout)
+    found = changed.functions('setupmatch.py', r.stdout)
     if '--no-link' in sys.argv:
         return
     for name in IMPORT_LIBS.get(prog, []):
@@ -248,7 +253,19 @@ def main():
     sys.stdout.write(r.stdout + r.stderr)
     if r.returncode:
         sys.exit(f'{prog}: LINK failed')
-    print(f'{prog}.EXE: ' + compare(os.path.join(out, prog + '.EXE'), exe))
+    built = os.path.join(out, prog + '.EXE')
+    result = compare(built, exe)
+    same = result.startswith('byte for byte the same')
+    if '--changed' in sys.argv:
+        if not found:
+            sys.exit(f'tools/setupmatch.py could not compare the functions (the exe is there: {built})')
+        print(changed.finished(built, found, same))
+        return
+    if not same:
+        print(changed.refused(found[0] if found else [], f'tools/setup_build.py {prog}'))
+    print(f'{prog}.EXE: ' + result)
+    if not same:
+        sys.exit(1)
 
 
 if __name__ == '__main__':
