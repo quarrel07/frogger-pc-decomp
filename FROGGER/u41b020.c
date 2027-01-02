@@ -162,7 +162,7 @@ extern s32 g_474dac;
 extern s32 g_497098;
 s32 __cdecl MNSend_41c4c0(s32 from, s32 to, s32 flags, void *data, s32 size);
 
-void MNFindCurrentGamePlayers_41bc10(void);
+s32 *MNFindCurrentGamePlayers_41bc10(void);
 s32 *MNGetPlayerList_41b4a0(void);
 
 /* FUNCTION 0x0041b1e0 */
@@ -674,9 +674,9 @@ s32 *__cdecl MNFindPlayers_41bbc0(void *guid, s32 flags)
 }
 
 /* FUNCTION 0x0041bc10 */
-void MNFindCurrentGamePlayers_41bc10(void)
+s32 *MNFindCurrentGamePlayers_41bc10(void)
 {
-    MNFindPlayers_41bbc0(g_474d68 + 8, 0);
+    return MNFindPlayers_41bbc0(g_474d68 + 8, 0);
 }
 
 /* FUNCTION 0x0041bc30 */
@@ -834,9 +834,9 @@ s32 *__cdecl MNFindSessions_41c150(NET_GUID *app, s32 flags)
 }
 
 /* FUNCTION 0x0041c200 */
-void MNFindActiveSessions_41c200(void)
+s32 *MNFindActiveSessions_41c200(void)
 {
-    MNFindSessions_41c150((NET_GUID *)g_474d6c, 0x11);
+    return MNFindSessions_41c150((NET_GUID *)g_474d6c, 0x11);
 }
 
 /* FUNCTION 0x0041c220 */
@@ -898,10 +898,10 @@ s32 __cdecl MNOpenSession_41c320(void *desc, s32 flags)
 }
 
 /* FUNCTION 0x0041c350 */
-void __cdecl MNJoinGame_41c350(s32 index)
+s32 __cdecl MNJoinGame_41c350(s32 index)
 {
     g_474db8 = 0;
-    MNOpenSession_41c320(PTR_OF(void *, g_474d58[index + 1]), 1);
+    return MNOpenSession_41c320(PTR_OF(void *, g_474d58[index + 1]), 1);
 }
 extern NET_SESSION_DESC g_session_desc_4970c0;
 

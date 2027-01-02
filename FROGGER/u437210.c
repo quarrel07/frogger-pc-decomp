@@ -441,7 +441,7 @@ s32 __stdcall SessionDialogProc_438bc0(void *dlg, unsigned msg, unsigned wparam,
 __declspec(dllimport) int __stdcall DialogBoxParamA(void *inst, const char *name, void *parent, void *proc, s32 param);
 __declspec(dllimport) s32 __stdcall SendMessageA(void *wnd, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) void *__stdcall GetDlgItem(void *dlg, int id);
-NAME_LIST *MNFindCurrentGamePlayers_41bc10(void);
+s32 *MNFindCurrentGamePlayers_41bc10(void);
 __declspec(dllimport) int __stdcall PostMessageA(void *wnd, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) s32 __stdcall SendDlgItemMessageA(void *dlg, int id, unsigned msg, unsigned wparam, s32 lparam);
 __declspec(dllimport) s32 __stdcall EndDialog(void *dlg, s32 result);
@@ -1236,7 +1236,7 @@ typedef char pad_438b30_0[1];
 /* FUNCTION 0x00438b30 */
 void GetPlayers_438b30(void *dlg)
 {
-    NAME_LIST *list = MNFindCurrentGamePlayers_41bc10();
+    NAME_LIST *list = (NAME_LIST *)MNFindCurrentGamePlayers_41bc10();
     u32 n;
 
     if (list != NULL) {

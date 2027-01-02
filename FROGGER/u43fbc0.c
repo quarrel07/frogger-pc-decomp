@@ -365,7 +365,7 @@ void Func_439cd0(s32);
 s32 *MNGetPlayerList_41b4a0(void);
 s32 MNGetPlayerNumber_41b2f0(void);
 void SendGenericMessage_438a50(s32 id);
-void MNFindCurrentGamePlayers_41bc10(void);
+s32 *MNFindCurrentGamePlayers_41bc10(void);
 s32 Func_442c90(s32, s32);
 s32 Func_439c50(void);
 void MNCloseSession_41c300(void);
